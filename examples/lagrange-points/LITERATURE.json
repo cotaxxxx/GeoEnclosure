@@ -1,0 +1,17 @@
+{
+  "note": "Reference values for the classical cross-check (PLAN.md; not part of the claim). Each entry gives mu as a decimal string and, when a published value exists, the coordinates [x, y] of L1..L5 in the rotating frame of DERIVATION section 0 (primaries at (-mu, 0) and (1-mu, 0), unit of length = their distance) as decimal strings copied from the source.",
+  "status": "NO LITERATURE VALUES ENTERED. The working machine could not reach the intended source (host not allowed by its network policy) and no value was filled in from memory. Before the research-PC run, the values of the intended source are to be copied into a new entry (name, mu, values, source, URL, access date) and registered as a new commit.",
+  "intended_source": {
+    "name": "NASA/JPL Solar System Dynamics, Three-Body Periodic Orbits API, field \"system\" (mass_ratio, L1..L5) for sys=earth-moon",
+    "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=1",
+    "documentation": "https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html",
+    "to_confirm_when_copying": "the convention (origin at the barycentre, larger primary at x = -mu) and the exact strings of mass_ratio and L1, L2, L3"
+  },
+  "entries": [
+    {"name": "no literature value; closed form and index only", "mu": "0.0001", "values": null},
+    {"name": "no literature value; closed form and index only", "mu": "0.001", "values": null},
+    {"name": "no literature value; closed form and index only", "mu": "0.01", "values": null},
+    {"name": "no literature value; closed form and index only", "mu": "0.1", "values": null},
+    {"name": "no literature value; closed form and index only", "mu": "0.5", "values": null}
+  ]
+}
