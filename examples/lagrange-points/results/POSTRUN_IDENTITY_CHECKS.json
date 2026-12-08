@@ -1,0 +1,2083 @@
+{
+  "checks": [
+    {
+      "expected": true,
+      "kind": "archive_member:output/BUILD.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/CLASSICAL.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/INDEPENDENT_CHECK.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/PLAN_INPUTS.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/RESULT.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/RESULT_SHA256SUMS.txt",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/RUN.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_00.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_01.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_02.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_03.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_04.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_05.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_06.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_07.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_08.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_09.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_10.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_11.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_ge_12.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_00.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_01.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_02.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_03.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_04.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_05.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_06.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_07.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_08.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_09.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_10.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_11.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/SIGN_LEDGER_naive_12.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/TUBES_ge.jsonl",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/TUBES_naive.jsonl",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_member:output/run.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": [
+        "output/BUILD.json",
+        "output/CLASSICAL.json",
+        "output/INDEPENDENT_CHECK.json",
+        "output/PLAN_INPUTS.json",
+        "output/RESULT.json",
+        "output/RESULT_SHA256SUMS.txt",
+        "output/RUN.json",
+        "output/SIGN_LEDGER_ge_00.jsonl.gz",
+        "output/SIGN_LEDGER_ge_01.jsonl.gz",
+        "output/SIGN_LEDGER_ge_02.jsonl.gz",
+        "output/SIGN_LEDGER_ge_03.jsonl.gz",
+        "output/SIGN_LEDGER_ge_04.jsonl.gz",
+        "output/SIGN_LEDGER_ge_05.jsonl.gz",
+        "output/SIGN_LEDGER_ge_06.jsonl.gz",
+        "output/SIGN_LEDGER_ge_07.jsonl.gz",
+        "output/SIGN_LEDGER_ge_08.jsonl.gz",
+        "output/SIGN_LEDGER_ge_09.jsonl.gz",
+        "output/SIGN_LEDGER_ge_10.jsonl.gz",
+        "output/SIGN_LEDGER_ge_11.jsonl.gz",
+        "output/SIGN_LEDGER_ge_12.jsonl.gz",
+        "output/SIGN_LEDGER_naive_00.jsonl.gz",
+        "output/SIGN_LEDGER_naive_01.jsonl.gz",
+        "output/SIGN_LEDGER_naive_02.jsonl.gz",
+        "output/SIGN_LEDGER_naive_03.jsonl.gz",
+        "output/SIGN_LEDGER_naive_04.jsonl.gz",
+        "output/SIGN_LEDGER_naive_05.jsonl.gz",
+        "output/SIGN_LEDGER_naive_06.jsonl.gz",
+        "output/SIGN_LEDGER_naive_07.jsonl.gz",
+        "output/SIGN_LEDGER_naive_08.jsonl.gz",
+        "output/SIGN_LEDGER_naive_09.jsonl.gz",
+        "output/SIGN_LEDGER_naive_10.jsonl.gz",
+        "output/SIGN_LEDGER_naive_11.jsonl.gz",
+        "output/SIGN_LEDGER_naive_12.jsonl.gz",
+        "output/TUBES_ge.jsonl",
+        "output/TUBES_naive.jsonl",
+        "output/run.log"
+      ],
+      "kind": "archive_member_path_set",
+      "observed": [
+        "output/BUILD.json",
+        "output/CLASSICAL.json",
+        "output/INDEPENDENT_CHECK.json",
+        "output/PLAN_INPUTS.json",
+        "output/RESULT.json",
+        "output/RESULT_SHA256SUMS.txt",
+        "output/RUN.json",
+        "output/SIGN_LEDGER_ge_00.jsonl.gz",
+        "output/SIGN_LEDGER_ge_01.jsonl.gz",
+        "output/SIGN_LEDGER_ge_02.jsonl.gz",
+        "output/SIGN_LEDGER_ge_03.jsonl.gz",
+        "output/SIGN_LEDGER_ge_04.jsonl.gz",
+        "output/SIGN_LEDGER_ge_05.jsonl.gz",
+        "output/SIGN_LEDGER_ge_06.jsonl.gz",
+        "output/SIGN_LEDGER_ge_07.jsonl.gz",
+        "output/SIGN_LEDGER_ge_08.jsonl.gz",
+        "output/SIGN_LEDGER_ge_09.jsonl.gz",
+        "output/SIGN_LEDGER_ge_10.jsonl.gz",
+        "output/SIGN_LEDGER_ge_11.jsonl.gz",
+        "output/SIGN_LEDGER_ge_12.jsonl.gz",
+        "output/SIGN_LEDGER_naive_00.jsonl.gz",
+        "output/SIGN_LEDGER_naive_01.jsonl.gz",
+        "output/SIGN_LEDGER_naive_02.jsonl.gz",
+        "output/SIGN_LEDGER_naive_03.jsonl.gz",
+        "output/SIGN_LEDGER_naive_04.jsonl.gz",
+        "output/SIGN_LEDGER_naive_05.jsonl.gz",
+        "output/SIGN_LEDGER_naive_06.jsonl.gz",
+        "output/SIGN_LEDGER_naive_07.jsonl.gz",
+        "output/SIGN_LEDGER_naive_08.jsonl.gz",
+        "output/SIGN_LEDGER_naive_09.jsonl.gz",
+        "output/SIGN_LEDGER_naive_10.jsonl.gz",
+        "output/SIGN_LEDGER_naive_11.jsonl.gz",
+        "output/SIGN_LEDGER_naive_12.jsonl.gz",
+        "output/TUBES_ge.jsonl",
+        "output/TUBES_naive.jsonl",
+        "output/run.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "expected": "7d1baa18b656bc6d873cba5286b3feb72e92d65211702d4c907dd2047d8c44f7",
+      "kind": "archive_storage_file:output-originals.tar.gz.part0001",
+      "observed": "7d1baa18b656bc6d873cba5286b3feb72e92d65211702d4c907dd2047d8c44f7",
+      "status": "PASS"
+    },
+    {
+      "expected": "c1ddb2c7baf63313995610ca87733ec3f420335ff25c2f2ca9c42665a3fe5871",
+      "kind": "archive_storage_file:output-originals.tar.gz.part0002",
+      "observed": "c1ddb2c7baf63313995610ca87733ec3f420335ff25c2f2ca9c42665a3fe5871",
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "archive_source_has_no_extra_bytes",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+      "kind": "archive_storage_concatenated_sha256",
+      "observed": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+      "status": "PASS"
+    },
+    {
+      "expected": 129824660,
+      "kind": "archive_storage_concatenated_bytes",
+      "observed": 129824660,
+      "status": "PASS"
+    },
+    {
+      "expected": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+      "kind": "archive_work_file_unchanged",
+      "observed": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+      "status": "PASS"
+    },
+    {
+      "expected": 19,
+      "kind": "prepared_file_count",
+      "observed": 19,
+      "status": "PASS"
+    },
+    {
+      "expected": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+      "kind": "prepared_sha256:bundle/SHA256SUMS.txt",
+      "observed": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+      "status": "PASS"
+    },
+    {
+      "expected": 1459,
+      "kind": "prepared_bytes:bundle/SHA256SUMS.txt",
+      "observed": 1459,
+      "status": "PASS"
+    },
+    {
+      "expected": "515738719d2ab21b236ce73568b9ffe8b8efdef3",
+      "kind": "prepared_git_blob:bundle/SHA256SUMS.txt",
+      "observed": "515738719d2ab21b236ce73568b9ffe8b8efdef3",
+      "status": "PASS"
+    },
+    {
+      "expected": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+      "kind": "prepared_sha256:bundle/.gitignore",
+      "observed": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+      "status": "PASS"
+    },
+    {
+      "expected": 20,
+      "kind": "prepared_bytes:bundle/.gitignore",
+      "observed": 20,
+      "status": "PASS"
+    },
+    {
+      "expected": "3d43339293004eaa6de63cf66c6ef986a0922141",
+      "kind": "prepared_git_blob:bundle/.gitignore",
+      "observed": "3d43339293004eaa6de63cf66c6ef986a0922141",
+      "status": "PASS"
+    },
+    {
+      "expected": "eae0ab2cebcc36672cf0b7806be519f9cb6956627f5b0b99855b1a02997b1768",
+      "kind": "prepared_sha256:bundle/DERIVATION.md",
+      "observed": "eae0ab2cebcc36672cf0b7806be519f9cb6956627f5b0b99855b1a02997b1768",
+      "status": "PASS"
+    },
+    {
+      "expected": 22023,
+      "kind": "prepared_bytes:bundle/DERIVATION.md",
+      "observed": 22023,
+      "status": "PASS"
+    },
+    {
+      "expected": "804096ebb6035400afd5a0a10a27e998ee2b76cc",
+      "kind": "prepared_git_blob:bundle/DERIVATION.md",
+      "observed": "804096ebb6035400afd5a0a10a27e998ee2b76cc",
+      "status": "PASS"
+    },
+    {
+      "expected": "d67ba9f3195bacb9210997cfc73e9f8c605248d47bf7967f1c168702346af7d3",
+      "kind": "prepared_sha256:bundle/LITERATURE.json",
+      "observed": "d67ba9f3195bacb9210997cfc73e9f8c605248d47bf7967f1c168702346af7d3",
+      "status": "PASS"
+    },
+    {
+      "expected": 3447,
+      "kind": "prepared_bytes:bundle/LITERATURE.json",
+      "observed": 3447,
+      "status": "PASS"
+    },
+    {
+      "expected": "a4d6cce6d2ec7983c90f9bd7603b0f2830415c1c",
+      "kind": "prepared_git_blob:bundle/LITERATURE.json",
+      "observed": "a4d6cce6d2ec7983c90f9bd7603b0f2830415c1c",
+      "status": "PASS"
+    },
+    {
+      "expected": "f8da148d6c48fe5670f72ad9021b134b094d4a53c2682ebb786dd2c32dc21589",
+      "kind": "prepared_sha256:bundle/PLAN.md",
+      "observed": "f8da148d6c48fe5670f72ad9021b134b094d4a53c2682ebb786dd2c32dc21589",
+      "status": "PASS"
+    },
+    {
+      "expected": 13447,
+      "kind": "prepared_bytes:bundle/PLAN.md",
+      "observed": 13447,
+      "status": "PASS"
+    },
+    {
+      "expected": "dc4da408f2e29178260a5fb4e927c6a510cdfbdd",
+      "kind": "prepared_git_blob:bundle/PLAN.md",
+      "observed": "dc4da408f2e29178260a5fb4e927c6a510cdfbdd",
+      "status": "PASS"
+    },
+    {
+      "expected": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "kind": "prepared_sha256:bundle/PLAN_INPUTS.json",
+      "observed": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "status": "PASS"
+    },
+    {
+      "expected": 1473,
+      "kind": "prepared_bytes:bundle/PLAN_INPUTS.json",
+      "observed": 1473,
+      "status": "PASS"
+    },
+    {
+      "expected": "dc4329c5dcc8c5f87b4296b4f1dde893bd19b323",
+      "kind": "prepared_git_blob:bundle/PLAN_INPUTS.json",
+      "observed": "dc4329c5dcc8c5f87b4296b4f1dde893bd19b323",
+      "status": "PASS"
+    },
+    {
+      "expected": "24d9a8175267f339f7bb45d2494cd5dbec6debb8fbafd77612117c3fc261c3a7",
+      "kind": "prepared_sha256:bundle/README.md",
+      "observed": "24d9a8175267f339f7bb45d2494cd5dbec6debb8fbafd77612117c3fc261c3a7",
+      "status": "PASS"
+    },
+    {
+      "expected": 6288,
+      "kind": "prepared_bytes:bundle/README.md",
+      "observed": 6288,
+      "status": "PASS"
+    },
+    {
+      "expected": "2a425d8c63ccd3c6c2d275aae7c071fbb5ba44d0",
+      "kind": "prepared_git_blob:bundle/README.md",
+      "observed": "2a425d8c63ccd3c6c2d275aae7c071fbb5ba44d0",
+      "status": "PASS"
+    },
+    {
+      "expected": "2750fe905464f23a29fc8af088b8476220689b9765f532ff6d3460ed4866c952",
+      "kind": "prepared_sha256:bundle/SMOKE_CHECKS.txt",
+      "observed": "2750fe905464f23a29fc8af088b8476220689b9765f532ff6d3460ed4866c952",
+      "status": "PASS"
+    },
+    {
+      "expected": 3923,
+      "kind": "prepared_bytes:bundle/SMOKE_CHECKS.txt",
+      "observed": 3923,
+      "status": "PASS"
+    },
+    {
+      "expected": "0ca1f1de697d5a93e483ba6f47045db6c423c0d3",
+      "kind": "prepared_git_blob:bundle/SMOKE_CHECKS.txt",
+      "observed": "0ca1f1de697d5a93e483ba6f47045db6c423c0d3",
+      "status": "PASS"
+    },
+    {
+      "expected": "2c2338401ae7477b35539b1d4c3768d1f8477fb08dd1e62be72036268b63769b",
+      "kind": "prepared_sha256:bundle/SMOKE_INPUTS_HIGH.json",
+      "observed": "2c2338401ae7477b35539b1d4c3768d1f8477fb08dd1e62be72036268b63769b",
+      "status": "PASS"
+    },
+    {
+      "expected": 1320,
+      "kind": "prepared_bytes:bundle/SMOKE_INPUTS_HIGH.json",
+      "observed": 1320,
+      "status": "PASS"
+    },
+    {
+      "expected": "aad06f65b2af74d33aec0b69a8ed4965b41ecfe0",
+      "kind": "prepared_git_blob:bundle/SMOKE_INPUTS_HIGH.json",
+      "observed": "aad06f65b2af74d33aec0b69a8ed4965b41ecfe0",
+      "status": "PASS"
+    },
+    {
+      "expected": "ce8b67b2b552598921a225611978866680b94e2481654e4708bc0b1bd1670738",
+      "kind": "prepared_sha256:bundle/SMOKE_INPUTS_LOW.json",
+      "observed": "ce8b67b2b552598921a225611978866680b94e2481654e4708bc0b1bd1670738",
+      "status": "PASS"
+    },
+    {
+      "expected": 1317,
+      "kind": "prepared_bytes:bundle/SMOKE_INPUTS_LOW.json",
+      "observed": 1317,
+      "status": "PASS"
+    },
+    {
+      "expected": "1e78428664edc55fd39d4eb7f62584aadf2b0b25",
+      "kind": "prepared_git_blob:bundle/SMOKE_INPUTS_LOW.json",
+      "observed": "1e78428664edc55fd39d4eb7f62584aadf2b0b25",
+      "status": "PASS"
+    },
+    {
+      "expected": "5706623a21a8995ea3200b9b8f5c91bbb38576ba63745b1fab40bb4e55c0d957",
+      "kind": "prepared_sha256:bundle/SMOKE_LITERATURE.json",
+      "observed": "5706623a21a8995ea3200b9b8f5c91bbb38576ba63745b1fab40bb4e55c0d957",
+      "status": "PASS"
+    },
+    {
+      "expected": 480,
+      "kind": "prepared_bytes:bundle/SMOKE_LITERATURE.json",
+      "observed": 480,
+      "status": "PASS"
+    },
+    {
+      "expected": "c7ec526684f61c49f3e7cf1f6010356c0ad4d653",
+      "kind": "prepared_git_blob:bundle/SMOKE_LITERATURE.json",
+      "observed": "c7ec526684f61c49f3e7cf1f6010356c0ad4d653",
+      "status": "PASS"
+    },
+    {
+      "expected": "f0a021117b59d948d39523e9bdbeba1ccd1cbcc4f23c1c9459685e7ad8a30340",
+      "kind": "prepared_sha256:bundle/build.sh",
+      "observed": "f0a021117b59d948d39523e9bdbeba1ccd1cbcc4f23c1c9459685e7ad8a30340",
+      "status": "PASS"
+    },
+    {
+      "expected": 2165,
+      "kind": "prepared_bytes:bundle/build.sh",
+      "observed": 2165,
+      "status": "PASS"
+    },
+    {
+      "expected": "fb4b8d27ed06267aea52ba80b04f24e5758bc019",
+      "kind": "prepared_git_blob:bundle/build.sh",
+      "observed": "fb4b8d27ed06267aea52ba80b04f24e5758bc019",
+      "status": "PASS"
+    },
+    {
+      "expected": "24d601b4a285344a274ad7008f2da91b736a5bed762a2aa5c260b8e8fcf16e24",
+      "kind": "prepared_sha256:bundle/literature/jpl_periodic_orbits_earth-moon.json",
+      "observed": "24d601b4a285344a274ad7008f2da91b736a5bed762a2aa5c260b8e8fcf16e24",
+      "status": "PASS"
+    },
+    {
+      "expected": 642,
+      "kind": "prepared_bytes:bundle/literature/jpl_periodic_orbits_earth-moon.json",
+      "observed": 642,
+      "status": "PASS"
+    },
+    {
+      "expected": "614a599ded46a0d786a10f5630a31826ab33f77a",
+      "kind": "prepared_git_blob:bundle/literature/jpl_periodic_orbits_earth-moon.json",
+      "observed": "614a599ded46a0d786a10f5630a31826ab33f77a",
+      "status": "PASS"
+    },
+    {
+      "expected": "e401440b578ebad0afb96f6d58c89e4a2874ce58868415029a29012b3ab3ccd2",
+      "kind": "prepared_sha256:bundle/literature/jpl_periodic_orbits_saturn-titan.json",
+      "observed": "e401440b578ebad0afb96f6d58c89e4a2874ce58868415029a29012b3ab3ccd2",
+      "status": "PASS"
+    },
+    {
+      "expected": 643,
+      "kind": "prepared_bytes:bundle/literature/jpl_periodic_orbits_saturn-titan.json",
+      "observed": 643,
+      "status": "PASS"
+    },
+    {
+      "expected": "b0194c156ba2243a350427c1c924ace4bf8c5aee",
+      "kind": "prepared_git_blob:bundle/literature/jpl_periodic_orbits_saturn-titan.json",
+      "observed": "b0194c156ba2243a350427c1c924ace4bf8c5aee",
+      "status": "PASS"
+    },
+    {
+      "expected": "f9b4edf3ca5abe8b9532e5f8087ab9296932137c38e4925d32bf56cda5f11117",
+      "kind": "prepared_sha256:bundle/run_case.py",
+      "observed": "f9b4edf3ca5abe8b9532e5f8087ab9296932137c38e4925d32bf56cda5f11117",
+      "status": "PASS"
+    },
+    {
+      "expected": 37262,
+      "kind": "prepared_bytes:bundle/run_case.py",
+      "observed": 37262,
+      "status": "PASS"
+    },
+    {
+      "expected": "326ebdb1f18a7acd2c77c38eb253aa583f889930",
+      "kind": "prepared_git_blob:bundle/run_case.py",
+      "observed": "326ebdb1f18a7acd2c77c38eb253aa583f889930",
+      "status": "PASS"
+    },
+    {
+      "expected": "6b1cb50332fc9e008122dfb1a27833bb6ff3d2eeb7fa8571829b3fee87e3712b",
+      "kind": "prepared_sha256:bundle/smoke_checks.py",
+      "observed": "6b1cb50332fc9e008122dfb1a27833bb6ff3d2eeb7fa8571829b3fee87e3712b",
+      "status": "PASS"
+    },
+    {
+      "expected": 16571,
+      "kind": "prepared_bytes:bundle/smoke_checks.py",
+      "observed": 16571,
+      "status": "PASS"
+    },
+    {
+      "expected": "36defc5eb2da4c7475fbe780e389ba5aa60d4b39",
+      "kind": "prepared_git_blob:bundle/smoke_checks.py",
+      "observed": "36defc5eb2da4c7475fbe780e389ba5aa60d4b39",
+      "status": "PASS"
+    },
+    {
+      "expected": "5ca888232e8d3c7a2b16318cd220e1d621096c03d67d961be1026afb297b983f",
+      "kind": "prepared_sha256:bundle/src/lagrange_kernel.c",
+      "observed": "5ca888232e8d3c7a2b16318cd220e1d621096c03d67d961be1026afb297b983f",
+      "status": "PASS"
+    },
+    {
+      "expected": 7609,
+      "kind": "prepared_bytes:bundle/src/lagrange_kernel.c",
+      "observed": 7609,
+      "status": "PASS"
+    },
+    {
+      "expected": "919a59cfd19dd23491fd420db6515ec82886467a",
+      "kind": "prepared_git_blob:bundle/src/lagrange_kernel.c",
+      "observed": "919a59cfd19dd23491fd420db6515ec82886467a",
+      "status": "PASS"
+    },
+    {
+      "expected": "9bbb6df654fce49ec69cd86129432e6fcac9f32f662ee5a3e8eeaa225d40cfe6",
+      "kind": "prepared_sha256:bundle/verify_certificate.py",
+      "observed": "9bbb6df654fce49ec69cd86129432e6fcac9f32f662ee5a3e8eeaa225d40cfe6",
+      "status": "PASS"
+    },
+    {
+      "expected": 28555,
+      "kind": "prepared_bytes:bundle/verify_certificate.py",
+      "observed": 28555,
+      "status": "PASS"
+    },
+    {
+      "expected": "004753fafc71137fb5f13c0ebfe5c7446ada36c7",
+      "kind": "prepared_git_blob:bundle/verify_certificate.py",
+      "observed": "004753fafc71137fb5f13c0ebfe5c7446ada36c7",
+      "status": "PASS"
+    },
+    {
+      "expected": "86a8c726cc74204d0506a5747b59ebefee1a97584364c841e1cf15a4b32ca9a3",
+      "kind": "prepared_sha256:approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "observed": "86a8c726cc74204d0506a5747b59ebefee1a97584364c841e1cf15a4b32ca9a3",
+      "status": "PASS"
+    },
+    {
+      "expected": 3425,
+      "kind": "prepared_bytes:approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "observed": 3425,
+      "status": "PASS"
+    },
+    {
+      "expected": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8",
+      "kind": "prepared_git_blob:approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "observed": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8",
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "prepared_required_path:bundle/SHA256SUMS.txt",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "515738719d2ab21b236ce73568b9ffe8b8efdef3",
+      "kind": "pinned_git_blob:bundle/SHA256SUMS.txt",
+      "observed": "515738719d2ab21b236ce73568b9ffe8b8efdef3",
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "prepared_required_path:approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8",
+      "kind": "pinned_git_blob:approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "observed": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS.txt"
+      ],
+      "kind": "manifest",
+      "path": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle/SHA256SUMS.txt",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "expected": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+      "kind": "manifest_unchanged:/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle/SHA256SUMS.txt",
+      "observed": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "-c",
+        "RESULT_SHA256SUMS.txt"
+      ],
+      "kind": "manifest",
+      "path": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output/RESULT_SHA256SUMS.txt",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "expected": "35072fcb66cff56f7c179769bdd28e09d5c0be282dfe378ca14ca2cdd6f2b550",
+      "kind": "manifest_unchanged:/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output/RESULT_SHA256SUMS.txt",
+      "observed": "35072fcb66cff56f7c179769bdd28e09d5c0be282dfe378ca14ca2cdd6f2b550",
+      "status": "PASS"
+    },
+    {
+      "expected": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "kind": "operator:bundle_commit",
+      "observed": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "status": "PASS"
+    },
+    {
+      "expected": "73875f005b8692936571c454658dee456b4ae332",
+      "kind": "operator:judge_execution",
+      "observed": "73875f005b8692936571c454658dee456b4ae332",
+      "status": "PASS"
+    },
+    {
+      "expected": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "kind": "input_identity:bundle_commit",
+      "observed": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "status": "PASS"
+    },
+    {
+      "expected": "73875f005b8692936571c454658dee456b4ae332",
+      "kind": "input_identity:judge_execution",
+      "observed": "73875f005b8692936571c454658dee456b4ae332",
+      "status": "PASS"
+    },
+    {
+      "expected": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "kind": "start_latch:bundle_commit",
+      "observed": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "status": "PASS"
+    },
+    {
+      "expected": "73875f005b8692936571c454658dee456b4ae332",
+      "kind": "start_latch:judge_execution",
+      "observed": "73875f005b8692936571c454658dee456b4ae332",
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "operator_status_known",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "single_execution_latch",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": false,
+      "kind": "no_reexecution",
+      "observed": false,
+      "status": "PASS"
+    },
+    {
+      "expected": null,
+      "kind": "operator_child_finalized",
+      "observed": null,
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "rss_bytes": 8000000000,
+        "stop_signal": "SIGINT_ONCE",
+        "wall_seconds": 10800
+      },
+      "kind": "main_limits",
+      "observed": {
+        "rss_bytes": 8000000000,
+        "stop_signal": "SIGINT_ONCE",
+        "wall_seconds": 10800
+      },
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "one_attempt_at_most:VERIFY",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "one_attempt_at_most:BUILD",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "one_attempt_at_most:RESULT_HASH",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "one_attempt_at_most:MAIN",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "one_attempt_at_most:SMOKE",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "known_stage_names",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": 15,
+      "kind": "build:lk_env",
+      "observed": 15,
+      "status": "PASS"
+    },
+    {
+      "expected": "9a68c3bd40d000bf0996f5d8a0a51b7beef63eeb7d6a167b2c0f5f1e25183960",
+      "kind": "build:library_sha256",
+      "observed": "9a68c3bd40d000bf0996f5d8a0a51b7beef63eeb7d6a167b2c0f5f1e25183960",
+      "status": "PASS"
+    },
+    {
+      "expected": "5ca888232e8d3c7a2b16318cd220e1d621096c03d67d961be1026afb297b983f",
+      "kind": "build:source_sha256",
+      "observed": "5ca888232e8d3c7a2b16318cd220e1d621096c03d67d961be1026afb297b983f",
+      "status": "PASS"
+    },
+    {
+      "expected": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+      "kind": "build:sha256sums_sha256",
+      "observed": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+      "status": "PASS"
+    },
+    {
+      "expected": "0b1ed2dd4bebaf95381c2b9bd0b77dfadbd51d099d59f9521dd83139a343a78e",
+      "kind": "build:compile_log_sha256",
+      "observed": "0b1ed2dd4bebaf95381c2b9bd0b77dfadbd51d099d59f9521dd83139a343a78e",
+      "status": "PASS"
+    },
+    {
+      "expected": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "kind": "run:bundle_commit",
+      "observed": "803a235412cf129f972c2913f4c5abed9ec149a6",
+      "status": "PASS"
+    },
+    {
+      "expected": "73875f005b8692936571c454658dee456b4ae332",
+      "kind": "run:judge_execution",
+      "observed": "73875f005b8692936571c454658dee456b4ae332",
+      "status": "PASS"
+    },
+    {
+      "expected": 15,
+      "kind": "run:lk_env",
+      "observed": 15,
+      "status": "PASS"
+    },
+    {
+      "expected": "9a68c3bd40d000bf0996f5d8a0a51b7beef63eeb7d6a167b2c0f5f1e25183960",
+      "kind": "run:kernel_sha256",
+      "observed": "9a68c3bd40d000bf0996f5d8a0a51b7beef63eeb7d6a167b2c0f5f1e25183960",
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "run:build_library_sha256_matches",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "f9b4edf3ca5abe8b9532e5f8087ab9296932137c38e4925d32bf56cda5f11117",
+      "kind": "run:runner_sha256",
+      "observed": "f9b4edf3ca5abe8b9532e5f8087ab9296932137c38e4925d32bf56cda5f11117",
+      "status": "PASS"
+    },
+    {
+      "expected": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "kind": "run:inputs_sha256",
+      "observed": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "status": "PASS"
+    },
+    {
+      "expected": "591e9b798f672b20894a4762373617b472f3e9ecb5c5a8d9697ea6202e5154ba",
+      "kind": "output_build_copy",
+      "observed": "591e9b798f672b20894a4762373617b472f3e9ecb5c5a8d9697ea6202e5154ba",
+      "status": "PASS"
+    },
+    {
+      "expected": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "kind": "fixed_input_copy",
+      "observed": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "status": "PASS"
+    },
+    {
+      "expected": "DIAGNOSTIC_ONLY",
+      "kind": "result:state",
+      "observed": "DIAGNOSTIC_ONLY",
+      "status": "PASS"
+    },
+    {
+      "expected": [
+        "ge",
+        "naive"
+      ],
+      "kind": "result:variant_keys",
+      "observed": [
+        "ge",
+        "naive"
+      ],
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "result:known_status:naive",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "result:slab_counts:naive",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "result:known_status:ge",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "result:slab_counts:ge",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "kind": "result:inputs_sha256",
+      "observed": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "ge": {
+          "slabs_done": 13,
+          "slabs_planned": 13,
+          "status": "COVERED"
+        },
+        "naive": {
+          "slabs_done": 13,
+          "slabs_planned": 13,
+          "status": "BUDGET"
+        }
+      },
+      "kind": "operator_variant_metadata",
+      "observed": {
+        "ge": {
+          "slabs_done": 13,
+          "slabs_planned": 13,
+          "status": "COVERED"
+        },
+        "naive": {
+          "slabs_done": 13,
+          "slabs_planned": 13,
+          "status": "BUDGET"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "independent:agreement_is_boolean",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "DIAGNOSTIC_ONLY",
+      "kind": "independent:state",
+      "observed": "DIAGNOSTIC_ONLY",
+      "status": "PASS"
+    },
+    {
+      "expected": "73875f005b8692936571c454658dee456b4ae332",
+      "kind": "smoke:approval",
+      "observed": "73875f005b8692936571c454658dee456b4ae332",
+      "status": "PASS"
+    },
+    {
+      "expected": false,
+      "kind": "smoke:digest_is_gate",
+      "observed": false,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "smoke:cpu_seconds_excluded",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "MATCH",
+      "kind": "smoke:main_gate",
+      "observed": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "smoke:all_ok",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:BUILD_RUN.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:INPUT_IDENTITY.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:OPERATOR_EVENTS.jsonl",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:OPERATOR_RESULT.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:RESULT_HASH_CHECK.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:RUN_STARTED.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:RUN_STDOUT.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:SMOKE_COMPARISON.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:SMOKE_RUN.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:VERIFY_RUN.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/operator_once.py",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/package_result.py",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:build/BUILD.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:build/compile.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:build/liblagrange_kernel.so",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/BUILD.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/CLASSICAL.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/INDEPENDENT_CHECK.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/PLAN_INPUTS.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/RESULT.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/RESULT_SHA256SUMS.txt",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/RUN.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_00.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_01.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_02.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_03.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_04.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_05.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_06.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_07.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_08.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_09.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_10.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_11.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_ge_12.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_00.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_01.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_02.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_03.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_04.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_05.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_06.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_07.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_08.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_09.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_10.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_11.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/SIGN_LEDGER_naive_12.jsonl.gz",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/TUBES_ge.jsonl",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:output/run.log",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/SHA256SUMS.txt",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/.gitignore",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/DERIVATION.md",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/LITERATURE.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/PLAN.md",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/PLAN_INPUTS.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/README.md",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/SMOKE_CHECKS.txt",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/SMOKE_INPUTS_HIGH.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/SMOKE_INPUTS_LOW.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/SMOKE_LITERATURE.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/build.sh",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/literature/jpl_periodic_orbits_earth-moon.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/literature/jpl_periodic_orbits_saturn-titan.json",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/run_case.py",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/smoke_checks.py",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/src/lagrange_kernel.c",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/bundle/verify_certificate.py",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "frozen_copy:provenance/approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": "591e9b798f672b20894a4762373617b472f3e9ecb5c5a8d9697ea6202e5154ba",
+      "kind": "frozen_archive_source:output/BUILD.json",
+      "observed": "591e9b798f672b20894a4762373617b472f3e9ecb5c5a8d9697ea6202e5154ba",
+      "status": "PASS"
+    },
+    {
+      "expected": "be05349503aa11658471e5fd1bacb076fc23463b45be158127dc92c6656443f6",
+      "kind": "frozen_archive_source:output/CLASSICAL.json",
+      "observed": "be05349503aa11658471e5fd1bacb076fc23463b45be158127dc92c6656443f6",
+      "status": "PASS"
+    },
+    {
+      "expected": "80046dbec609ce65dd49d01aff0d2b607fa6357839eb4f64d5fc12ff77de4722",
+      "kind": "frozen_archive_source:output/INDEPENDENT_CHECK.json",
+      "observed": "80046dbec609ce65dd49d01aff0d2b607fa6357839eb4f64d5fc12ff77de4722",
+      "status": "PASS"
+    },
+    {
+      "expected": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "kind": "frozen_archive_source:output/PLAN_INPUTS.json",
+      "observed": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "status": "PASS"
+    },
+    {
+      "expected": "5ea209d25ed4d0d05513a354124fbb5a0f9cbe9ef1c3dcb5f3ec7283707b443e",
+      "kind": "frozen_archive_source:output/RESULT.json",
+      "observed": "5ea209d25ed4d0d05513a354124fbb5a0f9cbe9ef1c3dcb5f3ec7283707b443e",
+      "status": "PASS"
+    },
+    {
+      "expected": "35072fcb66cff56f7c179769bdd28e09d5c0be282dfe378ca14ca2cdd6f2b550",
+      "kind": "frozen_archive_source:output/RESULT_SHA256SUMS.txt",
+      "observed": "35072fcb66cff56f7c179769bdd28e09d5c0be282dfe378ca14ca2cdd6f2b550",
+      "status": "PASS"
+    },
+    {
+      "expected": "5f9e4900633bd147899ba8a041ca77156140d17bd4b0d3e1ea0c65c972290d82",
+      "kind": "frozen_archive_source:output/RUN.json",
+      "observed": "5f9e4900633bd147899ba8a041ca77156140d17bd4b0d3e1ea0c65c972290d82",
+      "status": "PASS"
+    },
+    {
+      "expected": "4af51f9bd4c5f421daa92baf99900ca13420b898d5feb97e63070f06823c9918",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_00.jsonl.gz",
+      "observed": "4af51f9bd4c5f421daa92baf99900ca13420b898d5feb97e63070f06823c9918",
+      "status": "PASS"
+    },
+    {
+      "expected": "3a004b6b6c159e5698aa3ae7936c958c0af21f67b9ade76bd53092ed2905d58e",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_01.jsonl.gz",
+      "observed": "3a004b6b6c159e5698aa3ae7936c958c0af21f67b9ade76bd53092ed2905d58e",
+      "status": "PASS"
+    },
+    {
+      "expected": "9c5b88a0806f7f05314755a0d7d325ee0aa50cc1b2f56e64df9a1ea778aceee0",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_02.jsonl.gz",
+      "observed": "9c5b88a0806f7f05314755a0d7d325ee0aa50cc1b2f56e64df9a1ea778aceee0",
+      "status": "PASS"
+    },
+    {
+      "expected": "0afd3a2e2ad0a7aec14f7c6c53717c94f8af28ed90ff3740140741f371e0fa05",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_03.jsonl.gz",
+      "observed": "0afd3a2e2ad0a7aec14f7c6c53717c94f8af28ed90ff3740140741f371e0fa05",
+      "status": "PASS"
+    },
+    {
+      "expected": "29563e7a3edcba539963a35187a27af950b6e5750a3c2cb573fe58fb69a69532",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_04.jsonl.gz",
+      "observed": "29563e7a3edcba539963a35187a27af950b6e5750a3c2cb573fe58fb69a69532",
+      "status": "PASS"
+    },
+    {
+      "expected": "ced8c968be6014728f2ff860c7d744a7cae0cf56d59163059f65a38005df3c8a",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_05.jsonl.gz",
+      "observed": "ced8c968be6014728f2ff860c7d744a7cae0cf56d59163059f65a38005df3c8a",
+      "status": "PASS"
+    },
+    {
+      "expected": "4780bcc5988df94a75c3778dbdc9341536dce16b0260e6e1a389700b12e4ecb3",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_06.jsonl.gz",
+      "observed": "4780bcc5988df94a75c3778dbdc9341536dce16b0260e6e1a389700b12e4ecb3",
+      "status": "PASS"
+    },
+    {
+      "expected": "91f5391f3590a8b8d450d2abfe52f80802500130a717e77817eeb1b41dc4057d",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_07.jsonl.gz",
+      "observed": "91f5391f3590a8b8d450d2abfe52f80802500130a717e77817eeb1b41dc4057d",
+      "status": "PASS"
+    },
+    {
+      "expected": "4c90e734be20ff9fd434199164c40f5ae841c6310fb0c34626521f2e724e5f1d",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_08.jsonl.gz",
+      "observed": "4c90e734be20ff9fd434199164c40f5ae841c6310fb0c34626521f2e724e5f1d",
+      "status": "PASS"
+    },
+    {
+      "expected": "0b8b7a47c2d79f2b19212bbc3a49e158b1ec5eebbe4123fbe9f8efccca92a7e5",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_09.jsonl.gz",
+      "observed": "0b8b7a47c2d79f2b19212bbc3a49e158b1ec5eebbe4123fbe9f8efccca92a7e5",
+      "status": "PASS"
+    },
+    {
+      "expected": "b52f28c60919a552fee66bf98919ab45974ed842ee40045bdb131d65455ab1bb",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_10.jsonl.gz",
+      "observed": "b52f28c60919a552fee66bf98919ab45974ed842ee40045bdb131d65455ab1bb",
+      "status": "PASS"
+    },
+    {
+      "expected": "f71dec9b1ba50a615da55d985b6264de22ae27871a99bea6f837eaf9f6b68ddb",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_11.jsonl.gz",
+      "observed": "f71dec9b1ba50a615da55d985b6264de22ae27871a99bea6f837eaf9f6b68ddb",
+      "status": "PASS"
+    },
+    {
+      "expected": "b163753048fab9a9250499dfb811ddabfa4ee4a41d9f08582a08c743eb62f33a",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_ge_12.jsonl.gz",
+      "observed": "b163753048fab9a9250499dfb811ddabfa4ee4a41d9f08582a08c743eb62f33a",
+      "status": "PASS"
+    },
+    {
+      "expected": "ab05fd774d191ab198c45b0218feef25369c008529114fd1b2ba285b3c0e22fc",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_00.jsonl.gz",
+      "observed": "ab05fd774d191ab198c45b0218feef25369c008529114fd1b2ba285b3c0e22fc",
+      "status": "PASS"
+    },
+    {
+      "expected": "ab05fd774d191ab198c45b0218feef25369c008529114fd1b2ba285b3c0e22fc",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_01.jsonl.gz",
+      "observed": "ab05fd774d191ab198c45b0218feef25369c008529114fd1b2ba285b3c0e22fc",
+      "status": "PASS"
+    },
+    {
+      "expected": "ab05fd774d191ab198c45b0218feef25369c008529114fd1b2ba285b3c0e22fc",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_02.jsonl.gz",
+      "observed": "ab05fd774d191ab198c45b0218feef25369c008529114fd1b2ba285b3c0e22fc",
+      "status": "PASS"
+    },
+    {
+      "expected": "4804a927fbe7be2bdc39de69364b199003d174fc6acad32ea5db206b83ee6afb",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_03.jsonl.gz",
+      "observed": "4804a927fbe7be2bdc39de69364b199003d174fc6acad32ea5db206b83ee6afb",
+      "status": "PASS"
+    },
+    {
+      "expected": "ca7fd9297ee125cd6a1a0dfd9a579d9f488ebac3accf8729ebe3186331de919c",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_04.jsonl.gz",
+      "observed": "ca7fd9297ee125cd6a1a0dfd9a579d9f488ebac3accf8729ebe3186331de919c",
+      "status": "PASS"
+    },
+    {
+      "expected": "bdd5907c5a737d3ceb8bb4b663490a2004d3a80a911887030478832cb5d0cddc",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_05.jsonl.gz",
+      "observed": "bdd5907c5a737d3ceb8bb4b663490a2004d3a80a911887030478832cb5d0cddc",
+      "status": "PASS"
+    },
+    {
+      "expected": "4c2d0e5bfa3b2b30072383b58517b2b2d8440e051e27325a88a3a187a0ec4ae9",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_06.jsonl.gz",
+      "observed": "4c2d0e5bfa3b2b30072383b58517b2b2d8440e051e27325a88a3a187a0ec4ae9",
+      "status": "PASS"
+    },
+    {
+      "expected": "5eab484c184eee11017a2a241fc6007f4a6abb3586e1076b8b8e94a45b7af86d",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_07.jsonl.gz",
+      "observed": "5eab484c184eee11017a2a241fc6007f4a6abb3586e1076b8b8e94a45b7af86d",
+      "status": "PASS"
+    },
+    {
+      "expected": "862ea9008801127679f70c348f6c7aee1849fb58964d1ed6aa10dfc84f50c659",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_08.jsonl.gz",
+      "observed": "862ea9008801127679f70c348f6c7aee1849fb58964d1ed6aa10dfc84f50c659",
+      "status": "PASS"
+    },
+    {
+      "expected": "20b0e4465f4ff172fff29d080c7184d115d5f862a6a3650eaa4f324ec4e8f0f8",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_09.jsonl.gz",
+      "observed": "20b0e4465f4ff172fff29d080c7184d115d5f862a6a3650eaa4f324ec4e8f0f8",
+      "status": "PASS"
+    },
+    {
+      "expected": "4710cfae967013b16a0f2d82203c6f8800482d8dbaa57bea006c20179ebe6dce",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_10.jsonl.gz",
+      "observed": "4710cfae967013b16a0f2d82203c6f8800482d8dbaa57bea006c20179ebe6dce",
+      "status": "PASS"
+    },
+    {
+      "expected": "c8a5134f56fbe6c0cc5d24842e49beff823418f46cfc046396b5efb509fd7b34",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_11.jsonl.gz",
+      "observed": "c8a5134f56fbe6c0cc5d24842e49beff823418f46cfc046396b5efb509fd7b34",
+      "status": "PASS"
+    },
+    {
+      "expected": "87e2359ff529e61ab58a3709b0f73ae0e7bc67093bbba6271119f97c75af3073",
+      "kind": "frozen_archive_source:output/SIGN_LEDGER_naive_12.jsonl.gz",
+      "observed": "87e2359ff529e61ab58a3709b0f73ae0e7bc67093bbba6271119f97c75af3073",
+      "status": "PASS"
+    },
+    {
+      "expected": "d8c2d2580bb9432ce6d0485448427d39dc7d5afa861158296a4c267fb574adb6",
+      "kind": "frozen_archive_source:output/TUBES_ge.jsonl",
+      "observed": "d8c2d2580bb9432ce6d0485448427d39dc7d5afa861158296a4c267fb574adb6",
+      "status": "PASS"
+    },
+    {
+      "expected": "5b587974dd16abcb703c14a7c3020497ba8770ddd438ae48326442a13291def8",
+      "kind": "frozen_archive_source:output/TUBES_naive.jsonl",
+      "observed": "5b587974dd16abcb703c14a7c3020497ba8770ddd438ae48326442a13291def8",
+      "status": "PASS"
+    },
+    {
+      "expected": "a1520f35aaf58c4e125e2260f92169ab0668d727912e841b1ddea3f7a8c8ffd9",
+      "kind": "frozen_archive_source:output/run.log",
+      "observed": "a1520f35aaf58c4e125e2260f92169ab0668d727912e841b1ddea3f7a8c8ffd9",
+      "status": "PASS"
+    },
+    {
+      "expected": [
+        "output/BUILD.json",
+        "output/CLASSICAL.json",
+        "output/INDEPENDENT_CHECK.json",
+        "output/PLAN_INPUTS.json",
+        "output/RESULT.json",
+        "output/RESULT_SHA256SUMS.txt",
+        "output/RUN.json",
+        "output/SIGN_LEDGER_ge_00.jsonl.gz",
+        "output/SIGN_LEDGER_ge_01.jsonl.gz",
+        "output/SIGN_LEDGER_ge_02.jsonl.gz",
+        "output/SIGN_LEDGER_ge_03.jsonl.gz",
+        "output/SIGN_LEDGER_ge_04.jsonl.gz",
+        "output/SIGN_LEDGER_ge_05.jsonl.gz",
+        "output/SIGN_LEDGER_ge_06.jsonl.gz",
+        "output/SIGN_LEDGER_ge_07.jsonl.gz",
+        "output/SIGN_LEDGER_ge_08.jsonl.gz",
+        "output/SIGN_LEDGER_ge_09.jsonl.gz",
+        "output/SIGN_LEDGER_ge_10.jsonl.gz",
+        "output/SIGN_LEDGER_ge_11.jsonl.gz",
+        "output/SIGN_LEDGER_ge_12.jsonl.gz",
+        "output/SIGN_LEDGER_naive_00.jsonl.gz",
+        "output/SIGN_LEDGER_naive_01.jsonl.gz",
+        "output/SIGN_LEDGER_naive_02.jsonl.gz",
+        "output/SIGN_LEDGER_naive_03.jsonl.gz",
+        "output/SIGN_LEDGER_naive_04.jsonl.gz",
+        "output/SIGN_LEDGER_naive_05.jsonl.gz",
+        "output/SIGN_LEDGER_naive_06.jsonl.gz",
+        "output/SIGN_LEDGER_naive_07.jsonl.gz",
+        "output/SIGN_LEDGER_naive_08.jsonl.gz",
+        "output/SIGN_LEDGER_naive_09.jsonl.gz",
+        "output/SIGN_LEDGER_naive_10.jsonl.gz",
+        "output/SIGN_LEDGER_naive_11.jsonl.gz",
+        "output/SIGN_LEDGER_naive_12.jsonl.gz",
+        "output/TUBES_ge.jsonl",
+        "output/TUBES_naive.jsonl",
+        "output/run.log"
+      ],
+      "kind": "output_source_path_set_after_copy",
+      "observed": [
+        "output/BUILD.json",
+        "output/CLASSICAL.json",
+        "output/INDEPENDENT_CHECK.json",
+        "output/PLAN_INPUTS.json",
+        "output/RESULT.json",
+        "output/RESULT_SHA256SUMS.txt",
+        "output/RUN.json",
+        "output/SIGN_LEDGER_ge_00.jsonl.gz",
+        "output/SIGN_LEDGER_ge_01.jsonl.gz",
+        "output/SIGN_LEDGER_ge_02.jsonl.gz",
+        "output/SIGN_LEDGER_ge_03.jsonl.gz",
+        "output/SIGN_LEDGER_ge_04.jsonl.gz",
+        "output/SIGN_LEDGER_ge_05.jsonl.gz",
+        "output/SIGN_LEDGER_ge_06.jsonl.gz",
+        "output/SIGN_LEDGER_ge_07.jsonl.gz",
+        "output/SIGN_LEDGER_ge_08.jsonl.gz",
+        "output/SIGN_LEDGER_ge_09.jsonl.gz",
+        "output/SIGN_LEDGER_ge_10.jsonl.gz",
+        "output/SIGN_LEDGER_ge_11.jsonl.gz",
+        "output/SIGN_LEDGER_ge_12.jsonl.gz",
+        "output/SIGN_LEDGER_naive_00.jsonl.gz",
+        "output/SIGN_LEDGER_naive_01.jsonl.gz",
+        "output/SIGN_LEDGER_naive_02.jsonl.gz",
+        "output/SIGN_LEDGER_naive_03.jsonl.gz",
+        "output/SIGN_LEDGER_naive_04.jsonl.gz",
+        "output/SIGN_LEDGER_naive_05.jsonl.gz",
+        "output/SIGN_LEDGER_naive_06.jsonl.gz",
+        "output/SIGN_LEDGER_naive_07.jsonl.gz",
+        "output/SIGN_LEDGER_naive_08.jsonl.gz",
+        "output/SIGN_LEDGER_naive_09.jsonl.gz",
+        "output/SIGN_LEDGER_naive_10.jsonl.gz",
+        "output/SIGN_LEDGER_naive_11.jsonl.gz",
+        "output/SIGN_LEDGER_naive_12.jsonl.gz",
+        "output/TUBES_ge.jsonl",
+        "output/TUBES_naive.jsonl",
+        "output/run.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "expected": "7d1baa18b656bc6d873cba5286b3feb72e92d65211702d4c907dd2047d8c44f7",
+      "kind": "frozen_archive_storage:output-originals.tar.gz.part0001",
+      "observed": "7d1baa18b656bc6d873cba5286b3feb72e92d65211702d4c907dd2047d8c44f7",
+      "status": "PASS"
+    },
+    {
+      "expected": "c1ddb2c7baf63313995610ca87733ec3f420335ff25c2f2ca9c42665a3fe5871",
+      "kind": "frozen_archive_storage:output-originals.tar.gz.part0002",
+      "observed": "c1ddb2c7baf63313995610ca87733ec3f420335ff25c2f2ca9c42665a3fe5871",
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "no_oversized_registered_archive_files",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": true,
+      "kind": "no_large_output_original_inline",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "expected": {
+        "bundle_commit": "803a235412cf129f972c2913f4c5abed9ec149a6",
+        "current_child_pid": null,
+        "evidence_grade": "DIAGNOSTIC_ONLY",
+        "finished_utc": "2026-12-08T10:13:57.438840+00:00",
+        "judge_execution": "73875f005b8692936571c454658dee456b4ae332",
+        "main_launches": 1,
+        "main_limits": {
+          "rss_bytes": 8000000000,
+          "stop_signal": "SIGINT_ONCE",
+          "wall_seconds": 10800
+        },
+        "reason": "Stop: VERIFY exited 1",
+        "reexecution": false,
+        "schema": "lagrange_primary_pc_execution_v1",
+        "scientific_judgment": "PENDING_CHAT",
+        "smoke_launches": 1,
+        "started_utc": "2026-12-08T10:01:57.212664+00:00",
+        "status": "PARTIAL",
+        "steps": [
+          {
+            "argv": [
+              "bash",
+              "build.sh"
+            ],
+            "child_cpu_seconds": 0.250173,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:01:57.713326+00:00",
+            "log": "BUILD_RUN.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 19165,
+            "returncode": 0,
+            "stage": "BUILD",
+            "started_utc": "2026-12-08T10:01:57.212790+00:00",
+            "wall_seconds": 0.5005466600000545
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "smoke_checks.py"
+            ],
+            "child_cpu_seconds": 9.611044000000001,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:02:07.715386+00:00",
+            "log": "SMOKE_RUN.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 19247,
+            "returncode": 0,
+            "stage": "SMOKE",
+            "started_utc": "2026-12-08T10:01:57.713529+00:00",
+            "wall_seconds": 10.00187336199997
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "run_case.py",
+              "--inputs",
+              "PLAN_INPUTS.json",
+              "--bundle-commit",
+              "803a235412cf129f972c2913f4c5abed9ec149a6",
+              "--judge-execution",
+              "73875f005b8692936571c454658dee456b4ae332",
+              "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"
+            ],
+            "child_cpu_seconds": 472.13243900000003,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:10:00.401460+00:00",
+            "log": "RUN_STDOUT.log",
+            "max_observed_rss_bytes": 1287843840,
+            "pid": 19328,
+            "returncode": 0,
+            "stage": "MAIN",
+            "started_utc": "2026-12-08T10:02:07.716439+00:00",
+            "wall_seconds": 472.68504386099994
+          },
+          {
+            "argv": [
+              "sha256sum",
+              "-c",
+              "RESULT_SHA256SUMS.txt"
+            ],
+            "child_cpu_seconds": 1.2752609999999869,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output",
+            "finished_utc": "2026-12-08T10:10:01.902633+00:00",
+            "log": "RESULT_HASH_CHECK.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 20322,
+            "returncode": 0,
+            "stage": "RESULT_HASH",
+            "started_utc": "2026-12-08T10:10:00.401907+00:00",
+            "wall_seconds": 1.500741416999972
+          },
+          {
+            "argv": [
+              "python3",
+              "-I",
+              "-B",
+              "verify_certificate.py",
+              "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"
+            ],
+            "child_cpu_seconds": 235.43744600000002,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:13:57.438570+00:00",
+            "log": "VERIFY_RUN.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 20323,
+            "returncode": 1,
+            "stage": "VERIFY",
+            "started_utc": "2026-12-08T10:10:01.902785+00:00",
+            "wall_seconds": 235.5358003309998
+          }
+        ],
+        "variant_states": {
+          "ge": {
+            "slabs_done": 13,
+            "slabs_planned": 13,
+            "status": "COVERED"
+          },
+          "naive": {
+            "slabs_done": 13,
+            "slabs_planned": 13,
+            "status": "BUDGET"
+          }
+        },
+        "verify_launches": 1,
+        "wall_seconds": 720.2260672110006
+      },
+      "kind": "operator_record_unchanged",
+      "observed": {
+        "bundle_commit": "803a235412cf129f972c2913f4c5abed9ec149a6",
+        "current_child_pid": null,
+        "evidence_grade": "DIAGNOSTIC_ONLY",
+        "finished_utc": "2026-12-08T10:13:57.438840+00:00",
+        "judge_execution": "73875f005b8692936571c454658dee456b4ae332",
+        "main_launches": 1,
+        "main_limits": {
+          "rss_bytes": 8000000000,
+          "stop_signal": "SIGINT_ONCE",
+          "wall_seconds": 10800
+        },
+        "reason": "Stop: VERIFY exited 1",
+        "reexecution": false,
+        "schema": "lagrange_primary_pc_execution_v1",
+        "scientific_judgment": "PENDING_CHAT",
+        "smoke_launches": 1,
+        "started_utc": "2026-12-08T10:01:57.212664+00:00",
+        "status": "PARTIAL",
+        "steps": [
+          {
+            "argv": [
+              "bash",
+              "build.sh"
+            ],
+            "child_cpu_seconds": 0.250173,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:01:57.713326+00:00",
+            "log": "BUILD_RUN.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 19165,
+            "returncode": 0,
+            "stage": "BUILD",
+            "started_utc": "2026-12-08T10:01:57.212790+00:00",
+            "wall_seconds": 0.5005466600000545
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "smoke_checks.py"
+            ],
+            "child_cpu_seconds": 9.611044000000001,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:02:07.715386+00:00",
+            "log": "SMOKE_RUN.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 19247,
+            "returncode": 0,
+            "stage": "SMOKE",
+            "started_utc": "2026-12-08T10:01:57.713529+00:00",
+            "wall_seconds": 10.00187336199997
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "run_case.py",
+              "--inputs",
+              "PLAN_INPUTS.json",
+              "--bundle-commit",
+              "803a235412cf129f972c2913f4c5abed9ec149a6",
+              "--judge-execution",
+              "73875f005b8692936571c454658dee456b4ae332",
+              "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"
+            ],
+            "child_cpu_seconds": 472.13243900000003,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:10:00.401460+00:00",
+            "log": "RUN_STDOUT.log",
+            "max_observed_rss_bytes": 1287843840,
+            "pid": 19328,
+            "returncode": 0,
+            "stage": "MAIN",
+            "started_utc": "2026-12-08T10:02:07.716439+00:00",
+            "wall_seconds": 472.68504386099994
+          },
+          {
+            "argv": [
+              "sha256sum",
+              "-c",
+              "RESULT_SHA256SUMS.txt"
+            ],
+            "child_cpu_seconds": 1.2752609999999869,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output",
+            "finished_utc": "2026-12-08T10:10:01.902633+00:00",
+            "log": "RESULT_HASH_CHECK.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 20322,
+            "returncode": 0,
+            "stage": "RESULT_HASH",
+            "started_utc": "2026-12-08T10:10:00.401907+00:00",
+            "wall_seconds": 1.500741416999972
+          },
+          {
+            "argv": [
+              "python3",
+              "-I",
+              "-B",
+              "verify_certificate.py",
+              "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"
+            ],
+            "child_cpu_seconds": 235.43744600000002,
+            "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+            "finished_utc": "2026-12-08T10:13:57.438570+00:00",
+            "log": "VERIFY_RUN.log",
+            "max_observed_rss_bytes": 0,
+            "pid": 20323,
+            "returncode": 1,
+            "stage": "VERIFY",
+            "started_utc": "2026-12-08T10:10:01.902785+00:00",
+            "wall_seconds": 235.5358003309998
+          }
+        ],
+        "variant_states": {
+          "ge": {
+            "slabs_done": 13,
+            "slabs_planned": 13,
+            "status": "COVERED"
+          },
+          "naive": {
+            "slabs_done": 13,
+            "slabs_planned": 13,
+            "status": "BUDGET"
+          }
+        },
+        "verify_launches": 1,
+        "wall_seconds": 720.2260672110006
+      },
+      "status": "PASS"
+    }
+  ],
+  "only_child_command": [
+    "sha256sum",
+    "-c",
+    "<existing manifest>"
+  ],
+  "process_exit_after_copy": {
+    "checked_utc": "2026-12-08T10:26:18.962275+00:00",
+    "operator_finished_is_last": true,
+    "recorded_pids": [
+      19037,
+      19165,
+      19247,
+      19328,
+      20322,
+      20323
+    ],
+    "remaining_pids": []
+  },
+  "process_exit_before_copy": {
+    "checked_utc": "2026-12-08T10:26:01.738592+00:00",
+    "operator_finished_is_last": true,
+    "recorded_pids": [
+      19037,
+      19165,
+      19247,
+      19328,
+      20322,
+      20323
+    ],
+    "remaining_pids": []
+  },
+  "registration_checks_status": "PASS",
+  "scientific_recalculation_performed": false
+}

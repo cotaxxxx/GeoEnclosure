@@ -1,0 +1,44 @@
+.gitignore: OK
+DERIVATION.md: OK
+LITERATURE.json: OK
+PLAN.md: OK
+PLAN_INPUTS.json: OK
+README.md: OK
+SMOKE_CHECKS.txt: OK
+SMOKE_INPUTS_HIGH.json: OK
+SMOKE_INPUTS_LOW.json: OK
+SMOKE_LITERATURE.json: OK
+build.sh: OK
+literature/jpl_periodic_orbits_earth-moon.json: OK
+literature/jpl_periodic_orbits_saturn-titan.json: OK
+run_case.py: OK
+smoke_checks.py: OK
+src/lagrange_kernel.c: OK
+verify_certificate.py: OK
+{
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "switches": [
+    "-O2",
+    "-std=c11",
+    "-D_POSIX_C_SOURCE=200809L",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared",
+    "-lm"
+  ],
+  "lk_env": 15,
+  "lk_env_meaning": "bit0 FLT_EVAL_METHOD==0, bit1 round-to-nearest, bit2 53-bit double, bit3 radix 2; need 15",
+  "library_sha256": "9a68c3bd40d000bf0996f5d8a0a51b7beef63eeb7d6a167b2c0f5f1e25183960",
+  "source_sha256": "5ca888232e8d3c7a2b16318cd220e1d621096c03d67d961be1026afb297b983f",
+  "sha256sums_sha256": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+  "compile_log_sha256": "0b1ed2dd4bebaf95381c2b9bd0b77dfadbd51d099d59f9521dd83139a343a78e",
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "cpu": "AMD Ryzen 9 9900X 12-Core Processor",
+  "logical_cpus": 24,
+  "python": "3.14.4"
+}

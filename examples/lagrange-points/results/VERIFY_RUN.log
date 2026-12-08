@@ -1,0 +1,3 @@
+naive: re-read status INCONSISTENT; agrees with RESULT.json: False; unconfirmed 0; contradicted 0
+ge: re-read status COVERED; agrees with RESULT.json: True; unconfirmed 0; contradicted 0
+agreement: False

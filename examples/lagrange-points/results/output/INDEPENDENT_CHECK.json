@@ -1,0 +1,651 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "note": "re-reading by the maker's second code path; not an audit",
+  "inputs_sha256_matches": true,
+  "result_sha256sums_match": true,
+  "versions": {
+    "naive": {
+      "version": "naive",
+      "slabs": [
+        {
+          "slab": 0,
+          "problems": [
+            "tube 3 segment (6,8): condition (3.1)",
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)"
+          ],
+          "leaves": {
+            "OB": 2
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 989349,
+          "open_boxes": 2,
+          "excluded_boxes": 0,
+          "status": "BUDGET",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 1,
+          "problems": [
+            "tube 3 segment (6,8): condition (3.1)",
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)"
+          ],
+          "leaves": {
+            "OB": 2
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 494957,
+          "open_boxes": 2,
+          "excluded_boxes": 0,
+          "status": "BUDGET",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 2,
+          "problems": [
+            "tube 3 segment (6,8): condition (3.1)",
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)"
+          ],
+          "leaves": {
+            "OB": 2
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 261743,
+          "open_boxes": 2,
+          "excluded_boxes": 0,
+          "status": "BUDGET",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 3,
+          "problems": [
+            "tube 3 segment (6,8): condition (3.1)",
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 77528,
+            "N1": 4,
+            "N2": 22,
+            "T": 105,
+            "OB": 121224
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 121224,
+          "excluded_boxes": 77528,
+          "status": "BUDGET",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 4,
+          "problems": [
+            "tube 3 segment (6,8): condition (3.1)",
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 220822,
+            "N1": 4,
+            "N2": 20,
+            "T": 184,
+            "OB": 220333
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 220333,
+          "excluded_boxes": 220822,
+          "status": "BUDGET",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 5,
+          "problems": [
+            "tube 3 segment (6,8): condition (3.1)",
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 336397,
+            "N1": 4,
+            "N2": 20,
+            "T": 274,
+            "OB": 181923
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 4,
+          "tube_open": 0,
+          "open_boxes": 181923,
+          "excluded_boxes": 336397,
+          "status": "INCONSISTENT",
+          "agrees_with_result": false
+        },
+        {
+          "slab": 6,
+          "problems": [
+            "tube 3 segment (6,8): condition (3.1)",
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 361485,
+            "N1": 4,
+            "N2": 6,
+            "T": 328,
+            "OB": 228167
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 4,
+          "tube_open": 0,
+          "open_boxes": 228167,
+          "excluded_boxes": 361485,
+          "status": "INCONSISTENT",
+          "agrees_with_result": false
+        },
+        {
+          "slab": 7,
+          "problems": [
+            "tube 3 segment (6,9): condition (3.1)",
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)",
+            "tube 3 segment (6,12): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 384484,
+            "N1": 4,
+            "N2": 4,
+            "T": 1090,
+            "OB": 229571
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 38,
+          "tube_open": 0,
+          "open_boxes": 229571,
+          "excluded_boxes": 384484,
+          "status": "INCONSISTENT",
+          "agrees_with_result": false
+        },
+        {
+          "slab": 8,
+          "problems": [
+            "tube 3 segment (6,10): condition (3.1)",
+            "tube 3 segment (6,11): condition (3.1)",
+            "tube 3 segment (6,12): condition (3.1)",
+            "tube 3 segment (6,13): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 397293,
+            "N1": 2,
+            "N2": 4,
+            "T": 3960,
+            "OB": 225147
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 16,
+          "tube_open": 0,
+          "open_boxes": 225147,
+          "excluded_boxes": 397293,
+          "status": "INCONSISTENT",
+          "agrees_with_result": false
+        },
+        {
+          "slab": 9,
+          "problems": [
+            "tube 3 segment (6,13): condition (3.1)",
+            "tube 3 segment (6,14): condition (3.1)",
+            "tube 3 segment (6,15): condition (3.1)",
+            "tube 3 segment (6,16): condition (3.1)",
+            "tube 3 segment (6,17): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 442442,
+            "N1": 2,
+            "N2": 4,
+            "T": 15296,
+            "OB": 135491
+          },
+          "tiling": true,
+          "tests": 1048576,
+          "segments_failed": 5,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 50,
+          "tube_open": 0,
+          "open_boxes": 135491,
+          "excluded_boxes": 442442,
+          "status": "INCONSISTENT",
+          "agrees_with_result": false
+        },
+        {
+          "slab": 10,
+          "problems": [
+            "tube 3 segment (6,21): condition (3.1)",
+            "tube 3 segment (6,22): condition (3.1)",
+            "tube 3 segment (6,23): condition (3.1)",
+            "tube 3 segment (6,24): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 220134,
+            "N1": 2,
+            "N2": 14,
+            "T": 12194
+          },
+          "tiling": true,
+          "tests": 459557,
+          "segments_failed": 4,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 38,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 220134,
+          "status": "INCONSISTENT",
+          "agrees_with_result": false
+        },
+        {
+          "slab": 11,
+          "problems": [
+            "tube 3 segment (6,47): condition (3.1)",
+            "tube 3 segment (6,48): condition (3.1)",
+            "tube 3 segment (6,49): condition (3.1)",
+            "tube 3 segment (6,50): condition (3.1)",
+            "tube 3 segment (6,51): condition (3.1)",
+            "tube 3 segment (6,52): condition (3.1)"
+          ],
+          "leaves": {
+            "E": 88348,
+            "N1": 8,
+            "N2": 16,
+            "T": 7668
+          },
+          "tiling": true,
+          "tests": 188719,
+          "segments_failed": 6,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 22,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 88348,
+          "status": "INCONSISTENT",
+          "agrees_with_result": false
+        },
+        {
+          "slab": 12,
+          "problems": [],
+          "leaves": {
+            "E": 15864,
+            "N1": 6,
+            "N2": 8,
+            "T": 1832
+          },
+          "tiling": true,
+          "tests": 34423,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 15864,
+          "status": "COVERED",
+          "agrees_with_result": true
+        }
+      ],
+      "problems": [],
+      "tube_criteria_failures": [],
+      "status": "INCONSISTENT",
+      "agrees_with_result": false,
+      "status_matches_result": false
+    },
+    "ge": {
+      "version": "ge",
+      "slabs": [
+        {
+          "slab": 0,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 169,
+            "N1": 1,
+            "N2": 1,
+            "T": 22
+          },
+          "tiling": true,
+          "tests": 399,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 169,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 1,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 160,
+            "N1": 1,
+            "N2": 1,
+            "T": 18
+          },
+          "tiling": true,
+          "tests": 373,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 160,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 2,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 160,
+            "N1": 1,
+            "N2": 1,
+            "T": 19
+          },
+          "tiling": true,
+          "tests": 378,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 160,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 3,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 142,
+            "N1": 1,
+            "N2": 1,
+            "T": 22
+          },
+          "tiling": true,
+          "tests": 347,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 142,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 4,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 139,
+            "N1": 1,
+            "N2": 1,
+            "T": 20
+          },
+          "tiling": true,
+          "tests": 335,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 139,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 5,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 143,
+            "N1": 1,
+            "N2": 1,
+            "T": 19
+          },
+          "tiling": true,
+          "tests": 350,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 143,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 6,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 121,
+            "N1": 1,
+            "N2": 1,
+            "T": 23
+          },
+          "tiling": true,
+          "tests": 310,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 121,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 7,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 122,
+            "N1": 1,
+            "N2": 1,
+            "T": 22
+          },
+          "tiling": true,
+          "tests": 309,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 122,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 8,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 139,
+            "N1": 1,
+            "T": 26,
+            "N2": 1
+          },
+          "tiling": true,
+          "tests": 369,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 139,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 9,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 157,
+            "N1": 1,
+            "T": 36,
+            "N2": 2
+          },
+          "tiling": true,
+          "tests": 422,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 157,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 10,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 190,
+            "N1": 1,
+            "T": 46,
+            "N2": 6
+          },
+          "tiling": true,
+          "tests": 518,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 190,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 11,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 296,
+            "N1": 3,
+            "T": 66,
+            "N2": 8
+          },
+          "tiling": true,
+          "tests": 828,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 296,
+          "status": "COVERED",
+          "agrees_with_result": true
+        },
+        {
+          "slab": 12,
+          "problems": [],
+          "leaves": {
+            "M": 1,
+            "E": 164,
+            "N1": 2,
+            "T": 31,
+            "N2": 4
+          },
+          "tiling": true,
+          "tests": 432,
+          "segments_failed": 0,
+          "unconfirmed": 0,
+          "contradicted": 0,
+          "bad_rows": 0,
+          "tube_open": 0,
+          "open_boxes": 0,
+          "excluded_boxes": 164,
+          "status": "COVERED",
+          "agrees_with_result": true
+        }
+      ],
+      "problems": [],
+      "tube_criteria_failures": [],
+      "status": "COVERED",
+      "agrees_with_result": true,
+      "status_matches_result": true
+    }
+  },
+  "cross_version_position_boxes_disjoint": [],
+  "agreement": false
+}

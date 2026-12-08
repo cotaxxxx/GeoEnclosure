@@ -1,0 +1,34 @@
+{"argv": ["bash", "build.sh"], "event": "START", "stage": "BUILD", "utc": "2026-12-08T10:01:57.212796+00:00"}
+{"event": "PID", "pid": 19165, "stage": "BUILD", "utc": "2026-12-08T10:01:57.213119+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "BUILD", "utc": "2026-12-08T10:01:57.713346+00:00", "wall_seconds": 0.5005466600000545}
+{"argv": ["python3", "-B", "smoke_checks.py"], "event": "START", "stage": "SMOKE", "utc": "2026-12-08T10:01:57.713535+00:00"}
+{"event": "PID", "pid": 19247, "stage": "SMOKE", "utc": "2026-12-08T10:01:57.713868+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "SMOKE", "utc": "2026-12-08T10:02:07.715414+00:00", "wall_seconds": 10.00187336199997}
+{"digest_matches": {"HIGH": true, "LOW": true}, "event": "MATCH", "stage": "SMOKE_GATE", "utc": "2026-12-08T10:02:07.716404+00:00"}
+{"argv": ["python3", "-B", "run_case.py", "--inputs", "PLAN_INPUTS.json", "--bundle-commit", "803a235412cf129f972c2913f4c5abed9ec149a6", "--judge-execution", "73875f005b8692936571c454658dee456b4ae332", "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"], "event": "START", "stage": "MAIN", "utc": "2026-12-08T10:02:07.716443+00:00"}
+{"event": "PID", "pid": 19328, "stage": "MAIN", "utc": "2026-12-08T10:02:07.716844+00:00"}
+{"elapsed_seconds": 30.01267307299986, "event": "HEARTBEAT", "rss_bytes": 144072704, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:02:37.729259+00:00"}
+{"elapsed_seconds": 60.024047141999745, "event": "HEARTBEAT", "rss_bytes": 262344704, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:03:07.740564+00:00"}
+{"elapsed_seconds": 90.03593745799981, "event": "HEARTBEAT", "rss_bytes": 83435520, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:03:37.752432+00:00"}
+{"elapsed_seconds": 120.04678662900005, "event": "HEARTBEAT", "rss_bytes": 185352192, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:04:07.763341+00:00"}
+{"elapsed_seconds": 150.05778487999987, "event": "HEARTBEAT", "rss_bytes": 319496192, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:04:37.774295+00:00"}
+{"elapsed_seconds": 180.06939235699974, "event": "HEARTBEAT", "rss_bytes": 418295808, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:05:07.785969+00:00"}
+{"elapsed_seconds": 210.0814626219999, "event": "HEARTBEAT", "rss_bytes": 432947200, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:05:37.798015+00:00"}
+{"elapsed_seconds": 240.092759871, "event": "HEARTBEAT", "rss_bytes": 692105216, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:06:07.809336+00:00"}
+{"elapsed_seconds": 270.10360471299964, "event": "HEARTBEAT", "rss_bytes": 801447936, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:06:37.820203+00:00"}
+{"elapsed_seconds": 300.1155330859997, "event": "HEARTBEAT", "rss_bytes": 796545024, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:07:07.832050+00:00"}
+{"elapsed_seconds": 330.1256198689998, "event": "HEARTBEAT", "rss_bytes": 920932352, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:07:37.842190+00:00"}
+{"elapsed_seconds": 360.1370831539998, "event": "HEARTBEAT", "rss_bytes": 1039552512, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:08:07.853646+00:00"}
+{"elapsed_seconds": 390.14987766299964, "event": "HEARTBEAT", "rss_bytes": 1150484480, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:08:37.866425+00:00"}
+{"elapsed_seconds": 420.16230446400004, "event": "HEARTBEAT", "rss_bytes": 1246580736, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:09:07.878866+00:00"}
+{"elapsed_seconds": 450.175200872, "event": "HEARTBEAT", "rss_bytes": 1277382656, "sigint_sent": false, "stage": "MAIN", "utc": "2026-12-08T10:09:37.891777+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "MAIN", "utc": "2026-12-08T10:10:00.401493+00:00", "wall_seconds": 472.68504386099994}
+{"stage": "MAIN_RESULT", "utc": "2026-12-08T10:10:00.401861+00:00", "versions": {"ge": {"slabs_done": 13, "slabs_planned": 13, "status": "COVERED"}, "naive": {"slabs_done": 13, "slabs_planned": 13, "status": "BUDGET"}}}
+{"argv": ["sha256sum", "-c", "RESULT_SHA256SUMS.txt"], "event": "START", "stage": "RESULT_HASH", "utc": "2026-12-08T10:10:00.401909+00:00"}
+{"event": "PID", "pid": 20322, "stage": "RESULT_HASH", "utc": "2026-12-08T10:10:00.402332+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "RESULT_HASH", "utc": "2026-12-08T10:10:01.902655+00:00", "wall_seconds": 1.500741416999972}
+{"argv": ["python3", "-I", "-B", "verify_certificate.py", "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"], "event": "START", "stage": "VERIFY", "utc": "2026-12-08T10:10:01.902788+00:00"}
+{"event": "PID", "pid": 20323, "stage": "VERIFY", "utc": "2026-12-08T10:10:01.903241+00:00"}
+{"event": "FINISH", "returncode": 1, "stage": "VERIFY", "utc": "2026-12-08T10:13:57.438593+00:00", "wall_seconds": 235.5358003309998}
+{"reason": "Stop: VERIFY exited 1", "stage": "STOP", "status": "PARTIAL", "utc": "2026-12-08T10:13:57.438759+00:00"}
+{"reason": "Stop: VERIFY exited 1", "stage": "OPERATOR_FINISHED", "status": "PARTIAL", "utc": "2026-12-08T10:13:57.439087+00:00", "variant_states": {"ge": {"slabs_done": 13, "slabs_planned": 13, "status": "COVERED"}, "naive": {"slabs_done": 13, "slabs_planned": 13, "status": "BUDGET"}}}

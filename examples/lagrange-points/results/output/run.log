@@ -1,0 +1,28 @@
+naive slab  0 mu=[0.0001,0.0002] BUDGET       tests=1048576 excl=0 open=2 wall=88.6s
+naive slab  1 mu=[0.0002,0.0004] BUDGET       tests=1048576 excl=0 open=2 wall=90.6s
+naive slab  2 mu=[0.0004,0.0008] BUDGET       tests=1048576 excl=0 open=2 wall=93.2s
+naive slab  3 mu=[0.0008,0.0016] BUDGET       tests=1048576 excl=77528 open=121224 wall=71.8s
+naive slab  4 mu=[0.0016,0.0032] BUDGET       tests=1048576 excl=220822 open=220333 wall=38.7s
+naive slab  5 mu=[0.0032,0.0064] BUDGET       tests=1048576 excl=336397 open=181923 wall=22.0s
+naive slab  6 mu=[0.0064,0.0128] BUDGET       tests=1048576 excl=361485 open=228167 wall=13.8s
+naive slab  7 mu=[0.0128,0.0256] BUDGET       tests=1048576 excl=384484 open=229571 wall=10.5s
+naive slab  8 mu=[0.0256,0.0512] BUDGET       tests=1048576 excl=397293 open=225147 wall=10.7s
+naive slab  9 mu=[0.0512,0.1024] BUDGET       tests=1048576 excl=442442 open=135491 wall=18.7s
+naive slab 10 mu=[0.1024,0.2048] COVERED      tests=459557 excl=220134 open=0 wall=5.7s
+naive slab 11 mu=[0.2048,0.4096] COVERED      tests=188719 excl=88348 open=0 wall=1.9s
+naive slab 12 mu=[0.4096,0.5] COVERED      tests=34423 excl=15864 open=0 wall=0.2s
+ge slab  0 mu=[0.0001,0.0002] COVERED      tests=399 excl=169 open=0 wall=0.0s
+ge slab  1 mu=[0.0002,0.0004] COVERED      tests=373 excl=160 open=0 wall=0.0s
+ge slab  2 mu=[0.0004,0.0008] COVERED      tests=378 excl=160 open=0 wall=0.0s
+ge slab  3 mu=[0.0008,0.0016] COVERED      tests=347 excl=142 open=0 wall=0.0s
+ge slab  4 mu=[0.0016,0.0032] COVERED      tests=335 excl=139 open=0 wall=0.0s
+ge slab  5 mu=[0.0032,0.0064] COVERED      tests=350 excl=143 open=0 wall=0.0s
+ge slab  6 mu=[0.0064,0.0128] COVERED      tests=310 excl=121 open=0 wall=0.0s
+ge slab  7 mu=[0.0128,0.0256] COVERED      tests=309 excl=122 open=0 wall=0.0s
+ge slab  8 mu=[0.0256,0.0512] COVERED      tests=369 excl=139 open=0 wall=0.0s
+ge slab  9 mu=[0.0512,0.1024] COVERED      tests=422 excl=157 open=0 wall=0.0s
+ge slab 10 mu=[0.1024,0.2048] COVERED      tests=518 excl=190 open=0 wall=0.0s
+ge slab 11 mu=[0.2048,0.4096] COVERED      tests=828 excl=296 open=0 wall=0.0s
+ge slab 12 mu=[0.4096,0.5] COVERED      tests=432 excl=164 open=0 wall=0.0s
+naive: BUDGET  tests=11168459 excluded=2544797 open=1341862 cpu=470.4s wall=470.6s
+ge: COVERED  tests=5370 excluded=2102 open=0 cpu=0.1s wall=0.1s

@@ -1,0 +1,135 @@
+{
+  "all_ok_line": true,
+  "approval": "73875f005b8692936571c454658dee456b4ae332",
+  "cpu_seconds_excluded": true,
+  "digest_is_gate": false,
+  "digest_matches": {
+    "HIGH": true,
+    "LOW": true
+  },
+  "expected_counts": {
+    "HIGH ge": {
+      "excluded": 143,
+      "leaves": 164,
+      "max_depth": {
+        "mu": 0,
+        "x": 8,
+        "y": 6
+      },
+      "open_boxes": 0,
+      "open_tube_intervals": 0,
+      "status": "COVERED",
+      "tests": 319,
+      "tube_segments": 14
+    },
+    "HIGH naive": {
+      "excluded": 9662,
+      "leaves": 10366,
+      "max_depth": {
+        "mu": 5,
+        "x": 13,
+        "y": 11
+      },
+      "open_boxes": 0,
+      "open_tube_intervals": 0,
+      "status": "COVERED",
+      "tests": 20598,
+      "tube_segments": 292
+    },
+    "LOW ge": {
+      "excluded": 168,
+      "leaves": 177,
+      "max_depth": {
+        "mu": 0,
+        "x": 20,
+        "y": 18
+      },
+      "open_boxes": 0,
+      "open_tube_intervals": 0,
+      "status": "COVERED",
+      "tests": 347,
+      "tube_segments": 5
+    },
+    "LOW naive": {
+      "excluded": 0,
+      "leaves": 2,
+      "max_depth": {
+        "mu": 0,
+        "x": 0,
+        "y": 0
+      },
+      "open_boxes": 2,
+      "open_tube_intervals": 65517,
+      "status": "BUDGET",
+      "tests": 65536,
+      "tube_segments": 12
+    }
+  },
+  "expected_digests": {
+    "HIGH": "39572857adc3155e697f331139773ead5a4c866cd4d6f8a290af51422087abb8",
+    "LOW": "ffcc49ce128c43e2cc82324e949ff61af001629ecfd5ac963b412a3f9bb2d912"
+  },
+  "observed_counts": {
+    "HIGH ge": {
+      "excluded": 143,
+      "leaves": 164,
+      "max_depth": {
+        "mu": 0,
+        "x": 8,
+        "y": 6
+      },
+      "open_boxes": 0,
+      "open_tube_intervals": 0,
+      "status": "COVERED",
+      "tests": 319,
+      "tube_segments": 14
+    },
+    "HIGH naive": {
+      "excluded": 9662,
+      "leaves": 10366,
+      "max_depth": {
+        "mu": 5,
+        "x": 13,
+        "y": 11
+      },
+      "open_boxes": 0,
+      "open_tube_intervals": 0,
+      "status": "COVERED",
+      "tests": 20598,
+      "tube_segments": 292
+    },
+    "LOW ge": {
+      "excluded": 168,
+      "leaves": 177,
+      "max_depth": {
+        "mu": 0,
+        "x": 20,
+        "y": 18
+      },
+      "open_boxes": 0,
+      "open_tube_intervals": 0,
+      "status": "COVERED",
+      "tests": 347,
+      "tube_segments": 5
+    },
+    "LOW naive": {
+      "excluded": 0,
+      "leaves": 2,
+      "max_depth": {
+        "mu": 0,
+        "x": 0,
+        "y": 0
+      },
+      "open_boxes": 2,
+      "open_tube_intervals": 65517,
+      "status": "BUDGET",
+      "tests": 65536,
+      "tube_segments": 12
+    }
+  },
+  "observed_digests": {
+    "HIGH": "39572857adc3155e697f331139773ead5a4c866cd4d6f8a290af51422087abb8",
+    "LOW": "ffcc49ce128c43e2cc82324e949ff61af001629ecfd5ac963b412a3f9bb2d912"
+  },
+  "status": "MATCH"
+}

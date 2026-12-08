@@ -1,0 +1,17 @@
+{
+  "started": "2026-12-08T19:02:07+0900",
+  "inputs": "PLAN_INPUTS.json",
+  "inputs_sha256": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+  "label": "PLAN",
+  "kernel_sha256": "9a68c3bd40d000bf0996f5d8a0a51b7beef63eeb7d6a167b2c0f5f1e25183960",
+  "runner_sha256": "f9b4edf3ca5abe8b9532e5f8087ab9296932137c38e4925d32bf56cda5f11117",
+  "lk_env": 15,
+  "bundle_commit": "803a235412cf129f972c2913f4c5abed9ec149a6",
+  "judge_execution": "73875f005b8692936571c454658dee456b4ae332",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "logical_cpus": 24,
+  "build_library_sha256_matches": true,
+  "ended": "2026-12-08T19:09:59+0900"
+}

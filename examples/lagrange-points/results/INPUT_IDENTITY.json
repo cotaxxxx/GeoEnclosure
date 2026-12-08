@@ -1,0 +1,140 @@
+{
+  "bundle_commit": "803a235412cf129f972c2913f4c5abed9ec149a6",
+  "files": [
+    {
+      "bytes": 1459,
+      "git_blob": "515738719d2ab21b236ce73568b9ffe8b8efdef3",
+      "path": "bundle/SHA256SUMS.txt",
+      "sha256": "659fdbc56cf8f9ca186f5d81ff13698ad56816a401a1a67b8fded32ed1e2438c",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/SHA256SUMS.txt"
+    },
+    {
+      "bytes": 20,
+      "git_blob": "3d43339293004eaa6de63cf66c6ef986a0922141",
+      "path": "bundle/.gitignore",
+      "sha256": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/.gitignore"
+    },
+    {
+      "bytes": 22023,
+      "git_blob": "804096ebb6035400afd5a0a10a27e998ee2b76cc",
+      "path": "bundle/DERIVATION.md",
+      "sha256": "eae0ab2cebcc36672cf0b7806be519f9cb6956627f5b0b99855b1a02997b1768",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/DERIVATION.md"
+    },
+    {
+      "bytes": 3447,
+      "git_blob": "a4d6cce6d2ec7983c90f9bd7603b0f2830415c1c",
+      "path": "bundle/LITERATURE.json",
+      "sha256": "d67ba9f3195bacb9210997cfc73e9f8c605248d47bf7967f1c168702346af7d3",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/LITERATURE.json"
+    },
+    {
+      "bytes": 13447,
+      "git_blob": "dc4da408f2e29178260a5fb4e927c6a510cdfbdd",
+      "path": "bundle/PLAN.md",
+      "sha256": "f8da148d6c48fe5670f72ad9021b134b094d4a53c2682ebb786dd2c32dc21589",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/PLAN.md"
+    },
+    {
+      "bytes": 1473,
+      "git_blob": "dc4329c5dcc8c5f87b4296b4f1dde893bd19b323",
+      "path": "bundle/PLAN_INPUTS.json",
+      "sha256": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/PLAN_INPUTS.json"
+    },
+    {
+      "bytes": 6288,
+      "git_blob": "2a425d8c63ccd3c6c2d275aae7c071fbb5ba44d0",
+      "path": "bundle/README.md",
+      "sha256": "24d9a8175267f339f7bb45d2494cd5dbec6debb8fbafd77612117c3fc261c3a7",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/README.md"
+    },
+    {
+      "bytes": 3923,
+      "git_blob": "0ca1f1de697d5a93e483ba6f47045db6c423c0d3",
+      "path": "bundle/SMOKE_CHECKS.txt",
+      "sha256": "2750fe905464f23a29fc8af088b8476220689b9765f532ff6d3460ed4866c952",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/SMOKE_CHECKS.txt"
+    },
+    {
+      "bytes": 1320,
+      "git_blob": "aad06f65b2af74d33aec0b69a8ed4965b41ecfe0",
+      "path": "bundle/SMOKE_INPUTS_HIGH.json",
+      "sha256": "2c2338401ae7477b35539b1d4c3768d1f8477fb08dd1e62be72036268b63769b",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/SMOKE_INPUTS_HIGH.json"
+    },
+    {
+      "bytes": 1317,
+      "git_blob": "1e78428664edc55fd39d4eb7f62584aadf2b0b25",
+      "path": "bundle/SMOKE_INPUTS_LOW.json",
+      "sha256": "ce8b67b2b552598921a225611978866680b94e2481654e4708bc0b1bd1670738",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/SMOKE_INPUTS_LOW.json"
+    },
+    {
+      "bytes": 480,
+      "git_blob": "c7ec526684f61c49f3e7cf1f6010356c0ad4d653",
+      "path": "bundle/SMOKE_LITERATURE.json",
+      "sha256": "5706623a21a8995ea3200b9b8f5c91bbb38576ba63745b1fab40bb4e55c0d957",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/SMOKE_LITERATURE.json"
+    },
+    {
+      "bytes": 2165,
+      "git_blob": "fb4b8d27ed06267aea52ba80b04f24e5758bc019",
+      "path": "bundle/build.sh",
+      "sha256": "f0a021117b59d948d39523e9bdbeba1ccd1cbcc4f23c1c9459685e7ad8a30340",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/build.sh"
+    },
+    {
+      "bytes": 642,
+      "git_blob": "614a599ded46a0d786a10f5630a31826ab33f77a",
+      "path": "bundle/literature/jpl_periodic_orbits_earth-moon.json",
+      "sha256": "24d601b4a285344a274ad7008f2da91b736a5bed762a2aa5c260b8e8fcf16e24",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/literature/jpl_periodic_orbits_earth-moon.json"
+    },
+    {
+      "bytes": 643,
+      "git_blob": "b0194c156ba2243a350427c1c924ace4bf8c5aee",
+      "path": "bundle/literature/jpl_periodic_orbits_saturn-titan.json",
+      "sha256": "e401440b578ebad0afb96f6d58c89e4a2874ce58868415029a29012b3ab3ccd2",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/literature/jpl_periodic_orbits_saturn-titan.json"
+    },
+    {
+      "bytes": 37262,
+      "git_blob": "326ebdb1f18a7acd2c77c38eb253aa583f889930",
+      "path": "bundle/run_case.py",
+      "sha256": "f9b4edf3ca5abe8b9532e5f8087ab9296932137c38e4925d32bf56cda5f11117",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/run_case.py"
+    },
+    {
+      "bytes": 16571,
+      "git_blob": "36defc5eb2da4c7475fbe780e389ba5aa60d4b39",
+      "path": "bundle/smoke_checks.py",
+      "sha256": "6b1cb50332fc9e008122dfb1a27833bb6ff3d2eeb7fa8571829b3fee87e3712b",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/smoke_checks.py"
+    },
+    {
+      "bytes": 7609,
+      "git_blob": "919a59cfd19dd23491fd420db6515ec82886467a",
+      "path": "bundle/src/lagrange_kernel.c",
+      "sha256": "5ca888232e8d3c7a2b16318cd220e1d621096c03d67d961be1026afb297b983f",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/src/lagrange_kernel.c"
+    },
+    {
+      "bytes": 28555,
+      "git_blob": "004753fafc71137fb5f13c0ebfe5c7446ada36c7",
+      "path": "bundle/verify_certificate.py",
+      "sha256": "9bbb6df654fce49ec69cd86129432e6fcac9f32f662ee5a3e8eeaa225d40cfe6",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/803a235412cf129f972c2913f4c5abed9ec149a6/examples/lagrange-points/verify_certificate.py"
+    },
+    {
+      "bytes": 3425,
+      "git_blob": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8",
+      "path": "approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "sha256": "86a8c726cc74204d0506a5747b59ebefee1a97584364c841e1cf15a4b32ca9a3",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/experimental-mathematics-ai-collaboration/73875f005b8692936571c454658dee456b4ae332/docs/lagrange_20261208/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md"
+    }
+  ],
+  "judge_execution": "73875f005b8692936571c454658dee456b4ae332",
+  "prepared_utc": "2026-12-08T09:57:02.132586+00:00"
+}

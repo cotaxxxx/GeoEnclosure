@@ -1,0 +1,1702 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "label": "PLAN",
+  "claim_mu_range": [
+    "1/10000",
+    "1/2"
+  ],
+  "inputs_sha256": "334207e1b8ba7838762dfbe547e8881aac4136741fb6d1ad174b92622f483664",
+  "budget_tests_per_slab": 1048576,
+  "versions": {
+    "naive": {
+      "version": "naive",
+      "status": "BUDGET",
+      "slabs_done": 13,
+      "slabs_planned": 13,
+      "tube_criteria_failures": [],
+      "totals": {
+        "tests": 11168459,
+        "tube_attempts": 4693940,
+        "tube_segments": 1473978,
+        "leaves": 3929748,
+        "excluded_boxes": 2544797,
+        "open_boxes": 1341862,
+        "tube_open": 1746049,
+        "depth_max": {
+          "x": 16,
+          "y": 15,
+          "mu": 11
+        },
+        "cpu_s": 470.38210917,
+        "wall_s": 470.55009530000007
+      },
+      "slabs": [
+        {
+          "slab": 0,
+          "mu": [
+            "1/10000",
+            "1/5000"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 55,
+            "2": 59,
+            "3": 143,
+            "4": 1048319,
+            "5": 0
+          },
+          "leaves": {
+            "OB": 2
+          },
+          "depth_max": {
+            "x": 0,
+            "y": 0,
+            "mu": 0
+          },
+          "tube_segments": {
+            "1": 28,
+            "2": 30,
+            "3": 72,
+            "4": 29486,
+            "5": 0
+          },
+          "tube_open": 989349,
+          "cpu_tubes_s": 88.606954167,
+          "wall_tubes_s": 88.63181515899987,
+          "cpu_cells_s": 0.012126160999997637,
+          "wall_cells_s": 0.01212746999999581,
+          "excluded_boxes": 0,
+          "open_boxes": 2,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_00.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 1,
+          "mu": [
+            "1/5000",
+            "1/2500"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 63,
+            "2": 63,
+            "3": 143,
+            "4": 1048307,
+            "5": 0
+          },
+          "leaves": {
+            "OB": 2
+          },
+          "depth_max": {
+            "x": 0,
+            "y": 0,
+            "mu": 0
+          },
+          "tube_segments": {
+            "1": 32,
+            "2": 32,
+            "3": 72,
+            "4": 276676,
+            "5": 0
+          },
+          "tube_open": 494957,
+          "cpu_tubes_s": 90.43033950099999,
+          "wall_tubes_s": 90.46398751300012,
+          "cpu_cells_s": 0.14282089499999984,
+          "wall_cells_s": 0.14283044800004063,
+          "excluded_boxes": 0,
+          "open_boxes": 2,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_01.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 2,
+          "mu": [
+            "1/2500",
+            "1/1250"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 73,
+            "2": 81,
+            "3": 143,
+            "4": 771719,
+            "5": 276560
+          },
+          "leaves": {
+            "OB": 2
+          },
+          "depth_max": {
+            "x": 0,
+            "y": 0,
+            "mu": 0
+          },
+          "tube_segments": {
+            "1": 37,
+            "2": 41,
+            "3": 72,
+            "4": 385860,
+            "5": 7409
+          },
+          "tube_open": 261743,
+          "cpu_tubes_s": 92.98454793800002,
+          "wall_tubes_s": 93.00368661199991,
+          "cpu_cells_s": 0.19941349399999808,
+          "wall_cells_s": 0.19941988600021432,
+          "excluded_boxes": 0,
+          "open_boxes": 2,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_02.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 3,
+          "mu": [
+            "1/1250",
+            "1/625"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 63,
+            "2": 67,
+            "3": 143,
+            "4": 385947,
+            "5": 385947
+          },
+          "leaves": {
+            "E": 77528,
+            "N1": 4,
+            "N2": 22,
+            "T": 105,
+            "OB": 121224
+          },
+          "depth_max": {
+            "x": 14,
+            "y": 13,
+            "mu": 5
+          },
+          "tube_segments": {
+            "1": 32,
+            "2": 34,
+            "3": 72,
+            "4": 192974,
+            "5": 192974
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 70.54824660600002,
+          "wall_tubes_s": 70.5757619320002,
+          "cpu_cells_s": 1.2640521509999871,
+          "wall_cells_s": 1.265250337999987,
+          "excluded_boxes": 77528,
+          "open_boxes": 121224,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_03.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 4,
+          "mu": [
+            "1/625",
+            "2/625"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 63,
+            "2": 65,
+            "3": 143,
+            "4": 193061,
+            "5": 193061
+          },
+          "leaves": {
+            "E": 220822,
+            "N1": 4,
+            "N2": 20,
+            "T": 184,
+            "OB": 220333
+          },
+          "depth_max": {
+            "x": 15,
+            "y": 13,
+            "mu": 5
+          },
+          "tube_segments": {
+            "1": 32,
+            "2": 33,
+            "3": 72,
+            "4": 96531,
+            "5": 96531
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 35.97650807000002,
+          "wall_tubes_s": 35.997579661000145,
+          "cpu_cells_s": 2.749179685999991,
+          "wall_cells_s": 2.7502148570001737,
+          "excluded_boxes": 220822,
+          "open_boxes": 220333,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_04.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 5,
+          "mu": [
+            "2/625",
+            "4/625"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 89,
+            "2": 93,
+            "3": 143,
+            "4": 96619,
+            "5": 96619
+          },
+          "leaves": {
+            "E": 336397,
+            "N1": 4,
+            "N2": 20,
+            "T": 274,
+            "OB": 181923
+          },
+          "depth_max": {
+            "x": 15,
+            "y": 14,
+            "mu": 6
+          },
+          "tube_segments": {
+            "1": 45,
+            "2": 47,
+            "3": 72,
+            "4": 48310,
+            "5": 48310
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 18.276412773000004,
+          "wall_tubes_s": 18.281171790999906,
+          "cpu_cells_s": 3.6945305879999637,
+          "wall_cells_s": 3.6970429570001215,
+          "excluded_boxes": 336397,
+          "open_boxes": 181923,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_05.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 6,
+          "mu": [
+            "4/625",
+            "8/625"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 79,
+            "2": 83,
+            "3": 143,
+            "4": 48399,
+            "5": 48399
+          },
+          "leaves": {
+            "E": 361485,
+            "N1": 4,
+            "N2": 6,
+            "T": 328,
+            "OB": 228167
+          },
+          "depth_max": {
+            "x": 15,
+            "y": 14,
+            "mu": 6
+          },
+          "tube_segments": {
+            "1": 40,
+            "2": 42,
+            "3": 72,
+            "4": 24200,
+            "5": 24200
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 9.127066966999962,
+          "wall_tubes_s": 9.133698420999735,
+          "cpu_cells_s": 4.663532543000031,
+          "wall_cells_s": 4.66457359900005,
+          "excluded_boxes": 361485,
+          "open_boxes": 228167,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_06.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 7,
+          "mu": [
+            "8/625",
+            "16/625"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 91,
+            "2": 123,
+            "3": 145,
+            "4": 24291,
+            "5": 24291
+          },
+          "leaves": {
+            "E": 384484,
+            "N1": 4,
+            "N2": 4,
+            "T": 1090,
+            "OB": 229571
+          },
+          "depth_max": {
+            "x": 15,
+            "y": 14,
+            "mu": 7
+          },
+          "tube_segments": {
+            "1": 46,
+            "2": 62,
+            "3": 73,
+            "4": 12146,
+            "5": 12146
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 4.735143461000007,
+          "wall_tubes_s": 4.73680047400012,
+          "cpu_cells_s": 5.784950416000015,
+          "wall_cells_s": 5.786865718999707,
+          "excluded_boxes": 384484,
+          "open_boxes": 229571,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_07.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 8,
+          "mu": [
+            "16/625",
+            "32/625"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 127,
+            "2": 127,
+            "3": 147,
+            "4": 12239,
+            "5": 12239
+          },
+          "leaves": {
+            "E": 397293,
+            "N1": 2,
+            "N2": 4,
+            "T": 3960,
+            "OB": 225147
+          },
+          "depth_max": {
+            "x": 16,
+            "y": 14,
+            "mu": 8
+          },
+          "tube_segments": {
+            "1": 64,
+            "2": 64,
+            "3": 74,
+            "4": 6120,
+            "5": 6120
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 2.4248356909999984,
+          "wall_tubes_s": 2.4265588950001984,
+          "cpu_cells_s": 8.27568556,
+          "wall_cells_s": 8.28394914799992,
+          "excluded_boxes": 397293,
+          "open_boxes": 225147,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_08.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 9,
+          "mu": [
+            "32/625",
+            "64/625"
+          ],
+          "tests": 1048576,
+          "tube_attempts": {
+            "1": 165,
+            "2": 141,
+            "3": 153,
+            "4": 6221,
+            "5": 6221
+          },
+          "leaves": {
+            "E": 442442,
+            "N1": 2,
+            "N2": 4,
+            "T": 15296,
+            "OB": 135491
+          },
+          "depth_max": {
+            "x": 16,
+            "y": 15,
+            "mu": 10
+          },
+          "tube_segments": {
+            "1": 83,
+            "2": 71,
+            "3": 77,
+            "4": 3111,
+            "5": 3111
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 1.2556252030000223,
+          "wall_tubes_s": 1.2557577980001042,
+          "cpu_cells_s": 17.485029086999987,
+          "wall_cells_s": 17.491938044000108,
+          "excluded_boxes": 442442,
+          "open_boxes": 135491,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_09.jsonl.gz",
+          "status": "BUDGET"
+        },
+        {
+          "slab": 10,
+          "mu": [
+            "64/625",
+            "128/625"
+          ],
+          "tests": 459557,
+          "tube_attempts": {
+            "1": 255,
+            "2": 255,
+            "3": 169,
+            "4": 3201,
+            "5": 3201
+          },
+          "leaves": {
+            "E": 220134,
+            "N1": 2,
+            "N2": 14,
+            "T": 12194
+          },
+          "depth_max": {
+            "x": 15,
+            "y": 14,
+            "mu": 11
+          },
+          "tube_segments": {
+            "1": 128,
+            "2": 128,
+            "3": 85,
+            "4": 1601,
+            "5": 1601
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.6931497949999539,
+          "wall_tubes_s": 0.6932069450003837,
+          "cpu_cells_s": 5.04117382000004,
+          "wall_cells_s": 5.043366853999942,
+          "excluded_boxes": 220134,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_10.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 11,
+          "mu": [
+            "128/625",
+            "256/625"
+          ],
+          "tests": 188719,
+          "tube_attempts": {
+            "1": 333,
+            "2": 289,
+            "3": 221,
+            "4": 1745,
+            "5": 1745
+          },
+          "leaves": {
+            "E": 88348,
+            "N1": 8,
+            "N2": 16,
+            "T": 7668
+          },
+          "depth_max": {
+            "x": 14,
+            "y": 13,
+            "mu": 11
+          },
+          "tube_segments": {
+            "1": 167,
+            "2": 145,
+            "3": 111,
+            "4": 873,
+            "5": 873
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.43648130500002935,
+          "wall_tubes_s": 0.43652182599998923,
+          "cpu_cells_s": 1.4464278519999993,
+          "wall_cells_s": 1.4465311879998808,
+          "excluded_boxes": 88348,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_11.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 12,
+          "mu": [
+            "256/625",
+            "1/2"
+          ],
+          "tests": 34423,
+          "tube_attempts": {
+            "1": 127,
+            "2": 63,
+            "3": 63,
+            "4": 299,
+            "5": 299
+          },
+          "leaves": {
+            "E": 15864,
+            "N1": 6,
+            "N2": 8,
+            "T": 1832
+          },
+          "depth_max": {
+            "x": 13,
+            "y": 11,
+            "mu": 7
+          },
+          "tube_segments": {
+            "1": 64,
+            "2": 32,
+            "3": 32,
+            "4": 150,
+            "5": 150
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.08470672400000012,
+          "wall_tubes_s": 0.08470702999966306,
+          "cpu_cells_s": 0.14118985199996814,
+          "wall_cells_s": 0.14120058800017432,
+          "excluded_boxes": 15864,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_naive_12.jsonl.gz",
+          "status": "COVERED"
+        }
+      ]
+    },
+    "ge": {
+      "version": "ge",
+      "status": "COVERED",
+      "slabs_done": 13,
+      "slabs_planned": 13,
+      "tube_criteria_failures": [],
+      "totals": {
+        "tests": 5370,
+        "tube_attempts": 764,
+        "tube_segments": 435,
+        "leaves": 2530,
+        "excluded_boxes": 2102,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "depth_max": {
+          "x": 16,
+          "y": 14,
+          "mu": 4
+        },
+        "cpu_s": 0.08037214099999801,
+        "wall_s": 0.08037234299990814
+      },
+      "slabs": [
+        {
+          "slab": 0,
+          "mu": [
+            "1/10000",
+            "1/5000"
+          ],
+          "tests": 399,
+          "tube_attempts": {
+            "1": 17,
+            "2": 19,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 169,
+            "N1": 1,
+            "N2": 1,
+            "T": 22
+          },
+          "depth_max": {
+            "x": 16,
+            "y": 14,
+            "mu": 3
+          },
+          "tube_segments": {
+            "1": 9,
+            "2": 10,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.0026132699999834585,
+          "wall_tubes_s": 0.002613466999719094,
+          "cpu_cells_s": 0.0029507770000236633,
+          "wall_cells_s": 0.0029515640003410226,
+          "excluded_boxes": 169,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_00.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 1,
+          "mu": [
+            "1/5000",
+            "1/2500"
+          ],
+          "tests": 373,
+          "tube_attempts": {
+            "1": 15,
+            "2": 17,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 160,
+            "N1": 1,
+            "N2": 1,
+            "T": 18
+          },
+          "depth_max": {
+            "x": 14,
+            "y": 13,
+            "mu": 4
+          },
+          "tube_segments": {
+            "1": 8,
+            "2": 9,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.002259870999978375,
+          "wall_tubes_s": 0.0022599779999836755,
+          "cpu_cells_s": 0.002725578999957179,
+          "wall_cells_s": 0.0027263160000075004,
+          "excluded_boxes": 160,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_01.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 2,
+          "mu": [
+            "1/2500",
+            "1/1250"
+          ],
+          "tests": 378,
+          "tube_attempts": {
+            "1": 17,
+            "2": 19,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 160,
+            "N1": 1,
+            "N2": 1,
+            "T": 19
+          },
+          "depth_max": {
+            "x": 13,
+            "y": 11,
+            "mu": 3
+          },
+          "tube_segments": {
+            "1": 9,
+            "2": 10,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.002490658999988682,
+          "wall_tubes_s": 0.0024908170003072883,
+          "cpu_cells_s": 0.0027656390000174724,
+          "wall_cells_s": 0.0027659950001179823,
+          "excluded_boxes": 160,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_02.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 3,
+          "mu": [
+            "1/1250",
+            "1/625"
+          ],
+          "tests": 347,
+          "tube_attempts": {
+            "1": 19,
+            "2": 19,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 142,
+            "N1": 1,
+            "N2": 1,
+            "T": 22
+          },
+          "depth_max": {
+            "x": 12,
+            "y": 11,
+            "mu": 3
+          },
+          "tube_segments": {
+            "1": 10,
+            "2": 10,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.002614949000019351,
+          "wall_tubes_s": 0.0026150570001846063,
+          "cpu_cells_s": 0.0025665699999990466,
+          "wall_cells_s": 0.002566946000115422,
+          "excluded_boxes": 142,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_03.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 4,
+          "mu": [
+            "1/625",
+            "2/625"
+          ],
+          "tests": 335,
+          "tube_attempts": {
+            "1": 17,
+            "2": 17,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 139,
+            "N1": 1,
+            "N2": 1,
+            "T": 20
+          },
+          "depth_max": {
+            "x": 11,
+            "y": 10,
+            "mu": 4
+          },
+          "tube_segments": {
+            "1": 9,
+            "2": 9,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.002397070000029089,
+          "wall_tubes_s": 0.002397178000137501,
+          "cpu_cells_s": 0.002153050999993411,
+          "wall_cells_s": 0.002153348999854643,
+          "excluded_boxes": 139,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_04.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 5,
+          "mu": [
+            "2/625",
+            "4/625"
+          ],
+          "tests": 350,
+          "tube_attempts": {
+            "1": 19,
+            "2": 23,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 143,
+            "N1": 1,
+            "N2": 1,
+            "T": 19
+          },
+          "depth_max": {
+            "x": 11,
+            "y": 9,
+            "mu": 3
+          },
+          "tube_segments": {
+            "1": 10,
+            "2": 12,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.0029011880000098245,
+          "wall_tubes_s": 0.002901253999880282,
+          "cpu_cells_s": 0.0013426050000475698,
+          "wall_cells_s": 0.0013429030000224884,
+          "excluded_boxes": 143,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_05.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 6,
+          "mu": [
+            "4/625",
+            "8/625"
+          ],
+          "tests": 310,
+          "tube_attempts": {
+            "1": 21,
+            "2": 21,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 121,
+            "N1": 1,
+            "N2": 1,
+            "T": 23
+          },
+          "depth_max": {
+            "x": 10,
+            "y": 8,
+            "mu": 3
+          },
+          "tube_segments": {
+            "1": 11,
+            "2": 11,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.0029304480000291733,
+          "wall_tubes_s": 0.0029305449997991673,
+          "cpu_cells_s": 0.00121547499998087,
+          "wall_cells_s": 0.0012157740002294304,
+          "excluded_boxes": 121,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_06.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 7,
+          "mu": [
+            "8/625",
+            "16/625"
+          ],
+          "tests": 309,
+          "tube_attempts": {
+            "1": 19,
+            "2": 21,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 122,
+            "N1": 1,
+            "N2": 1,
+            "T": 22
+          },
+          "depth_max": {
+            "x": 10,
+            "y": 9,
+            "mu": 4
+          },
+          "tube_segments": {
+            "1": 10,
+            "2": 11,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.002818688999980168,
+          "wall_tubes_s": 0.0028187749999233347,
+          "cpu_cells_s": 0.0012165450000338751,
+          "wall_cells_s": 0.0012167739996584714,
+          "excluded_boxes": 122,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_07.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 8,
+          "mu": [
+            "16/625",
+            "32/625"
+          ],
+          "tests": 369,
+          "tube_attempts": {
+            "1": 31,
+            "2": 31,
+            "3": 1,
+            "4": 1,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 139,
+            "N1": 1,
+            "T": 26,
+            "N2": 1
+          },
+          "depth_max": {
+            "x": 9,
+            "y": 7,
+            "mu": 3
+          },
+          "tube_segments": {
+            "1": 16,
+            "2": 16,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.0042334020000112105,
+          "wall_tubes_s": 0.004233577999912086,
+          "cpu_cells_s": 0.0013896550000254138,
+          "wall_cells_s": 0.001390032000017527,
+          "excluded_boxes": 139,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_08.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 9,
+          "mu": [
+            "32/625",
+            "64/625"
+          ],
+          "tests": 422,
+          "tube_attempts": {
+            "1": 31,
+            "2": 33,
+            "3": 3,
+            "4": 3,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 157,
+            "N1": 1,
+            "T": 36,
+            "N2": 2
+          },
+          "depth_max": {
+            "x": 9,
+            "y": 8,
+            "mu": 4
+          },
+          "tube_segments": {
+            "1": 16,
+            "2": 17,
+            "3": 2,
+            "4": 2,
+            "5": 2
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.004736620000016956,
+          "wall_tubes_s": 0.004736716000024899,
+          "cpu_cells_s": 0.001652342999989287,
+          "wall_cells_s": 0.0016526509998584515,
+          "excluded_boxes": 157,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_09.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 10,
+          "mu": [
+            "64/625",
+            "128/625"
+          ],
+          "tests": 518,
+          "tube_attempts": {
+            "1": 39,
+            "2": 33,
+            "3": 7,
+            "4": 7,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 190,
+            "N1": 1,
+            "T": 46,
+            "N2": 6
+          },
+          "depth_max": {
+            "x": 9,
+            "y": 7,
+            "mu": 4
+          },
+          "tube_segments": {
+            "1": 20,
+            "2": 17,
+            "3": 4,
+            "4": 4,
+            "5": 4
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.005960185999981604,
+          "wall_tubes_s": 0.00596028900008605,
+          "cpu_cells_s": 0.002039921999994476,
+          "wall_cells_s": 0.0020402489999469253,
+          "excluded_boxes": 190,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_10.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 11,
+          "mu": [
+            "128/625",
+            "256/625"
+          ],
+          "tests": 828,
+          "tube_attempts": {
+            "1": 63,
+            "2": 55,
+            "3": 27,
+            "4": 15,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 296,
+            "N1": 3,
+            "T": 66,
+            "N2": 8
+          },
+          "depth_max": {
+            "x": 8,
+            "y": 7,
+            "mu": 4
+          },
+          "tube_segments": {
+            "1": 32,
+            "2": 28,
+            "3": 14,
+            "4": 8,
+            "5": 8
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.011066564999964612,
+          "wall_tubes_s": 0.011066692999975203,
+          "cpu_cells_s": 0.0031553470000176276,
+          "wall_cells_s": 0.003155654000238428,
+          "excluded_boxes": 296,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_11.jsonl.gz",
+          "status": "COVERED"
+        },
+        {
+          "slab": 12,
+          "mu": [
+            "256/625",
+            "1/2"
+          ],
+          "tests": 432,
+          "tube_attempts": {
+            "1": 31,
+            "2": 15,
+            "3": 15,
+            "4": 7,
+            "5": 0
+          },
+          "leaves": {
+            "M": 1,
+            "E": 164,
+            "N1": 2,
+            "T": 31,
+            "N2": 4
+          },
+          "depth_max": {
+            "x": 8,
+            "y": 7,
+            "mu": 3
+          },
+          "tube_segments": {
+            "1": 16,
+            "2": 8,
+            "3": 8,
+            "4": 4,
+            "5": 4
+          },
+          "tube_open": 0,
+          "cpu_tubes_s": 0.0048291399999698115,
+          "wall_tubes_s": 0.004829214999972464,
+          "cpu_cells_s": 0.0017412930000091364,
+          "wall_cells_s": 0.0017415509996681067,
+          "excluded_boxes": 164,
+          "open_boxes": 0,
+          "inconsistent_cells": [],
+          "ledger": "SIGN_LEDGER_ge_12.jsonl.gz",
+          "status": "COVERED"
+        }
+      ]
+    }
+  },
+  "cross_version_position_boxes_disjoint": [],
+  "comparison": [
+    {
+      "slab": 0,
+      "mu": [
+        "1/10000",
+        "1/5000"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 0,
+        "open_boxes": 2,
+        "tube_open": 989349,
+        "tube_segments": 29616,
+        "leaves": 2,
+        "depth_max": {
+          "x": 0,
+          "y": 0,
+          "mu": 0
+        },
+        "cpu_s": 88.619080328,
+        "wall_s": 88.64394262899987
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 399,
+        "excluded_boxes": 169,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 22,
+        "leaves": 194,
+        "depth_max": {
+          "x": 16,
+          "y": 14,
+          "mu": 3
+        },
+        "cpu_s": 0.005564047000007122,
+        "wall_s": 0.005565031000060117
+      }
+    },
+    {
+      "slab": 1,
+      "mu": [
+        "1/5000",
+        "1/2500"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 0,
+        "open_boxes": 2,
+        "tube_open": 494957,
+        "tube_segments": 276812,
+        "leaves": 2,
+        "depth_max": {
+          "x": 0,
+          "y": 0,
+          "mu": 0
+        },
+        "cpu_s": 90.57316039599999,
+        "wall_s": 90.60681796100016
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 373,
+        "excluded_boxes": 160,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 20,
+        "leaves": 181,
+        "depth_max": {
+          "x": 14,
+          "y": 13,
+          "mu": 4
+        },
+        "cpu_s": 0.004985449999935554,
+        "wall_s": 0.004986293999991176
+      }
+    },
+    {
+      "slab": 2,
+      "mu": [
+        "1/2500",
+        "1/1250"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 0,
+        "open_boxes": 2,
+        "tube_open": 261743,
+        "tube_segments": 393419,
+        "leaves": 2,
+        "depth_max": {
+          "x": 0,
+          "y": 0,
+          "mu": 0
+        },
+        "cpu_s": 93.18396143200002,
+        "wall_s": 93.20310649800012
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 378,
+        "excluded_boxes": 160,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 22,
+        "leaves": 182,
+        "depth_max": {
+          "x": 13,
+          "y": 11,
+          "mu": 3
+        },
+        "cpu_s": 0.005256298000006154,
+        "wall_s": 0.0052568120004252705
+      }
+    },
+    {
+      "slab": 3,
+      "mu": [
+        "1/1250",
+        "1/625"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 77528,
+        "open_boxes": 121224,
+        "tube_open": 0,
+        "tube_segments": 386086,
+        "leaves": 198883,
+        "depth_max": {
+          "x": 14,
+          "y": 13,
+          "mu": 5
+        },
+        "cpu_s": 71.81229875700001,
+        "wall_s": 71.84101227000019
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 347,
+        "excluded_boxes": 142,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 23,
+        "leaves": 167,
+        "depth_max": {
+          "x": 12,
+          "y": 11,
+          "mu": 3
+        },
+        "cpu_s": 0.0051815190000183975,
+        "wall_s": 0.005182003000300028
+      }
+    },
+    {
+      "slab": 4,
+      "mu": [
+        "1/625",
+        "2/625"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 220822,
+        "open_boxes": 220333,
+        "tube_open": 0,
+        "tube_segments": 193199,
+        "leaves": 441363,
+        "depth_max": {
+          "x": 15,
+          "y": 13,
+          "mu": 5
+        },
+        "cpu_s": 38.72568775600001,
+        "wall_s": 38.74779451800032
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 335,
+        "excluded_boxes": 139,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 21,
+        "leaves": 162,
+        "depth_max": {
+          "x": 11,
+          "y": 10,
+          "mu": 4
+        },
+        "cpu_s": 0.0045501210000225,
+        "wall_s": 0.004550526999992144
+      }
+    },
+    {
+      "slab": 5,
+      "mu": [
+        "2/625",
+        "4/625"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 336397,
+        "open_boxes": 181923,
+        "tube_open": 0,
+        "tube_segments": 96784,
+        "leaves": 518618,
+        "depth_max": {
+          "x": 15,
+          "y": 14,
+          "mu": 6
+        },
+        "cpu_s": 21.970943360999968,
+        "wall_s": 21.978214748000028
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 350,
+        "excluded_boxes": 143,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 25,
+        "leaves": 165,
+        "depth_max": {
+          "x": 11,
+          "y": 9,
+          "mu": 3
+        },
+        "cpu_s": 0.004243793000057394,
+        "wall_s": 0.004244156999902771
+      }
+    },
+    {
+      "slab": 6,
+      "mu": [
+        "4/625",
+        "8/625"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 361485,
+        "open_boxes": 228167,
+        "tube_open": 0,
+        "tube_segments": 48554,
+        "leaves": 589990,
+        "depth_max": {
+          "x": 15,
+          "y": 14,
+          "mu": 6
+        },
+        "cpu_s": 13.790599509999993,
+        "wall_s": 13.798272019999786
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 310,
+        "excluded_boxes": 121,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 25,
+        "leaves": 147,
+        "depth_max": {
+          "x": 10,
+          "y": 8,
+          "mu": 3
+        },
+        "cpu_s": 0.004145923000010043,
+        "wall_s": 0.004146319000028598
+      }
+    },
+    {
+      "slab": 7,
+      "mu": [
+        "8/625",
+        "16/625"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 384484,
+        "open_boxes": 229571,
+        "tube_open": 0,
+        "tube_segments": 24473,
+        "leaves": 615153,
+        "depth_max": {
+          "x": 15,
+          "y": 14,
+          "mu": 7
+        },
+        "cpu_s": 10.520093877000022,
+        "wall_s": 10.523666192999826
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 309,
+        "excluded_boxes": 122,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 24,
+        "leaves": 147,
+        "depth_max": {
+          "x": 10,
+          "y": 9,
+          "mu": 4
+        },
+        "cpu_s": 0.004035234000014043,
+        "wall_s": 0.004035548999581806
+      }
+    },
+    {
+      "slab": 8,
+      "mu": [
+        "16/625",
+        "32/625"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 397293,
+        "open_boxes": 225147,
+        "tube_open": 0,
+        "tube_segments": 12442,
+        "leaves": 626406,
+        "depth_max": {
+          "x": 16,
+          "y": 14,
+          "mu": 8
+        },
+        "cpu_s": 10.700521250999998,
+        "wall_s": 10.710508043000118
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 369,
+        "excluded_boxes": 139,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 35,
+        "leaves": 168,
+        "depth_max": {
+          "x": 9,
+          "y": 7,
+          "mu": 3
+        },
+        "cpu_s": 0.005623057000036624,
+        "wall_s": 0.005623609999929613
+      }
+    },
+    {
+      "slab": 9,
+      "mu": [
+        "32/625",
+        "64/625"
+      ],
+      "naive": {
+        "status": "BUDGET",
+        "tests": 1048576,
+        "excluded_boxes": 442442,
+        "open_boxes": 135491,
+        "tube_open": 0,
+        "tube_segments": 6453,
+        "leaves": 593235,
+        "depth_max": {
+          "x": 16,
+          "y": 15,
+          "mu": 10
+        },
+        "cpu_s": 18.74065429000001,
+        "wall_s": 18.747695842000212
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 422,
+        "excluded_boxes": 157,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 39,
+        "leaves": 197,
+        "depth_max": {
+          "x": 9,
+          "y": 8,
+          "mu": 4
+        },
+        "cpu_s": 0.0063889630000062425,
+        "wall_s": 0.00638936699988335
+      }
+    },
+    {
+      "slab": 10,
+      "mu": [
+        "64/625",
+        "128/625"
+      ],
+      "naive": {
+        "status": "COVERED",
+        "tests": 459557,
+        "excluded_boxes": 220134,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 3543,
+        "leaves": 232344,
+        "depth_max": {
+          "x": 15,
+          "y": 14,
+          "mu": 11
+        },
+        "cpu_s": 5.734323614999994,
+        "wall_s": 5.736573799000325
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 518,
+        "excluded_boxes": 190,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 49,
+        "leaves": 244,
+        "depth_max": {
+          "x": 9,
+          "y": 7,
+          "mu": 4
+        },
+        "cpu_s": 0.00800010799997608,
+        "wall_s": 0.008000538000032975
+      }
+    },
+    {
+      "slab": 11,
+      "mu": [
+        "128/625",
+        "256/625"
+      ],
+      "naive": {
+        "status": "COVERED",
+        "tests": 188719,
+        "excluded_boxes": 88348,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 2169,
+        "leaves": 96040,
+        "depth_max": {
+          "x": 14,
+          "y": 13,
+          "mu": 11
+        },
+        "cpu_s": 1.8829091570000287,
+        "wall_s": 1.88305301399987
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 828,
+        "excluded_boxes": 296,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 90,
+        "leaves": 374,
+        "depth_max": {
+          "x": 8,
+          "y": 7,
+          "mu": 4
+        },
+        "cpu_s": 0.01422191199998224,
+        "wall_s": 0.014222347000213631
+      }
+    },
+    {
+      "slab": 12,
+      "mu": [
+        "256/625",
+        "1/2"
+      ],
+      "naive": {
+        "status": "COVERED",
+        "tests": 34423,
+        "excluded_boxes": 15864,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 428,
+        "leaves": 17710,
+        "depth_max": {
+          "x": 13,
+          "y": 11,
+          "mu": 7
+        },
+        "cpu_s": 0.22589657599996826,
+        "wall_s": 0.22590761799983738
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 432,
+        "excluded_boxes": 164,
+        "open_boxes": 0,
+        "tube_open": 0,
+        "tube_segments": 40,
+        "leaves": 202,
+        "depth_max": {
+          "x": 8,
+          "y": 7,
+          "mu": 3
+        },
+        "cpu_s": 0.006570432999978948,
+        "wall_s": 0.006570765999640571
+      }
+    }
+  ]
+}

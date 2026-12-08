@@ -1,0 +1,66 @@
+{
+  "archive_storage": {
+    "archive_bytes": 129824660,
+    "archive_filename": "output-originals.tar.gz",
+    "archive_sha256": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+    "archive_work_path": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output-originals.tar.gz",
+    "concatenated_registered_sha256": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+    "inline_threshold_bytes": 67108864,
+    "member_count": 36,
+    "mode": "fixed_size_parts",
+    "original_bytes": 722321241,
+    "part_size_bytes": 67108864,
+    "registered_files": [
+      {
+        "bytes": 67108864,
+        "part": 1,
+        "registered_path": "output-originals.tar.gz.part0001",
+        "sha256": "7d1baa18b656bc6d873cba5286b3feb72e92d65211702d4c907dd2047d8c44f7"
+      },
+      {
+        "bytes": 62715796,
+        "part": 2,
+        "registered_path": "output-originals.tar.gz.part0002",
+        "sha256": "c1ddb2c7baf63313995610ca87733ec3f420335ff25c2f2ca9c42665a3fe5871"
+      }
+    ],
+    "schema": "lagrange_primary_archive_storage_v1",
+    "verification": "streamed archive members against source SHA-256; then re-read stored archive/parts"
+  },
+  "bundle_commit": "803a235412cf129f972c2913f4c5abed9ec149a6",
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "finished_utc": "2026-12-08T10:13:57.438840+00:00",
+  "frozen_utc": "2026-12-08T10:26:18.963617+00:00",
+  "independent_agreement": false,
+  "judge_execution": "73875f005b8692936571c454658dee456b4ae332",
+  "kernel_sha256": "9a68c3bd40d000bf0996f5d8a0a51b7beef63eeb7d6a167b2c0f5f1e25183960",
+  "main_limits": {
+    "rss_bytes": 8000000000,
+    "stop_signal": "SIGINT_ONCE",
+    "wall_seconds": 10800
+  },
+  "operator_reason": "Stop: VERIFY exited 1",
+  "operator_source_sha256": "958afb5b5b9e922e75e8d54d02a66c00254e2709554ec8ad78a217ec838d59fd",
+  "operator_status": "PARTIAL",
+  "original_manifests_modified": false,
+  "packager_source_sha256": "865052b6bf3f1467714e580a86850ae81ecc33a37b11792c5dfc78ee6304da68",
+  "registration_checks_status": "PASS",
+  "result_branch": "dig/lagrange-points-primary-result-20261208",
+  "schema": "lagrange_primary_pc_result_registration_v1",
+  "scientific_code_executed_by_packager": false,
+  "scientific_judgment": "PENDING_CHAT_AND_JUDGE",
+  "source_role": "primary",
+  "started_utc": "2026-12-08T10:01:57.212664+00:00",
+  "variant_states": {
+    "ge": {
+      "slabs_done": 13,
+      "slabs_planned": 13,
+      "status": "COVERED"
+    },
+    "naive": {
+      "slabs_done": 13,
+      "slabs_planned": 13,
+      "status": "BUDGET"
+    }
+  }
+}

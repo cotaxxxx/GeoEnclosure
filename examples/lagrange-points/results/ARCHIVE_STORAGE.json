@@ -1,0 +1,28 @@
+{
+  "archive_bytes": 129824660,
+  "archive_filename": "output-originals.tar.gz",
+  "archive_sha256": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+  "archive_work_path": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output-originals.tar.gz",
+  "concatenated_registered_sha256": "15b347233964332d70806541fe71ad233c5f2f9b83ce28a16e1c5bc316cf0941",
+  "inline_threshold_bytes": 67108864,
+  "member_count": 36,
+  "mode": "fixed_size_parts",
+  "original_bytes": 722321241,
+  "part_size_bytes": 67108864,
+  "registered_files": [
+    {
+      "bytes": 67108864,
+      "part": 1,
+      "registered_path": "output-originals.tar.gz.part0001",
+      "sha256": "7d1baa18b656bc6d873cba5286b3feb72e92d65211702d4c907dd2047d8c44f7"
+    },
+    {
+      "bytes": 62715796,
+      "part": 2,
+      "registered_path": "output-originals.tar.gz.part0002",
+      "sha256": "c1ddb2c7baf63313995610ca87733ec3f420335ff25c2f2ca9c42665a3fe5871"
+    }
+  ],
+  "schema": "lagrange_primary_archive_storage_v1",
+  "verification": "streamed archive members against source SHA-256; then re-read stored archive/parts"
+}

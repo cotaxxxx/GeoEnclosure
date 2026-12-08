@@ -1,0 +1,19 @@
+{
+  "note": "ARTIFICIAL reference values for the smoke checks only. mu = 0.625 is outside the claimed range. L4 is the closed form to 16 digits; L5 is deliberately shifted and must be reported as outside.",
+  "entries": [
+    {
+      "name": "artificial mu = 5/8",
+      "mu": "0.625",
+      "values": {
+        "L4": [
+          "-0.125",
+          "0.8660254037844386"
+        ],
+        "L5": [
+          "-0.125",
+          "-0.8660254037844500"
+        ]
+      }
+    }
+  ]
+}

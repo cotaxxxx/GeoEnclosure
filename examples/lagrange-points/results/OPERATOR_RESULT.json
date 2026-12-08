@@ -1,0 +1,129 @@
+{
+  "bundle_commit": "803a235412cf129f972c2913f4c5abed9ec149a6",
+  "current_child_pid": null,
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "finished_utc": "2026-12-08T10:13:57.438840+00:00",
+  "judge_execution": "73875f005b8692936571c454658dee456b4ae332",
+  "main_launches": 1,
+  "main_limits": {
+    "rss_bytes": 8000000000,
+    "stop_signal": "SIGINT_ONCE",
+    "wall_seconds": 10800
+  },
+  "reason": "Stop: VERIFY exited 1",
+  "reexecution": false,
+  "schema": "lagrange_primary_pc_execution_v1",
+  "scientific_judgment": "PENDING_CHAT",
+  "smoke_launches": 1,
+  "started_utc": "2026-12-08T10:01:57.212664+00:00",
+  "status": "PARTIAL",
+  "steps": [
+    {
+      "argv": [
+        "bash",
+        "build.sh"
+      ],
+      "child_cpu_seconds": 0.250173,
+      "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T10:01:57.713326+00:00",
+      "log": "BUILD_RUN.log",
+      "max_observed_rss_bytes": 0,
+      "pid": 19165,
+      "returncode": 0,
+      "stage": "BUILD",
+      "started_utc": "2026-12-08T10:01:57.212790+00:00",
+      "wall_seconds": 0.5005466600000545
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "smoke_checks.py"
+      ],
+      "child_cpu_seconds": 9.611044000000001,
+      "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T10:02:07.715386+00:00",
+      "log": "SMOKE_RUN.log",
+      "max_observed_rss_bytes": 0,
+      "pid": 19247,
+      "returncode": 0,
+      "stage": "SMOKE",
+      "started_utc": "2026-12-08T10:01:57.713529+00:00",
+      "wall_seconds": 10.00187336199997
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "run_case.py",
+        "--inputs",
+        "PLAN_INPUTS.json",
+        "--bundle-commit",
+        "803a235412cf129f972c2913f4c5abed9ec149a6",
+        "--judge-execution",
+        "73875f005b8692936571c454658dee456b4ae332",
+        "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"
+      ],
+      "child_cpu_seconds": 472.13243900000003,
+      "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T10:10:00.401460+00:00",
+      "log": "RUN_STDOUT.log",
+      "max_observed_rss_bytes": 1287843840,
+      "pid": 19328,
+      "returncode": 0,
+      "stage": "MAIN",
+      "started_utc": "2026-12-08T10:02:07.716439+00:00",
+      "wall_seconds": 472.68504386099994
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "-c",
+        "RESULT_SHA256SUMS.txt"
+      ],
+      "child_cpu_seconds": 1.2752609999999869,
+      "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output",
+      "finished_utc": "2026-12-08T10:10:01.902633+00:00",
+      "log": "RESULT_HASH_CHECK.log",
+      "max_observed_rss_bytes": 0,
+      "pid": 20322,
+      "returncode": 0,
+      "stage": "RESULT_HASH",
+      "started_utc": "2026-12-08T10:10:00.401907+00:00",
+      "wall_seconds": 1.500741416999972
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "verify_certificate.py",
+        "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/output"
+      ],
+      "child_cpu_seconds": 235.43744600000002,
+      "cwd": "/home/daybreak/LAGRANGE_PRIMARY_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T10:13:57.438570+00:00",
+      "log": "VERIFY_RUN.log",
+      "max_observed_rss_bytes": 0,
+      "pid": 20323,
+      "returncode": 1,
+      "stage": "VERIFY",
+      "started_utc": "2026-12-08T10:10:01.902785+00:00",
+      "wall_seconds": 235.5358003309998
+    }
+  ],
+  "variant_states": {
+    "ge": {
+      "slabs_done": 13,
+      "slabs_planned": 13,
+      "status": "COVERED"
+    },
+    "naive": {
+      "slabs_done": 13,
+      "slabs_planned": 13,
+      "status": "BUDGET"
+    }
+  },
+  "verify_launches": 1,
+  "wall_seconds": 720.2260672110006
+}

@@ -1,0 +1,43 @@
+ok   floating-point environment (lk_env == 15) : 15
+ok   kernel basic operations contain the exact rational result : 20000 cases, 0 bad
+ok   kernel basic operations are tight to 1e-14 (relative) : 0 wide
+ok   division by an interval containing 0 is refused
+ok   square root of a non-positive lower end is refused
+ok   overflow is reported as not evaluable
+ok   kernel enclosures contain the fixed-point point values : 23936 comparisons, 0 bad
+ok   phi(1/2 - mu) = -(7/2)(1 - 2 mu) (DERIVATION section 8)
+ok   kernel refuses a box containing a primary
+ok   region tests (runner and checker) on hand-made boxes
+ok   outward conversion of a non-dyadic rational
+ok   outward conversion keeps a dyadic rational
+ok   tiling: a valid bisection tree is accepted
+ok   tiling: a missing leaf is rejected
+ok   tiling: a duplicated leaf is rejected
+ok   tiling: overlapping leaves of the right volume are rejected
+ok   runner finishes on SMOKE_INPUTS_HIGH
+ok   re-reading agrees with the runner on SMOKE_INPUTS_HIGH
+     HIGH naive: status COVERED, tests 20598, tube segments 292, leaves 10366, excluded 9662, open boxes 0, open tube intervals 0, max depth {'x': 13, 'y': 11, 'mu': 5}, cpu 0.13 s (6 us per test)
+     HIGH ge: status COVERED, tests 319, tube segments 14, leaves 164, excluded 143, open boxes 0, open tube intervals 0, max depth {'x': 8, 'y': 6, 'mu': 0}, cpu 0.00 s (8 us per test)
+ok   re-reading leaves nothing unconfirmed or contradicted on SMOKE_INPUTS_HIGH : unconfirmed 0, contradicted 0
+     HIGH digest of ledgers and tubes: 39572857adc3155e697f331139773ead5a4c866cd4d6f8a290af51422087abb8
+ok   runner finishes on SMOKE_INPUTS_LOW
+ok   re-reading agrees with the runner on SMOKE_INPUTS_LOW
+     LOW naive: status BUDGET, tests 65536, tube segments 12, leaves 2, excluded 0, open boxes 2, open tube intervals 65517, max depth {'x': 0, 'y': 0, 'mu': 0}, cpu 5.31 s (81 us per test)
+     LOW ge: status COVERED, tests 347, tube segments 5, leaves 177, excluded 168, open boxes 0, open tube intervals 0, max depth {'x': 20, 'y': 18, 'mu': 0}, cpu 0.00 s (7 us per test)
+ok   re-reading leaves nothing unconfirmed or contradicted on SMOKE_INPUTS_LOW : unconfirmed 0, contradicted 0
+     LOW digest of ledgers and tubes: ffcc49ce128c43e2cc82324e949ff61af001629ecfd5ac963b412a3f9bb2d912
+ok   HIGH: both versions reach COVERED (code path for a complete ledger)
+ok   LOW: the BUDGET code path is exercised by at least one version
+ok   classical step on an artificial mu: five enclosures per version and index sum 2 - 3 = -1
+ok   classical step: an artificial reference value is found inside, a shifted one outside
+ok   a second run reproduces the ledgers and tubes byte for byte
+ok   an interrupted run is recorded as PARTIAL and can be re-read
+ok   tampering is noticed: an excluded leaf with the opposite sign
+ok   tampering is noticed: a removed leaf (tiling)
+ok   tampering is noticed: a leaf wrongly labelled FAR
+ok   tampering is noticed: a leaf wrongly labelled TUBE
+ok   tampering is noticed: a shifted tube centre
+ok   tampering is noticed: a widened tube box
+
+smoke checks: all ok
+These are checks of the code on artificial inputs outside the claimed range; not a result, not an audit.
