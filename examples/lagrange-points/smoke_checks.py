@@ -250,7 +250,8 @@ def test_pipeline(library, work):
           and all(ent["index_sum"][v] == {"minima": 2, "saddles": 3, "minima_minus_saddles": -1}
                   for v in ("naive", "ge")))
     check("classical step: an artificial reference value is found inside, a shifted one outside",
-          all(ent["points"]["L4"][v]["literature_inside"] is True and ent["points"]["L5"][v]["literature_inside"] is False
+          all(ent["points"]["L4"][v]["literature_within_rounding"] is True
+              and ent["points"]["L5"][v]["literature_within_rounding"] is False
               for v in ("naive", "ge")))
     # determinism
     again = os.path.join(work, "high2")

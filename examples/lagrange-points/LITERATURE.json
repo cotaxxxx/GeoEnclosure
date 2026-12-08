@@ -1,17 +1,94 @@
 {
-  "note": "Reference values for the classical cross-check (PLAN.md; not part of the claim). Each entry gives mu as a decimal string and, when a published value exists, the coordinates [x, y] of L1..L5 in the rotating frame of DERIVATION section 0 (primaries at (-mu, 0) and (1-mu, 0), unit of length = their distance) as decimal strings copied from the source.",
-  "status": "NO LITERATURE VALUES ENTERED. The working machine could not reach the intended source (host not allowed by its network policy) and no value was filled in from memory. Before the research-PC run, the values of the intended source are to be copied into a new entry (name, mu, values, source, URL, access date) and registered as a new commit.",
-  "intended_source": {
-    "name": "NASA/JPL Solar System Dynamics, Three-Body Periodic Orbits API, field \"system\" (mass_ratio, L1..L5) for sys=earth-moon",
-    "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=1",
-    "documentation": "https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html",
-    "to_confirm_when_copying": "the convention (origin at the barycentre, larger primary at x = -mu) and the exact strings of mass_ratio and L1, L2, L3"
-  },
+  "note": "Reference values for the classical cross-check (PLAN.md; not part of the claim). Each entry gives mu as a decimal string and, when a published value exists, the coordinates [x, y] of L1..L5 as decimal strings copied character for character from the source.",
+  "convention": "The API documentation (https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html, version 1.0, 2020 June) defines mass_ratio as m2/(m1+m2) and L1..L5 as 'coordinates of the libration points in the rotating frame (normalized units) in the synodic frame centered at the system's barycenter', with the length unit equal to the distance between the primaries. The listed L4 has x = 1/2 - mass_ratio, so the larger primary is at x = -mu, as in DERIVATION section 0.",
+  "precision": "The source prints 15 significant digits. The comparison reports both strict containment in the position box and containment after widening the box by half a unit of the last printed digit.",
   "entries": [
-    {"name": "no literature value; closed form and index only", "mu": "0.0001", "values": null},
-    {"name": "no literature value; closed form and index only", "mu": "0.001", "values": null},
-    {"name": "no literature value; closed form and index only", "mu": "0.01", "values": null},
-    {"name": "no literature value; closed form and index only", "mu": "0.1", "values": null},
-    {"name": "no literature value; closed form and index only", "mu": "0.5", "values": null}
+    {
+      "name": "Earth-Moon (JPL)",
+      "mu": "1.215058560962404e-02",
+      "values": {
+        "L1": [
+          "0.836915125772357",
+          "0.0"
+        ],
+        "L2": [
+          "1.15568216544488",
+          "0.0"
+        ],
+        "L3": [
+          "-1.00506264581028",
+          "0.0"
+        ],
+        "L4": [
+          "0.487849414390376",
+          "0.866025403784439"
+        ],
+        "L5": [
+          "0.487849414390376",
+          "-0.866025403784439"
+        ]
+      },
+      "source": "NASA/JPL Solar System Dynamics, Three-Body Periodic Orbits API, version 1.0, field \"system\"",
+      "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=1&periodmax=0.1",
+      "accessed": "2026-12-08",
+      "response_file": "literature/jpl_periodic_orbits_earth-moon.json",
+      "response_sha256": "24d601b4a285344a274ad7008f2da91b736a5bed762a2aa5c260b8e8fcf16e24"
+    },
+    {
+      "name": "Saturn-Titan (JPL)",
+      "mu": "2.366393158331484e-04",
+      "values": {
+        "L1": [
+          "0.957496173324114",
+          "0.0"
+        ],
+        "L2": [
+          "1.04325642134739",
+          "0.0"
+        ],
+        "L3": [
+          "-1.00009859971421",
+          "0.0"
+        ],
+        "L4": [
+          "0.499763360684167",
+          "0.866025403784439"
+        ],
+        "L5": [
+          "0.499763360684167",
+          "-0.866025403784439"
+        ]
+      },
+      "source": "NASA/JPL Solar System Dynamics, Three-Body Periodic Orbits API, version 1.0, field \"system\"",
+      "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=saturn-titan&family=lyapunov&libr=1&periodmax=0.1",
+      "accessed": "2026-12-08",
+      "response_file": "literature/jpl_periodic_orbits_saturn-titan.json",
+      "response_sha256": "e401440b578ebad0afb96f6d58c89e4a2874ce58868415029a29012b3ab3ccd2"
+    },
+    {
+      "name": "no literature value; closed form and index only",
+      "mu": "0.0001",
+      "values": null
+    },
+    {
+      "name": "no literature value; closed form and index only",
+      "mu": "0.001",
+      "values": null
+    },
+    {
+      "name": "no literature value; closed form and index only",
+      "mu": "0.01",
+      "values": null
+    },
+    {
+      "name": "no literature value; closed form and index only",
+      "mu": "0.1",
+      "values": null
+    },
+    {
+      "name": "no literature value; closed form and index only",
+      "mu": "0.5",
+      "values": null
+    }
   ]
 }

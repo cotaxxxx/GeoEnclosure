@@ -27,13 +27,13 @@ ok   tiling: a duplicated leaf is rejected
 ok   tiling: overlapping leaves of the right volume are rejected
 ok   runner finishes on SMOKE_INPUTS_HIGH
 ok   re-reading agrees with the runner on SMOKE_INPUTS_HIGH
-     HIGH naive: status COVERED, tests 20598, tube segments 292, leaves 10366, excluded 9662, open boxes 0, open tube intervals 0, max depth {'x': 13, 'y': 11, 'mu': 5}, cpu 0.21 s (10 us per test)
+     HIGH naive: status COVERED, tests 20598, tube segments 292, leaves 10366, excluded 9662, open boxes 0, open tube intervals 0, max depth {'x': 13, 'y': 11, 'mu': 5}, cpu 0.20 s (10 us per test)
      HIGH ge: status COVERED, tests 319, tube segments 14, leaves 164, excluded 143, open boxes 0, open tube intervals 0, max depth {'x': 8, 'y': 6, 'mu': 0}, cpu 0.00 s (13 us per test)
 ok   re-reading leaves nothing unconfirmed or contradicted on SMOKE_INPUTS_HIGH : unconfirmed 0, contradicted 0
      HIGH digest of ledgers and tubes: 39572857adc3155e697f331139773ead5a4c866cd4d6f8a290af51422087abb8
 ok   runner finishes on SMOKE_INPUTS_LOW
 ok   re-reading agrees with the runner on SMOKE_INPUTS_LOW
-     LOW naive: status BUDGET, tests 65536, tube segments 12, leaves 2, excluded 0, open boxes 2, open tube intervals 65517, max depth {'x': 0, 'y': 0, 'mu': 0}, cpu 7.97 s (122 us per test)
+     LOW naive: status BUDGET, tests 65536, tube segments 12, leaves 2, excluded 0, open boxes 2, open tube intervals 65517, max depth {'x': 0, 'y': 0, 'mu': 0}, cpu 8.16 s (124 us per test)
      LOW ge: status COVERED, tests 347, tube segments 5, leaves 177, excluded 168, open boxes 0, open tube intervals 0, max depth {'x': 20, 'y': 18, 'mu': 0}, cpu 0.00 s (11 us per test)
 ok   re-reading leaves nothing unconfirmed or contradicted on SMOKE_INPUTS_LOW : unconfirmed 0, contradicted 0
      LOW digest of ledgers and tubes: ffcc49ce128c43e2cc82324e949ff61af001629ecfd5ac963b412a3f9bb2d912

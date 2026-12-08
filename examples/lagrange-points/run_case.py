@@ -732,6 +732,11 @@ def classical(plan, kernel, lit_path):
                     rx, ry = Fr(Decimal(ref[0])), Fr(Decimal(ref[1]))
                     item["literature"] = ref
                     item["literature_inside"] = bool(kb[0] <= rx <= kb[1] and kb[2] <= ry <= kb[3])
+                    # the source prints finitely many digits: widen by half a unit of the last one
+                    tx, ty = [Fr(0) if Decimal(t) == 0 else Fr(1, 2) * Fr(10) ** Decimal(t).as_tuple().exponent
+                              for t in ref]
+                    item["literature_within_rounding"] = bool(kb[0] - tx <= rx <= kb[1] + tx
+                                                              and kb[2] - ty <= ry <= kb[3] + ty)
                     item["literature_minus_centre"] = [repr(float(rx - (kb[0] + kb[1]) / 2)),
                                                        repr(float(ry - (kb[2] + kb[3]) / 2))]
                 h = kernel.naive_J(box[0], box[1], box[2], box[3], ml, mh)

@@ -19,7 +19,7 @@
 | `src/lagrange_kernel.c`、`build.sh` | 区間演算の計算核とビルド。外部ライブラリなし |
 | `run_case.py` | 実行器（両版、古典との照合、`RESULT.json`） |
 | `verify_certificate.py` | 別系統の読み直し。実行器も計算核も読み込まず、整数と有理数だけ |
-| `LITERATURE.json` | 古典との照合の入力（文献値は**未記入**。下記） |
+| `LITERATURE.json`、`literature/` | 古典との照合の入力（NASA/JPL の値と応答の写し、出典の記録） |
 | `smoke_checks.py`、`SMOKE_INPUTS_*.json`、`SMOKE_LITERATURE.json`、`SMOKE_CHECKS.txt` | 作業機での確認（主張の範囲の外の人工入力）とその記録 |
 | `SHA256SUMS.txt` | 上のファイルの SHA-256（`build.sh` が最初に照合する） |
 
@@ -70,5 +70,5 @@ python3 -I -B verify_certificate.py NEW_OUTPUT_DIRECTORY
 
 ## 未了の点
 
-- **文献値.** `LITERATURE.json` に文献値が入っていない。作業機から出典（NASA/JPL の Three-Body Periodic Orbits API）のホストに届かなかったためで、記憶からは書いていない。実行の前に、出典から $\mu$ と $L_1,L_2,L_3$ の値を転記した項目を足し、`SHA256SUMS.txt` を作り直して登録する必要がある（項目の形は `SMOKE_LITERATURE.json` と同じ）。
+- **文献値の照合はまだ流していない.** `LITERATURE.json` には NASA/JPL の値（地球–月、土星–タイタン）を転記してある。照合は研究 PC の実行の中で行われる（作業機では主張の範囲の $\mu$ を流さないため）。
 - 主張の範囲 $\mu\in[10^{-4},1/2]$ の計算は、作業機では一度も流していない。予算内に収まるかどうかは実行してはじめてわかる。
