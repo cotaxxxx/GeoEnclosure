@@ -1,0 +1,112 @@
+{
+  "archive": {
+    "bytes": 59810,
+    "file": "LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208.tar.gz",
+    "payload_file_count": 24,
+    "sha256": "4566f89b9cd4082f1d2c90ad81953a0d5ba8029d357b84ccc775cc3fcf9e4c86"
+  },
+  "archive_verified_against_frozen_sources": true,
+  "branch": "chatgpt/lagrange-points-20261208",
+  "build_receipt": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "created_utc": "2026-12-08T03:47:55.844900+00:00",
+    "evidence_grade": "DIAGNOSTIC_ONLY",
+    "input_sha256": "5de8795ac2ffa1b26e2763819d7f0b61157320f7ee242391a67c868a1e3da392",
+    "local_validation": "ARTIFICIAL_ONLY",
+    "logical_cpus": 9,
+    "manifest_json_sha256": "2dfc26e17abac6eb483c2b5ba6bebe8b61b62b1798956b24b5bfeac362f03267",
+    "manifest_sha256": "7f07c971ec456097adaea3dab00daf9580d5c30e1713d987048992ac7bc95588",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "production_evaluations": 0,
+    "python_implementation": "CPython",
+    "python_version": "3.12.16",
+    "research_pc_used": false,
+    "role": "INDEPENDENT_CHECK",
+    "runtime_dependencies": "Python 3.10+ standard library only",
+    "schema": 1,
+    "source_sha256": {
+      "build.sh": "670fe3ea1d9577704f322b2f2464dc44f94264df387c7375708ff612094d18e1",
+      "build_bundle.py": "dd3f3887dfaf01d2ce3f2b6885494ad83fb97f47ccff1a9b5876464352d3fc4e",
+      "run_case.py": "473b65f3da2993938995ec90e860d35502ed64fcdafba1853cdb4d22f1131dc8",
+      "run_comparison.py": "d88ad1317ae0c04b2c240b1923c3a222f21647e7f7a2921baec94e64892faccc",
+      "src/certificates.py": "c6e064bfefa22f39f99cd40d4873ae2604714c9e674cf11bc5d58136d18e9ee2",
+      "src/intervals.py": "968680aacfcbf1e43a425a20c2dfa3dc8414bc959391218eaa077512c7e0c053",
+      "src/ledger.py": "a6deb50f169dde250c11f103e3ef960871c003b3516da7a43c0eb3bd6a126a44",
+      "src/problem.py": "26914885cab76051e52adeddbeddb8af411f81bc262b0798b173acd18c61262e",
+      "synthetic_checks.py": "4c24c1f580561ad8d34818104713a157465825225ef44bfe8bdbabcd66230c04",
+      "verify_certificate.py": "59540942681e96539959bf6f98ffbbef9e5001e823a89271b375813cb652f6d2"
+    },
+    "status": "PASS",
+    "synthetic_report_sha256": "d12c03050a7f2c8b0151f61a78bb5783417320d62a99f2b1c2fb437fbf4902d3"
+  },
+  "build_stdout": {
+    "arithmetic": {
+      "interval_pairs": 9,
+      "rejection_cases": 5,
+      "rounding_inputs": 7,
+      "sqrt_inputs": 5
+    },
+    "cpu_seconds": 0.082242025,
+    "evidence_grade": "DIAGNOSTIC_ONLY",
+    "ledger": {
+      "artificial_parameter": [
+        "0",
+        "1"
+      ],
+      "mock_outcomes": {
+        "budget": "BUDGET",
+        "contradiction": "INCONSISTENT",
+        "covered": "COVERED",
+        "depth": "UNRESOLVED",
+        "interrupted": "PARTIAL",
+        "root_failure": "UNRESOLVED"
+      },
+      "tampering_or_torn_record_checks": 7,
+      "temporary_results_deleted": true
+    },
+    "production_evaluations": 0,
+    "research_pc_used": false,
+    "role": "INDEPENDENT_CHECK",
+    "root_algebra": {
+      "empty_newton_preserved": true,
+      "independent_nondyadic_trace_replay": true,
+      "negative_krawczyk_cases": 2,
+      "newton_rounds": 24,
+      "synthetic_maps": 2,
+      "trace_and_enclosure_tampering_rejected": true
+    },
+    "schema": 1,
+    "scope": "ARTIFICIAL_ONLY",
+    "source": {
+      "checker_imports": [
+        "__future__",
+        "argparse",
+        "collections",
+        "fractions",
+        "hashlib",
+        "json",
+        "math",
+        "pathlib",
+        "re",
+        "signal",
+        "sys",
+        "time"
+      ],
+      "producer_imports_in_checker": false
+    },
+    "status": "PASS",
+    "wall_seconds": 0.08233638999990944
+  },
+  "date_jst": "2026-12-08",
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "external_record": "This record and the archive sidecar are outside the internal archive manifest; the Git commit pins them. No actual result certificate is included.",
+  "other_lagrange_implementation_inspected": false,
+  "path": "examples/lagrange-points",
+  "production_evaluations": 0,
+  "repository": "cotaxxxx/GeoEnclosure",
+  "research_pc_used": false,
+  "role": "INDEPENDENT_CHECK",
+  "schema": 1,
+  "scope_commit": "64f3d33c4c57e376240a8acbe1e1c4e8004b4200",
+  "state": "PREREGISTERED_NOT_EXECUTED"
+}
