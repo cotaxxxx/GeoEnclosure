@@ -1,0 +1,577 @@
+{
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "finished_utc": "2026-12-08T11:46:30.595129+00:00",
+  "frozen_budgets_overridden": false,
+  "identity": {
+    "approval_document_git_blob": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8",
+    "approval_document_sha256": "86a8c726cc74204d0506a5747b59ebefee1a97584364c841e1cf15a4b32ca9a3",
+    "build_receipt_note": "research_pc_used:false in the unmodified build receipt is a fixed producer field; this outer identity records the actual PC execution",
+    "bundle_archive_sha256": "4566f89b9cd4082f1d2c90ad81953a0d5ba8029d357b84ccc775cc3fcf9e4c86",
+    "bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+    "bundle_manifest_sha256": "7f07c971ec456097adaea3dab00daf9580d5c30e1713d987048992ac7bc95588",
+    "chat_audit_commit": "32a8c5ec5c71488709517918525b5351ae656f98",
+    "classical_helper_sha256": "691a4ed8751e6cdde3ec154cddd6c039b8ba17602139147425472e64cebf3a6b",
+    "evidence_grade": "DIAGNOSTIC_ONLY",
+    "hostname": "daybreak-works",
+    "judge_execution_commit": "73875f005b8692936571c454658dee456b4ae332",
+    "logical_cpus": 24,
+    "nonconcurrency_declaration": "operator verified equator E1–E4 stopped and PC dedicated",
+    "operator_source_sha256": "56db582226f53433cd9c1fdeca3586aeb5f0e3952d69cc0c426268450a66bbea",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "previous_stage_registration": {
+      "active_research_processes": [],
+      "checked_utc": "2026-12-08T10:53:09.853449+00:00",
+      "pc_dedicated_and_equator_stopped": true,
+      "preceding_contents_copied": false,
+      "stage_1_registered_commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+      "stage_2_registered_commit": "2bf05698001fa898182d04f18e8e5077a8d4d345"
+    },
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "research_pc_used": true,
+    "role": "INDEPENDENT_CHECK",
+    "started_utc": "2026-12-08T10:54:05.374770+00:00"
+  },
+  "interpretation": "COMPLETED means the authorized operations finished; producer BUDGET/UNRESOLVED and checker exit 1 remain incomplete mathematical results",
+  "operator_cpu_seconds": 64.760803066,
+  "operator_signal": null,
+  "operator_signal_utc": null,
+  "primary_bundle_or_results_read": false,
+  "reason": null,
+  "reexecution": false,
+  "remaining_owned_processes": [],
+  "role": "INDEPENDENT_CHECK",
+  "saved_outputs": {
+    "classical_record_exists": true,
+    "comparison": {
+      "comparison_execution_complete": true,
+      "independent_verification": "NOT_RUN",
+      "serial": true,
+      "status": "BUDGET",
+      "variants": [
+        {
+          "counts": {
+            "certified_roots": 5,
+            "certified_slabs": 1,
+            "decided_positive": 999986,
+            "evaluated_boxes": 2000000,
+            "interrupted_roots": 0,
+            "max_depth": 68,
+            "root_certificates": 5,
+            "root_failed_slabs": 0,
+            "root_leaves": 0,
+            "split": 1000014,
+            "total_rows": 2000860,
+            "unprocessed": 860,
+            "unresolved": 0,
+            "visited": 2000000
+          },
+          "coverage_accounting_complete": true,
+          "cpu_seconds": 1485.397203729,
+          "execution": "FINISHED",
+          "exit_status": 0,
+          "outer_wall_seconds": 1487.5882283749997,
+          "producer_status": "BUDGET",
+          "result": "naive/RESULT.json",
+          "status": "BUDGET",
+          "variant": "naive",
+          "wall_seconds": 1486.7599460029996
+        },
+        {
+          "counts": {
+            "certified_roots": 5,
+            "certified_slabs": 1,
+            "decided_positive": 749998,
+            "evaluated_boxes": 2000000,
+            "interrupted_roots": 0,
+            "max_depth": 64,
+            "root_certificates": 5,
+            "root_failed_slabs": 0,
+            "root_leaves": 249992,
+            "split": 1000010,
+            "total_rows": 2000852,
+            "unprocessed": 852,
+            "unresolved": 0,
+            "visited": 2000000
+          },
+          "coverage_accounting_complete": true,
+          "cpu_seconds": 1286.5023912719998,
+          "execution": "FINISHED",
+          "exit_status": 0,
+          "outer_wall_seconds": 1288.3619039619998,
+          "producer_status": "BUDGET",
+          "result": "geo/RESULT.json",
+          "status": "BUDGET",
+          "variant": "geo",
+          "wall_seconds": 1287.6320375840005
+        }
+      ]
+    },
+    "variants": {
+      "geo": {
+        "INDEPENDENT_CHECK.json": {
+          "certificate_status": "VERIFIED",
+          "counts": {
+            "decided_positive": 749998,
+            "max_depth": 64,
+            "root_leaves": 249992,
+            "split": 1000010,
+            "total_rows": 2000852,
+            "unprocessed": 852,
+            "unresolved": 0,
+            "visited": 2000000
+          },
+          "cpu_seconds": 131.864275072,
+          "mathematical_coverage": false,
+          "reason": null,
+          "status": null,
+          "wall_seconds": 131.88805490099912
+        },
+        "RESULT.json": {
+          "certificate_status": null,
+          "counts": {
+            "certified_roots": 5,
+            "certified_slabs": 1,
+            "decided_positive": 749998,
+            "evaluated_boxes": 2000000,
+            "interrupted_roots": 0,
+            "max_depth": 64,
+            "root_certificates": 5,
+            "root_failed_slabs": 0,
+            "root_leaves": 249992,
+            "split": 1000010,
+            "total_rows": 2000852,
+            "unprocessed": 852,
+            "unresolved": 0,
+            "visited": 2000000
+          },
+          "cpu_seconds": 1286.5023912719998,
+          "mathematical_coverage": null,
+          "reason": "evaluated-box budget reached",
+          "status": "BUDGET",
+          "wall_seconds": 1287.6320375840005
+        },
+        "directory_exists": true,
+        "files_present": {
+          "INDEPENDENT_CHECK.json": true,
+          "INDEPENDENT_CHECK_SHA256SUMS.txt": true,
+          "RESULT.json": true,
+          "RESULT_SHA256SUMS.txt": true,
+          "ROOT_CERTIFICATES.jsonl": true,
+          "RUN.json": true,
+          "SIGN_LEDGER.jsonl": true
+        }
+      },
+      "naive": {
+        "INDEPENDENT_CHECK.json": {
+          "certificate_status": "VERIFIED",
+          "counts": {
+            "decided_positive": 999986,
+            "max_depth": 68,
+            "root_leaves": 0,
+            "split": 1000014,
+            "total_rows": 2000860,
+            "unprocessed": 860,
+            "unresolved": 0,
+            "visited": 2000000
+          },
+          "cpu_seconds": 223.339233754,
+          "mathematical_coverage": false,
+          "reason": null,
+          "status": null,
+          "wall_seconds": 223.34823157100072
+        },
+        "RESULT.json": {
+          "certificate_status": null,
+          "counts": {
+            "certified_roots": 5,
+            "certified_slabs": 1,
+            "decided_positive": 999986,
+            "evaluated_boxes": 2000000,
+            "interrupted_roots": 0,
+            "max_depth": 68,
+            "root_certificates": 5,
+            "root_failed_slabs": 0,
+            "root_leaves": 0,
+            "split": 1000014,
+            "total_rows": 2000860,
+            "unprocessed": 860,
+            "unresolved": 0,
+            "visited": 2000000
+          },
+          "cpu_seconds": 1485.397203729,
+          "mathematical_coverage": null,
+          "reason": "evaluated-box budget reached",
+          "status": "BUDGET",
+          "wall_seconds": 1486.7599460029996
+        },
+        "directory_exists": true,
+        "files_present": {
+          "INDEPENDENT_CHECK.json": true,
+          "INDEPENDENT_CHECK_SHA256SUMS.txt": true,
+          "RESULT.json": true,
+          "RESULT_SHA256SUMS.txt": true,
+          "ROOT_CERTIFICATES.jsonl": true,
+          "RUN.json": true,
+          "SIGN_LEDGER.jsonl": true
+        }
+      }
+    }
+  },
+  "schema": 1,
+  "scientific_adoption": "PENDING_CHAT_AND_JUDGE",
+  "sequential_stage": 3,
+  "signal_events": [],
+  "stage_execution_summary": [
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "MANIFEST"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "PYTHON_VERSION"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "BUILD"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "COMPARISON"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "COMPARISON_HASH"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "NAIVE_RESULT_HASH"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 1,
+      "stage": "NAIVE_INDEPENDENT_CHECK"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "NAIVE_CHECK_HASH"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "GEO_RESULT_HASH"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 1,
+      "stage": "GEO_INDEPENDENT_CHECK"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "GEO_CHECK_HASH"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "CLASSICAL_RECORD"
+    },
+    {
+      "execution": "FINISHED",
+      "reason": null,
+      "returncode": 0,
+      "stage": "CLASSICAL_HASH"
+    }
+  ],
+  "started_utc": "2026-12-08T10:54:05.374770+00:00",
+  "status": "COMPLETED_PENDING_CHAT",
+  "steps": [
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T10:54:05.410299+00:00",
+      "log": "MANIFEST_CHECK.log",
+      "pid": 25326,
+      "returncode": 0,
+      "stage": "MANIFEST",
+      "started_utc": "2026-12-08T10:54:05.397935+00:00",
+      "waited_children_cpu_seconds": 0.0015350000000000016,
+      "wall_seconds": 0.012363623000055668
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "python3",
+        "--version"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T10:54:05.455549+00:00",
+      "log": "PYTHON_VERSION.log",
+      "pid": 25331,
+      "returncode": 0,
+      "stage": "PYTHON_VERSION",
+      "started_utc": "2026-12-08T10:54:05.410351+00:00",
+      "waited_children_cpu_seconds": 0.025762999999999994,
+      "wall_seconds": 0.04520348500045657
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "bash",
+        "build.sh"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T10:54:05.582860+00:00",
+      "log": "BUILD.log",
+      "pid": 25361,
+      "returncode": 0,
+      "stage": "BUILD",
+      "started_utc": "2026-12-08T10:54:05.455631+00:00",
+      "waited_children_cpu_seconds": 0.11338499999999999,
+      "wall_seconds": 0.12723753899990697
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "python3",
+        "-B",
+        "run_comparison.py",
+        "--output",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run",
+        "--bundle-commit",
+        "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+        "--chat-audit",
+        "32a8c5ec5c71488709517918525b5351ae656f98",
+        "--judge-approval",
+        "73875f005b8692936571c454658dee456b4ae332",
+        "--nonconcurrency-declaration",
+        "operator verified equator E1–E4 stopped and PC dedicated"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T11:40:23.016175+00:00",
+      "log": "COMPARISON_RUN.log",
+      "pid": 25397,
+      "returncode": 0,
+      "stage": "COMPARISON",
+      "started_utc": "2026-12-08T10:54:05.582937+00:00",
+      "waited_children_cpu_seconds": 2775.8412660000004,
+      "wall_seconds": 2777.4332465359994
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "sha256sum",
+        "-c",
+        "RESULT_SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run",
+      "finished_utc": "2026-12-08T11:40:28.975539+00:00",
+      "log": "COMPARISON_HASH_CHECK.log",
+      "pid": 32695,
+      "returncode": 0,
+      "stage": "COMPARISON_HASH",
+      "started_utc": "2026-12-08T11:40:23.016319+00:00",
+      "waited_children_cpu_seconds": 5.952870000000146,
+      "wall_seconds": 5.959230223999839
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "sha256sum",
+        "-c",
+        "RESULT_SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive",
+      "finished_utc": "2026-12-08T11:40:32.223364+00:00",
+      "log": "naive_RESULT_HASH_CHECK.log",
+      "pid": 32698,
+      "returncode": 0,
+      "stage": "NAIVE_RESULT_HASH",
+      "started_utc": "2026-12-08T11:40:28.975650+00:00",
+      "waited_children_cpu_seconds": 3.191713999999994,
+      "wall_seconds": 3.2477252850003424
+    },
+    {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/verify_certificate.py",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T11:44:15.636789+00:00",
+      "log": "naive_INDEPENDENT_CHECK.log",
+      "pid": 32699,
+      "returncode": 1,
+      "stage": "NAIVE_INDEPENDENT_CHECK",
+      "started_utc": "2026-12-08T11:40:32.223465+00:00",
+      "waited_children_cpu_seconds": 223.3928130000001,
+      "wall_seconds": 223.41333050499998
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "sha256sum",
+        "-c",
+        "INDEPENDENT_CHECK_SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive",
+      "finished_utc": "2026-12-08T11:44:15.643876+00:00",
+      "log": "naive_INDEPENDENT_CHECK_HASH.log",
+      "pid": 32793,
+      "returncode": 0,
+      "stage": "NAIVE_CHECK_HASH",
+      "started_utc": "2026-12-08T11:44:15.636888+00:00",
+      "waited_children_cpu_seconds": 0.0014529999997954235,
+      "wall_seconds": 0.006988848999753827
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "sha256sum",
+        "-c",
+        "RESULT_SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo",
+      "finished_utc": "2026-12-08T11:44:18.425637+00:00",
+      "log": "geo_RESULT_HASH_CHECK.log",
+      "pid": 32794,
+      "returncode": 0,
+      "stage": "GEO_RESULT_HASH",
+      "started_utc": "2026-12-08T11:44:15.643925+00:00",
+      "waited_children_cpu_seconds": 2.7602909999998477,
+      "wall_seconds": 2.781721880999612
+    },
+    {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/verify_certificate.py",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+      "finished_utc": "2026-12-08T11:46:30.389624+00:00",
+      "log": "geo_INDEPENDENT_CHECK.log",
+      "pid": 32799,
+      "returncode": 1,
+      "stage": "GEO_INDEPENDENT_CHECK",
+      "started_utc": "2026-12-08T11:44:18.425736+00:00",
+      "waited_children_cpu_seconds": 131.91578199999944,
+      "wall_seconds": 131.9638972119992
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "sha256sum",
+        "-c",
+        "INDEPENDENT_CHECK_SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo",
+      "finished_utc": "2026-12-08T11:46:30.397641+00:00",
+      "log": "geo_INDEPENDENT_CHECK_HASH.log",
+      "pid": 32959,
+      "returncode": 0,
+      "stage": "GEO_CHECK_HASH",
+      "started_utc": "2026-12-08T11:46:30.389748+00:00",
+      "waited_children_cpu_seconds": 0.0012310000000113064,
+      "wall_seconds": 0.007896224000432994
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/lagrange_independent_classical_record.py",
+        "--bundle-directory",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+        "--run-directory",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run",
+        "--output",
+        "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "finished_utc": "2026-12-08T11:46:30.573284+00:00",
+      "log": "CLASSICAL_RECORD.log",
+      "pid": 32960,
+      "returncode": 0,
+      "stage": "CLASSICAL_RECORD",
+      "started_utc": "2026-12-08T11:46:30.397705+00:00",
+      "waited_children_cpu_seconds": 0.12520300000006657,
+      "wall_seconds": 0.17558921399904648
+    },
+    {
+      "accepted_exit_codes": [
+        0
+      ],
+      "argv": [
+        "sha256sum",
+        "-c",
+        "CLASSICAL_RECORD_SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record",
+      "finished_utc": "2026-12-08T11:46:30.591655+00:00",
+      "log": "CLASSICAL_RECORD_HASH.log",
+      "pid": 32988,
+      "returncode": 0,
+      "stage": "CLASSICAL_HASH",
+      "started_utc": "2026-12-08T11:46:30.573369+00:00",
+      "waited_children_cpu_seconds": 0.014316000000320628,
+      "wall_seconds": 0.01829235399964091
+    }
+  ],
+  "wall_seconds": 3145.220351312999
+}

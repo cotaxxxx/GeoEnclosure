@@ -1,0 +1,29 @@
+{
+  "approval_document_git_blob": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8",
+  "approval_document_sha256": "86a8c726cc74204d0506a5747b59ebefee1a97584364c841e1cf15a4b32ca9a3",
+  "build_receipt_note": "research_pc_used:false in the unmodified build receipt is a fixed producer field; this outer identity records the actual PC execution",
+  "bundle_archive_sha256": "4566f89b9cd4082f1d2c90ad81953a0d5ba8029d357b84ccc775cc3fcf9e4c86",
+  "bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+  "bundle_manifest_sha256": "7f07c971ec456097adaea3dab00daf9580d5c30e1713d987048992ac7bc95588",
+  "chat_audit_commit": "32a8c5ec5c71488709517918525b5351ae656f98",
+  "classical_helper_sha256": "691a4ed8751e6cdde3ec154cddd6c039b8ba17602139147425472e64cebf3a6b",
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "hostname": "daybreak-works",
+  "judge_execution_commit": "73875f005b8692936571c454658dee456b4ae332",
+  "logical_cpus": 24,
+  "nonconcurrency_declaration": "operator verified equator E1–E4 stopped and PC dedicated",
+  "operator_source_sha256": "56db582226f53433cd9c1fdeca3586aeb5f0e3952d69cc0c426268450a66bbea",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "previous_stage_registration": {
+    "active_research_processes": [],
+    "checked_utc": "2026-12-08T10:53:09.853449+00:00",
+    "pc_dedicated_and_equator_stopped": true,
+    "preceding_contents_copied": false,
+    "stage_1_registered_commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+    "stage_2_registered_commit": "2bf05698001fa898182d04f18e8e5077a8d4d345"
+  },
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "research_pc_used": true,
+  "role": "INDEPENDENT_CHECK",
+  "started_utc": "2026-12-08T10:54:05.374770+00:00"
+}

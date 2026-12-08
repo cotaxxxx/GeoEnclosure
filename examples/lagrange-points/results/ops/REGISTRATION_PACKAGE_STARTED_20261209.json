@@ -1,0 +1,19 @@
+{
+  "archives_created": false,
+  "git_actions": false,
+  "original_execution_approval": "73875f005b8692936571c454658dee456b4ae332",
+  "pid": 40342,
+  "proc_cwd_scan_omitted": true,
+  "process_check_change": "No /proc/<pid>/cwd reads or global process walk; known recorded PID/stat and final-record checks retained",
+  "registration_approval": {
+    "commit": "a83f248550b25cce3704de068aaaebd3f95641d5",
+    "document_sha256": "a6f0bdf8036c3556c8aa91f35e7a6e409417c35e1344c10d39a3c43d79ef4f6b",
+    "git_blob_sha1": "5241a7bb8a1c8bcd58ab02300293e7cfdcff8d21",
+    "path": "docs/lagrange_20261208/JUDGE_APPROVAL_LAGRANGE_CHECK_REGISTRATION_20261209.md",
+    "repository": "cotaxxxx/experimental-mathematics-ai-collaboration"
+  },
+  "schema": "lagrange_registration_package_20261209_v1",
+  "scientific_code_run": false,
+  "script_sha256": "42c41c7634914466ae7cdd1587aacbc73d434d8dcdeece4dec662012e0f66958",
+  "started_utc": "2026-12-08T20:50:43.680957+00:00"
+}

@@ -1,0 +1,13 @@
+COMPARISON.json: OK
+geo/CHECKPOINT.json: OK
+geo/RESULT.json: OK
+geo/ROOT_CERTIFICATES.jsonl: OK
+geo/RUN.json: OK
+geo/SIGN_LEDGER.jsonl: OK
+geo.log: OK
+naive/CHECKPOINT.json: OK
+naive/RESULT.json: OK
+naive/ROOT_CERTIFICATES.jsonl: OK
+naive/RUN.json: OK
+naive/SIGN_LEDGER.jsonl: OK
+naive.log: OK

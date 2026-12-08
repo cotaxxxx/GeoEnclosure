@@ -1,0 +1,69 @@
+{
+  "archives_created": false,
+  "branch": "dig/lagrange-points-check-result-20261208",
+  "budget_extension": false,
+  "bundle_parent_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+  "direct_source_files": 86,
+  "external_sign_ledger_files": [
+    {
+      "bytes": 1561789475,
+      "included_in_archive": false,
+      "included_in_git": false,
+      "original_result_relative_path": "independent-run/geo/SIGN_LEDGER.jsonl",
+      "registered_path": null,
+      "registration_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+      "retained_on_research_pc": true,
+      "sha256": "d6c463ff2947d6756c5738ed95385348804ed86df9908a58fc748a13d1e0680e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/SIGN_LEDGER.jsonl",
+      "source_relative_path": "independent-run/geo/SIGN_LEDGER.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "pc_only"
+    },
+    {
+      "bytes": 1796692321,
+      "included_in_archive": false,
+      "included_in_git": false,
+      "original_result_relative_path": "independent-run/naive/SIGN_LEDGER.jsonl",
+      "registered_path": null,
+      "registration_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+      "retained_on_research_pc": true,
+      "sha256": "c0f2c85320552e5f0c2ebe1e78cd8d3dc89d1b76a147067f20c93c814a49bf89",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/SIGN_LEDGER.jsonl",
+      "source_relative_path": "independent-run/naive/SIGN_LEDGER.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "pc_only"
+    }
+  ],
+  "full_offline_reproduction_available_from_git": false,
+  "known_recorded_pid_checks_retained": true,
+  "operator_reason": null,
+  "operator_status": "COMPLETED_PENDING_CHAT",
+  "original_execution_approval": "73875f005b8692936571c454658dee456b4ae332",
+  "prefix": "examples/lagrange-points/results",
+  "preservation_cpu_seconds": 1.4373959079999998,
+  "preservation_finished_utc": "2026-12-08T20:50:45.159481+00:00",
+  "preservation_wall_seconds": 1.4785203360006562,
+  "prior_sequence_known_failures": [
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/proc/5121/cwd'",
+      "stage": "LAGRANGE_CHECK_FINISH"
+    }
+  ],
+  "prior_sequence_status": "PARTIAL",
+  "proc_cwd_scan_omitted": true,
+  "reexecution": false,
+  "registration_approval": {
+    "commit": "a83f248550b25cce3704de068aaaebd3f95641d5",
+    "document_sha256": "a6f0bdf8036c3556c8aa91f35e7a6e409417c35e1344c10d39a3c43d79ef4f6b",
+    "git_blob_sha1": "5241a7bb8a1c8bcd58ab02300293e7cfdcff8d21",
+    "path": "docs/lagrange_20261208/JUDGE_APPROVAL_LAGRANGE_CHECK_REGISTRATION_20261209.md",
+    "repository": "cotaxxxx/experimental-mathematics-ai-collaboration"
+  },
+  "schema": 1,
+  "scientific_adoption": "PENDING_CHAT_AND_JUDGE",
+  "scientific_settings_changed": false,
+  "source_copy_checks_passed": true,
+  "source_files": 88,
+  "source_manifest_mismatches": [],
+  "started_utc": "2026-12-08T20:50:43.680957+00:00"
+}

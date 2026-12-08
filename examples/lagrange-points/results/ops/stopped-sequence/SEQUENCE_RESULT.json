@@ -1,0 +1,32 @@
+{
+  "automatic_retry": false,
+  "both_results_registered": false,
+  "candidate_commits": {},
+  "commits": {},
+  "controller_source_sha256": "965b849136bccd5f17784f2eeb066fcb0a2a88050b3143b494d144f139f32e44",
+  "e4_execution_approval": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+  "finished_utc": "2026-12-08T11:46:50.267986+00:00",
+  "known_failures": [
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/proc/5121/cwd'",
+      "stage": "LAGRANGE_CHECK_FINISH"
+    }
+  ],
+  "operator_statuses": {},
+  "order_ruling_commit": "1c0a3928f80f7961f31a4da6e634a9c792f9979c",
+  "pid": 32292,
+  "process_start_ticks": 915924,
+  "registration_statuses": {},
+  "schema": "approved_sequence_v1",
+  "scientific_adoption": "PENDING_CHAT_AND_JUDGE",
+  "source_settings_changed": false,
+  "stage": "SEQUENCE_FINISHED",
+  "started_utc": "2026-12-08T11:36:49.950194+00:00",
+  "status": "PARTIAL",
+  "steps": [],
+  "stop_policy": "No signals, retries, restarts, or settings changes; preserve all artifacts",
+  "updated_utc": "2026-12-08T11:46:50.268000+00:00",
+  "user_order_text": "③を完了・登録してから、新しい E4 を一回実行する（推奨）",
+  "waiting_operator_pid": 25285,
+  "wall_seconds": 600.308533065001
+}

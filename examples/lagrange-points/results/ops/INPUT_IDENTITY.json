@@ -1,0 +1,58 @@
+{
+  "prepared_utc": "2026-12-08T10:53:09.853534+00:00",
+  "root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+  "role": "INDEPENDENT_CHECK",
+  "bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+  "approval_commit": "73875f005b8692936571c454658dee456b4ae332",
+  "chat_audit_commit": "32a8c5ec5c71488709517918525b5351ae656f98",
+  "files": [
+    {
+      "path": "LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208.tar.gz",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/GeoEnclosure/3f173e8b8328a6a462a95049be9eff15dd2e1a7b/examples/lagrange-points/LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208.tar.gz",
+      "bytes": 59810,
+      "sha256": "4566f89b9cd4082f1d2c90ad81953a0d5ba8029d357b84ccc775cc3fcf9e4c86",
+      "git_blob": "0e9f0411d52222a61a526ea201cd853f1ca12fb2"
+    },
+    {
+      "path": "approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/experimental-mathematics-ai-collaboration/73875f005b8692936571c454658dee456b4ae332/docs/lagrange_20261208/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "bytes": 3425,
+      "sha256": "86a8c726cc74204d0506a5747b59ebefee1a97584364c841e1cf15a4b32ca9a3",
+      "git_blob": "0ae62fbf9fbcd401c85ae2f51b736d223d0e41d8"
+    }
+  ],
+  "archive_member_count": 24,
+  "archive_prefix": "LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208",
+  "bundle_manifest_sha256": "7f07c971ec456097adaea3dab00daf9580d5c30e1713d987048992ac7bc95588",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "hostname": "daybreak-works",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "numerical_execution_started": false,
+  "primary_bundle_or_results_copied": false
+}

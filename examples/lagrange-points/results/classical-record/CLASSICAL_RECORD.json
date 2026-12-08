@@ -1,0 +1,180 @@
+{
+  "all_expected_root_slots_retained": true,
+  "bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+  "bundle_directory": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle",
+  "certificate_availability_counts": {
+    "SAVED_CERTIFIED_RECORD": 10,
+    "UNAVAILABLE_CERTIFICATE": 8310
+  },
+  "certificate_inventory_rows": 8320,
+  "certificate_rows_with_integrity_issues": 0,
+  "chat_audit_commit": "32a8c5ec5c71488709517918525b5351ae656f98",
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "input_or_budget_changed": false,
+  "interpretation": {
+    "CONTAINED": "fixed JPL printed rational point lies in the saved XY box",
+    "OUTSIDE_PRINTED_VALUE": "fixed JPL printed rational point is outside the saved XY box; no error conclusion follows alone",
+    "SAVED_CERTIFIED_RECORD": "producer declared CERTIFIED with its saved success flags; this tool does not replay the proof",
+    "UNAVAILABLE_CERTIFICATE": "missing, unresolved, interrupted, malformed, duplicate, or identity-inconsistent saved root record",
+    "triangular_formula_contained": "exact formula over the full saved mu slab; not a printed approximation or a new Krawczyk check",
+    "wide_uniform_box_containment_is_not_digit_accuracy": true
+  },
+  "jpl_comparison_rows": 10,
+  "jpl_fixed_coordinate_text": {
+    "L1": [
+      "0.8369151257723572",
+      "0.0"
+    ],
+    "L2": [
+      "1.155682165444884",
+      "0.0"
+    ],
+    "L3": [
+      "-1.005062645810278",
+      "0.0"
+    ],
+    "L4": [
+      "0.4878494143903759",
+      "0.8660254037844386"
+    ],
+    "L5": [
+      "0.4878494143903759",
+      "-0.8660254037844386"
+    ]
+  },
+  "jpl_fixed_mu_text": "1.215058560962404e-02",
+  "jpl_matching_slabs_including_both_sides_of_a_boundary": [
+    441
+  ],
+  "jpl_source": {
+    "coordinate_convention": "barycentric rotating coordinates; primary separation 1",
+    "external_document_original_sha256": null,
+    "external_document_original_status": "not retrieved by this operator-side tool",
+    "live_api_or_document_requested": false,
+    "preregistered_access_date": "2026-12-08",
+    "printed_last_digit_error_bound_assumed": false,
+    "printed_values_are_uncertified_approximations": true,
+    "section": "Data Output: Earth-Moon example",
+    "source_of_strings": "CLASSICAL_CHECKS.md at the fixed bundle commit",
+    "title": "NASA/JPL Three-Body Periodic Orbits API",
+    "url": "https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html",
+    "version": "1.0 (2020 June)"
+  },
+  "jpl_status_counts": {
+    "UNAVAILABLE_CERTIFICATE": 10
+  },
+  "judge_execution_commit": "73875f005b8692936571c454658dee456b4ae332",
+  "kernel_or_external_command_started": false,
+  "live_reference_request_performed": false,
+  "morse_euler_classical_record": {
+    "classical_index_sum_identity": true,
+    "contribution_sum": -1,
+    "dynamical_stability_assessed": false,
+    "expected_contributions": {
+      "L1": -1,
+      "L2": -1,
+      "L3": -1,
+      "L4": 1,
+      "L5": 1
+    },
+    "expected_indices": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 1,
+      "L4": 0,
+      "L5": 0
+    },
+    "global_root_count_inferred_from_index_sum": false,
+    "hessian_evaluated_from_run_results": false,
+    "morse_index_definition": "number of negative Hessian eigenvalues",
+    "plane_with_two_punctures_euler_characteristic": -1,
+    "potential_sign": "positive Omega as defined by this bundle",
+    "scope": "preregistered classical algebra, separate from saved root/certificate evidence",
+    "source": "CLASSICAL_CHECKS.md section 4; DERIVATION.md section 11 at the fixed commit"
+  },
+  "operation": "saved-certificate classical comparisons only",
+  "operator_source_sha256": "691a4ed8751e6cdde3ec154cddd6c039b8ba17602139147425472e64cebf3a6b",
+  "pinned_sources": {
+    "CLASSICAL_CHECKS.md": "4d7cf0f38e0895b12abaf9f374b08d675a320a8c3ab7978a25f3393592c7ded4",
+    "PLAN_INPUTS.json": "5de8795ac2ffa1b26e2763819d7f0b61157320f7ee242391a67c868a1e3da392"
+  },
+  "producer_files_modified": false,
+  "producer_or_verifier_imported": false,
+  "producer_run_directory": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run",
+  "record_preparation_cpu_seconds": 0.030421925000000002,
+  "record_preparation_finished_utc": "2026-12-08T11:46:30.470504+00:00",
+  "record_preparation_wall_seconds": 0.030437804998655338,
+  "record_status": "RECORDED",
+  "reflection_rows": 1664,
+  "role": "INDEPENDENT_CHECK",
+  "root_search_performed": false,
+  "schema": 1,
+  "scientific_adoption": "NOT_DECIDED; independent verification, chat audit and Judge decision remain separate",
+  "started_utc": "2026-12-08T11:46:30.440067+00:00",
+  "timing_scope": "reading and comparison record preparation; excludes subsequent output/manifest writes; outer operator records full process time",
+  "triangular_formula_counts": {
+    "True": 4,
+    "UNAVAILABLE_CERTIFICATE": 3324
+  },
+  "triangular_formula_rows": 3328,
+  "variants": [
+    {
+      "global_unavailable_reasons": [],
+      "input_files": {
+        "ROOT_CERTIFICATES.jsonl": {
+          "bytes": 83011,
+          "exists": true,
+          "sha256": "bde9739b5b1339a8c7b4cb19c2ff8ed2599fd9e98c2d4ec61138999ba7f054b7"
+        },
+        "RUN.json": {
+          "bytes": 2900,
+          "exists": true,
+          "sha256": "6817bea902f702f6e4f8d7e1ccc6399bacf52eb8578a728ad31c1045dabeadca"
+        }
+      },
+      "issues": [],
+      "run_identity": {
+        "approvals": {
+          "bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+          "chat_audit_commit": "32a8c5ec5c71488709517918525b5351ae656f98",
+          "judge_execution_commit": "73875f005b8692936571c454658dee456b4ae332",
+          "nonconcurrency_declaration": "operator verified equator E1–E4 stopped and PC dedicated",
+          "operator_checks_required": true
+        },
+        "role": "INDEPENDENT_CHECK",
+        "slab_count": 832,
+        "variant": "naive"
+      },
+      "variant": "naive"
+    },
+    {
+      "global_unavailable_reasons": [],
+      "input_files": {
+        "ROOT_CERTIFICATES.jsonl": {
+          "bytes": 83001,
+          "exists": true,
+          "sha256": "ba6a2a473c1e86f00d7c0b688b7a9e54170a391b4e069ade713dee52a41f26d9"
+        },
+        "RUN.json": {
+          "bytes": 2898,
+          "exists": true,
+          "sha256": "9d2be64c50506f0f18bd5e99636ac29f5496bd5e14c760a60fdf6c91cf755e92"
+        }
+      },
+      "issues": [],
+      "run_identity": {
+        "approvals": {
+          "bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+          "chat_audit_commit": "32a8c5ec5c71488709517918525b5351ae656f98",
+          "judge_execution_commit": "73875f005b8692936571c454658dee456b4ae332",
+          "nonconcurrency_declaration": "operator verified equator E1–E4 stopped and PC dedicated",
+          "operator_checks_required": true
+        },
+        "role": "INDEPENDENT_CHECK",
+        "slab_count": 832,
+        "variant": "geo"
+      },
+      "variant": "geo"
+    }
+  ]
+}

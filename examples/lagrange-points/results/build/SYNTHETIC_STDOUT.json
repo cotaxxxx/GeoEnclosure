@@ -1,0 +1,58 @@
+{
+  "arithmetic": {
+    "interval_pairs": 9,
+    "rejection_cases": 5,
+    "rounding_inputs": 7,
+    "sqrt_inputs": 5
+  },
+  "cpu_seconds": 0.027229538,
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "ledger": {
+    "artificial_parameter": [
+      "0",
+      "1"
+    ],
+    "mock_outcomes": {
+      "budget": "BUDGET",
+      "contradiction": "INCONSISTENT",
+      "covered": "COVERED",
+      "depth": "UNRESOLVED",
+      "interrupted": "PARTIAL",
+      "root_failure": "UNRESOLVED"
+    },
+    "tampering_or_torn_record_checks": 7,
+    "temporary_results_deleted": true
+  },
+  "production_evaluations": 0,
+  "research_pc_used": false,
+  "role": "INDEPENDENT_CHECK",
+  "root_algebra": {
+    "empty_newton_preserved": true,
+    "independent_nondyadic_trace_replay": true,
+    "negative_krawczyk_cases": 2,
+    "newton_rounds": 24,
+    "synthetic_maps": 2,
+    "trace_and_enclosure_tampering_rejected": true
+  },
+  "schema": 1,
+  "scope": "ARTIFICIAL_ONLY",
+  "source": {
+    "checker_imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "fractions",
+      "hashlib",
+      "json",
+      "math",
+      "pathlib",
+      "re",
+      "signal",
+      "sys",
+      "time"
+    ],
+    "producer_imports_in_checker": false
+  },
+  "status": "PASS",
+  "wall_seconds": 0.02723637199960649
+}

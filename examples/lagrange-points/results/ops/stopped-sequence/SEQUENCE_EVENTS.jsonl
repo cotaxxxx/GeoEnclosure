@@ -1,0 +1,22 @@
+{"stage": "SEQUENCE_STARTED", "status": "RUNNING", "utc": "2026-12-08T11:36:49.959546+00:00"}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:36:49.966918+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:37:19.974440+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:37:49.984744+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:38:19.999565+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:38:50.019400+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:39:20.034292+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:39:50.042043+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:40:20.058164+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:40:50.065410+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:41:20.082888+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:41:50.100545+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:42:20.110207+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:42:50.127878+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:43:20.145571+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:43:50.170468+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:44:20.188002+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:44:50.197954+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:45:20.215127+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:45:50.233470+00:00", "waiting_operator_pid": 25285}
+{"stage": "LAGRANGE_CHECK_FINISH", "status": "WAITING", "utc": "2026-12-08T11:46:20.250327+00:00", "waiting_operator_pid": 25285}
+{"both_results_registered": false, "finished_utc": "2026-12-08T11:46:50.267986+00:00", "stage": "SEQUENCE_FINISHED", "status": "PARTIAL", "stop_policy": "No signals, retries, restarts, or settings changes; preserve all artifacts", "utc": "2026-12-08T11:46:50.268000+00:00", "wall_seconds": 600.308533065001}

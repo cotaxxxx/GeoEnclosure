@@ -1,0 +1,39 @@
+{
+  "checked_utc": "2026-12-08T20:50:45.135266+00:00",
+  "files": [
+    {
+      "bytes": 1561789475,
+      "included_in_archive": false,
+      "included_in_git": false,
+      "original_result_relative_path": "independent-run/geo/SIGN_LEDGER.jsonl",
+      "registered_path": null,
+      "registration_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+      "retained_on_research_pc": true,
+      "sha256": "d6c463ff2947d6756c5738ed95385348804ed86df9908a58fc748a13d1e0680e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/SIGN_LEDGER.jsonl",
+      "source_relative_path": "independent-run/geo/SIGN_LEDGER.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "pc_only"
+    },
+    {
+      "bytes": 1796692321,
+      "included_in_archive": false,
+      "included_in_git": false,
+      "original_result_relative_path": "independent-run/naive/SIGN_LEDGER.jsonl",
+      "registered_path": null,
+      "registration_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+      "retained_on_research_pc": true,
+      "sha256": "c0f2c85320552e5f0c2ebe1e78cd8d3dc89d1b76a147067f20c93c814a49bf89",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/SIGN_LEDGER.jsonl",
+      "source_relative_path": "independent-run/naive/SIGN_LEDGER.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "pc_only"
+    }
+  ],
+  "hashing_performed_on_pc": true,
+  "originals_deleted_or_modified": false,
+  "registration_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+  "schema": "external_sign_ledgers_v1",
+  "storage_policy": "Research PC originals only; register SHA-256, byte count, and original paths; no archive copies",
+  "total_bytes": 3358481796
+}

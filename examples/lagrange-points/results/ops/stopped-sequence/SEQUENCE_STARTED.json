@@ -1,0 +1,9 @@
+{
+  "order_ruling_commit": "1c0a3928f80f7961f31a4da6e634a9c792f9979c",
+  "pid": 32292,
+  "process_start_ticks": 915924,
+  "schema": "approved_sequence_latch_v1",
+  "script_sha256": "965b849136bccd5f17784f2eeb066fcb0a2a88050b3143b494d144f139f32e44",
+  "single_execution_latch": true,
+  "started_utc": "2026-12-08T11:36:49.950194+00:00"
+}

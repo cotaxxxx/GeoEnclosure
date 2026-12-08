@@ -1,0 +1,9 @@
+{
+  "bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b",
+  "judge_approval": "73875f005b8692936571c454658dee456b4ae332",
+  "operator_source_sha256": "56db582226f53433cd9c1fdeca3586aeb5f0e3952d69cc0c426268450a66bbea",
+  "pid": 25285,
+  "process_start_ticks": 659466,
+  "single_execution_latch": true,
+  "started_utc": "2026-12-08T10:54:05.374770+00:00"
+}

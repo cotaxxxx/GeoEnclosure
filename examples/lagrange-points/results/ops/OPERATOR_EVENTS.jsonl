@@ -1,0 +1,41 @@
+{"bundle_commit": "3f173e8b8328a6a462a95049be9eff15dd2e1a7b", "event": "RECORDED", "judge_approval": "73875f005b8692936571c454658dee456b4ae332", "stage": "IDENTITY", "utc": "2026-12-08T10:54:05.397820+00:00"}
+{"argv": ["sha256sum", "-c", "SHA256SUMS.txt"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle", "event": "START", "log": "MANIFEST_CHECK.log", "stage": "MANIFEST", "utc": "2026-12-08T10:54:05.397942+00:00"}
+{"event": "PID", "pid": 25326, "stage": "MANIFEST", "utc": "2026-12-08T10:54:05.405821+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "MANIFEST", "utc": "2026-12-08T10:54:05.410307+00:00", "waited_children_cpu_seconds": 0.0015350000000000016, "wall_seconds": 0.012363623000055668}
+{"argv": ["python3", "--version"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle", "event": "START", "log": "PYTHON_VERSION.log", "stage": "PYTHON_VERSION", "utc": "2026-12-08T10:54:05.410355+00:00"}
+{"event": "PID", "pid": 25331, "stage": "PYTHON_VERSION", "utc": "2026-12-08T10:54:05.414967+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "PYTHON_VERSION", "utc": "2026-12-08T10:54:05.455562+00:00", "waited_children_cpu_seconds": 0.025762999999999994, "wall_seconds": 0.04520348500045657}
+{"argv": ["bash", "build.sh"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle", "event": "START", "log": "BUILD.log", "stage": "BUILD", "utc": "2026-12-08T10:54:05.455634+00:00"}
+{"event": "PID", "pid": 25361, "stage": "BUILD", "utc": "2026-12-08T10:54:05.460545+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "BUILD", "utc": "2026-12-08T10:54:05.582874+00:00", "waited_children_cpu_seconds": 0.11338499999999999, "wall_seconds": 0.12723753899990697}
+{"argv": ["python3", "-B", "run_comparison.py", "--output", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run", "--bundle-commit", "3f173e8b8328a6a462a95049be9eff15dd2e1a7b", "--chat-audit", "32a8c5ec5c71488709517918525b5351ae656f98", "--judge-approval", "73875f005b8692936571c454658dee456b4ae332", "--nonconcurrency-declaration", "operator verified equator E1–E4 stopped and PC dedicated"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle", "event": "START", "log": "COMPARISON_RUN.log", "stage": "COMPARISON", "utc": "2026-12-08T10:54:05.582940+00:00"}
+{"event": "PID", "pid": 25397, "stage": "COMPARISON", "utc": "2026-12-08T10:54:05.587190+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "COMPARISON", "utc": "2026-12-08T11:40:23.016190+00:00", "waited_children_cpu_seconds": 2775.8412660000004, "wall_seconds": 2777.4332465359994}
+{"argv": ["sha256sum", "-c", "RESULT_SHA256SUMS.txt"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run", "event": "START", "log": "COMPARISON_HASH_CHECK.log", "stage": "COMPARISON_HASH", "utc": "2026-12-08T11:40:23.016322+00:00"}
+{"event": "PID", "pid": 32695, "stage": "COMPARISON_HASH", "utc": "2026-12-08T11:40:23.020644+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "COMPARISON_HASH", "utc": "2026-12-08T11:40:28.975556+00:00", "waited_children_cpu_seconds": 5.952870000000146, "wall_seconds": 5.959230223999839}
+{"argv": ["sha256sum", "-c", "RESULT_SHA256SUMS.txt"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive", "event": "START", "log": "naive_RESULT_HASH_CHECK.log", "stage": "NAIVE_RESULT_HASH", "utc": "2026-12-08T11:40:28.975653+00:00"}
+{"event": "PID", "pid": 32698, "stage": "NAIVE_RESULT_HASH", "utc": "2026-12-08T11:40:28.979372+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "NAIVE_RESULT_HASH", "utc": "2026-12-08T11:40:32.223381+00:00", "waited_children_cpu_seconds": 3.191713999999994, "wall_seconds": 3.2477252850003424}
+{"argv": ["python3", "-I", "-B", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/verify_certificate.py", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle", "event": "START", "log": "naive_INDEPENDENT_CHECK.log", "stage": "NAIVE_INDEPENDENT_CHECK", "utc": "2026-12-08T11:40:32.223468+00:00"}
+{"event": "PID", "pid": 32699, "stage": "NAIVE_INDEPENDENT_CHECK", "utc": "2026-12-08T11:40:32.227263+00:00"}
+{"event": "FINISH", "returncode": 1, "stage": "NAIVE_INDEPENDENT_CHECK", "utc": "2026-12-08T11:44:15.636800+00:00", "waited_children_cpu_seconds": 223.3928130000001, "wall_seconds": 223.41333050499998}
+{"argv": ["sha256sum", "-c", "INDEPENDENT_CHECK_SHA256SUMS.txt"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive", "event": "START", "log": "naive_INDEPENDENT_CHECK_HASH.log", "stage": "NAIVE_CHECK_HASH", "utc": "2026-12-08T11:44:15.636891+00:00"}
+{"event": "PID", "pid": 32793, "stage": "NAIVE_CHECK_HASH", "utc": "2026-12-08T11:44:15.640606+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "NAIVE_CHECK_HASH", "utc": "2026-12-08T11:44:15.643880+00:00", "waited_children_cpu_seconds": 0.0014529999997954235, "wall_seconds": 0.006988848999753827}
+{"argv": ["sha256sum", "-c", "RESULT_SHA256SUMS.txt"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo", "event": "START", "log": "geo_RESULT_HASH_CHECK.log", "stage": "GEO_RESULT_HASH", "utc": "2026-12-08T11:44:15.643927+00:00"}
+{"event": "PID", "pid": 32794, "stage": "GEO_RESULT_HASH", "utc": "2026-12-08T11:44:15.647388+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "GEO_RESULT_HASH", "utc": "2026-12-08T11:44:18.425652+00:00", "waited_children_cpu_seconds": 2.7602909999998477, "wall_seconds": 2.781721880999612}
+{"argv": ["python3", "-I", "-B", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/verify_certificate.py", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle", "event": "START", "log": "geo_INDEPENDENT_CHECK.log", "stage": "GEO_INDEPENDENT_CHECK", "utc": "2026-12-08T11:44:18.425739+00:00"}
+{"event": "PID", "pid": 32799, "stage": "GEO_INDEPENDENT_CHECK", "utc": "2026-12-08T11:44:18.429455+00:00"}
+{"event": "FINISH", "returncode": 1, "stage": "GEO_INDEPENDENT_CHECK", "utc": "2026-12-08T11:46:30.389639+00:00", "waited_children_cpu_seconds": 131.91578199999944, "wall_seconds": 131.9638972119992}
+{"argv": ["sha256sum", "-c", "INDEPENDENT_CHECK_SHA256SUMS.txt"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo", "event": "START", "log": "geo_INDEPENDENT_CHECK_HASH.log", "stage": "GEO_CHECK_HASH", "utc": "2026-12-08T11:46:30.389751+00:00"}
+{"event": "PID", "pid": 32959, "stage": "GEO_CHECK_HASH", "utc": "2026-12-08T11:46:30.394020+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "GEO_CHECK_HASH", "utc": "2026-12-08T11:46:30.397650+00:00", "waited_children_cpu_seconds": 0.0012310000000113064, "wall_seconds": 0.007896224000432994}
+{"argv": ["python3", "-I", "-B", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/lagrange_independent_classical_record.py", "--bundle-directory", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle", "--run-directory", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run", "--output", "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0", "event": "START", "log": "CLASSICAL_RECORD.log", "stage": "CLASSICAL_RECORD", "utc": "2026-12-08T11:46:30.397708+00:00"}
+{"event": "PID", "pid": 32960, "stage": "CLASSICAL_RECORD", "utc": "2026-12-08T11:46:30.401677+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "CLASSICAL_RECORD", "utc": "2026-12-08T11:46:30.573300+00:00", "waited_children_cpu_seconds": 0.12520300000006657, "wall_seconds": 0.17558921399904648}
+{"argv": ["sha256sum", "-c", "CLASSICAL_RECORD_SHA256SUMS.txt"], "cwd": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record", "event": "START", "log": "CLASSICAL_RECORD_HASH.log", "stage": "CLASSICAL_HASH", "utc": "2026-12-08T11:46:30.573372+00:00"}
+{"event": "PID", "pid": 32988, "stage": "CLASSICAL_HASH", "utc": "2026-12-08T11:46:30.577302+00:00"}
+{"event": "FINISH", "returncode": 0, "stage": "CLASSICAL_HASH", "utc": "2026-12-08T11:46:30.591666+00:00", "waited_children_cpu_seconds": 0.014316000000320628, "wall_seconds": 0.01829235399964091}
+{"event": "OPERATOR_FINISHED", "reason": null, "status": "COMPLETED_PENDING_CHAT", "utc": "2026-12-08T11:46:30.600430+00:00"}

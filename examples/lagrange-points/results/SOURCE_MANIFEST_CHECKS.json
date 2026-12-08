@@ -1,0 +1,55 @@
+{
+  "checked_against": "original files on the research PC",
+  "checks": [
+    {
+      "entries": 23,
+      "errors": [],
+      "manifest": "bundle/SHA256SUMS.txt",
+      "scope": "original files on the research PC, including externally retained sign ledgers",
+      "status": "VERIFIED"
+    },
+    {
+      "entries": 13,
+      "errors": [],
+      "manifest": "independent-run/RESULT_SHA256SUMS.txt",
+      "scope": "original files on the research PC, including externally retained sign ledgers",
+      "status": "VERIFIED"
+    },
+    {
+      "entries": 5,
+      "errors": [],
+      "manifest": "classical-record/CLASSICAL_RECORD_SHA256SUMS.txt",
+      "scope": "original files on the research PC, including externally retained sign ledgers",
+      "status": "VERIFIED"
+    },
+    {
+      "entries": 5,
+      "errors": [],
+      "manifest": "independent-run/naive/RESULT_SHA256SUMS.txt",
+      "scope": "original files on the research PC, including externally retained sign ledgers",
+      "status": "VERIFIED"
+    },
+    {
+      "entries": 1,
+      "errors": [],
+      "manifest": "independent-run/naive/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "scope": "original files on the research PC, including externally retained sign ledgers",
+      "status": "VERIFIED"
+    },
+    {
+      "entries": 5,
+      "errors": [],
+      "manifest": "independent-run/geo/RESULT_SHA256SUMS.txt",
+      "scope": "original files on the research PC, including externally retained sign ledgers",
+      "status": "VERIFIED"
+    },
+    {
+      "entries": 1,
+      "errors": [],
+      "manifest": "independent-run/geo/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "scope": "original files on the research PC, including externally retained sign ledgers",
+      "status": "VERIFIED"
+    }
+  ],
+  "note": "Original inner manifests are copied unchanged and can reference PC-only SIGN_LEDGER.jsonl files. Their full verification requires those original files; the outer RESULT_SHA256SUMS.txt covers only the registered tree. Mismatches/absences are retained without altering original mathematical states."
+}

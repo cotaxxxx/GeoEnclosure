@@ -1,0 +1,43 @@
+{
+  "approval_contents_require_external_audit": true,
+  "budget_record_checked": true,
+  "certificate_status": "VERIFIED",
+  "completed_root_protocols_replayed": true,
+  "counts": {
+    "decided_positive": 749998,
+    "max_depth": 64,
+    "root_leaves": 249992,
+    "split": 1000010,
+    "total_rows": 2000852,
+    "unprocessed": 852,
+    "unresolved": 0,
+    "visited": 2000000
+  },
+  "cpu_seconds": 131.864275072,
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "exact_compact_volume": "4999/625",
+  "input_sha256": "5de8795ac2ffa1b26e2763819d7f0b61157320f7ee242391a67c868a1e3da392",
+  "judge_adoption": "NOT_DECIDED",
+  "mathematical_coverage": false,
+  "producer_result_sha256": "4c71f2800b384c374c193a1d30f8592f1946079bfc93ff2392725459b4347cc6",
+  "producer_status": "BUDGET",
+  "reader": "separate_exact_rational_code",
+  "reader_sha256": "59540942681e96539959bf6f98ffbbef9e5001e823a89271b375813cb652f6d2",
+  "role": "INDEPENDENT_CHECK",
+  "schema": 1,
+  "slab_count": 832,
+  "sqrt_grid_bits": 192,
+  "unfinished_root_records_not_used_as_certificates": [],
+  "variant": "geo",
+  "verified_roots": 5,
+  "volumes_by_kind": {
+    "FAR": "0",
+    "NEAR_1": "0",
+    "NEAR_2": "0",
+    "ROOT_TUBE": "31249/92233720368547758080000",
+    "SIGN": "207165303073579831/184467440737095516160000",
+    "UNPROCESSED": "295088834165256340562363/36893488147419103232000",
+    "UNRESOLVED": "0"
+  },
+  "wall_seconds": 131.88805490099912
+}

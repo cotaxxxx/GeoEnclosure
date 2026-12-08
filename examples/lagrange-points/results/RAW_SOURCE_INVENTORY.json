@@ -1,0 +1,901 @@
+{
+  "archives_created": false,
+  "direct_files_checked": 86,
+  "external_bytes": 3358481796,
+  "external_files_hashed": 2,
+  "files": [
+    {
+      "bytes": 1824,
+      "original_result_relative_path": "build/BUILD.json",
+      "registered_path": "build/BUILD.json",
+      "sha256": "93e38cdee8b4ec0fc06bfcc56af63d54fec8b931cd98167beebca44c86547817",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/build/BUILD.json",
+      "source_relative_path": "bundle/build/BUILD.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1824,
+      "original_result_relative_path": "build/BUILD.log",
+      "registered_path": "build/BUILD.log",
+      "sha256": "93e38cdee8b4ec0fc06bfcc56af63d54fec8b931cd98167beebca44c86547817",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/build/BUILD.log",
+      "source_relative_path": "bundle/build/BUILD.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 0,
+      "original_result_relative_path": "build/SYNTHETIC_STDERR.log",
+      "registered_path": "build/SYNTHETIC_STDERR.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/build/SYNTHETIC_STDERR.log",
+      "source_relative_path": "bundle/build/SYNTHETIC_STDERR.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1294,
+      "original_result_relative_path": "build/SYNTHETIC_STDOUT.json",
+      "registered_path": "build/SYNTHETIC_STDOUT.json",
+      "sha256": "49e080381d433345ac27e00bc5ae0404bd00f2df3a4776730de1a9e7c9ce20b1",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/build/SYNTHETIC_STDOUT.json",
+      "source_relative_path": "bundle/build/SYNTHETIC_STDOUT.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 2881412,
+      "original_result_relative_path": "classical-record/CERTIFICATE_INVENTORY.jsonl",
+      "registered_path": "classical-record/CERTIFICATE_INVENTORY.jsonl",
+      "sha256": "24df82ad0b5c8de0cda08f2b26753eab5bcc4262596aa8b25f52653ed65f3c51",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record/CERTIFICATE_INVENTORY.jsonl",
+      "source_relative_path": "classical-record/CERTIFICATE_INVENTORY.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 6912,
+      "original_result_relative_path": "classical-record/CLASSICAL_RECORD.json",
+      "registered_path": "classical-record/CLASSICAL_RECORD.json",
+      "sha256": "0de8d193d3d23d8b4ceb3ecb660430f3d5da983bf7b39aa1db586c01af9554ab",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record/CLASSICAL_RECORD.json",
+      "source_relative_path": "classical-record/CLASSICAL_RECORD.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 450,
+      "original_result_relative_path": "classical-record/CLASSICAL_RECORD_SHA256SUMS.txt",
+      "registered_path": "classical-record/CLASSICAL_RECORD_SHA256SUMS.txt",
+      "sha256": "e71599f731d5c0c65cf7f6c90e17818b868656169f212f34473da2a73ebf731c",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record/CLASSICAL_RECORD_SHA256SUMS.txt",
+      "source_relative_path": "classical-record/CLASSICAL_RECORD_SHA256SUMS.txt",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 6338,
+      "original_result_relative_path": "classical-record/JPL_COMPARISON.jsonl",
+      "registered_path": "classical-record/JPL_COMPARISON.jsonl",
+      "sha256": "d2783bdb3f3e5c843702ce081f28d9a70ad25f772bca38f05a7b61d98125326c",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record/JPL_COMPARISON.jsonl",
+      "source_relative_path": "classical-record/JPL_COMPARISON.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 840494,
+      "original_result_relative_path": "classical-record/REFLECTION_CHECKS.jsonl",
+      "registered_path": "classical-record/REFLECTION_CHECKS.jsonl",
+      "sha256": "6c1202646385725e0867fe035ac8fe109a04e5b021787af9968b42a94f68c2d0",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record/REFLECTION_CHECKS.jsonl",
+      "source_relative_path": "classical-record/REFLECTION_CHECKS.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 2857980,
+      "original_result_relative_path": "classical-record/TRIANGULAR_FORMULA.jsonl",
+      "registered_path": "classical-record/TRIANGULAR_FORMULA.jsonl",
+      "sha256": "e598e13a36241dfb62d4670ec67993c541fd8ff4b2267bf7428500dbb22deaff",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/classical-record/TRIANGULAR_FORMULA.jsonl",
+      "source_relative_path": "classical-record/TRIANGULAR_FORMULA.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 4209,
+      "original_result_relative_path": "independent-run/COMPARISON.json",
+      "registered_path": "independent-run/COMPARISON.json",
+      "sha256": "fb94d64eebbb4400b71e88dd4bc0dc8b457d168cdaa9a19ed569fa1d45242745",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/COMPARISON.json",
+      "source_relative_path": "independent-run/COMPARISON.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1100,
+      "original_result_relative_path": "independent-run/RESULT_SHA256SUMS.txt",
+      "registered_path": "independent-run/RESULT_SHA256SUMS.txt",
+      "sha256": "c7ee42a39f9f59be7787eb11cce307cc6f299aa24de3c5b9d595a55f52dccb66",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/RESULT_SHA256SUMS.txt",
+      "source_relative_path": "independent-run/RESULT_SHA256SUMS.txt",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 329,
+      "original_result_relative_path": "independent-run/geo.log",
+      "registered_path": "independent-run/geo.log",
+      "sha256": "e81b2a73359613ef96cc6ef3c1a1994e9107a639d2a4d117c56bf5b1d871a11b",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo.log",
+      "source_relative_path": "independent-run/geo.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 80816,
+      "original_result_relative_path": "independent-run/geo/CHECKPOINT.json",
+      "registered_path": "independent-run/geo/CHECKPOINT.json",
+      "sha256": "45eb67a4d55b630f0d3b38dba3353fbc42224307f1fe9e57ab81466357c03127",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/CHECKPOINT.json",
+      "source_relative_path": "independent-run/geo/CHECKPOINT.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1422,
+      "original_result_relative_path": "independent-run/geo/INDEPENDENT_CHECK.json",
+      "registered_path": "independent-run/geo/INDEPENDENT_CHECK.json",
+      "sha256": "207608b58e4b7481c962dc6bb8ad4257bc960cadd4d5af94b4cb5f53a188f75b",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/INDEPENDENT_CHECK.json",
+      "source_relative_path": "independent-run/geo/INDEPENDENT_CHECK.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 89,
+      "original_result_relative_path": "independent-run/geo/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "registered_path": "independent-run/geo/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "sha256": "c950d7dd0c58aec73fe530c5125f2729e8a95e461fd1552a4a48da24147988ef",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "source_relative_path": "independent-run/geo/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 4097,
+      "original_result_relative_path": "independent-run/geo/RESULT.json",
+      "registered_path": "independent-run/geo/RESULT.json",
+      "sha256": "4c71f2800b384c374c193a1d30f8592f1946079bfc93ff2392725459b4347cc6",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/RESULT.json",
+      "source_relative_path": "independent-run/geo/RESULT.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 409,
+      "original_result_relative_path": "independent-run/geo/RESULT_SHA256SUMS.txt",
+      "registered_path": "independent-run/geo/RESULT_SHA256SUMS.txt",
+      "sha256": "b017466fa6b1c9f007f4f7fdbf3c9e392ee1127d6446920be0ec3cb1378ad346",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/RESULT_SHA256SUMS.txt",
+      "source_relative_path": "independent-run/geo/RESULT_SHA256SUMS.txt",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 83001,
+      "original_result_relative_path": "independent-run/geo/ROOT_CERTIFICATES.jsonl",
+      "registered_path": "independent-run/geo/ROOT_CERTIFICATES.jsonl",
+      "sha256": "ba6a2a473c1e86f00d7c0b688b7a9e54170a391b4e069ade713dee52a41f26d9",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/ROOT_CERTIFICATES.jsonl",
+      "source_relative_path": "independent-run/geo/ROOT_CERTIFICATES.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 2898,
+      "original_result_relative_path": "independent-run/geo/RUN.json",
+      "registered_path": "independent-run/geo/RUN.json",
+      "sha256": "9d2be64c50506f0f18bd5e99636ac29f5496bd5e14c760a60fdf6c91cf755e92",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/RUN.json",
+      "source_relative_path": "independent-run/geo/RUN.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1561789475,
+      "included_in_archive": false,
+      "included_in_git": false,
+      "original_result_relative_path": "independent-run/geo/SIGN_LEDGER.jsonl",
+      "registered_path": null,
+      "registration_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+      "retained_on_research_pc": true,
+      "sha256": "d6c463ff2947d6756c5738ed95385348804ed86df9908a58fc748a13d1e0680e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/geo/SIGN_LEDGER.jsonl",
+      "source_relative_path": "independent-run/geo/SIGN_LEDGER.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "pc_only"
+    },
+    {
+      "bytes": 326,
+      "original_result_relative_path": "independent-run/naive.log",
+      "registered_path": "independent-run/naive.log",
+      "sha256": "2a9c99f31a98c1788f7a327c8819bf8b3d1e21d4265fd68ec93a9e573c536732",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive.log",
+      "source_relative_path": "independent-run/naive.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 82356,
+      "original_result_relative_path": "independent-run/naive/CHECKPOINT.json",
+      "registered_path": "independent-run/naive/CHECKPOINT.json",
+      "sha256": "5bcc3198f4f47a7d5d2ef486d2f2ecba5a222ce18bd2109457d44221d4d491f3",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/CHECKPOINT.json",
+      "source_relative_path": "independent-run/naive/CHECKPOINT.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1397,
+      "original_result_relative_path": "independent-run/naive/INDEPENDENT_CHECK.json",
+      "registered_path": "independent-run/naive/INDEPENDENT_CHECK.json",
+      "sha256": "8d534c4917e38bc5f68061138c208bf8c40b645d5e252a6800da776db2e4ba69",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/INDEPENDENT_CHECK.json",
+      "source_relative_path": "independent-run/naive/INDEPENDENT_CHECK.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 89,
+      "original_result_relative_path": "independent-run/naive/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "registered_path": "independent-run/naive/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "sha256": "473c3cf72f8b9b38a65a7f9dedfe42c69ce706f3517c5d35a7b4d4f35723c0fa",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "source_relative_path": "independent-run/naive/INDEPENDENT_CHECK_SHA256SUMS.txt",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 4064,
+      "original_result_relative_path": "independent-run/naive/RESULT.json",
+      "registered_path": "independent-run/naive/RESULT.json",
+      "sha256": "54ed72053eadc1b2846b734965003603e43535e6add95bf973e51580b4c5126e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/RESULT.json",
+      "source_relative_path": "independent-run/naive/RESULT.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 409,
+      "original_result_relative_path": "independent-run/naive/RESULT_SHA256SUMS.txt",
+      "registered_path": "independent-run/naive/RESULT_SHA256SUMS.txt",
+      "sha256": "098b1de24268a7e22ab5e20e68ef523f190fc0f092f9052dd8f1fd8cc6216807",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/RESULT_SHA256SUMS.txt",
+      "source_relative_path": "independent-run/naive/RESULT_SHA256SUMS.txt",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 83011,
+      "original_result_relative_path": "independent-run/naive/ROOT_CERTIFICATES.jsonl",
+      "registered_path": "independent-run/naive/ROOT_CERTIFICATES.jsonl",
+      "sha256": "bde9739b5b1339a8c7b4cb19c2ff8ed2599fd9e98c2d4ec61138999ba7f054b7",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/ROOT_CERTIFICATES.jsonl",
+      "source_relative_path": "independent-run/naive/ROOT_CERTIFICATES.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 2900,
+      "original_result_relative_path": "independent-run/naive/RUN.json",
+      "registered_path": "independent-run/naive/RUN.json",
+      "sha256": "6817bea902f702f6e4f8d7e1ccc6399bacf52eb8578a728ad31c1045dabeadca",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/RUN.json",
+      "source_relative_path": "independent-run/naive/RUN.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1796692321,
+      "included_in_archive": false,
+      "included_in_git": false,
+      "original_result_relative_path": "independent-run/naive/SIGN_LEDGER.jsonl",
+      "registered_path": null,
+      "registration_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+      "retained_on_research_pc": true,
+      "sha256": "c0f2c85320552e5f0c2ebe1e78cd8d3dc89d1b76a147067f20c93c814a49bf89",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/independent-run/naive/SIGN_LEDGER.jsonl",
+      "source_relative_path": "independent-run/naive/SIGN_LEDGER.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "pc_only"
+    },
+    {
+      "bytes": 1824,
+      "original_result_relative_path": "ops/BUILD.log",
+      "registered_path": "ops/BUILD.log",
+      "sha256": "93e38cdee8b4ec0fc06bfcc56af63d54fec8b931cd98167beebca44c86547817",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/BUILD.log",
+      "source_relative_path": "BUILD.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 296,
+      "original_result_relative_path": "ops/CLASSICAL_RECORD.log",
+      "registered_path": "ops/CLASSICAL_RECORD.log",
+      "sha256": "985436bad955b170dafcf39276f3de4bf9f3fbdfbb393eb3ef80472a5eca87e2",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/CLASSICAL_RECORD.log",
+      "source_relative_path": "CLASSICAL_RECORD.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 140,
+      "original_result_relative_path": "ops/CLASSICAL_RECORD_HASH.log",
+      "registered_path": "ops/CLASSICAL_RECORD_HASH.log",
+      "sha256": "3080886010b448f3a5ba09e4ec07c060299744d3881885ac396725b707f0c5cb",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/CLASSICAL_RECORD_HASH.log",
+      "source_relative_path": "CLASSICAL_RECORD_HASH.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 294,
+      "original_result_relative_path": "ops/COMPARISON_HASH_CHECK.log",
+      "registered_path": "ops/COMPARISON_HASH_CHECK.log",
+      "sha256": "f724d436b73ff4b6a4389e7137b7ef7b4e85fb3645541ba660ee0bb9670c3c40",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/COMPARISON_HASH_CHECK.log",
+      "source_relative_path": "COMPARISON_HASH_CHECK.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1158,
+      "original_result_relative_path": "ops/COMPARISON_RUN.log",
+      "registered_path": "ops/COMPARISON_RUN.log",
+      "sha256": "7b003dc54f9c3a96d19323c6b9dde39981eddd9a20fba479958c019df4d0d033",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/COMPARISON_RUN.log",
+      "source_relative_path": "COMPARISON_RUN.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1889,
+      "original_result_relative_path": "ops/INPUT_IDENTITY.json",
+      "registered_path": "ops/INPUT_IDENTITY.json",
+      "sha256": "7cf2a46d3443264a16e0f7d71073a1d80ccc8bc82dc970c40184d173977becdb",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/INPUT_IDENTITY.json",
+      "source_relative_path": "INPUT_IDENTITY.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 465,
+      "original_result_relative_path": "ops/MANIFEST_CHECK.log",
+      "registered_path": "ops/MANIFEST_CHECK.log",
+      "sha256": "6f7db3bc8f0c8d18afb7c4acf3487df0ff938a36d8a1cff62bb302af17f75702",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/MANIFEST_CHECK.log",
+      "source_relative_path": "MANIFEST_CHECK.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 8313,
+      "original_result_relative_path": "ops/OPERATOR_EVENTS.jsonl",
+      "registered_path": "ops/OPERATOR_EVENTS.jsonl",
+      "sha256": "890631eb0837f36f60e04cd154ed44b0a8cc4f6331f23f11091cb2c2065e8e96",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/OPERATOR_EVENTS.jsonl",
+      "source_relative_path": "OPERATOR_EVENTS.jsonl",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 18161,
+      "original_result_relative_path": "ops/OPERATOR_RESULT.json",
+      "registered_path": "ops/OPERATOR_RESULT.json",
+      "sha256": "d055caea702bffdb369f1693ac4096a28393b74edc9a94df7652b90875a0693c",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/OPERATOR_RESULT.json",
+      "source_relative_path": "OPERATOR_RESULT.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 323,
+      "original_result_relative_path": "ops/PREVIOUS_STAGE_REGISTRATION.json",
+      "registered_path": "ops/PREVIOUS_STAGE_REGISTRATION.json",
+      "sha256": "217819e923fa5b73960cd2125e2ab140adafde5584fd1aa7df23ad84d134a791",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/PREVIOUS_STAGE_REGISTRATION.json",
+      "source_relative_path": "PREVIOUS_STAGE_REGISTRATION.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 14,
+      "original_result_relative_path": "ops/PYTHON_VERSION.log",
+      "registered_path": "ops/PYTHON_VERSION.log",
+      "sha256": "63990b3ee50c49ab28d70e29c0f967f0c71330e39243ffeb4d3a8d5878c8a978",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/PYTHON_VERSION.log",
+      "source_relative_path": "PYTHON_VERSION.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 958,
+      "original_result_relative_path": "ops/REGISTRATION_PACKAGE_STARTED_20261209.json",
+      "registered_path": "ops/REGISTRATION_PACKAGE_STARTED_20261209.json",
+      "sha256": "0ffeca4b0e504473cb1d725e095228562265b8025b91b1b8c3c6c77986a8d2ae",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/REGISTRATION_PACKAGE_STARTED_20261209.json",
+      "source_relative_path": "REGISTRATION_PACKAGE_STARTED_20261209.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1729,
+      "original_result_relative_path": "ops/RUN_IDENTITY.json",
+      "registered_path": "ops/RUN_IDENTITY.json",
+      "sha256": "56a1b0ed5ff30313974205bcb7b1c7948e7c496cd794af8e1442bc405882311b",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/RUN_IDENTITY.json",
+      "source_relative_path": "RUN_IDENTITY.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 362,
+      "original_result_relative_path": "ops/RUN_STARTED.json",
+      "registered_path": "ops/RUN_STARTED.json",
+      "sha256": "999dc6651dda1b4369240985ddc6089119f2475ec86ecd2ff2f13cf6db8aa858",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/RUN_STARTED.json",
+      "source_relative_path": "RUN_STARTED.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1304,
+      "original_result_relative_path": "ops/geo_INDEPENDENT_CHECK.log",
+      "registered_path": "ops/geo_INDEPENDENT_CHECK.log",
+      "sha256": "d98827614f2cf74f09d5c8ea80542512c16078fb6c8bfe4af18bc6d5846dd153",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/geo_INDEPENDENT_CHECK.log",
+      "source_relative_path": "geo_INDEPENDENT_CHECK.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 27,
+      "original_result_relative_path": "ops/geo_INDEPENDENT_CHECK_HASH.log",
+      "registered_path": "ops/geo_INDEPENDENT_CHECK_HASH.log",
+      "sha256": "0616f4457d88dad0ee1f5cacb58df7df75574fdae0bc510bb33534c0ef58127e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/geo_INDEPENDENT_CHECK_HASH.log",
+      "source_relative_path": "geo_INDEPENDENT_CHECK_HASH.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 99,
+      "original_result_relative_path": "ops/geo_RESULT_HASH_CHECK.log",
+      "registered_path": "ops/geo_RESULT_HASH_CHECK.log",
+      "sha256": "18b2e4a080b14c361cc55e46c5648205af7f4acedf8f8db827110e9947eb1166",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/geo_RESULT_HASH_CHECK.log",
+      "source_relative_path": "geo_RESULT_HASH_CHECK.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 25517,
+      "original_result_relative_path": "ops/lagrange_independent_classical_record.py",
+      "registered_path": "ops/lagrange_independent_classical_record.py",
+      "sha256": "691a4ed8751e6cdde3ec154cddd6c039b8ba17602139147425472e64cebf3a6b",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/lagrange_independent_classical_record.py",
+      "source_relative_path": "lagrange_independent_classical_record.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 25509,
+      "original_result_relative_path": "ops/lagrange_independent_package_registration_20261209.py",
+      "registered_path": "ops/lagrange_independent_package_registration_20261209.py",
+      "sha256": "42c41c7634914466ae7cdd1587aacbc73d434d8dcdeece4dec662012e0f66958",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/lagrange_independent_package_registration_20261209.py",
+      "source_relative_path": "lagrange_independent_package_registration_20261209.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 13723,
+      "original_result_relative_path": "ops/lagrange_independent_register_once.py",
+      "registered_path": "ops/lagrange_independent_register_once.py",
+      "sha256": "873209f86c443277a1b5205b47de113d46a0444f13c3383e3a401458d759330c",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/lagrange_independent_register_once.py",
+      "source_relative_path": "lagrange_independent_register_once.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1279,
+      "original_result_relative_path": "ops/naive_INDEPENDENT_CHECK.log",
+      "registered_path": "ops/naive_INDEPENDENT_CHECK.log",
+      "sha256": "ed91127d202e2a93477ec31a9adc99fea89240cde520cfabc9eabed00a84ef3e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/naive_INDEPENDENT_CHECK.log",
+      "source_relative_path": "naive_INDEPENDENT_CHECK.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 27,
+      "original_result_relative_path": "ops/naive_INDEPENDENT_CHECK_HASH.log",
+      "registered_path": "ops/naive_INDEPENDENT_CHECK_HASH.log",
+      "sha256": "0616f4457d88dad0ee1f5cacb58df7df75574fdae0bc510bb33534c0ef58127e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/naive_INDEPENDENT_CHECK_HASH.log",
+      "source_relative_path": "naive_INDEPENDENT_CHECK_HASH.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 99,
+      "original_result_relative_path": "ops/naive_RESULT_HASH_CHECK.log",
+      "registered_path": "ops/naive_RESULT_HASH_CHECK.log",
+      "sha256": "18b2e4a080b14c361cc55e46c5648205af7f4acedf8f8db827110e9947eb1166",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/naive_RESULT_HASH_CHECK.log",
+      "source_relative_path": "naive_RESULT_HASH_CHECK.log",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 21591,
+      "original_result_relative_path": "ops/operator_once.py",
+      "registered_path": "ops/operator_once.py",
+      "sha256": "56db582226f53433cd9c1fdeca3586aeb5f0e3952d69cc0c426268450a66bbea",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/operator_once.py",
+      "source_relative_path": "operator_once.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 22782,
+      "original_result_relative_path": "ops/package_result.py",
+      "registered_path": "ops/package_result.py",
+      "sha256": "8363701ea0ba10d9927a3454bb2c890df77b4907362b380c4db6b1371e08058f",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/package_result.py",
+      "source_relative_path": "package_result.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 3002,
+      "original_result_relative_path": "ops/stopped-sequence/SEQUENCE_EVENTS.jsonl",
+      "registered_path": "ops/stopped-sequence/SEQUENCE_EVENTS.jsonl",
+      "sha256": "12cccde6d0be75e5804801779eeb720e201ae6b66eb62a319956af15ff7cb95a",
+      "source_path": "/home/daybreak/APPROVED_SEQUENCE_20261208/SEQUENCE_EVENTS.jsonl",
+      "source_relative_path": "SEQUENCE_EVENTS.jsonl",
+      "source_root": "/home/daybreak/APPROVED_SEQUENCE_20261208",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1240,
+      "original_result_relative_path": "ops/stopped-sequence/SEQUENCE_RESULT.json",
+      "registered_path": "ops/stopped-sequence/SEQUENCE_RESULT.json",
+      "sha256": "313c9f104990d0d3c1a95d34a72fa34bfe72e9f660c8bc330b5fbcab142ceac0",
+      "source_path": "/home/daybreak/APPROVED_SEQUENCE_20261208/SEQUENCE_RESULT.json",
+      "source_relative_path": "SEQUENCE_RESULT.json",
+      "source_root": "/home/daybreak/APPROVED_SEQUENCE_20261208",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 337,
+      "original_result_relative_path": "ops/stopped-sequence/SEQUENCE_STARTED.json",
+      "registered_path": "ops/stopped-sequence/SEQUENCE_STARTED.json",
+      "sha256": "b201a7898933a768987ae5b302c1d2837ee0f3076e9a18e74e8b012d896a528f",
+      "source_path": "/home/daybreak/APPROVED_SEQUENCE_20261208/SEQUENCE_STARTED.json",
+      "source_relative_path": "SEQUENCE_STARTED.json",
+      "source_root": "/home/daybreak/APPROVED_SEQUENCE_20261208",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1240,
+      "original_result_relative_path": "ops/stopped-sequence/SEQUENCE_STATUS.json",
+      "registered_path": "ops/stopped-sequence/SEQUENCE_STATUS.json",
+      "sha256": "313c9f104990d0d3c1a95d34a72fa34bfe72e9f660c8bc330b5fbcab142ceac0",
+      "source_path": "/home/daybreak/APPROVED_SEQUENCE_20261208/SEQUENCE_STATUS.json",
+      "source_relative_path": "SEQUENCE_STATUS.json",
+      "source_root": "/home/daybreak/APPROVED_SEQUENCE_20261208",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 19007,
+      "original_result_relative_path": "ops/stopped-sequence/approved_sequence_after_check.py",
+      "registered_path": "ops/stopped-sequence/approved_sequence_after_check.py",
+      "sha256": "965b849136bccd5f17784f2eeb066fcb0a2a88050b3143b494d144f139f32e44",
+      "source_path": "/home/daybreak/APPROVED_SEQUENCE_20261208/approved_sequence_after_check.py",
+      "source_relative_path": "approved_sequence_after_check.py",
+      "source_root": "/home/daybreak/APPROVED_SEQUENCE_20261208",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 59810,
+      "original_result_relative_path": "provenance/LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208.tar.gz",
+      "registered_path": "provenance/LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208.tar.gz",
+      "sha256": "4566f89b9cd4082f1d2c90ad81953a0d5ba8029d357b84ccc775cc3fcf9e4c86",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208.tar.gz",
+      "source_relative_path": "LAGRANGE_POINTS_INDEPENDENT_CHECK_20261208.tar.gz",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1830,
+      "original_result_relative_path": "provenance/approved/JUDGE_APPROVAL_LAGRANGE_CHECK_REGISTRATION_20261209.md",
+      "registered_path": "provenance/approved/JUDGE_APPROVAL_LAGRANGE_CHECK_REGISTRATION_20261209.md",
+      "sha256": "a6f0bdf8036c3556c8aa91f35e7a6e409417c35e1344c10d39a3c43d79ef4f6b",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/approved/JUDGE_APPROVAL_LAGRANGE_CHECK_REGISTRATION_20261209.md",
+      "source_relative_path": "approved/JUDGE_APPROVAL_LAGRANGE_CHECK_REGISTRATION_20261209.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 3425,
+      "original_result_relative_path": "provenance/approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "registered_path": "provenance/approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "sha256": "86a8c726cc74204d0506a5747b59ebefee1a97584364c841e1cf15a4b32ca9a3",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "source_relative_path": "approved/JUDGE_APPROVAL_LAGRANGE_RUNS_20261208.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 450,
+      "original_result_relative_path": "provenance/approved/REGISTRATION_RESUME_APPROVAL_IDENTITY.json",
+      "registered_path": "provenance/approved/REGISTRATION_RESUME_APPROVAL_IDENTITY.json",
+      "sha256": "b229c87b057f5fd9d4276f7f562f2979ca33acd1a0d0ce6552dc8efa31ba02fb",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/approved/REGISTRATION_RESUME_APPROVAL_IDENTITY.json",
+      "source_relative_path": "approved/REGISTRATION_RESUME_APPROVAL_IDENTITY.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 37,
+      "original_result_relative_path": "provenance/bundle/.gitignore",
+      "registered_path": "provenance/bundle/.gitignore",
+      "sha256": "fa00b73b45551204e81ae84caf96d3c9e3f2f9c9903a9da9b91547848e5af7d0",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/.gitignore",
+      "source_relative_path": "bundle/.gitignore",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 6238,
+      "original_result_relative_path": "provenance/bundle/CLASSICAL_CHECKS.md",
+      "registered_path": "provenance/bundle/CLASSICAL_CHECKS.md",
+      "sha256": "4d7cf0f38e0895b12abaf9f374b08d675a320a8c3ab7978a25f3393592c7ded4",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/CLASSICAL_CHECKS.md",
+      "source_relative_path": "bundle/CLASSICAL_CHECKS.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 14188,
+      "original_result_relative_path": "provenance/bundle/DERIVATION.md",
+      "registered_path": "provenance/bundle/DERIVATION.md",
+      "sha256": "bcc347e29c8ae3e3d446934fbd9c548e9616aa95f7779e6e548ecb7661d198e7",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/DERIVATION.md",
+      "source_relative_path": "bundle/DERIVATION.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 3271,
+      "original_result_relative_path": "provenance/bundle/MANIFEST.json",
+      "registered_path": "provenance/bundle/MANIFEST.json",
+      "sha256": "2dfc26e17abac6eb483c2b5ba6bebe8b61b62b1798956b24b5bfeac362f03267",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/MANIFEST.json",
+      "source_relative_path": "bundle/MANIFEST.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 8865,
+      "original_result_relative_path": "provenance/bundle/PC_RUNBOOK.md",
+      "registered_path": "provenance/bundle/PC_RUNBOOK.md",
+      "sha256": "c6b94113df3abcf869ede0f101e6a4848001fb5025f48cf44e63a08684d0b6c7",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/PC_RUNBOOK.md",
+      "source_relative_path": "bundle/PC_RUNBOOK.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 10781,
+      "original_result_relative_path": "provenance/bundle/PLAN.md",
+      "registered_path": "provenance/bundle/PLAN.md",
+      "sha256": "1a51ee55a44f182fca7af1cdd65312990b1ab2532c736720b64c21c079ed346a",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/PLAN.md",
+      "source_relative_path": "bundle/PLAN.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 3177,
+      "original_result_relative_path": "provenance/bundle/PLAN_INPUTS.json",
+      "registered_path": "provenance/bundle/PLAN_INPUTS.json",
+      "sha256": "5de8795ac2ffa1b26e2763819d7f0b61157320f7ee242391a67c868a1e3da392",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/PLAN_INPUTS.json",
+      "source_relative_path": "bundle/PLAN_INPUTS.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 4025,
+      "original_result_relative_path": "provenance/bundle/README.md",
+      "registered_path": "provenance/bundle/README.md",
+      "sha256": "4dd454093cbf8b47cfb21eb2a6f17d539f1c11f6cb5c91327bb5abba0bf84bbd",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/README.md",
+      "source_relative_path": "bundle/README.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1891,
+      "original_result_relative_path": "provenance/bundle/SHA256SUMS.txt",
+      "registered_path": "provenance/bundle/SHA256SUMS.txt",
+      "sha256": "7f07c971ec456097adaea3dab00daf9580d5c30e1713d987048992ac7bc95588",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/SHA256SUMS.txt",
+      "source_relative_path": "bundle/SHA256SUMS.txt",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 1294,
+      "original_result_relative_path": "provenance/bundle/SMOKE_CHECKS.json",
+      "registered_path": "provenance/bundle/SMOKE_CHECKS.json",
+      "sha256": "a0677ba6b3ef4c89226604a095e1e7dca67171423df55a5c3485c98f7aa14b7d",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/SMOKE_CHECKS.json",
+      "source_relative_path": "bundle/SMOKE_CHECKS.json",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 2570,
+      "original_result_relative_path": "provenance/bundle/VALIDATION.md",
+      "registered_path": "provenance/bundle/VALIDATION.md",
+      "sha256": "59d5ca825d3fa2fcd3c7c5a1b4c263b4702d691faad72f0880c3d98332cb6612",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/VALIDATION.md",
+      "source_relative_path": "bundle/VALIDATION.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 353,
+      "original_result_relative_path": "provenance/bundle/build.sh",
+      "registered_path": "provenance/bundle/build.sh",
+      "sha256": "670fe3ea1d9577704f322b2f2464dc44f94264df387c7375708ff612094d18e1",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/build.sh",
+      "source_relative_path": "bundle/build.sh",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 3781,
+      "original_result_relative_path": "provenance/bundle/build_bundle.py",
+      "registered_path": "provenance/bundle/build_bundle.py",
+      "sha256": "dd3f3887dfaf01d2ce3f2b6885494ad83fb97f47ccff1a9b5876464352d3fc4e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/build_bundle.py",
+      "source_relative_path": "bundle/build_bundle.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 18620,
+      "original_result_relative_path": "provenance/bundle/run_case.py",
+      "registered_path": "provenance/bundle/run_case.py",
+      "sha256": "473b65f3da2993938995ec90e860d35502ed64fcdafba1853cdb4d22f1131dc8",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/run_case.py",
+      "source_relative_path": "bundle/run_case.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 7396,
+      "original_result_relative_path": "provenance/bundle/run_comparison.py",
+      "registered_path": "provenance/bundle/run_comparison.py",
+      "sha256": "d88ad1317ae0c04b2c240b1923c3a222f21647e7f7a2921baec94e64892faccc",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/run_comparison.py",
+      "source_relative_path": "bundle/run_comparison.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 2456,
+      "original_result_relative_path": "provenance/bundle/source/PROVENANCE.md",
+      "registered_path": "provenance/bundle/source/PROVENANCE.md",
+      "sha256": "79002da344517546fb74a2cc28ceed5d8c07826651c4ad91699cf8a8fc2e6f3c",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/source/PROVENANCE.md",
+      "source_relative_path": "bundle/source/PROVENANCE.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 6407,
+      "original_result_relative_path": "provenance/bundle/source/SCOPE.md",
+      "registered_path": "provenance/bundle/source/SCOPE.md",
+      "sha256": "73acbf0ad2725398a5cba63b83b7d972e40c76a9d00e86922d3363a6f5cc65ed",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/source/SCOPE.md",
+      "source_relative_path": "bundle/source/SCOPE.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 5135,
+      "original_result_relative_path": "provenance/bundle/source/SCOPE_ORIGINAL_37bf81c.md",
+      "registered_path": "provenance/bundle/source/SCOPE_ORIGINAL_37bf81c.md",
+      "sha256": "5b6a38e065b9e1b1b761e45630457e2def13d86f8204176addf6f2112a08957b",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/source/SCOPE_ORIGINAL_37bf81c.md",
+      "source_relative_path": "bundle/source/SCOPE_ORIGINAL_37bf81c.md",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 11209,
+      "original_result_relative_path": "provenance/bundle/src/certificates.py",
+      "registered_path": "provenance/bundle/src/certificates.py",
+      "sha256": "c6e064bfefa22f39f99cd40d4873ae2604714c9e674cf11bc5d58136d18e9ee2",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/src/certificates.py",
+      "source_relative_path": "bundle/src/certificates.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 5210,
+      "original_result_relative_path": "provenance/bundle/src/intervals.py",
+      "registered_path": "provenance/bundle/src/intervals.py",
+      "sha256": "968680aacfcbf1e43a425a20c2dfa3dc8414bc959391218eaa077512c7e0c053",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/src/intervals.py",
+      "source_relative_path": "bundle/src/intervals.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 7241,
+      "original_result_relative_path": "provenance/bundle/src/ledger.py",
+      "registered_path": "provenance/bundle/src/ledger.py",
+      "sha256": "a6deb50f169dde250c11f103e3ef960871c003b3516da7a43c0eb3bd6a126a44",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/src/ledger.py",
+      "source_relative_path": "bundle/src/ledger.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 5580,
+      "original_result_relative_path": "provenance/bundle/src/problem.py",
+      "registered_path": "provenance/bundle/src/problem.py",
+      "sha256": "26914885cab76051e52adeddbeddb8af411f81bc262b0798b173acd18c61262e",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/src/problem.py",
+      "source_relative_path": "bundle/src/problem.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 13726,
+      "original_result_relative_path": "provenance/bundle/synthetic_checks.py",
+      "registered_path": "provenance/bundle/synthetic_checks.py",
+      "sha256": "4c24c1f580561ad8d34818104713a157465825225ef44bfe8bdbabcd66230c04",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/synthetic_checks.py",
+      "source_relative_path": "bundle/synthetic_checks.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    },
+    {
+      "bytes": 41165,
+      "original_result_relative_path": "provenance/bundle/verify_certificate.py",
+      "registered_path": "provenance/bundle/verify_certificate.py",
+      "sha256": "59540942681e96539959bf6f98ffbbef9e5001e823a89271b375813cb652f6d2",
+      "source_path": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0/bundle/verify_certificate.py",
+      "source_relative_path": "bundle/verify_certificate.py",
+      "source_root": "/home/daybreak/LAGRANGE_CHECK_20261208_73875f0",
+      "storage": "registered_exact_copy"
+    }
+  ],
+  "frozen_utc": "2026-12-08T20:50:45.144754+00:00",
+  "schema": "lagrange_raw_source_inventory_external_ledgers_v1",
+  "source_bytes": 3365856086,
+  "source_copy_checks_passed": true,
+  "source_files": 88
+}

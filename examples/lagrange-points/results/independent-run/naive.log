@@ -1,0 +1,1 @@
+{"counts":{"certified_roots":5,"certified_slabs":1,"decided_positive":999986,"evaluated_boxes":2000000,"interrupted_roots":0,"max_depth":68,"root_certificates":5,"root_failed_slabs":0,"root_leaves":0,"split":1000014,"total_rows":2000860,"unprocessed":860,"unresolved":0,"visited":2000000},"status":"BUDGET","variant":"naive"}
