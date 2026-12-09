@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "approval": "LENS_CHECK_PREREG_APPROVAL",
+  "base": "4470ed915ebe34bf7da38a05a58d2e7b92195ec1",
+  "ruling": "5c1a3bdcaf880db2af1210d70de4071a80efcba6",
+  "grade": "DIAGNOSTIC_ONLY",
+  "scope": "0<gamma<1, all finite real source coordinates off the caustic and the unit cut; axes and origin included",
+  "strata": [
+    [
+      "0",
+      "1/3",
+      "open"
+    ],
+    [
+      "1/3",
+      "1/3",
+      "point"
+    ],
+    [
+      "1/3",
+      "1",
+      "open"
+    ]
+  ],
+  "p": [
+    "0",
+    "1"
+  ],
+  "depth": {
+    "solver": 6,
+    "reader": 8
+  },
+  "calls": {
+    "solver": 512,
+    "reader": 1024
+  },
+  "cube_steps": 80,
+  "cube_width": "1/1099511627776",
+  "entry": [
+    [
+      "1/4",
+      "1/16",
+      "1/16",
+      true,
+      true,
+      4
+    ],
+    [
+      "1/3",
+      "-3/4",
+      "1/8",
+      false,
+      true,
+      2
+    ],
+    [
+      "1/2",
+      "1/64",
+      "-5/4",
+      true,
+      false,
+      3
+    ],
+    [
+      "2/3",
+      "-2",
+      "1/2",
+      false,
+      false,
+      1
+    ],
+    [
+      "1/3",
+      "0",
+      "0",
+      true,
+      true,
+      4
+    ],
+    [
+      "1/4",
+      "-3/4",
+      "0",
+      false,
+      true,
+      2
+    ],
+    [
+      "1/2",
+      "0",
+      "3/2",
+      true,
+      false,
+      3
+    ]
+  ],
+  "entry_limits": {
+    "each_cpu": 5,
+    "pair_cpu": 12,
+    "wall": 20,
+    "forecast_overhead": 60,
+    "forecast_factor": 4,
+    "forecast_cpu": 3600
+  },
+  "grid": {
+    "g": [
+      "1/8",
+      "1/3",
+      "2/3",
+      "7/8"
+    ],
+    "u": [
+      "0",
+      "1/4",
+      "1",
+      "2"
+    ],
+    "v": [
+      "0",
+      "1/4",
+      "1",
+      "2"
+    ]
+  },
+  "synthetic_caps": [
+    2,
+    32
+  ]
+}
