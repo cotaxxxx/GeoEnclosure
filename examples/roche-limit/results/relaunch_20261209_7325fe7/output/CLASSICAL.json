@@ -1,0 +1,453 @@
+{
+  "literature_sha256": "76737caf11bc154fe79765360471941fc07cdf903a760f6bb6888038d7930b8f",
+  "comparisons": [
+    {
+      "quantity": "mu_max",
+      "source": "Chandrasekhar 1963, ApJ 138, 1182: eq. (1) p. 1182 and Table 2 p. 1193 (p = 0)",
+      "value": "0.090068",
+      "naive": {
+        "interval": [
+          "0.09009299706478509",
+          "0.09009299717773035"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-2.4997121257720195e-05"
+      },
+      "ge": {
+        "interval": [
+          "0.09009299710902523",
+          "0.09009299713349005"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-2.499712125763693e-05"
+      },
+      "ge0": {
+        "interval": [
+          "0.0900929969132767",
+          "0.09009299732924084"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-2.4997121258767968e-05"
+      }
+    },
+    {
+      "quantity": "mu_max",
+      "source": "Chandrasekhar 1969, Ellipsoidal Figures of Equilibrium, ch. 8: eq. (32) and Table XVIII (p = 0)",
+      "value": "0.090093",
+      "naive": {
+        "interval": [
+          "0.09009299706478509",
+          "0.09009299717773035"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "2.8787422798055573e-09"
+      },
+      "ge": {
+        "interval": [
+          "0.09009299710902523",
+          "0.09009299713349005"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "2.878742363072284e-09"
+      },
+      "ge0": {
+        "interval": [
+          "0.0900929969132767",
+          "0.09009299732924084"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "2.878741232032578e-09"
+      }
+    },
+    {
+      "quantity": "mu_max",
+      "source": "Iurato, arXiv:1409.3858, p. 9 (no attribution given there)",
+      "value": "0.090093",
+      "naive": {
+        "interval": [
+          "0.09009299706478509",
+          "0.09009299717773035"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "2.8787422798055573e-09"
+      },
+      "ge": {
+        "interval": [
+          "0.09009299710902523",
+          "0.09009299713349005"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "2.878742363072284e-09"
+      },
+      "ge0": {
+        "interval": [
+          "0.0900929969132767",
+          "0.09009299732924084"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "2.878741232032578e-09"
+      }
+    },
+    {
+      "quantity": "mu_max",
+      "source": "Darwin 1906 as quoted in Chandrasekhar 1963, footnote 1 p. 1182",
+      "value": "0.09006",
+      "naive": {
+        "interval": [
+          "0.09009299706478509",
+          "0.09009299717773035"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-3.2997121257720196e-05"
+      },
+      "ge": {
+        "interval": [
+          "0.09009299710902523",
+          "0.09009299713349005"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-3.299712125763693e-05"
+      },
+      "ge0": {
+        "interval": [
+          "0.0900929969132767",
+          "0.09009299732924084"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-3.299712125876797e-05"
+      }
+    },
+    {
+      "quantity": "mu_max",
+      "source": "Roche 1850 as quoted in Chandrasekhar 1963, footnote 1 p. 1182",
+      "value": "0.092",
+      "naive": {
+        "interval": [
+          "0.09009299706478509",
+          "0.09009299717773035"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.0019070028787422798"
+      },
+      "ge": {
+        "interval": [
+          "0.09009299710902523",
+          "0.09009299713349005"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.001907002878742363"
+      },
+      "ge0": {
+        "interval": [
+          "0.0900929969132767",
+          "0.09009299732924084"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.001907002878741232"
+      }
+    },
+    {
+      "quantity": "coefficient",
+      "source": "Roche, Mem. Acad. Sci. Lett. Montpellier, Sect. Sci. 1 (1847-1850), p. 258: '2,44 fois le rayon de la planete'",
+      "value": "2.44",
+      "naive": {
+        "interval": [
+          "2.4551756442484973",
+          "2.4551756452744766"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.015175644761486974"
+      },
+      "ge": {
+        "interval": [
+          "2.45517564465037",
+          "2.455175644872605"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.01517564476148764"
+      },
+      "ge0": {
+        "interval": [
+          "2.455175642872198",
+          "2.455175646650757"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.015175644761477427"
+      }
+    },
+    {
+      "quantity": "coefficient",
+      "source": "Darwin 1906, Proc. R. Soc. A 77, 422 (abstract), p. 423",
+      "value": "2.4553",
+      "naive": {
+        "interval": [
+          "2.4551756442484973",
+          "2.4551756452744766"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.00012435523851302507"
+      },
+      "ge": {
+        "interval": [
+          "2.45517564465037",
+          "2.455175644872605"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.00012435523851235894"
+      },
+      "ge0": {
+        "interval": [
+          "2.455175642872198",
+          "2.455175646650757"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.000124355238522573"
+      }
+    },
+    {
+      "quantity": "coefficient",
+      "source": "Darwin 1906, Phil. Trans. A 206, 161, preface p. 162",
+      "value": "2.455",
+      "naive": {
+        "interval": [
+          "2.4551756442484973",
+          "2.4551756452744766"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "-0.00017564476148697493"
+      },
+      "ge": {
+        "interval": [
+          "2.45517564465037",
+          "2.455175644872605"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "-0.00017564476148764106"
+      },
+      "ge0": {
+        "interval": [
+          "2.455175642872198",
+          "2.455175646650757"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": true,
+        "literature_minus_centre": "-0.000175644761477427"
+      }
+    },
+    {
+      "quantity": "coefficient",
+      "source": "Darwin 1906, Phil. Trans. A 206, 161, section 20 (first method, Legendre's tables)",
+      "value": "2.45539",
+      "naive": {
+        "interval": [
+          "2.4551756442484973",
+          "2.4551756452744766"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.00021435523851302506"
+      },
+      "ge": {
+        "interval": [
+          "2.45517564465037",
+          "2.455175644872605"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.00021435523851235893"
+      },
+      "ge0": {
+        "interval": [
+          "2.455175642872198",
+          "2.455175646650757"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.00021435523852257298"
+      }
+    },
+    {
+      "quantity": "coefficient",
+      "source": "Darwin 1906, Phil. Trans. A 206, 161, section 20 (second method, auxiliary tables)",
+      "value": "2.45521",
+      "naive": {
+        "interval": [
+          "2.4551756442484973",
+          "2.4551756452744766"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "3.435523851302506e-05"
+      },
+      "ge": {
+        "interval": [
+          "2.45517564465037",
+          "2.455175644872605"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "3.4355238512358924e-05"
+      },
+      "ge0": {
+        "interval": [
+          "2.455175642872198",
+          "2.455175646650757"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "3.4355238522572975e-05"
+      }
+    },
+    {
+      "quantity": "a2_over_a1",
+      "source": "Darwin 1906, Proc. R. Soc. A 77, 422 (abstract), p. 423: axes 10,000, 5114, 4827",
+      "value": "0.5114",
+      "naive": {
+        "interval": [
+          "0.5113428042494675",
+          "0.5113428042951668"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "5.719572768284706e-05"
+      },
+      "ge": {
+        "interval": [
+          "0.5113428042552614",
+          "0.511342804289373"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "5.719572768284706e-05"
+      },
+      "ge0": {
+        "interval": [
+          "0.5113428042156345",
+          "0.5113428043289998"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "5.719572768284706e-05"
+      }
+    },
+    {
+      "quantity": "a3_over_a1",
+      "source": "Darwin 1906, Proc. R. Soc. A 77, 422 (abstract), p. 423: axes 10,000, 5114, 4827",
+      "value": "0.4827",
+      "naive": {
+        "interval": [
+          "0.482573598174255",
+          "0.48257359821009554"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.0001264018078247318"
+      },
+      "ge": {
+        "interval": [
+          "0.4825735981769816",
+          "0.48257359820736895"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.0001264018078247318"
+      },
+      "ge0": {
+        "interval": [
+          "0.4825735981418091",
+          "0.4825735982425414"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "0.0001264018078247318"
+      }
+    },
+    {
+      "quantity": "a2_over_a1",
+      "source": "Roche as quoted by Darwin 1906 (abstract p. 423): axes 1000, 496, 469",
+      "value": "0.496",
+      "naive": {
+        "interval": [
+          "0.5113428042494675",
+          "0.5113428042951668"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.015342804272317153"
+      },
+      "ge": {
+        "interval": [
+          "0.5113428042552614",
+          "0.511342804289373"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.015342804272317153"
+      },
+      "ge0": {
+        "interval": [
+          "0.5113428042156345",
+          "0.5113428043289998"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.015342804272317153"
+      }
+    },
+    {
+      "quantity": "a3_over_a1",
+      "source": "Roche as quoted by Darwin 1906 (abstract p. 423): axes 1000, 496, 469",
+      "value": "0.469",
+      "naive": {
+        "interval": [
+          "0.482573598174255",
+          "0.48257359821009554"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.013573598192175268"
+      },
+      "ge": {
+        "interval": [
+          "0.4825735981769816",
+          "0.48257359820736895"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.013573598192175268"
+      },
+      "ge0": {
+        "interval": [
+          "0.4825735981418091",
+          "0.4825735982425414"
+        ],
+        "inside": false,
+        "within_rounding_of_printed_digits": false,
+        "literature_minus_centre": "-0.013573598192175268"
+      }
+    }
+  ]
+}

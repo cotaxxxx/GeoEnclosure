@@ -1,0 +1,48 @@
+.gitignore: OK
+DERIVATION.md: OK
+ENTRANCE_CHECK.json: OK
+ENTRANCE_CHECK_GE0.json: OK
+LITERATURE.json: OK
+PLAN.md: OK
+PLAN_ADDENDUM.json: OK
+PLAN_INPUTS.json: OK
+README.md: OK
+SMOKE_INPUTS_A.json: OK
+SMOKE_INPUTS_B.json: OK
+SMOKE_RECORD.json: OK
+SMOKE_REFERENCE_7e8815a.json: OK
+build.sh: OK
+entrance_check.py: OK
+reference/README.md: OK
+reference/roche_kernel_first.c: OK
+run_case.py: OK
+smoke_checks.py: OK
+src/roche_kernel.c: OK
+verify_certificate.py: OK
+{
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "switches": [
+    "-O2",
+    "-std=c11",
+    "-D_POSIX_C_SOURCE=200809L",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared",
+    "-lm"
+  ],
+  "rk_env": 15,
+  "rk_env_meaning": "bit0 FLT_EVAL_METHOD==0, bit1 round-to-nearest, bit2 53-bit double, bit3 radix 2; need 15",
+  "library_sha256": "14e360d4544b993b03b0746885c8f30abb9555b0d5f9a101a773b1f0b97fdb9a",
+  "source_sha256": "a6edf02d9b59c636f093251d30f0d8f5989c2bbaa30c94222b1c56c6af416ed3",
+  "sha256sums_sha256": "fe51a295116bfacd92a77c69024e7a5825e206195c5cb04382b2f74f0793fd35",
+  "compile_log_sha256": "e902e5db3702df2cc498ae37d7d41168210fd3d8811ca288c516f6a98087fb46",
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "cpu": "AMD Ryzen 9 9900X 12-Core Processor",
+  "logical_cpus": 24,
+  "python": "3.11.16"
+}

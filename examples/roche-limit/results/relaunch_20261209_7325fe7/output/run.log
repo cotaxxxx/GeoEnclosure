@@ -1,0 +1,46 @@
+naive: start
+  naive: K box at centre (0.511342804272, 0.482573598192), k = 12, location k = 34, after 1470 tests
+  naive: 20031 tests, queue 1986
+ge: start
+  ge: K box at centre (0.511342804272, 0.482573598192), k = 9, location k = 34, after 342 tests
+ge0: start
+  ge0: K box at centre (0.511342804272, 0.482573598192), k = 13, location k = 33, after 1932 tests
+  ge0: 20030 tests, queue 14132
+  ge0: 40030 tests, queue 25893
+  ge0: 60030 tests, queue 36972
+  ge0: 80030 tests, queue 48378
+  ge0: 100030 tests, queue 60936
+  ge0: 120030 tests, queue 79014
+  ge0: 160030 tests, queue 85052
+  ge0: 180030 tests, queue 87128
+  ge0: 200030 tests, queue 107060
+  ge0: 220030 tests, queue 115856
+  ge0: 260030 tests, queue 144288
+  ge0: 280030 tests, queue 164256
+  ge0: 300030 tests, queue 181500
+  ge0: 320030 tests, queue 182110
+  ge0: 400030 tests, queue 153506
+  ge0: 420030 tests, queue 173506
+  ge0: 440030 tests, queue 193506
+  ge0: 480030 tests, queue 216728
+  ge0: 500030 tests, queue 227922
+  ge0: 520030 tests, queue 237390
+  ge0: 540030 tests, queue 249574
+  ge0: 560030 tests, queue 262318
+  ge0: 580030 tests, queue 282286
+  ge0: 600030 tests, queue 302212
+  ge0: 620030 tests, queue 320288
+  ge0: 680030 tests, queue 333536
+  ge0: 820030 tests, queue 287748
+  ge0: 840030 tests, queue 307748
+  ge0: 860030 tests, queue 327714
+  ge0: 880030 tests, queue 347592
+  ge0: 900030 tests, queue 367592
+  ge0: 920030 tests, queue 382250
+  ge0: 940030 tests, queue 386624
+  ge0: 960030 tests, queue 406624
+  ge0: 1020030 tests, queue 419774
+  ge0: 1040030 tests, queue 428396
+naive: COVERED  tests=41112 excluded=20406 open=0 cpu=7.5s
+ge: COVERED  tests=969 excluded=451 open=0 cpu=0.5s
+ge0: BUDGET  tests=1048576 excluded=308191 open=431529 cpu=221.6s

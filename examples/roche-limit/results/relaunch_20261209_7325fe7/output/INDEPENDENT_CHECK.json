@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "note": "re-reading by the maker's own code; not an audit",
+  "checker_sha256": "51b13e0fe69ed840d2f7b5d2a7b1a78d75f7bac3538e60d4777d4fbdd517f416",
+  "versions": {
+    "naive": {
+      "version": "naive",
+      "problems": [],
+      "tiling": true,
+      "rational_leaf_failures": 0,
+      "excl": {
+        "total": 20406,
+        "confirmed": 20406,
+        "contradicted": 0,
+        "not_confirmed": 0,
+        "evaluations": 27442,
+        "seconds": 6.1
+      },
+      "kbox": {
+        "k": 12,
+        "k_location": 34,
+        "uniqueness_subdivision": 0,
+        "k_location_rereading": 33,
+        "X_matches": true,
+        "uniqueness": true,
+        "location": true,
+        "runner_L_inside_X": true,
+        "L": [
+          "2611266222281033764150250634649879371597502745931083583379116779280683786539456510905/5106684206172589599433449382789817375447225696187066275145730008047258710490629537792",
+          "2611266222753853791217254670357472986709060882487336647866347214370090391352944765113/5106684206172589599433449382789817375447225696187066275145730008047258710490629537792",
+          "8625228402072058405205137500663958105066300522197836290963773648159112181312760578073/17873394721604063598017072839764360814065289936654731963010055028165405486717203382272",
+          "8625228403354953047005786416813628686103972364762184974250131157991104300791831784857/17873394721604063598017072839764360814065289936654731963010055028165405486717203382272"
+        ],
+        "L_decimal": [
+          "0.51134280422602296",
+          "0.51134280431861134",
+          "0.48257359815628686",
+          "0.48257359822806367"
+        ],
+        "position_boxes_intersect": true,
+        "mu": [
+          "59877066923183989611298021042712081/664613997892457936451903530140172288",
+          "29938533537289574188919887412851921/332306998946228968225951765070086144"
+        ],
+        "mu_decimal": [
+          "0.09009299700737386",
+          "0.090092997235167976"
+        ],
+        "mu_intervals_intersect": true,
+        "coefficient": [
+          "245517564372674243/100000000000000000",
+          "1227587822897995781/500000000000000000"
+        ],
+        "coefficient_decimal": [
+          "2.4551756437267422",
+          "2.4551756457959915"
+        ],
+        "coefficient_intervals_intersect": true,
+        "sum_A_contains_2": true
+      },
+      "criteria": {
+        "1_cover": true,
+        "2_leaf_kinds": true,
+        "3_kbox": true,
+        "4_position": true,
+        "5_value": true
+      },
+      "status": "COVERED",
+      "leaves": {
+        "OUT": 211,
+        "KBOX": 59,
+        "EXCL": 20406,
+        "OPEN_BUDGET": 0,
+        "OPEN_DEPTH": 0,
+        "OPEN_STOPPED": 0
+      },
+      "excluded_by": {
+        "N1>0": 4846,
+        "N1<0": 6700,
+        "N2>0": 4313,
+        "N2<0": 4547
+      },
+      "agreement_with_result": {
+        "status": true,
+        "leaves": true,
+        "excluded_by": true,
+        "criterion_1_cover": true,
+        "criterion_2_leaf_kinds": true,
+        "criterion_3_kbox": true,
+        "criterion_4_position": true,
+        "criterion_5_value": true
+      },
+      "agrees": true
+    },
+    "ge": {
+      "version": "ge",
+      "problems": [],
+      "tiling": true,
+      "rational_leaf_failures": 0,
+      "excl": {
+        "total": 451,
+        "confirmed": 451,
+        "contradicted": 0,
+        "not_confirmed": 0,
+        "evaluations": 624,
+        "seconds": 1.0
+      },
+      "kbox": {
+        "k": 9,
+        "k_location": 34,
+        "uniqueness_subdivision": 0,
+        "k_location_rereading": 33,
+        "X_matches": true,
+        "uniqueness": true,
+        "location": true,
+        "runner_L_inside_X": true,
+        "L": [
+          "10634338101156329741971837502132733578373418842381913961566422742060158844712104230793/20796886184636024279873018355104747340450380273195325839215048844658361639351609196544",
+          "10634338102411660678861570476764294280186388652291865437819499763779959479988965341833/20796886184636024279873018355104747340450380273195325839215048844658361639351609196544",
+          "1672671366126436507700990041119725160566865158966214424397523952839254026377519339013/3466147697439337379978836392517457890075063378865887639869174807443060273225268199424",
+          "1672671366311212071405291241736557405770145167662624897174610334433854219982535857797/3466147697439337379978836392517457890075063378865887639869174807443060273225268199424"
+        ],
+        "L_decimal": [
+          "0.51134280424213641",
+          "0.5113428043024979",
+          "0.48257359816552098",
+          "0.48257359821882956"
+        ],
+        "position_boxes_intersect": true,
+        "mu": [
+          "59877066984294855214578158834440913/664613997892457936451903530140172288",
+          "119754134026936565575879624614400861/1329227995784915872903807060280344576"
+        ],
+        "mu_decimal": [
+          "0.090092997099323266",
+          "0.09009299714321857"
+        ],
+        "mu_intervals_intersect": true,
+        "coefficient": [
+          "613793911140499427/250000000000000000",
+          "1227587822480368141/500000000000000000"
+        ],
+        "coefficient_decimal": [
+          "2.4551756445619977",
+          "2.4551756449607365"
+        ],
+        "coefficient_intervals_intersect": true,
+        "psi_b_negative_on_X": true
+      },
+      "criteria": {
+        "1_cover": true,
+        "2_leaf_kinds": true,
+        "3_kbox": true,
+        "4_position": true,
+        "5_value": true,
+        "6_graph": false
+      },
+      "status": "COVERED",
+      "leaves": {
+        "OUT": 31,
+        "KBOX": 6,
+        "EXCL": 451,
+        "OPEN_BUDGET": 0,
+        "OPEN_DEPTH": 0,
+        "OPEN_STOPPED": 0
+      },
+      "excluded_by": {
+        "Psi>0": 107,
+        "Psi<0": 146,
+        "Psi_b<0,S>0": 84,
+        "Psi_b<0,S<0": 110,
+        "S<0": 4
+      },
+      "agreement_with_result": {
+        "status": true,
+        "leaves": true,
+        "excluded_by": true,
+        "criterion_1_cover": true,
+        "criterion_2_leaf_kinds": true,
+        "criterion_3_kbox": true,
+        "criterion_4_position": true,
+        "criterion_5_value": true,
+        "criterion_6_graph": true
+      },
+      "agrees": true
+    },
+    "ge0": {
+      "version": "ge0",
+      "problems": [],
+      "tiling": true,
+      "rational_leaf_failures": 0,
+      "excl": {
+        "total": 308191,
+        "confirmed": 308191,
+        "contradicted": 0,
+        "not_confirmed": 0,
+        "evaluations": 308191,
+        "seconds": 73.7
+      },
+      "kbox": {
+        "k": 13,
+        "k_location": 33,
+        "uniqueness_subdivision": 0,
+        "k_location_rereading": 33,
+        "X_matches": true,
+        "uniqueness": true,
+        "location": true,
+        "runner_L_inside_X": true,
+        "L": [
+          "10634338101156329741971837502132733578373418842381913961566422742060158844712104230793/20796886184636024279873018355104747340450380273195325839215048844658361639351609196544",
+          "10634338102411660678861570476764294280186388652291865437819499763779959479988965341833/20796886184636024279873018355104747340450380273195325839215048844658361639351609196544",
+          "1672671366126436507700990041119725160566865158966214424397523952839254026377519339013/3466147697439337379978836392517457890075063378865887639869174807443060273225268199424",
+          "1672671366311212071405291241736557405770145167662624897174610334433854219982535857797/3466147697439337379978836392517457890075063378865887639869174807443060273225268199424"
+        ],
+        "L_decimal": [
+          "0.51134280424213641",
+          "0.5113428043024979",
+          "0.48257359816552098",
+          "0.48257359821882956"
+        ],
+        "position_boxes_intersect": true,
+        "mu": [
+          "59877066984294855214578158834440913/664613997892457936451903530140172288",
+          "119754134026936565575879624614400861/1329227995784915872903807060280344576"
+        ],
+        "mu_decimal": [
+          "0.090092997099323266",
+          "0.09009299714321857"
+        ],
+        "mu_intervals_intersect": true,
+        "coefficient": [
+          "613793911140499427/250000000000000000",
+          "1227587822480368141/500000000000000000"
+        ],
+        "coefficient_decimal": [
+          "2.4551756445619977",
+          "2.4551756449607365"
+        ],
+        "coefficient_intervals_intersect": true,
+        "psi_b_negative_on_X": true
+      },
+      "criteria": {
+        "1_cover": true,
+        "2_leaf_kinds": false,
+        "3_kbox": true,
+        "4_position": true,
+        "5_value": true,
+        "6_graph": false
+      },
+      "status": "BUDGET",
+      "leaves": {
+        "OUT": 636,
+        "KBOX": 0,
+        "EXCL": 308191,
+        "OPEN_BUDGET": 431529,
+        "OPEN_DEPTH": 0,
+        "OPEN_STOPPED": 0
+      },
+      "excluded_by": {
+        "Psi>0": 3210,
+        "Psi<0": 297083,
+        "Psi_b<0,S>0": 859,
+        "Psi_b<0,S<0": 7039
+      },
+      "agreement_with_result": {
+        "status": true,
+        "leaves": true,
+        "excluded_by": true,
+        "criterion_1_cover": true,
+        "criterion_2_leaf_kinds": true,
+        "criterion_3_kbox": true,
+        "criterion_4_position": true,
+        "criterion_5_value": true,
+        "criterion_6_graph": true
+      },
+      "agrees": true
+    }
+  },
+  "problems": [],
+  "hashes": true,
+  "inputs_sha256_matches": true,
+  "cross_version": {
+    "position_boxes_intersect": true,
+    "mu_intervals_intersect": true,
+    "pairs": {
+      "naive|ge": {
+        "position_boxes_intersect": true,
+        "mu_intervals_intersect": true
+      },
+      "naive|ge0": {
+        "position_boxes_intersect": true,
+        "mu_intervals_intersect": true
+      },
+      "ge|ge0": {
+        "position_boxes_intersect": true,
+        "mu_intervals_intersect": true
+      }
+    }
+  },
+  "agrees": true
+}

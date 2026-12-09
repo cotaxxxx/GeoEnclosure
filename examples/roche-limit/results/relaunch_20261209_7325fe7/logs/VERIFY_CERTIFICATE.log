@@ -1,0 +1,10 @@
+naive:
+  naive: EXCL 20406/20406 confirmed, 0 contradicted
+  naive: COVERED  agrees=True
+ge:
+  ge: EXCL 451/451 confirmed, 0 contradicted
+  ge: COVERED  agrees=True
+ge0:
+  ge0: EXCL 308191/308191 confirmed, 0 contradicted
+  ge0: BUDGET  agrees=True
+AGREES

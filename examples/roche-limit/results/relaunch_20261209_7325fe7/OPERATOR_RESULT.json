@@ -1,0 +1,313 @@
+{
+  "approval": "7325fe71056a6a8e8d6c72c08be2bea0b86d8d65",
+  "approval_name": "ROCHE_PRIMARY_RELAUNCH_APPROVAL",
+  "bundle_commit": "2e9dbbb202ad6336c91e81cf7824461b56815e39",
+  "previous_approval": "2e60038df84721a9bb3233a43f6af4e0e0061065",
+  "previous_registered_commit": "6ff2059ea4dcdf964e44ecf9346d3f5cf52e1ad8",
+  "result_branch": "dig/roche-limit-primary-result-20261209",
+  "registration_path": "examples/roche-limit/results/relaunch_20261209_7325fe7",
+  "grade": "DIAGNOSTIC_ONLY",
+  "scientific_judgment": "PENDING_CHAT_AND_JUDGE",
+  "automatic_retry": false,
+  "main_launched": true,
+  "check_bundle_launched": false,
+  "status": "RUNNING",
+  "pid": 59739,
+  "process_start_ticks": 8539074,
+  "steps": [
+    {
+      "stage": "SIGNAL_ENV",
+      "argv": [
+        "env",
+        "--default-signal=INT",
+        "/home/daybreak/v60env/bin/python3",
+        "-B",
+        "-c",
+        "import signal; assert signal.getsignal(signal.SIGINT) is signal.default_int_handler; print('SIGINT default_int_handler')"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7",
+      "started_utc": "2026-12-09T08:47:21.413084+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/SIGNAL_ENV.log",
+      "pid": 59759,
+      "returncode": 0,
+      "wall_seconds": 0.0099565150012495,
+      "finished_utc": "2026-12-09T08:47:21.423198+00:00"
+    },
+    {
+      "stage": "GIT_INIT",
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout",
+      "started_utc": "2026-12-09T08:47:21.423418+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/GIT_INIT.log",
+      "pid": 59771,
+      "returncode": 0,
+      "wall_seconds": 0.0012752900074701756,
+      "finished_utc": "2026-12-09T08:47:21.424797+00:00"
+    },
+    {
+      "stage": "GIT_REMOTE",
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/cotaxxxx/GeoEnclosure.git"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout",
+      "started_utc": "2026-12-09T08:47:21.424905+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/GIT_REMOTE.log",
+      "pid": 59776,
+      "returncode": 0,
+      "wall_seconds": 0.0008547339966753498,
+      "finished_utc": "2026-12-09T08:47:21.425853+00:00"
+    },
+    {
+      "stage": "GIT_FETCH",
+      "argv": [
+        "git",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "2e9dbbb202ad6336c91e81cf7824461b56815e39"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout",
+      "started_utc": "2026-12-09T08:47:21.425952+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/GIT_FETCH.log",
+      "pid": 59777,
+      "returncode": 0,
+      "wall_seconds": 0.892873315999168,
+      "finished_utc": "2026-12-09T08:47:22.318918+00:00"
+    },
+    {
+      "stage": "GIT_CHECKOUT",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout",
+      "started_utc": "2026-12-09T08:47:22.319235+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/GIT_CHECKOUT.log",
+      "pid": 59789,
+      "returncode": 0,
+      "wall_seconds": 0.006202892996952869,
+      "finished_utc": "2026-12-09T08:47:22.327344+00:00"
+    },
+    {
+      "stage": "GIT_IDENTITY",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout",
+      "started_utc": "2026-12-09T08:47:22.327474+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/GIT_IDENTITY.log",
+      "pid": 59790,
+      "returncode": 0,
+      "wall_seconds": 0.0009822720021475106,
+      "finished_utc": "2026-12-09T08:47:22.328563+00:00"
+    },
+    {
+      "stage": "BUILD",
+      "argv": [
+        "bash",
+        "build.sh"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout/examples/roche-limit",
+      "started_utc": "2026-12-09T08:47:22.328860+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/BUILD.log",
+      "pid": 59791,
+      "returncode": 0,
+      "wall_seconds": 0.4212934450042667,
+      "finished_utc": "2026-12-09T08:47:22.750265+00:00"
+    },
+    {
+      "stage": "SMOKE",
+      "argv": [
+        "env",
+        "--default-signal=INT",
+        "/home/daybreak/v60env/bin/python3",
+        "-B",
+        "smoke_checks.py"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout/examples/roche-limit",
+      "started_utc": "2026-12-09T08:47:22.750768+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/SMOKE.log",
+      "pid": 59820,
+      "returncode": 0,
+      "wall_seconds": 177.4796330120007,
+      "finished_utc": "2026-12-09T08:50:20.231776+00:00"
+    },
+    {
+      "stage": "PRIMARY_RUN",
+      "argv": [
+        "env",
+        "--default-signal=INT",
+        "/home/daybreak/v60env/bin/python3",
+        "-B",
+        "run_case.py",
+        "--inputs",
+        "PLAN_INPUTS.json",
+        "--bundle-commit",
+        "2e9dbbb202ad6336c91e81cf7824461b56815e39",
+        "--judge-execution",
+        "7325fe71056a6a8e8d6c72c08be2bea0b86d8d65",
+        "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/output"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout/examples/roche-limit",
+      "started_utc": "2026-12-09T08:50:20.232430+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/PRIMARY_RUN.log",
+      "pid": 60485,
+      "returncode": 0,
+      "wall_seconds": 229.67850209100288,
+      "finished_utc": "2026-12-09T08:54:09.911133+00:00"
+    },
+    {
+      "stage": "RESULT_HASH",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "RESULT_SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/output",
+      "started_utc": "2026-12-09T08:54:09.911612+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/RESULT_HASH.log",
+      "pid": 60536,
+      "returncode": 0,
+      "wall_seconds": 0.005220170001848601,
+      "finished_utc": "2026-12-09T08:54:09.916980+00:00"
+    },
+    {
+      "stage": "VERIFY_CERTIFICATE",
+      "argv": [
+        "env",
+        "--default-signal=INT",
+        "/home/daybreak/v60env/bin/python3",
+        "-I",
+        "-B",
+        "verify_certificate.py",
+        "--jobs",
+        "8",
+        "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/output"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/fixed_checkout/examples/roche-limit",
+      "started_utc": "2026-12-09T08:54:09.917118+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/VERIFY_CERTIFICATE.log",
+      "pid": 60537,
+      "returncode": 0,
+      "wall_seconds": 108.23534965800354,
+      "finished_utc": "2026-12-09T08:55:58.152598+00:00"
+    },
+    {
+      "stage": "REG_INIT",
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/registration_checkout",
+      "started_utc": "2026-12-09T08:55:58.156997+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/REG_INIT.log",
+      "pid": 60586,
+      "returncode": 0,
+      "wall_seconds": 0.0027076190017396584,
+      "finished_utc": "2026-12-09T08:55:58.159950+00:00"
+    },
+    {
+      "stage": "REG_REMOTE",
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/cotaxxxx/GeoEnclosure.git"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/registration_checkout",
+      "started_utc": "2026-12-09T08:55:58.160760+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/REG_REMOTE.log",
+      "pid": 60587,
+      "returncode": 0,
+      "wall_seconds": 0.0007967840065248311,
+      "finished_utc": "2026-12-09T08:55:58.161687+00:00"
+    },
+    {
+      "stage": "REG_FETCH",
+      "argv": [
+        "git",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "refs/heads/dig/roche-limit-primary-result-20261209"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/registration_checkout",
+      "started_utc": "2026-12-09T08:55:58.162004+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/REG_FETCH.log",
+      "pid": 60588,
+      "returncode": 0,
+      "wall_seconds": 0.869298315999913,
+      "finished_utc": "2026-12-09T08:55:59.031571+00:00"
+    },
+    {
+      "stage": "REG_CHECKOUT",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/registration_checkout",
+      "started_utc": "2026-12-09T08:55:59.032010+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/REG_CHECKOUT.log",
+      "pid": 60614,
+      "returncode": 0,
+      "wall_seconds": 0.00791816999844741,
+      "finished_utc": "2026-12-09T08:55:59.040128+00:00"
+    },
+    {
+      "stage": "REG_PARENT",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/registration_checkout",
+      "started_utc": "2026-12-09T08:55:59.040465+00:00",
+      "log": "/home/daybreak/ROCHE_PRIMARY_RELAUNCH_20261209_7325fe7/logs/REG_PARENT.log",
+      "pid": 60616,
+      "returncode": 0,
+      "wall_seconds": 0.000662505000946112,
+      "finished_utc": "2026-12-09T08:55:59.041382+00:00"
+    }
+  ],
+  "problems": [],
+  "previous_launch": {
+    "controller": "nohup /home/daybreak/v60env/bin/python3 -B operator_once.py > controller.log 2>&1 < /dev/null &",
+    "subprocess": "subprocess.Popen(..., start_new_session=True)",
+    "inherited_SIGINT": "not measured at first launch; asynchronous shell launch could cause SIG_IGN",
+    "service": false
+  },
+  "current_launch": "nohup env --default-signal=INT /home/daybreak/v60env/bin/python3 -B operator_once.py > controller.log 2>&1 < /dev/null &",
+  "preflight": {
+    "previous_smoke_orphan": "none found in process listing before relaunch",
+    "other_heavy_research": "none found in process listing before relaunch",
+    "env_default_signal": "tested with existing Python 3.11.16"
+  },
+  "started_utc": "2026-12-09T08:47:21.412917+00:00",
+  "controller_sha256": "02783961e2807cb6b1585d18f23dd65862f2262fbbf867256923eeecf40b0eb8",
+  "python": "3.11.16 (main, Aug 22 2026, 04:35:05) [GCC 15.2.0]",
+  "updated_utc": "2026-12-09T08:55:59.041386+00:00",
+  "stage": "REG_PARENT",
+  "signal_preflight": "PASS",
+  "bundle_sha256": "fe51a295116bfacd92a77c69024e7a5825e206195c5cb04382b2f74f0793fd35",
+  "source_verified": true,
+  "rk_env": 15,
+  "smoke": "38/38",
+  "operator_status": "COMPLETED_PENDING_CHAT",
+  "execution_finished_utc": "2026-12-09T08:55:58.153044+00:00"
+}
