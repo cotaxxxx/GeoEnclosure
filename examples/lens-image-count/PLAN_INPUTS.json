@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "label": "PLAN",
+  "problem": {
+    "u": "1",
+    "v": "1",
+    "artificial": false,
+    "note": "y1 = (1-gamma) x1 - u x1/r, y2 = (1+gamma) x2 - v x2/r; the lens problem is (u, v) = (1, 1)"
+  },
+  "cases": {
+    "M": {
+      "root_box": {"gamma": ["1/4", "1/2"], "y1": ["0", "3/2"], "y2": ["0", "5/2"]},
+      "eta": "1/8"
+    },
+    "T": {
+      "root_box": {"gamma": ["5/16", "23/64"], "y1": ["0", "0"], "y2": ["7/8", "9/8"]},
+      "eta": "1/256"
+    }
+  },
+  "versions": ["naive", "ge"],
+  "budget_tests": 67108864,
+  "tests_per_parameter_box_max": 16384,
+  "max_depth": {"gamma": 20, "y1": 20, "y2": 20},
+  "split": {
+    "rule": "bisect the direction with the largest width relative to the root box",
+    "tie": ["gamma", "y1", "y2"],
+    "zero_width_directions": "never bisected",
+    "order": "breadth first"
+  },
+  "inner": {
+    "beta": "1/8",
+    "w_P": "max of the y1 and y2 widths of the parameter box",
+    "ge": {
+      "start_level": 2,
+      "nominal_size": "8 * 2^-level",
+      "level_max": 16,
+      "table_level": 16
+    },
+    "naive": {
+      "x_half_width_R": "8",
+      "nominal_size": "longer side of the x box",
+      "side_min": "1/4096",
+      "split": "bisect the wider direction, tie: x1",
+      "order": "breadth first",
+      "newton_max_iterations": 40,
+      "kbox_radius_start": "min(1/2, |x*|/2)",
+      "kbox_radius_halvings_max": 24,
+      "kbox_radius_floor": "2 * |Y| * rad F(x*; P)",
+      "kbox_overlap": "not registered",
+      "kbox_all_radii_fail": "the parameter box fails"
+    }
+  },
+  "arithmetic": {
+    "format": "binary64",
+    "rounding": "round-to-nearest operations, then one step outward after every operation",
+    "operations": ["add", "sub", "mul", "div", "sqrt"],
+    "contraction": "off",
+    "fast_math": "off"
+  },
+  "checker": {
+    "fixed_point_bits": 120,
+    "start_level": 3,
+    "level_max": 20,
+    "leaf_refine_depth_max_per_direction": 3,
+    "original_equation_check": "Krawczyk condition for the equation as written, at the midpoint parameter of every DEC leaf, one small box per counted image"
+  },
+  "artificial": {
+    "A": {
+      "u": "5/4", "v": "1",
+      "root_box": {"gamma": ["1/8", "3/8"], "y1": ["0", "2"], "y2": ["0", "5/2"]},
+      "eta": "1/8"
+    },
+    "B": {
+      "u": "1", "v": "5/4",
+      "root_box": {"gamma": ["1/4", "1/2"], "y1": ["0", "3/2"], "y2": ["0", "2"]},
+      "eta": "1/8"
+    },
+    "TA": {
+      "u": "5/4", "v": "1",
+      "root_box": {"gamma": ["7/32", "1/4"], "y1": ["0", "0"], "y2": ["7/8", "9/8"]},
+      "eta": "1/256"
+    },
+    "trial_budgets": [262144, 4194304, 16777216]
+  },
+  "entrance": {
+    "points": {
+      "E1": {"gamma": "3/8", "y1": "1/8", "y2": "1/4", "table": 4, "eta": "1/8"},
+      "E2": {"gamma": "3/8", "y1": "3/4", "y2": "1/4", "table": 2, "eta": "1/8"},
+      "E3": {"gamma": "1/2", "y1": "1/32", "y2": "5/4", "table": 3, "eta": "1/8"},
+      "E4": {"gamma": "3/8", "y1": "1", "y2": "2", "table": 1, "eta": "1/8"},
+      "E5": {"gamma": "3/8", "y1": "5/32", "y2": "3/8", "table": 4, "eta": "1/8"},
+      "E6": {"gamma": "3/8", "y1": "7/32", "y2": "1/2", "table": 2, "eta": "1/8"},
+      "E7": {"gamma": "3/8", "y1": "15/32", "y2": "0", "table": 4, "eta": "1/8"},
+      "E8": {"gamma": "1/4", "y1": "3/4", "y2": "3/8", "table": 2, "eta": "1/8"},
+      "E9": {"gamma": "1/4", "y1": "1", "y2": "9/16", "table": 1, "eta": "1/8"},
+      "E10": {"gamma": "11/32", "y1": "0", "y2": "65/64", "table": 3, "eta": "1/256"}
+    },
+    "repetitions": 20,
+    "criteria": {
+      "G1_ge_counts_and_matches_table": true,
+      "G2_ge_tests_per_point_max": 1024,
+      "G2_ge_arc_level_max": 12,
+      "V1_checker_counts_matches_ge_and_original_equation": true,
+      "V2_checker_seconds_per_point_max": "2",
+      "T1_seconds_per_test_max": "20/1000000",
+      "X1_versions_agree": true,
+      "N1_naive_counts_and_matches_table": true,
+      "N2_naive_tests_per_point_max": 16384
+    },
+    "stop_if_fails": ["G1", "G2", "V1", "V2", "T1", "X1"],
+    "record_only": ["N1", "N2"]
+  },
+  "classical": {
+    "literature_file": "LITERATURE.json"
+  }
+}
