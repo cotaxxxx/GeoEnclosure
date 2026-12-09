@@ -1,0 +1,42 @@
+[
+  {
+    "path": "OPERATOR_RESULT.json",
+    "bytes": 4862,
+    "sha256": "23766ff21e97e527a1e35e981a15c7b217e7f2c963cd26faf9e66c7b9f8b782f"
+  },
+  {
+    "path": "logs/BUILD.log",
+    "bytes": 1381,
+    "sha256": "012fcc2f1468619aeada3a6271573bb66bfc6c79c9a3d83b667c6f8226af8297"
+  },
+  {
+    "path": "logs/GIT_CHECKOUT.log",
+    "bytes": 123,
+    "sha256": "2954c859a044e3cbdc882ef1c468dcd8d8590bf3253f03edaf34927d35889ab7"
+  },
+  {
+    "path": "logs/GIT_FETCH.log",
+    "bytes": 122,
+    "sha256": "1903bfe1a87ec17db3965ca1d34ca6b553df8bfe68e47c256a0412700078395c"
+  },
+  {
+    "path": "logs/GIT_IDENTITY.log",
+    "bytes": 41,
+    "sha256": "c622d4bbadf184b38f2cf1978c79e82ffc9a00702d6dc2c5994e7a36cced6a60"
+  },
+  {
+    "path": "logs/GIT_INIT.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/GIT_REMOTE.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/SMOKE.log",
+    "bytes": 3869,
+    "sha256": "0c1b34a2bf25fb2a8c109803599e66bab25c10c5c9f920576b15fb3b95f49ff2"
+  }
+]

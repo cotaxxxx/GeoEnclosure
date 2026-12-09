@@ -1,0 +1,42 @@
+ok   environment rk_env == 15  [15]
+ok   interval operations contain the exact results (random, rational comparison)  [4000 operations, 0 failures]
+ok   mesh accepted (11 levels, 16 panels)
+ok   mesh with a non-power-of-two panel count refused
+ok   sphere values 1/(2p+1) and 2/((2p+1)(2p+3)) are enclosed  [largest relative width 4.23e-11]
+ok   kernel (G3/L4, binary64) and re-reading (G2/Simpson, integers) enclosures intersect  [35 integrals; largest point relative width: kernel 2.24e-08, re-reading 8.59e-09]
+ok   sphere: N2 = 256/(225 Q (P+Q)), S = 64/225, grad Psi = (-4(P+Q)/15, 4P/15), sum A = 2 (ge and ge0)  [(1,1) rk_ge: S width 1.1e-13; (1,1) rk_ge0: S width 1.1e-13; (1,1): N2 width 6.4e-13; (16,1) rk_ge: S width 1.1e-13; (16,1) rk_ge0: S width 1.1e-13; (16,1): N2 width 6.8e-14]
+ok   points: N1 and g*Psi intersect, mu1 and m intersect (ge and ge0), sum A contains 2  [80 points]
+ok   derivatives of F1, F2 agree with central differences (float sanity check)  [largest relative gap 1.1e-08]
+ok   box enclosures contain the point enclosures inside them (values and derivatives)  [180 boxes]
+ok   ge and ge0 enclosures of the same box intersect in every output  [60 boxes]
+ok   ge0 equals the GeoEnclosure evaluation of the first kernel bit for bit; so does the naive evaluation  [800 comparisons, 0 differences]
+ok   run A: GeoEnclosure version COVERED within the small budget  [tests 1302]
+ok   run A: naive version ends as BUDGET with open boxes recorded  [tests 4096, open 2108]
+ok   run A: ge0 (GeoEnclosure as pre-registered) ends with a complete record  [BUDGET, tests 4096, open 2933]
+ok   run A: naive and ge are unchanged from commit 7e8815a (ledger contents, K box records, counts)
+ok   run A: every pair of versions agrees on the position box and on mu
+ok   run A: independent re-reading agrees (all EXCL signs, K box, statuses)  [naive: 922/922, ge: 620/620, ge0: 537/537]
+ok   run B: GeoEnclosure version COVERED within the small budget  [tests 792]
+ok   run B: naive version ends as BUDGET with open boxes recorded  [tests 4096, open 1543]
+ok   run B: ge0 (GeoEnclosure as pre-registered) ends with a complete record  [BUDGET, tests 4096, open 2973]
+ok   run B: naive and ge are unchanged from commit 7e8815a (ledger contents, K box records, counts)
+ok   run B: every pair of versions agrees on the position box and on mu
+ok   run B: independent re-reading agrees (all EXCL signs, K box, statuses)  [naive: 1204/1204, ge: 353/353, ge0: 506/506]
+ok   rerun: ledger contents and K box records of the three versions are identical
+ok   tampering: an edited ledger without new hashes is reported (hash mismatch)
+ok   tampering: a flipped sign is read with the opposite sign (INCONSISTENT)
+ok   tampering: a flipped sign in the ge0 ledger is read with the opposite sign (INCONSISTENT)
+ok   tampering: a removed leaf breaks the tiling
+ok   tampering: a leaf closed by S relabelled as closed by Psi is not confirmed
+ok   tampering: a displaced K box is not confirmed
+Traceback (most recent call last):
+  File "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo/examples/roche-limit/smoke_checks.py", line 507, in <module>
+    main()
+  File "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo/examples/roche-limit/smoke_checks.py", line 430, in main
+    proc.wait(timeout=120)
+  File "/home/daybreak/.pyenv/versions/3.11.16/lib/python3.11/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daybreak/.pyenv/versions/3.11.16/lib/python3.11/subprocess.py", line 2045, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/home/daybreak/v60env/bin/python3', '-B', 'run_case.py', '--inputs', '/tmp/roche_smoke_y7tu_pmd/SMOKE_A_interrupt.json', '/tmp/roche_smoke_y7tu_pmd/runA_interrupted']' timed out after 120 seconds

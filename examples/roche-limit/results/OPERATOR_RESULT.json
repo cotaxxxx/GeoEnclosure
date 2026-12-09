@@ -1,0 +1,129 @@
+{
+  "bundle_commit": "2e9dbbb202ad6336c91e81cf7824461b56815e39",
+  "approval": "2e60038df84721a9bb3233a43f6af4e0e0061065",
+  "result_branch": "dig/roche-limit-primary-result-20261209",
+  "grade": "DIAGNOSTIC_ONLY",
+  "started_utc": "2026-12-09T06:37:47.224855+00:00",
+  "steps": [
+    {
+      "stage": "GIT_INIT",
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "cwd": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo",
+      "started_utc": "2026-12-09T06:37:47.224979+00:00",
+      "log": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/logs/GIT_INIT.log",
+      "pid": 57023,
+      "returncode": 0,
+      "wall_seconds": 0.0014334900042740628,
+      "finished_utc": "2026-12-09T06:37:47.226509+00:00"
+    },
+    {
+      "stage": "GIT_REMOTE",
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/cotaxxxx/GeoEnclosure.git"
+      ],
+      "cwd": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo",
+      "started_utc": "2026-12-09T06:37:47.226621+00:00",
+      "log": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/logs/GIT_REMOTE.log",
+      "pid": 57024,
+      "returncode": 0,
+      "wall_seconds": 0.0007551939925178885,
+      "finished_utc": "2026-12-09T06:37:47.227456+00:00"
+    },
+    {
+      "stage": "GIT_FETCH",
+      "argv": [
+        "git",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "2e9dbbb202ad6336c91e81cf7824461b56815e39"
+      ],
+      "cwd": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo",
+      "started_utc": "2026-12-09T06:37:47.227567+00:00",
+      "log": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/logs/GIT_FETCH.log",
+      "pid": 57025,
+      "returncode": 0,
+      "wall_seconds": 0.9155640440003481,
+      "finished_utc": "2026-12-09T06:37:48.143223+00:00"
+    },
+    {
+      "stage": "GIT_CHECKOUT",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo",
+      "started_utc": "2026-12-09T06:37:48.143547+00:00",
+      "log": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/logs/GIT_CHECKOUT.log",
+      "pid": 57036,
+      "returncode": 0,
+      "wall_seconds": 0.0057757869944907725,
+      "finished_utc": "2026-12-09T06:37:48.149790+00:00"
+    },
+    {
+      "stage": "GIT_IDENTITY",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo",
+      "started_utc": "2026-12-09T06:37:48.149934+00:00",
+      "log": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/logs/GIT_IDENTITY.log",
+      "pid": 57037,
+      "returncode": 0,
+      "wall_seconds": 0.0008797229966148734,
+      "finished_utc": "2026-12-09T06:37:48.150918+00:00"
+    },
+    {
+      "stage": "BUILD",
+      "argv": [
+        "bash",
+        "build.sh"
+      ],
+      "cwd": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo/examples/roche-limit",
+      "started_utc": "2026-12-09T06:37:48.151294+00:00",
+      "log": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/logs/BUILD.log",
+      "pid": 57038,
+      "returncode": 0,
+      "wall_seconds": 0.4213624479889404,
+      "finished_utc": "2026-12-09T06:37:48.572775+00:00"
+    },
+    {
+      "stage": "SMOKE",
+      "argv": [
+        "/home/daybreak/v60env/bin/python3",
+        "-B",
+        "smoke_checks.py"
+      ],
+      "cwd": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/repo/examples/roche-limit",
+      "started_utc": "2026-12-09T06:37:48.573234+00:00",
+      "log": "/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/primary/logs/SMOKE.log",
+      "pid": 57065,
+      "returncode": 1,
+      "wall_seconds": 296.7316220829962,
+      "finished_utc": "2026-12-09T06:42:45.305557+00:00"
+    }
+  ],
+  "problems": [
+    "RuntimeError('SMOKE rc=1')"
+  ],
+  "status": "PARTIAL",
+  "main_launched": false,
+  "stage": "SMOKE",
+  "source_verified": true,
+  "bundle_sha256": "fe51a295116bfacd92a77c69024e7a5825e206195c5cb04382b2f74f0793fd35",
+  "rk_env": 15,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/operator_once.py\", line 122, in job\n    fetch(j);action(j)\n             ^^^^^^^^^\n  File \"/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/operator_once.py\", line 65, in primary\n    log=must(j,\"SMOKE\",[PY,\"-B\",\"smoke_checks.py\"],p)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/daybreak/ROCHE_EXECUTION_20261209_2e60038/operator_once.py\", line 41, in must\n    if rc!=0:raise RuntimeError(stage+\" rc=\"+str(rc))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: SMOKE rc=1\n",
+  "execution_finished_utc": "2026-12-09T06:42:45.306944+00:00"
+}
