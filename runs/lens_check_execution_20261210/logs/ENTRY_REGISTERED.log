@@ -1,0 +1,6 @@
+[start] 2026-12-10T06:09:31+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive/lens-image-count-check-entry-amended
+[command] env --default-signal=INT python3 -B entry.py verify entry_results 
+{"status": "STOP", "passes": [true, true, true, true, false, false, false], "cpu_max": {"solver": 0.04400330500000005, "reader": 0.004027851000000027}, "forecast_cpu": 166.6168463360002, "grade": "DIAGNOSTIC_ONLY"}
+
+[exit] 0 2026-12-10T06:09:31+09:00

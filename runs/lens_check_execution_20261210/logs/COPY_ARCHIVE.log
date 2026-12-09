@@ -1,0 +1,5 @@
+[start] 2026-12-10T06:09:31+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/lens_check
+[command] cp -- examples/lens-image-count/lens-image-count-check-entry-amended.tar.gz examples/lens-image-count/lens-image-count-check-entry-amended.tar.gz.sha256 /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive/ 
+
+[exit] 0 2026-12-10T06:09:31+09:00

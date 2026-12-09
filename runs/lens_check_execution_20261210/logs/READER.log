@@ -1,0 +1,6 @@
+[start] 2026-12-10T06:12:02+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive/lens-image-count-check-entry-amended
+[command] env --default-signal=INT python3 -B reader.py ../lens_solver ../lens_reader 
+{"status": "VERIFIED", "reason": null, "position": "point 7/8,2,2", "calls": 74, "limit": 1024, "leaves": 3, "points": 64, "extra_splits": 3, "max_extra_depth": 1, "grade": "DIAGNOSTIC_ONLY", "cpu": 0.125453377, "ledger_sha256": "0317a230b91c35f9df8c985e65594287daca715c663d91280d798f76b605dd3d"}
+
+[exit] 0 2026-12-10T06:12:02+09:00

@@ -1,0 +1,1749 @@
+{
+  "corruptions": {
+    "boundary_swap": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        }
+      ],
+      "result": {
+        "calls": 1,
+        "extra_splits": 0,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 0,
+        "limit": 32,
+        "max_extra_depth": 0,
+        "points": 0,
+        "position": "source stratum 0, path ",
+        "reason": "incorrect leaf count, boundary or shear tag",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "disjoint_weight": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        }
+      ],
+      "result": {
+        "calls": 2,
+        "extra_splits": 0,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 0,
+        "limit": 32,
+        "max_extra_depth": 0,
+        "points": 0,
+        "position": "stratum 0, producer , reader ",
+        "reason": "disjoint direction weights",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "missing_leaf": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 0,
+          "role": "leaf_verified",
+          "source_path": ""
+        }
+      ],
+      "result": {
+        "calls": 4,
+        "extra_splits": 1,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 1,
+        "limit": 32,
+        "max_extra_depth": 1,
+        "points": 0,
+        "position": "source stratum 1, path ",
+        "reason": "missing or displaced source coverage",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "missing_point": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 0,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "action": "SPLIT",
+          "id": 1,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 1,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 1,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "point"
+          },
+          "id": 1,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "action": "SPLIT",
+          "id": 2,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 2,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 2,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 2,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "1/2"
+          ],
+          "count": 4,
+          "detail": {
+            "poly": [
+              "105/4",
+              "-599/8",
+              "203/4",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "-1/2"
+          ],
+          "count": 3,
+          "detail": {
+            "poly": [
+              "-105/4",
+              "-241/8",
+              "155/4",
+              "-23/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "1/2"
+          ],
+          "count": 2,
+          "detail": {
+            "poly": [
+              "111/4",
+              "-625/8",
+              "205/4",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "out"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "-1/2"
+          ],
+          "count": 1,
+          "detail": {
+            "poly": [
+              "-111/4",
+              "-263/8",
+              "157/4",
+              "-23/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "out"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "0",
+            "1/2"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "27",
+              "-153/2",
+              "51",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "on"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "0",
+              "-105/2",
+              "179/4",
+              "-12",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "0",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "0",
+              "-54",
+              "45",
+              "-12",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "on"
+        }
+      ],
+      "result": {
+        "calls": 17,
+        "extra_splits": 3,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 3,
+        "limit": 32,
+        "max_extra_depth": 1,
+        "points": 7,
+        "position": "point -1,1/2,1/4",
+        "reason": "missing or unexpected point row",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "off_by_one": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        }
+      ],
+      "result": {
+        "calls": 1,
+        "extra_splits": 0,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 0,
+        "limit": 32,
+        "max_extra_depth": 0,
+        "points": 0,
+        "position": "source stratum 0, path ",
+        "reason": "incorrect leaf count, boundary or shear tag",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "one_child_only": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1",
+            "1"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "SPLIT",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "UNRESOLVED",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "1/2",
+            "3/4"
+          ],
+          "path": "10",
+          "role": "reader_box",
+          "source_path": ""
+        }
+      ],
+      "result": {
+        "calls": 5,
+        "extra_splits": 2,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 0,
+        "limit": 32,
+        "max_extra_depth": 2,
+        "points": 0,
+        "position": "stratum 0, producer , reader 10",
+        "reason": "reader depth cap",
+        "status": "UNRESOLVED"
+      }
+    },
+    "wrong_point": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 0,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "action": "SPLIT",
+          "id": 1,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 1,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 1,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "point"
+          },
+          "id": 1,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "action": "SPLIT",
+          "id": 2,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 2,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 2,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 2,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "1/2"
+          ],
+          "count": 4,
+          "detail": {
+            "poly": [
+              "105/4",
+              "-599/8",
+              "203/4",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "-1/2"
+          ],
+          "count": 3,
+          "detail": {
+            "poly": [
+              "-105/4",
+              "-241/8",
+              "155/4",
+              "-23/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "1/2"
+          ],
+          "count": 2,
+          "detail": {
+            "poly": [
+              "111/4",
+              "-625/8",
+              "205/4",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "out"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "-1/2"
+          ],
+          "count": 1,
+          "detail": {
+            "poly": [
+              "-111/4",
+              "-263/8",
+              "157/4",
+              "-23/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "out"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "0",
+            "1/2"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "27",
+              "-153/2",
+              "51",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "on"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "0",
+              "-105/2",
+              "179/4",
+              "-12",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "0",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "0",
+              "-54",
+              "45",
+              "-12",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "on"
+        }
+      ],
+      "result": {
+        "calls": 18,
+        "extra_splits": 3,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 3,
+        "limit": 32,
+        "max_extra_depth": 1,
+        "points": 7,
+        "position": "point -1,1/2,1/4",
+        "reason": "point count or boundary classification",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "wrong_threshold": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        }
+      ],
+      "result": {
+        "calls": 1,
+        "extra_splits": 0,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 0,
+        "limit": 32,
+        "max_extra_depth": 0,
+        "points": 0,
+        "position": "source stratum 0, path ",
+        "reason": "incorrect leaf count, boundary or shear tag",
+        "status": "UNCONFIRMED"
+      }
+    }
+  },
+  "model": "manufactured positive-half-line polynomial",
+  "runs": {
+    "reader_2": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        }
+      ],
+      "result": {
+        "calls": 2,
+        "extra_splits": 1,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 0,
+        "limit": 2,
+        "max_extra_depth": 0,
+        "points": 0,
+        "position": "stratum 0, producer , reader 0",
+        "reason": "stratum 0, producer , reader 0",
+        "status": "BUDGET"
+      }
+    },
+    "reader_32": {
+      "ledger": [
+        {
+          "identities": {
+            "roots": "6, v, and 3 plus/minus sqrt(u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "id": 0,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 0,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 0,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "action": "SPLIT",
+          "id": 1,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 1,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 1,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "point"
+          },
+          "id": 1,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "action": "SPLIT",
+          "id": 2,
+          "own_weight": [
+            "0",
+            "2"
+          ],
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 2,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "0",
+            "1/2"
+          ],
+          "path": "0",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "action": "PROVED",
+          "id": 2,
+          "own_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "p": [
+            "1/2",
+            "1"
+          ],
+          "path": "1",
+          "role": "reader_box",
+          "source_path": ""
+        },
+        {
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 2,
+          "role": "leaf_verified",
+          "source_path": ""
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "1/2"
+          ],
+          "count": 4,
+          "detail": {
+            "poly": [
+              "105/4",
+              "-599/8",
+              "203/4",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "-1/2"
+          ],
+          "count": 3,
+          "detail": {
+            "poly": [
+              "-105/4",
+              "-241/8",
+              "155/4",
+              "-23/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "1/2"
+          ],
+          "count": 2,
+          "detail": {
+            "poly": [
+              "111/4",
+              "-625/8",
+              "205/4",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "out"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "-1/2"
+          ],
+          "count": 1,
+          "detail": {
+            "poly": [
+              "-111/4",
+              "-263/8",
+              "157/4",
+              "-23/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "out"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "0",
+            "1/2"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "27",
+              "-153/2",
+              "51",
+              "-25/2",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "on"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "0",
+              "-105/2",
+              "179/4",
+              "-12",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "0",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "poly": [
+              "0",
+              "-54",
+              "45",
+              "-12",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "on"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "1/2",
+            "1/4"
+          ],
+          "count": 4,
+          "detail": {
+            "poly": [
+              "51/4",
+              "-497/8",
+              "95/2",
+              "-49/4",
+              "1"
+            ]
+          },
+          "role": "reader_point",
+          "star": "in"
+        }
+      ],
+      "result": {
+        "calls": 18,
+        "extra_splits": 3,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 3,
+        "limit": 32,
+        "max_extra_depth": 1,
+        "points": 8,
+        "position": "point -1,1/2,1/4",
+        "reason": null,
+        "status": "VERIFIED"
+      }
+    },
+    "solver_2": {
+      "ledger": [
+        {
+          "identities": {
+            "factor": "(z-6)(z-v)((z-3)^2-u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "algebra"
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 0,
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "box",
+          "stratum": [
+            "-2",
+            "-1",
+            "open"
+          ],
+          "weight": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "result": {
+        "calls": 2,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 1,
+        "limit": 2,
+        "points": 0,
+        "position": "stratum 1, path ",
+        "reason": "stratum 1, path ",
+        "status": "BUDGET"
+      }
+    },
+    "solver_32": {
+      "ledger": [
+        {
+          "identities": {
+            "factor": "(z-6)(z-v)((z-3)^2-u)"
+          },
+          "masks": {
+            "circle": "v=0",
+            "star": "u=0"
+          },
+          "role": "algebra"
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 0,
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "box",
+          "stratum": [
+            "-2",
+            "-1",
+            "open"
+          ],
+          "weight": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "point"
+          },
+          "id": 1,
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "box",
+          "stratum": [
+            "-1",
+            "-1",
+            "point"
+          ],
+          "weight": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "boundaries": {
+              "circle": "v=0",
+              "star": "u=0"
+            },
+            "counts": {
+              "in/in": 4,
+              "in/out": 3,
+              "out/in": 2,
+              "out/out": 1
+            },
+            "phase": "open"
+          },
+          "id": 2,
+          "p": [
+            "0",
+            "1"
+          ],
+          "path": "",
+          "role": "box",
+          "stratum": [
+            "-1",
+            "0",
+            "open"
+          ],
+          "weight": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "1/2"
+          ],
+          "count": 4,
+          "detail": {
+            "coeff": [
+              "1",
+              "-25/2",
+              "203/4",
+              "-599/8",
+              "105/4"
+            ]
+          },
+          "role": "point",
+          "star": "in"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "-1/2"
+          ],
+          "count": 3,
+          "detail": {
+            "coeff": [
+              "1",
+              "-23/2",
+              "155/4",
+              "-241/8",
+              "-105/4"
+            ]
+          },
+          "role": "point",
+          "star": "in"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "1/2"
+          ],
+          "count": 2,
+          "detail": {
+            "coeff": [
+              "1",
+              "-25/2",
+              "205/4",
+              "-625/8",
+              "111/4"
+            ]
+          },
+          "role": "point",
+          "star": "out"
+        },
+        {
+          "circle": "out",
+          "coordinates": [
+            "-1",
+            "-1/4",
+            "-1/2"
+          ],
+          "count": 1,
+          "detail": {
+            "coeff": [
+              "1",
+              "-23/2",
+              "157/4",
+              "-263/8",
+              "-111/4"
+            ]
+          },
+          "role": "point",
+          "star": "out"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "0",
+            "1/2"
+          ],
+          "count": null,
+          "detail": {
+            "coeff": [
+              "1",
+              "-25/2",
+              "51",
+              "-153/2",
+              "27"
+            ]
+          },
+          "role": "point",
+          "star": "on"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "1/4",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "coeff": [
+              "1",
+              "-12",
+              "179/4",
+              "-105/2",
+              "0"
+            ]
+          },
+          "role": "point",
+          "star": "in"
+        },
+        {
+          "circle": "on",
+          "coordinates": [
+            "-1",
+            "0",
+            "0"
+          ],
+          "count": null,
+          "detail": {
+            "coeff": [
+              "1",
+              "-12",
+              "45",
+              "-54",
+              "0"
+            ]
+          },
+          "role": "point",
+          "star": "on"
+        },
+        {
+          "circle": "in",
+          "coordinates": [
+            "-1",
+            "1/2",
+            "1/4"
+          ],
+          "count": 4,
+          "detail": {
+            "coeff": [
+              "1",
+              "-49/4",
+              "95/2",
+              "-497/8",
+              "51/4"
+            ]
+          },
+          "role": "point",
+          "star": "in"
+        }
+      ],
+      "result": {
+        "calls": 12,
+        "grade": "DIAGNOSTIC_ONLY",
+        "leaves": 3,
+        "limit": 32,
+        "points": 8,
+        "position": "point -1,1/2,1/4",
+        "reason": null,
+        "status": "COVERED"
+      }
+    }
+  },
+  "status": "PASS"
+}

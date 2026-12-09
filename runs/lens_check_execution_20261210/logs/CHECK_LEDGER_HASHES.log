@@ -1,0 +1,7 @@
+[start] 2026-12-10T06:12:42+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/lens_check
+[command] /home/daybreak/paper1-certchain-202609/.venv-cert202609/bin/python3 -B -c $'import hashlib, json, sys\nfrom pathlib import Path\n\nfor value in sys.argv[1:]:\n    folder = Path(value)\n    result = json.loads((folder / "result.json").read_text(encoding="utf-8"))\n    with (folder / "ledger.jsonl").open("rb") as ledger:\n        assert hashlib.file_digest(ledger, "sha256").hexdigest() == result["ledger_sha256"], folder\n    print(f"{folder.name}: {result[\'status\']}, ledger SHA-256 matches")' /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive/lens_solver /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive/lens_reader 
+lens_solver: COVERED, ledger SHA-256 matches
+lens_reader: VERIFIED, ledger SHA-256 matches
+
+[exit] 0 2026-12-10T06:12:42+09:00

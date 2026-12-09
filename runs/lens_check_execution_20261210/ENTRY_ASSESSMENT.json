@@ -1,0 +1,42 @@
+{
+  "amended": {
+    "cpu_max": {
+      "reader": 0.004027851000000027,
+      "solver": 0.04400330500000005
+    },
+    "forecast_cpu": 166.6168463360002,
+    "grade": "DIAGNOSTIC_ONLY",
+    "passes": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "status": "PASS"
+  },
+  "amendment_manifest_sha256": "e9437d83431ab6003d2b88037812942c1bc9c947bd1903d8eaac598e2c0fe763",
+  "approval": "LENS_CHECK_ENTRY_AMENDMENT_APPROVAL",
+  "original": {
+    "cpu_max": {
+      "reader": 0.004027851000000027,
+      "solver": 0.04400330500000005
+    },
+    "forecast_cpu": 166.6168463360002,
+    "grade": "DIAGNOSTIC_ONLY",
+    "passes": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "status": "STOP"
+  },
+  "original_bundle_commit": "53805549679cb5b8bb073cc45e458b870c100e4e",
+  "ruling_commit": "8fd45a68acf4ac1e7bad3ad7c6520d7c7f8941c8"
+}

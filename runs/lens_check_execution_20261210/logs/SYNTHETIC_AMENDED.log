@@ -1,0 +1,6 @@
+[start] 2026-12-10T06:09:31+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive/lens-image-count-check-entry-amended
+[command] env --default-signal=INT python3 -B synthetic_entry_amendment.py ../lens_synthetic_amended 
+Synthetic campaign identical; 8 gate cases passed.
+
+[exit] 0 2026-12-10T06:09:31+09:00

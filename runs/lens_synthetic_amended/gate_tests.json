@@ -1,0 +1,311 @@
+{
+  "campaign_byte_identical": true,
+  "campaign_sha256": "19c4bedc91b89c503c9b91e0e4db6ec2b9069ce9d8e7ba97d54a3d16b2f0fd16",
+  "entry_cases": {
+    "cpu_over_limit": {
+      "amended": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 6
+        },
+        "forecast_cpu": 12388.96,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 6
+        },
+        "forecast_cpu": 12388.96,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      }
+    },
+    "excess_enclosure_width": {
+      "amended": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      }
+    },
+    "forecast_over_limit": {
+      "amended": {
+        "cpu_max": {
+          "reader": 1.0,
+          "solver": 0.01
+        },
+        "forecast_cpu": 4176.48,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 1.0,
+          "solver": 0.01
+        },
+        "forecast_cpu": 4176.48,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      }
+    },
+    "incorrect_boundary": {
+      "amended": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      }
+    },
+    "incorrect_count": {
+      "amended": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      }
+    },
+    "positive_times": {
+      "amended": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "PASS"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "PASS"
+      }
+    },
+    "wall_over_limit": {
+      "amended": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": null,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": null,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "STOP"
+      }
+    },
+    "zero_ticks": {
+      "amended": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "PASS"
+      },
+      "original": {
+        "cpu_max": {
+          "reader": 0.01,
+          "solver": 0.01
+        },
+        "forecast_cpu": 121.44,
+        "grade": "DIAGNOSTIC_ONLY",
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "status": "STOP"
+      }
+    }
+  },
+  "status": "PASS"
+}

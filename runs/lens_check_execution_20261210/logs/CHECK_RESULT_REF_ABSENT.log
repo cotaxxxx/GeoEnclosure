@@ -1,0 +1,5 @@
+[start] 2026-12-10T06:12:41+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/lens_check
+[command] bash -c $'set -euo pipefail\nheads=$(env GIT_TERMINAL_PROMPT=0 git ls-remote --heads origin "refs/heads/$1")\nif [ -n "$heads" ]; then\n    printf \'%s\\n\' "$heads"\n    exit 3\nfi' lens-ref dig/lens-image-count-check-result-20261210 
+
+[exit] 0 2026-12-10T06:12:42+09:00

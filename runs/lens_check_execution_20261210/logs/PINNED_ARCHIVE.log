@@ -1,0 +1,6 @@
+[start] 2026-12-10T06:09:31+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive
+[command] bash -c $'set -euo pipefail\nprintf \'%s  %s\\n\' "$1" "$2" | sha256sum -c -' lens-archive a202aee664927572728919059a4559d623a3e9dc804c7f306b027b92ab664862 lens-image-count-check-entry-amended.tar.gz 
+lens-image-count-check-entry-amended.tar.gz: OK
+
+[exit] 0 2026-12-10T06:09:31+09:00

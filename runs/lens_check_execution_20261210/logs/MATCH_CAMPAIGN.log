@@ -1,0 +1,5 @@
+[start] 2026-12-10T06:09:31+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/check/archive/lens-image-count-check-entry-amended
+[command] cmp entry_amendment/synthetic/campaign.json ../lens_synthetic_amended/campaign.json 
+
+[exit] 0 2026-12-10T06:09:31+09:00
