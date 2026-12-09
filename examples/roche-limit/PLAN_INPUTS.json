@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "grade": "DIAGNOSTIC_ONLY",
+  "approval": "ROCHE_CHECK_PREREG_APPROVAL",
+  "ruling_blob": "205ffe8f393d2858c8fca0c4bbd50a8c5a6daee7",
+  "base": "0c26d45a7d9ad68ba03dafcf15d3fed48ee4d87a",
+  "core": [
+    "1/128",
+    "15/16"
+  ],
+  "anchor": "1/2",
+  "tail_ceiling": "1/24",
+  "entry": [
+    [
+      "1/64",
+      "0",
+      -1
+    ],
+    [
+      "1/4",
+      "1",
+      1
+    ],
+    [
+      "1/2",
+      "0",
+      -1
+    ],
+    [
+      "7/8",
+      "1",
+      1
+    ]
+  ],
+  "entry_fields": [
+    "h-R",
+    "mu",
+    "tangent",
+    "curvature"
+  ],
+  "entry_relative_width": "1/1048576",
+  "per_point_cpu": 10,
+  "per_point_wall": 30,
+  "resource_estimate": {
+    "solver_calls": 98304,
+    "reader_calls": 8192,
+    "factor": 4,
+    "fixed_seconds": 120,
+    "cpu_budget": 28800
+  },
+  "order": 32,
+  "node_bits": 48,
+  "parameter_bits": 68,
+  "initial_slabs": 64,
+  "max_visits": 2048,
+  "max_depth": 18,
+  "graph_iterations": 40,
+  "refine_steps": 64,
+  "desired_width": "1/65536",
+  "max_angular_depth": 16,
+  "root_bracket_width": "1/1073741824",
+  "source_scope": "single synchronized incompressible homogeneous Roche ellipsoid; p=0; a1=1"
+}
