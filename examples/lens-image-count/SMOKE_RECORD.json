@@ -1,0 +1,123 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "checks": [
+  {
+   "name": "floating-point environment (lk_env = 15)",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "name": "trigonometric table built",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "interval + - * / sqr contain the exact results (4000 random cases each)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "interval sqrt contains the exact result",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "kernel table: c^2 + s^2 contains 1 and meets the re-reader's table",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "kernel table is near the library values (sanity, not rigorous)",
+   "ok": true,
+   "detail": "width 1.8e-14"
+  },
+  {
+   "name": "box classification: runner and re-reader agree (1200 random boxes)",
+   "ok": true,
+   "detail": "{\"SPLIT\": 436, \"COUNT\": 727, \"BAND\": 37}"
+  },
+  {
+   "name": "classification at known points (cusp tips, a point of the astroid, a point of the cut)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Lemma E as a floating-point identity (2000 random images of the artificial problem)",
+   "ok": true,
+   "detail": "3.6e-15"
+  },
+  {
+   "name": "exact images on the axis lie in the K boxes (naive) and in the root runs at angles 0 and pi (ge)",
+   "ok": true,
+   "detail": "N ge 4 naive 4"
+  },
+  {
+   "name": "ge and naive give the same count on random small boxes (artificial A, B)",
+   "ok": true,
+   "detail": "273 boxes read by both"
+  },
+  {
+   "name": "small run on artificial A (budget 65536) ends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small budget gives BUDGET for both versions",
+   "ok": true,
+   "detail": "{\"naive\": \"BUDGET\", \"ge\": \"BUDGET\"}"
+  },
+  {
+   "name": "rerun gives the same ledger content (uncompressed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "independent re-reading agrees with the small run",
+   "ok": true,
+   "detail": "AGREES"
+  },
+  {
+   "name": "re-reading notices a changed count",
+   "ok": true,
+   "detail": "INCONSISTENT"
+  },
+  {
+   "name": "re-reading notices a missing leaf",
+   "ok": true,
+   "detail": "INCONSISTENT"
+  },
+  {
+   "name": "ge covers artificial A within 2^20 tests and the re-reading agrees",
+   "ok": true,
+   "detail": "COVERED, 618868 tests, 8226 DEC leaves; re-reading AGREES"
+  },
+  {
+   "name": "the covered run shows all four counts",
+   "ok": true,
+   "detail": "{\"1\": 1195, \"2\": 3730, \"3\": 261, \"4\": 3040}"
+  },
+  {
+   "name": "SIGINT gives PARTIAL with a complete ledger",
+   "ok": true,
+   "detail": "[\"PARTIAL\", \"PARTIAL\"]"
+  },
+  {
+   "name": "the lens problem is refused without --judge-execution",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a changed budget is refused for the lens problem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no output was written for the refused runs",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "passed": 23,
+ "total": 23
+}

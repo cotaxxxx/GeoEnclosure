@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "note": "Sources for the classical statements about the singular isothermal sphere with external shear. Not part of the claim. Confirmation levels: PAGE_IMAGE = read on a rendered image of the page; OCR_ONLY = text extraction only; QUOTED_BY = seen only as a citation inside another source. 'read_by' says who looked at the page image: 'maker' = the maker of this bundle looked at the image; 'helper' = a helper process of the maker looked at the image and the maker did not re-read it.",
+  "statements": [
+    {
+      "id": "astroid",
+      "statement": "Astroid (tangential caustic): beta1 = -[2 b gamma/(1+gamma)] cos^3(chi), beta2 = +[2 b gamma/(1-gamma)] sin^3(chi); cusp tips beta_pm = 2 b gamma/(1 pm gamma) on the axes",
+      "sources": [
+        {"source": "kochanek2004", "where": "eq. (B.32) and the sentence after it, p. 26", "confirmation": "PAGE_IMAGE", "read_by": "maker"},
+        {"source": "finch2002", "where": "eq. (13), preprint p. 7; only the cusp x* = 2 b gamma/(1+gamma) is printed separately", "confirmation": "PAGE_IMAGE", "read_by": "maker"},
+        {"source": "kochanek1991", "where": "section 5, eq. (5.1), p. 364: u_c = 2 gamma (1+gamma)^-1 b (one cusp position only)", "confirmation": "PAGE_IMAGE", "read_by": "helper"},
+        {"source": "kovner1987", "where": "Appendix B, eqs. (B5)-(B8), p. 39: implicit polar form with convergence; no cusp formula printed", "confirmation": "PAGE_IMAGE", "read_by": "helper"}
+      ],
+      "agrees_with_this_bundle": "same formula as DERIVATION (4.1) with b = 1, including the minus sign of beta1"
+    },
+    {
+      "id": "critical_curve",
+      "statement": "Tangential critical line theta = b (1 - gamma cos 2 chi)/(1 - gamma^2)",
+      "sources": [
+        {"source": "kochanek2004", "where": "eq. (B.31), p. 26", "confirmation": "PAGE_IMAGE", "read_by": "maker"},
+        {"source": "finch2002", "where": "eq. (12), preprint p. 7", "confirmation": "PAGE_IMAGE", "read_by": "maker"}
+      ],
+      "agrees_with_this_bundle": "same as the ruling, section 3; not used by the computation"
+    },
+    {
+      "id": "cut",
+      "statement": "The radial (pseudo-)caustic or cut is the circle of radius b; an image disappears at the centre there",
+      "sources": [
+        {"source": "kochanek2004", "where": "p. 26: 'there is a circular radial pseudo-caustic at beta = b'", "confirmation": "PAGE_IMAGE", "read_by": "maker"},
+        {"source": "finch2002", "where": "eq. (8) and footnote 6, preprint pp. 3, 6", "confirmation": "PAGE_IMAGE", "read_by": "helper"},
+        {"source": "kovner1987", "where": "Appendix B section I, p. 39: 'the cut is just a circle of radius 1' (scaled units)", "confirmation": "PAGE_IMAGE", "read_by": "helper"}
+      ],
+      "agrees_with_this_bundle": "Lemma C with u = v = 1"
+    },
+    {
+      "id": "threshold",
+      "statement": "The astroid lies inside the circle for gamma < 1/3; for 1/3 < |gamma| < 1 its tip extends outside (three-image region)",
+      "sources": [
+        {"source": "kochanek2004", "where": "p. 28: 'For 1/3 < |gamma| < 1, the tip of the astroid caustic extends outside the radial caustic'", "confirmation": "PAGE_IMAGE", "read_by": "maker"},
+        {"source": "finch2002", "where": "preprint p. 7: 'the astroid caustic is completely interior to the radial caustic for gamma < 1/3'", "confirmation": "PAGE_IMAGE", "read_by": "maker"},
+        {"source": "keeton_kochanek_seljak1997", "where": "preprint p. 18, section 4: 'gamma > 1/3'", "confirmation": "PAGE_IMAGE", "read_by": "helper"},
+        {"source": "huterer_keeton_ma2005", "where": "p. 4, footnote 9", "confirmation": "PAGE_IMAGE", "read_by": "helper"}
+      ],
+      "agrees_with_this_bundle": "DERIVATION (4.3)"
+    },
+    {
+      "id": "table",
+      "statement": "Image multiplicity 4 / 2 / 3 / 1 by region",
+      "sources": [
+        {"source": "finch2002", "where": "Fig. 1, preprint p. 4: source-plane regions labelled 4, 2, 1 (gamma = 0.2) and 4, 2, 3, 1 (gamma = 0.45)", "confirmation": "PAGE_IMAGE", "read_by": "maker"},
+        {"source": "kochanek2004", "where": "no table; captions of Figs. B.15-B.18 and the text on pp. 27-28", "confirmation": "PAGE_IMAGE", "read_by": "helper"},
+        {"source": "kovner1987", "where": "Fig. 5, p. 31 (regions marked I-IV) and the crossing rules on p. 29", "confirmation": "PAGE_IMAGE", "read_by": "helper"}
+      ],
+      "agrees_with_this_bundle": "same table; no source read gives a proof in the form of DERIVATION section 4"
+    }
+  ],
+  "sources": {
+    "kochanek2004": {"reference": "C. S. Kochanek, Strong Gravitational Lensing, Part 2 of Saas-Fee Advanced Course 33; arXiv:astro-ph/0407232", "url": "https://arxiv.org/pdf/astro-ph/0407232", "sha256": "dba6cf3f177b17c6c480676133814fd6563515f16db17967fac8e6e5592c9e2e", "conventions": "potential b theta + (gamma/2) theta^2 cos 2 chi; lens equations (B.29) with (1-gamma) on the first axis; no convergence"},
+    "finch2002": {"reference": "T. K. Finch, L. P. Carlivati, J. N. Winn, P. L. Schechter, Analytic expressions for mean magnification by a quadrupole gravitational lens, ApJ 577, 51 (2002); arXiv:astro-ph/0205489v1 (the preprint was read; the journal pages were not)", "url": "https://arxiv.org/pdf/astro-ph/0205489v1", "sha256": "5874ef018c97e9c4613e762c277281cc476c60016373111dfd952c865ae5f821", "conventions": "same as Kochanek 2004"},
+    "kovner1987": {"reference": "I. Kovner, The quadrupole gravitational lens, ApJ 312, 22 (1987)", "url": "https://articles.adsabs.harvard.edu/pdf/1987ApJ...312...22K", "sha256": "a93b157c78b17dfbd89b07b86604120ec33baa85d2b4743151d2a848e33cedcc", "conventions": "includes convergence kappa; scaled variables; the axis carrying (1 - kappa + gamma) is the first axis, opposite to Kochanek and Finch"},
+    "kochanek1991": {"reference": "C. S. Kochanek, The implications of lenses for galaxy structure, ApJ 373, 354 (1991)", "url": "https://articles.adsabs.harvard.edu/pdf/1991ApJ...373..354K", "sha256": "ba10311ec49e8af6dc69179134c948e1f6e2cef3d7b0fe9fc4ec8b205050c5ba"},
+    "keeton_kochanek_seljak1997": {"reference": "C. R. Keeton, C. S. Kochanek, U. Seljak, Shear and Ellipticity in Gravitational Lenses, ApJ 482, 604 (1997); arXiv:astro-ph/9610163v1 (preprint read)", "url": "https://arxiv.org/pdf/astro-ph/9610163v1", "sha256": "9db6c512237283633db83d3d7dcc3d74de7e6f43b254f6bb0981121fbbfe55c1"},
+    "huterer_keeton_ma2005": {"reference": "D. Huterer, C. R. Keeton, C.-P. Ma, Effects of Ellipticity and Shear on Gravitational Lens Statistics, ApJ 624, 34 (2005); arXiv:astro-ph/0405040v2 (preprint read)", "url": "https://arxiv.org/pdf/astro-ph/0405040v2", "sha256": "524a34ca0733c91a7e2a0aa5850ad7f4a788335884e4fa653c8238643ff9e6da"}
+  },
+  "unconfirmed": [
+    "未確認: who first derived the astroid formula, the circle of radius b and the threshold 1/3 for this model. No source that was read says so. The earliest appearances found are Kovner (1987) for the cut and the multiplicity maps (implicit caustic, with convergence), Kochanek (1991) for one explicit cusp position, Keeton, Kochanek and Seljak (1997) for an explicit 'gamma > 1/3', Finch et al. (2002) for the explicit parametric astroid.",
+    "未確認: Kovner (1987) does not print the threshold as a formula; that panel c of his Fig. 5 (tips touching the cut) corresponds to gamma = (1 - kappa)/3 is an inference by the helper, not a printed statement.",
+    "未確認: Schneider, Ehlers and Falco (1992), Gravitational Lenses, p. 243 - QUOTED_BY Evans and Wilkinson (1998) only; the book could not be reached.",
+    "未確認: the journal pages of Finch et al., Keeton et al., Huterer et al. (only the arXiv preprints were read)."
+  ],
+  "not_reached": ["link.springer.com (blocked)", "scixplorer.org (blocked; ADS full-page scans redirect there)"]
+}
