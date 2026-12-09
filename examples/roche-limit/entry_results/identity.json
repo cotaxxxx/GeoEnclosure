@@ -1,0 +1,9 @@
+{
+  "code": "8a92f45c8912845275ca147e52c6a4df64ae5387",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "entry_manifest": "7b19d9e97b8dbf56424b82475928b5e1c71f49871e7ecdc9e5273262f289f66e",
+  "machine": "x86_64",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+}
