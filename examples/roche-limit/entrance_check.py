@@ -9,7 +9,10 @@ if its record already exists, and it never overwrites a record.
 Usage:
     python3 -B entrance_check.py --code-commit SHA [--record ENTRANCE_CHECK.json]
     python3 -B entrance_check.py --rehearsal --inputs SMOKE_INPUTS_A.json --record NEW_FILE --code-commit none
+    python3 -B entrance_check.py --ge0 --code-commit SHA
 The second form only tests the mechanics of this script: artificial coefficients, other points.
+The third form measures the version ge0 (GeoEnclosure as pre-registered) at the same six points, once, into
+ENTRANCE_CHECK_GE0.json.  Its checks Z1-Z4, ZT are recorded only; the record of the first form is not touched.
 
 No box search is done here: every evaluation is at a single point.
 """
@@ -29,6 +32,8 @@ NAMES = {"naive": ["A1", "A2", "A3", "mu1", "mu2", "N1", "N2", "dN1/db", "dN1/dc
                    "N2_product_1", "N2_product_2", "mu1_again", "mu2_again", "A1+A2+A3"],
          "ge": ["J13", "J23", "m", "T1", "T2", "Psi", "S", "dPsi/db", "dPsi/dc", "dS/db", "dS/dc",
                 "S_product_1", "S_product_2", "m_again", "m_again_2", "unused"]}
+NAMES["ge0"] = NAMES["ge"]
+LETTER = {"naive": "N", "ge": "G", "ge0": "Z"}
 VALID = {0: [0, 1, 2, 3, 4, 5, 13, 14, 15], 1: [6, 7, 8, 11, 12], 2: [9, 10]}   # outputs first valid at each order
 
 
@@ -53,18 +58,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", default=os.path.join(HERE, "PLAN_INPUTS.json"))
     ap.add_argument("--library", default=os.path.join(HERE, "build", "libroche_kernel.so"))
-    ap.add_argument("--record", default=os.path.join(HERE, "ENTRANCE_CHECK.json"))
+    ap.add_argument("--record", default="")
+    ap.add_argument("--ge0", action="store_true",
+                    help="measure only the version ge0 (GeoEnclosure as pre-registered), record only")
     ap.add_argument("--code-commit", required=True)
     ap.add_argument("--rehearsal", action="store_true")
     args = ap.parse_args()
+    main_record, ge0_record = os.path.join(HERE, "ENTRANCE_CHECK.json"), os.path.join(HERE, "ENTRANCE_CHECK_GE0.json")
+    if not args.record:
+        args.record = ge0_record if args.ge0 else main_record
+    if os.path.abspath(args.record) == (main_record if args.ge0 else ge0_record):
+        sys.exit("refused: wrong record file for this mode")
     if os.path.exists(args.record):
         sys.exit("refused: the entrance check has already been recorded; it is measured once (PLAN.md)")
     plan = Plan(args.inputs)
     if plan.artificial != args.rehearsal:
         sys.exit("refused: the entrance check is for the Roche problem itself; artificial inputs need --rehearsal "
                  "(a test of this script's mechanics at other points) and the Roche problem must not use it")
-    if args.rehearsal and os.path.abspath(args.record) == os.path.join(HERE, "ENTRANCE_CHECK.json"):
-        sys.exit("refused: a rehearsal must not be written to ENTRANCE_CHECK.json")
+    if args.rehearsal and os.path.abspath(args.record) in (main_record, ge0_record):
+        sys.exit("refused: a rehearsal must not be written to an entrance record")
     ent = plan.raw["entrance"]
     crit = {k: (Fr(v) if isinstance(v, str) else v) for k, v in ent["criteria"].items()}
     reps = int(ent["repetitions"])
@@ -74,7 +86,9 @@ def main():
     kernel.set_problem(plan.pf, plan.qf)
     rec = {"schema": 1, "state": "DIAGNOSTIC_ONLY",
            "what": "REHEARSAL with artificial coefficients (not the entrance check)" if args.rehearsal
-           else "entrance check, measured once", "rehearsal": bool(args.rehearsal),
+           else ("entrance record of the version ge0, measured once, record only (PLAN_ADDENDUM.json)" if args.ge0
+                 else "entrance check, measured once"), "rehearsal": bool(args.rehearsal),
+           "versions_measured": ["ge0"] if args.ge0 else ["naive", "ge"],
            "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "code_commit": args.code_commit,
            "problem": {"P": str(plan.P), "Q": str(plan.Q)},
            "inputs_sha256": sha256_file(args.inputs), "kernel_library_sha256": sha256_file(args.library),
@@ -86,7 +100,9 @@ def main():
            "scale_convention": "|x| of an interval is its largest absolute value; widths and scales are exact "
                                "rationals of the binary64 endpoints; ratios are printed as decimals",
            "points": {}}
-    checks = {k: True for k in ("K1", "K2", "G1", "G2", "G3", "G4", "T1", "N1", "N2", "N3", "N4")}
+    tkey = "ZT" if args.ge0 else "T1"
+    checks = {k: True for k in (("Z1", "Z2", "Z3", "Z4", "ZT") if args.ge0 else
+                                ("K1", "K2", "G1", "G2", "G3", "G4", "T1", "N1", "N2", "N3", "N4"))}
     worst = {}
 
     def note(key, ok, value=None):
@@ -97,7 +113,7 @@ def main():
     for name, (bs, cs) in ent["points"].items():
         b, c = exact_float(Fr(bs)), exact_float(Fr(cs))
         prec = {"b": bs, "c": cs, "versions": {}}
-        for version in ("naive", "ge"):
+        for version in rec["versions_measured"]:
             vrec = {"evaluable": True, "outputs": {}, "cpu_seconds": {}}
             out = None
             for order in (0, 1, 2):
@@ -113,14 +129,14 @@ def main():
                 for i in VALID[order]:
                     out[2 * i], out[2 * i + 1] = o[2 * i], o[2 * i + 1]
             prec["versions"][version] = vrec
-            letter = "N" if version == "naive" else "G"
+            letter = LETTER[version]
             if not vrec["evaluable"]:
                 for k in ("1", "2", "3", "4"):
                     note(letter + k, False)
                 if version == "naive":
                     note("K1", False)
                     note("K2", False)
-                note("T1", False)
+                note(tkey, False)
                 continue
             for i, label in enumerate(NAMES[version]):
                 if label == "unused" or out[2 * i] is None:
@@ -158,24 +174,30 @@ def main():
             note(letter + "3", width(f2) <= crit["G3_F2_width_over_scale_max"] * scale2, m["3_F2_width_over_scale"])
             note(letter + "4", ok4, max([r for r in rows if r is not None], default=None))
             t1, t2 = vrec["cpu_seconds"]["order1"], vrec["cpu_seconds"]["order2"]
-            note("T1", Fr(t1) <= crit["T1_seconds_order1_max"] and Fr(t2) <= crit["T1_seconds_order2_max"])
-            worst["T1_order1_seconds"] = max(worst.get("T1_order1_seconds", 0.0), t1)
-            worst["T1_order2_seconds"] = max(worst.get("T1_order2_seconds", 0.0), t2)
+            note(tkey, Fr(t1) <= crit["T1_seconds_order1_max"] and Fr(t2) <= crit["T1_seconds_order2_max"])
+            worst[tkey + "_order1_seconds"] = max(worst.get(tkey + "_order1_seconds", 0.0), t1)
+            worst[tkey + "_order2_seconds"] = max(worst.get(tkey + "_order2_seconds", 0.0), t2)
             vrec["measures"] = m
         rec["points"][name] = prec
-    stop = [k for k in ent["stop_if_fails"] if not checks[k]]
     rec["checks"] = checks
     rec["worst_values"] = worst
-    rec["stop_criteria_failed"] = stop
-    rec["record_only_failed"] = [k for k in ent["record_only"] if not checks[k]]
-    rec["proceed_to_main_bundle"] = not stop
+    if args.ge0:
+        # Z1-Z4, ZT have the forms and thresholds of G1-G4, T1.  They are recorded only: whether the main
+        # bundle proceeds was decided by ENTRANCE_CHECK.json (naive and ge) and is not decided again here.
+        stop = []
+        rec["record_only"] = True
+        rec["record_only_failed"] = [k for k in checks if not checks[k]]
+    else:
+        stop = [k for k in ent["stop_if_fails"] if not checks[k]]
+        rec["stop_criteria_failed"] = stop
+        rec["record_only_failed"] = [k for k in ent["record_only"] if not checks[k]]
+        rec["proceed_to_main_bundle"] = not stop
     rec["ended"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     with open(args.record, "x", encoding="utf-8") as f:
         json.dump(rec, f, indent=2)
         f.write("\n")
-    print(json.dumps({"checks": checks, "worst_values": worst, "stop_criteria_failed": stop,
-                      "record_only_failed": rec["record_only_failed"],
-                      "proceed_to_main_bundle": rec["proceed_to_main_bundle"]}, indent=2))
+    print(json.dumps({k: rec[k] for k in ("checks", "worst_values", "stop_criteria_failed", "record_only_failed",
+                                           "proceed_to_main_bundle", "record_only") if k in rec}, indent=2))
 
 
 if __name__ == "__main__":

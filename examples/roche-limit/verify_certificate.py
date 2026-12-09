@@ -24,6 +24,10 @@ from math import isqrt
 KINDS = {"O": "OUT", "K": "KBOX", "E": "EXCL", "B": "OPEN_BUDGET", "D": "OPEN_DEPTH", "S": "OPEN_STOPPED"}
 CODES = {"naive": {1: "N1>0", 2: "N1<0", 3: "N2>0", 4: "N2<0"},
          "ge": {1: "Psi>0", 2: "Psi<0", 3: "Psi_b<0,S>0", 4: "Psi_b<0,S<0", 5: "S>0", 6: "S<0"}}
+# "ge0" records the same statements as "ge" (signs of Psi, S, Psi_b on a leaf; a zero of (Psi, S) in the K box).
+# Whether such a statement is true does not depend on how the runner enclosed J13, J23, so the re-reading
+# reads both with its own enclosure ((3.7), (3.8), G2/Simpson).
+CODES["ge0"] = CODES["ge"]
 HALF = Fr(1, 2)
 
 
@@ -396,7 +400,7 @@ def read_leaf(model, version, code, box, panels):
         return -1
     if s != want:
         return 0
-    if version == "ge" and code in (3, 4):
+    if version != "naive" and code in (3, 4):
         t = sign(r["F1_b"])
         return 1 if t == -1 else (-1 if t == 1 else 0)
     return 1
@@ -690,7 +694,7 @@ def check_version(run_dir, version, plan, result, jobs, log):
             if n:
                 inconsistent = True
                 rep["problems"].append(f"{n} EXCL/OUT leaves contain the position box")
-        if version == "ge":
+        if version != "naive":
             neg = False
             for depth in range(4):
                 n = 1 << depth
@@ -704,7 +708,7 @@ def check_version(run_dir, version, plan, result, jobs, log):
                     break
             kb_rep["psi_b_negative_on_X"] = bool(neg)
             criteria["6_graph"] = bool(neg and codes.get(5, 0) + codes.get(6, 0) == 0 and criteria["2_leaf_kinds"])
-    elif version == "ge":
+    elif version != "naive":
         criteria["6_graph"] = False
     if counts["K"] and not krec:
         rep["problems"].append("KBOX leaves without a K box")
@@ -728,7 +732,7 @@ def check_version(run_dir, version, plan, result, jobs, log):
     rv = result["versions"][version]
     agree = {"status": rv["status"] == status, "leaves": rv["leaves"] == rep["leaves"],
              "excluded_by": rv["excluded_by"] == rep["excluded_by"]}
-    for key in main5 + (("6_graph",) if version == "ge" else ()):
+    for key in main5 + (("6_graph",) if version != "naive" else ()):
         if key in rv.get("criteria", {}):
             agree[f"criterion_{key}"] = rv["criteria"][key] == criteria.get(key)
     rep["agreement_with_result"] = agree
@@ -777,16 +781,25 @@ def main():
         out["problems"] += [f"{version}: {p}" for p in rep["problems"]]
         log(f"  {version}: {rep['status']}  agrees={rep['agrees']}")
     reps = out["versions"]
-    if all(v in reps and reps[v].get("kbox") and reps[v]["kbox"].get("L") for v in ("naive", "ge")):
-        a, b = ([Fr(s) for s in reps[v]["kbox"]["L"]] for v in ("naive", "ge"))
-        pos = all(max(a[i], b[i]) <= min(a[i + 1], b[i + 1]) for i in (0, 2))
-        val = None
-        if reps["naive"]["kbox"].get("mu") and reps["ge"]["kbox"].get("mu"):
-            m1, m2 = ([Fr(s) for s in reps[v]["kbox"]["mu"]] for v in ("naive", "ge"))
-            val = bool(max(m1[0], m2[0]) <= min(m1[1], m2[1]))
-        out["cross_version"] = {"position_boxes_intersect": bool(pos), "mu_intervals_intersect": val}
-        if not pos or val is False:
-            out["problems"].append("the two versions disagree")
+    with_l = [v for v in reps if reps[v].get("kbox") and reps[v]["kbox"].get("L")]
+    if len(with_l) >= 2:
+        pairs, pos_all, vals = {}, True, []
+        for i, va in enumerate(with_l):
+            for vb in with_l[i + 1:]:
+                a, b = ([Fr(s) for s in reps[v]["kbox"]["L"]] for v in (va, vb))
+                pos = all(max(a[j], b[j]) <= min(a[j + 1], b[j + 1]) for j in (0, 2))
+                val = None
+                if reps[va]["kbox"].get("mu") and reps[vb]["kbox"].get("mu"):
+                    m1, m2 = ([Fr(s) for s in reps[v]["kbox"]["mu"]] for v in (va, vb))
+                    val = bool(max(m1[0], m2[0]) <= min(m1[1], m2[1]))
+                pairs[f"{va}|{vb}"] = {"position_boxes_intersect": bool(pos), "mu_intervals_intersect": val}
+                pos_all = pos_all and pos
+                vals.append(val)
+        val_all = False if False in vals else (True if all(v is True for v in vals) else None)
+        out["cross_version"] = {"position_boxes_intersect": bool(pos_all), "mu_intervals_intersect": val_all,
+                                "pairs": pairs}
+        if not pos_all or val_all is False:
+            out["problems"].append("two versions disagree")
     out["agrees"] = not out["problems"]
     with open(os.path.join(run_dir, "INDEPENDENT_CHECK.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)

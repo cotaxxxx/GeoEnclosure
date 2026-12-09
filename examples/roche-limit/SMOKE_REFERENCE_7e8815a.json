@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "code_commit": "7e8815ac33102437e4bf2bce5f275e8d55eb7892",
+  "note": "Reference for the smoke checks: the two small artificial runs (budget 4096) made with the code of commit 7e8815a on the working machine. 'ledger_content_sha256' is the SHA-256 of the uncompressed ledger text; 'ledger_gz_sha256' is that of the gzip file as written there (it depends on the compression library).",
+  "kernel_library_sha256": "3391e400acf00c2080a4a49fcdec13a0809b13f3d62c98feb8be57079d08ea76",
+  "runs": {
+    "A": {
+      "naive": {
+        "ledger_content_sha256": "0d7e3fb70f1fcc2d51aa91e03ed915e3031ca1c09707f0cea38c42b7c0d15bd7",
+        "ledger_gz_sha256": "58a5525edd7df256155988e465ba69a09e90281c555546ad5b53933a293bf246",
+        "kbox_sha256": "525d239536f461c9540912350924166937c0b3805d1e96ec92126dc11e3bfe2a",
+        "status": "BUDGET",
+        "tests": 4096,
+        "tests_boxes": 4065,
+        "tests_kbox": 31,
+        "leaves": {
+          "OUT": 114,
+          "KBOX": 0,
+          "EXCL": 922,
+          "OPEN_BUDGET": 2108,
+          "OPEN_DEPTH": 0,
+          "OPEN_STOPPED": 0
+        },
+        "excluded_by": {
+          "N1<0": 722,
+          "N2>0": 200
+        },
+        "open_boxes": 2108,
+        "kernel_evaluations": {
+          "order0": 4065,
+          "order1": 3343,
+          "order2": 32,
+          "newton_points": 9
+        }
+      },
+      "ge": {
+        "ledger_content_sha256": "a09bdcb0024bf034ae9b345f39c48b09cae2f1a72ffd686cf9aba309f220ff49",
+        "ledger_gz_sha256": "9d6991517bb44a3dba819c168612d76a1faad37c2ac2c06c6b42fa74abae6104",
+        "kbox_sha256": "305655b8b77383befb9fe7bbfea32d8979a021576166bb409a1aad04ec178be5",
+        "status": "COVERED",
+        "tests": 1302,
+        "tests_boxes": 1271,
+        "tests_kbox": 31,
+        "leaves": {
+          "OUT": 23,
+          "KBOX": 9,
+          "EXCL": 620,
+          "OPEN_BUDGET": 0,
+          "OPEN_DEPTH": 0,
+          "OPEN_STOPPED": 0
+        },
+        "excluded_by": {
+          "Psi>0": 157,
+          "Psi<0": 203,
+          "Psi_b<0,S>0": 124,
+          "Psi_b<0,S<0": 132,
+          "S<0": 4
+        },
+        "open_boxes": 0,
+        "kernel_evaluations": {
+          "order0": 1271,
+          "order1": 911,
+          "order2": 32,
+          "newton_points": 9
+        }
+      }
+    },
+    "B": {
+      "naive": {
+        "ledger_content_sha256": "dda183ce24c99ea39242afdf31c1d839a914840abf44ba0ecb84d9ecdbe1ab97",
+        "ledger_gz_sha256": "579ad288fdf02072a2ae418dd5c921163b57c3148068f847cf3834af8c591ed6",
+        "kbox_sha256": "e1c719309bd42f8731a4fa5b4932dbe0354ec369e1301d95e62abf10e6718b4c",
+        "status": "BUDGET",
+        "tests": 4096,
+        "tests_boxes": 4065,
+        "tests_kbox": 31,
+        "leaves": {
+          "OUT": 115,
+          "KBOX": 0,
+          "EXCL": 1204,
+          "OPEN_BUDGET": 1543,
+          "OPEN_DEPTH": 0,
+          "OPEN_STOPPED": 0
+        },
+        "excluded_by": {
+          "N1<0": 1068,
+          "N2>0": 103,
+          "N2<0": 33
+        },
+        "open_boxes": 1543,
+        "kernel_evaluations": {
+          "order0": 4065,
+          "order1": 2997,
+          "order2": 32,
+          "newton_points": 9
+        }
+      },
+      "ge": {
+        "ledger_content_sha256": "e07f1d2402e8a1701a251b0946811703a8f6b7a57e2488b3ff32b29f1232e336",
+        "ledger_gz_sha256": "d87609f74afcecd2863fbdb8dcf6a4d2049a4e0498d2729d99fbff3601ff328f",
+        "kbox_sha256": "788573e85a05c250125352f4027aa6385daef46ec91ca0aaf2417864581fe16b",
+        "status": "COVERED",
+        "tests": 792,
+        "tests_boxes": 761,
+        "tests_kbox": 31,
+        "leaves": {
+          "OUT": 46,
+          "KBOX": 10,
+          "EXCL": 353,
+          "OPEN_BUDGET": 0,
+          "OPEN_DEPTH": 0,
+          "OPEN_STOPPED": 0
+        },
+        "excluded_by": {
+          "Psi>0": 58,
+          "Psi<0": 133,
+          "Psi_b<0,S>0": 68,
+          "Psi_b<0,S<0": 90,
+          "S<0": 4
+        },
+        "open_boxes": 0,
+        "kernel_evaluations": {
+          "order0": 761,
+          "order1": 570,
+          "order2": 32,
+          "newton_points": 9
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "schema": 1,
   "state": "DIAGNOSTIC_ONLY",
   "note": "the maker's own checks with artificial coefficients; the Roche problem (3, 1) is not evaluated; not an audit",
-  "date": "2026-12-09T04:55:16+0000",
+  "date": "2026-12-09T05:48:35+0000",
   "all_ok": true,
   "checks": [
     {
@@ -36,24 +36,34 @@
       "detail": "35 integrals; largest point relative width: kernel 2.24e-08, re-reading 8.59e-09"
     },
     {
-      "check": "sphere: N2 = 256/(225 Q (P+Q)), S = 64/225, grad Psi = (-4(P+Q)/15, 4P/15), sum A = 2",
+      "check": "sphere: N2 = 256/(225 Q (P+Q)), S = 64/225, grad Psi = (-4(P+Q)/15, 4P/15), sum A = 2 (ge and ge0)",
       "ok": true,
-      "detail": "(1,1): N2 width 6.4e-13, S width 1.1e-13; (16,1): N2 width 6.8e-14, S width 1.1e-13"
+      "detail": "(1,1) rk_ge: S width 1.1e-13; (1,1) rk_ge0: S width 1.1e-13; (1,1): N2 width 6.4e-13; (16,1) rk_ge: S width 1.1e-13; (16,1) rk_ge0: S width 1.1e-13; (16,1): N2 width 6.8e-14"
     },
     {
-      "check": "points: N1 and g*Psi intersect, mu1 and m intersect, sum A contains 2",
+      "check": "points: N1 and g*Psi intersect, mu1 and m intersect (ge and ge0), sum A contains 2",
       "ok": true,
       "detail": "80 points"
     },
     {
       "check": "derivatives of F1, F2 agree with central differences (float sanity check)",
       "ok": true,
-      "detail": "largest relative gap 4.6e-09"
+      "detail": "largest relative gap 1.1e-08"
     },
     {
       "check": "box enclosures contain the point enclosures inside them (values and derivatives)",
       "ok": true,
-      "detail": "120 boxes"
+      "detail": "180 boxes"
+    },
+    {
+      "check": "ge and ge0 enclosures of the same box intersect in every output",
+      "ok": true,
+      "detail": "60 boxes"
+    },
+    {
+      "check": "ge0 equals the GeoEnclosure evaluation of the first kernel bit for bit; so does the naive evaluation",
+      "ok": true,
+      "detail": "800 comparisons, 0 differences"
     },
     {
       "check": "run A: GeoEnclosure version COVERED within the small budget",
@@ -66,14 +76,24 @@
       "detail": "tests 4096, open 2108"
     },
     {
-      "check": "run A: the two versions' position boxes and mu intervals intersect",
+      "check": "run A: ge0 (GeoEnclosure as pre-registered) ends with a complete record",
+      "ok": true,
+      "detail": "BUDGET, tests 4096, open 2933"
+    },
+    {
+      "check": "run A: naive and ge are unchanged from commit 7e8815a (ledger contents, K box records, counts)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run A: every pair of versions agrees on the position box and on mu",
       "ok": true,
       "detail": ""
     },
     {
       "check": "run A: independent re-reading agrees (all EXCL signs, K box, statuses)",
       "ok": true,
-      "detail": "naive: 922/922, ge: 620/620"
+      "detail": "naive: 922/922, ge: 620/620, ge0: 537/537"
     },
     {
       "check": "run B: GeoEnclosure version COVERED within the small budget",
@@ -86,17 +106,27 @@
       "detail": "tests 4096, open 1543"
     },
     {
-      "check": "run B: the two versions' position boxes and mu intervals intersect",
+      "check": "run B: ge0 (GeoEnclosure as pre-registered) ends with a complete record",
+      "ok": true,
+      "detail": "BUDGET, tests 4096, open 2973"
+    },
+    {
+      "check": "run B: naive and ge are unchanged from commit 7e8815a (ledger contents, K box records, counts)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run B: every pair of versions agrees on the position box and on mu",
       "ok": true,
       "detail": ""
     },
     {
       "check": "run B: independent re-reading agrees (all EXCL signs, K box, statuses)",
       "ok": true,
-      "detail": "naive: 1204/1204, ge: 353/353"
+      "detail": "naive: 1204/1204, ge: 353/353, ge0: 506/506"
     },
     {
-      "check": "rerun: ledgers and K box records are byte-identical",
+      "check": "rerun: ledger contents and K box records of the three versions are identical",
       "ok": true,
       "detail": ""
     },
@@ -107,6 +137,11 @@
     },
     {
       "check": "tampering: a flipped sign is read with the opposite sign (INCONSISTENT)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tampering: a flipped sign in the ge0 ledger is read with the opposite sign (INCONSISTENT)",
       "ok": true,
       "detail": ""
     },
@@ -126,9 +161,9 @@
       "detail": ""
     },
     {
-      "check": "interrupt: the run ends as PARTIAL, later version recorded as not started, leaves still tile",
+      "check": "interrupt: the run ends as PARTIAL, later versions recorded as not started, leaves still tile",
       "ok": true,
-      "detail": "{\"naive\": \"PARTIAL\", \"ge\": \"PARTIAL\"}"
+      "detail": "{\"naive\": \"PARTIAL\", \"ge\": \"PARTIAL\", \"ge0\": \"PARTIAL\"}"
     },
     {
       "check": "the runner refuses the Roche problem without --judge-execution and writes nothing",
@@ -147,6 +182,11 @@
     },
     {
       "check": "entrance script mechanics (artificial coefficients, other points) and refusal to overwrite a record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "entrance script, ge0 mode: mechanics with artificial coefficients; artificial inputs refused without --rehearsal",
       "ok": true,
       "detail": ""
     }
@@ -168,7 +208,7 @@
           "4_position": true,
           "5_value": true
         },
-        "cpu_s": 1.31
+        "cpu_s": 1.32
       },
       "ge": {
         "status": "COVERED",
@@ -191,15 +231,50 @@
         },
         "cpu_s": 1.02
       },
+      "ge0": {
+        "status": "BUDGET",
+        "tests": 4096,
+        "open_boxes": 2933,
+        "excluded_by": {
+          "Psi>0": 52,
+          "Psi<0": 426,
+          "Psi_b<0,S>0": 59
+        },
+        "criteria": {
+          "1_cover": true,
+          "2_leaf_kinds": false,
+          "3_kbox": true,
+          "4_position": true,
+          "5_value": true,
+          "6_graph": false
+        },
+        "cpu_s": 1.58
+      },
       "digest": {
-        "LEDGER_naive.jsonl.gz": "58a5525edd7df256155988e465ba69a09e90281c555546ad5b53933a293bf246",
-        "LEDGER_ge.jsonl.gz": "9d6991517bb44a3dba819c168612d76a1faad37c2ac2c06c6b42fa74abae6104",
+        "LEDGER_naive.jsonl": "0d7e3fb70f1fcc2d51aa91e03ed915e3031ca1c09707f0cea38c42b7c0d15bd7",
         "KBOX_naive.json": "525d239536f461c9540912350924166937c0b3805d1e96ec92126dc11e3bfe2a",
-        "KBOX_ge.json": "305655b8b77383befb9fe7bbfea32d8979a021576166bb409a1aad04ec178be5"
+        "LEDGER_ge.jsonl": "a09bdcb0024bf034ae9b345f39c48b09cae2f1a72ffd686cf9aba309f220ff49",
+        "KBOX_ge.json": "305655b8b77383befb9fe7bbfea32d8979a021576166bb409a1aad04ec178be5",
+        "LEDGER_ge0.jsonl": "257998b003ebeb54f75758bd21d32234b8eb323f66d569ca6958ca9020de0219",
+        "KBOX_ge0.json": "e497e5274bfbff19d318bb7b68dd04b08a20610a576ed2552697d5dd1fb80ecc"
       },
       "cross_version": {
         "position_boxes_intersect": true,
-        "mu_intervals_intersect": true
+        "mu_intervals_intersect": true,
+        "pairs": {
+          "naive|ge": {
+            "position_boxes_intersect": true,
+            "mu_intervals_intersect": true
+          },
+          "naive|ge0": {
+            "position_boxes_intersect": true,
+            "mu_intervals_intersect": true
+          },
+          "ge|ge0": {
+            "position_boxes_intersect": true,
+            "mu_intervals_intersect": true
+          }
+        }
       },
       "mu": {
         "naive": [
@@ -209,6 +284,10 @@
         "ge": [
           "0.25373171502848846",
           "0.2537317151007881"
+        ],
+        "ge0": [
+          "0.25373171428177943",
+          "0.25373171584748544"
         ]
       },
       "position": {
@@ -223,6 +302,12 @@
           "0.5104188866220478",
           "0.4405862213428256",
           "0.44058622137133424"
+        ],
+        "ge0": [
+          "0.5104188865289767",
+          "0.5104188866779726",
+          "0.44058622130023795",
+          "0.4405862214139219"
         ]
       },
       "rereading": {
@@ -249,11 +334,26 @@
             "contradicted": 0,
             "not_confirmed": 0,
             "evaluations": 954,
-            "seconds": 3.5
+            "seconds": 3.6
           },
           "mu": [
             "0.25373171500025049",
             "0.25373171512913723"
+          ]
+        },
+        "ge0": {
+          "status": "BUDGET",
+          "excl": {
+            "total": 537,
+            "confirmed": 537,
+            "contradicted": 0,
+            "not_confirmed": 0,
+            "evaluations": 537,
+            "seconds": 0.3
+          },
+          "mu": [
+            "0.25373171500025049",
+            "0.25373171512913728"
           ]
         }
       }
@@ -275,7 +375,7 @@
           "4_position": true,
           "5_value": true
         },
-        "cpu_s": 1.24
+        "cpu_s": 1.23
       },
       "ge": {
         "status": "COVERED",
@@ -296,17 +396,51 @@
           "5_value": true,
           "6_graph": false
         },
-        "cpu_s": 0.65
+        "cpu_s": 0.63
+      },
+      "ge0": {
+        "status": "BUDGET",
+        "tests": 4096,
+        "open_boxes": 2973,
+        "excluded_by": {
+          "Psi<0": 487,
+          "Psi_b<0,S>0": 19
+        },
+        "criteria": {
+          "1_cover": true,
+          "2_leaf_kinds": false,
+          "3_kbox": true,
+          "4_position": true,
+          "5_value": true,
+          "6_graph": false
+        },
+        "cpu_s": 1.57
       },
       "digest": {
-        "LEDGER_naive.jsonl.gz": "579ad288fdf02072a2ae418dd5c921163b57c3148068f847cf3834af8c591ed6",
-        "LEDGER_ge.jsonl.gz": "d87609f74afcecd2863fbdb8dcf6a4d2049a4e0498d2729d99fbff3601ff328f",
+        "LEDGER_naive.jsonl": "dda183ce24c99ea39242afdf31c1d839a914840abf44ba0ecb84d9ecdbe1ab97",
         "KBOX_naive.json": "e1c719309bd42f8731a4fa5b4932dbe0354ec369e1301d95e62abf10e6718b4c",
-        "KBOX_ge.json": "788573e85a05c250125352f4027aa6385daef46ec91ca0aaf2417864581fe16b"
+        "LEDGER_ge.jsonl": "e07f1d2402e8a1701a251b0946811703a8f6b7a57e2488b3ff32b29f1232e336",
+        "KBOX_ge.json": "788573e85a05c250125352f4027aa6385daef46ec91ca0aaf2417864581fe16b",
+        "LEDGER_ge0.jsonl": "fe3107918f30e06993b554d9cd540870e4b9e14410a7516bbfd5e6e71511697b",
+        "KBOX_ge0.json": "f5d048218be8032ba577cf7f89f7648160322e5ceec8884877fb81bf368966a0"
       },
       "cross_version": {
         "position_boxes_intersect": true,
-        "mu_intervals_intersect": true
+        "mu_intervals_intersect": true,
+        "pairs": {
+          "naive|ge": {
+            "position_boxes_intersect": true,
+            "mu_intervals_intersect": true
+          },
+          "naive|ge0": {
+            "position_boxes_intersect": true,
+            "mu_intervals_intersect": true
+          },
+          "ge|ge0": {
+            "position_boxes_intersect": true,
+            "mu_intervals_intersect": true
+          }
+        }
       },
       "mu": {
         "naive": [
@@ -316,6 +450,10 @@
         "ge": [
           "0.017436836562306463",
           "0.01743683656690608"
+        ],
+        "ge0": [
+          "0.01743683653026994",
+          "0.017436836598943198"
         ]
       },
       "position": {
@@ -330,6 +468,12 @@
           "0.5120476124991469",
           "0.506024535580531",
           "0.5060245356119194"
+        ],
+        "ge0": [
+          "0.5120476124347133",
+          "0.5120476125312907",
+          "0.5060245355491978",
+          "0.5060245356432526"
         ]
       },
       "rereading": {
@@ -362,6 +506,21 @@
             "0.017436836560486391",
             "0.017436836568729755"
           ]
+        },
+        "ge0": {
+          "status": "BUDGET",
+          "excl": {
+            "total": 506,
+            "confirmed": 506,
+            "contradicted": 0,
+            "not_confirmed": 0,
+            "evaluations": 506,
+            "seconds": 0.3
+          },
+          "mu": [
+            "0.017436836560486391",
+            "0.017436836568729755"
+          ]
         }
       }
     },
@@ -384,26 +543,45 @@
         "N2": 2.3914588892918983e-11,
         "N3": 1.2354784327555336e-10,
         "N4": 5.7639316161636e-10,
-        "T1_order1_seconds": 0.00058603505,
-        "T1_order2_seconds": 0.0009243811499999998,
+        "T1_order1_seconds": 0.0005955047500000001,
+        "T1_order2_seconds": 0.0009453410499999995,
         "G2": 1.855356901347225e-11,
         "G3": 1.263405041749075e-10,
         "G4": 4.2074054522200776e-10
       }
+    },
+    "rehearsal_ge0": {
+      "checks": {
+        "Z1": true,
+        "Z2": true,
+        "Z3": true,
+        "Z4": true,
+        "ZT": true
+      },
+      "worst_values": {
+        "Z2": 2.0982187023446555e-10,
+        "Z3": 1.3322785809055024e-09,
+        "Z4": 4.814915048562054e-09,
+        "ZT_order1_seconds": 0.00024016170000000018,
+        "ZT_order2_seconds": 0.0003855213499999996
+      }
     }
   },
   "sha256": {
-    "src/roche_kernel.c": "9922d8b651b576d2b6db8420e2f3afb2941706aad3a6bd8e059c869eea5383d5",
-    "run_case.py": "e2246eef3074a6e2ee8e14f73c18652e01b5678bd1d828d598d907e1888c18d1",
-    "verify_certificate.py": "be15b3ae778ec3bd19a922512cf3806881178e2408a86dd190a9a935aab78f65",
-    "entrance_check.py": "b7201c9840f75968719c75f8f00b5fbfa220a6cf2f40ee6879ea90b2440539c3",
-    "smoke_checks.py": "7c15157724aeee8a766995812f41dd8c4f9466b25a32ee0ed40e8f362a4cd984",
+    "src/roche_kernel.c": "a6edf02d9b59c636f093251d30f0d8f5989c2bbaa30c94222b1c56c6af416ed3",
+    "run_case.py": "5a3332c415491b63e34133c7f35f4a53c67eea2e090081e532ab0caf3380d0cb",
+    "verify_certificate.py": "51b13e0fe69ed840d2f7b5d2a7b1a78d75f7bac3538e60d4777d4fbdd517f416",
+    "entrance_check.py": "352fcc401b89b3bb1f1e6cbfe337cecb96842264a4b719e69dcf6ce43ea53065",
+    "smoke_checks.py": "ac59bb523d4f489937199aff86e2ea7c750469715cbf78f3dd047d87d7de90b8",
     "PLAN_INPUTS.json": "ae80b3027b404902bbf0522568c3e9a5d6ccf3f2fe7d3c7b83a71ef2302a5c1d",
+    "PLAN_ADDENDUM.json": "edaf2c85eb2bdba9d4b331144ec487a267bfc781674e956b8c8580c3f451f43e",
     "SMOKE_INPUTS_A.json": "399b528dad1e95e8f1e4814a96e887831020c196f1095ccc3d6314672c17ff02",
-    "SMOKE_INPUTS_B.json": "8fbe4dc81a86f99d10d23855a5770a54bfb6e8cea6fcd440217a60ba05b703ad"
+    "SMOKE_INPUTS_B.json": "8fbe4dc81a86f99d10d23855a5770a54bfb6e8cea6fcd440217a60ba05b703ad",
+    "SMOKE_REFERENCE_7e8815a.json": "da4b712fa00b73ef9de2fa1e65541b8eb26c7edefcddb18fd8a19866ea2eb322",
+    "reference/roche_kernel_first.c": "eafba22d61f17bbfef1142e8f9bdc7f28428972d23d32371aaded1189d18d905"
   },
-  "kernel_library_sha256": "3391e400acf00c2080a4a49fcdec13a0809b13f3d62c98feb8be57079d08ea76",
+  "kernel_library_sha256": "02a4ae5e794e7d7b1ed6d0595f25e9bbc31b97c7b97af82dd3fa541bba198339",
   "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
   "python": "3.13.18",
-  "seconds": 140.9
+  "seconds": 220.9
 }

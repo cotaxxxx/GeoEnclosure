@@ -6,7 +6,7 @@
  * expressions are defined on the whole box, and 0 otherwise ("cannot be evaluated").
  *
  * Box layout: box = {b_lo, b_hi, c_lo, c_hi},  0 < b, c <= 1.
- * Output layout of rk_naive / rk_ge: 16 intervals (lo, hi), see the comments there.
+ * Output layout of rk_naive / rk_ge / rk_ge0: 16 intervals (lo, hi), see the comments there.
  */
 #include <fenv.h>
 #include <float.h>
@@ -391,19 +391,14 @@ int rk_naive(const double box[4], const double pq[2], int order, double out[32])
     return !bad;
 }
 
-/* GeoEnclosure version (section 7): J13, J23 by (3.4) and (3.7), Psi by (3.6), m = mu_1 in the factored form (3.5).
+/* GeoEnclosure versions (section 7): Psi by (3.6), m = mu_1 in the factored form (3.5), from the jets of J13, J23.
  * out: 0 J13, 1 J23, 2 m, 3 T1 = Q c^2 (1 - c^2) J13, 4 T2 = (P + Q c^2)(b^2 - c^2) J23, 5 Psi = T1 - T2,
  *      6 S = Psi_b m_c - Psi_c m_b, 7 dPsi/db, 8 dPsi/dc, 9 dS/db, 10 dS/dc, 11, 12 the two products of S,
  *      13 m, 14 m, 15 unused.
- * order 0: 0-5, 13, 14 are valid; order 1: also 6-8, 11, 12; order 2: all. */
-int rk_ge(const double box[4], const double pq[2], int order, double out[32]) {
-    ctx x;
-    if (!setup(&x, box, order)) return 0;
-    need(&x, 1, 1, 3, 1); need(&x, 1, 3, 3, 1);
-    if (bad || !run_quad(&x)) return 0;
-    jet B = var_b(&x), C = var_c(&x), P = jconst(pq[0]), Q = jconst(pq[1]);
-    jet J13 = integral(&x, 1, 1, 3, 1);            /* I~(1; 1, 3), (3.4) */
-    jet J23 = integral(&x, 1, 3, 3, 1);            /* I~(1; 3, 3) */
+ * order 0: 0-5, 13, 14 are valid; order 1: also 6-8, 11, 12; order 2: all.
+ * The two exported versions differ only in how J13, J23 are enclosed. */
+static int ge_finish(ctx *x, const double pq[2], int order, jet J13, jet J23, double out[32]) {
+    jet B = var_b(x), C = var_c(x), P = jconst(pq[0]), Q = jconst(pq[1]);
     jet b2 = jmul(B, B), c2 = jmul(C, C);
     jet omc = jsub(jconst(1.0), c2);                 /* 1 - c^2 */
     jet den = jadd(P, jmul(Q, c2));                  /* P + Q c^2 */
@@ -418,4 +413,29 @@ int rk_ge(const double box[4], const double pq[2], int order, double out[32]) {
     if (order >= 1) { put(out, 6, w.w); put(out, 7, Psi.b); put(out, 8, Psi.c); put(out, 11, w.p1); put(out, 12, w.p2); }
     if (order >= 2) { put(out, 9, w.wb); put(out, 10, w.wc); }
     return !bad;
+}
+
+/* "ge": the amended enclosure of DERIVATION section 12 -- J13 = I~(1; 1, 3), J23 = I~(1; 3, 3) by (3.7), (3.8). */
+int rk_ge(const double box[4], const double pq[2], int order, double out[32]) {
+    ctx x;
+    if (!setup(&x, box, order)) return 0;
+    need(&x, 1, 1, 3, 1); need(&x, 1, 3, 3, 1);
+    if (bad || !run_quad(&x)) return 0;
+    jet J13 = integral(&x, 1, 1, 3, 1);
+    jet J23 = integral(&x, 1, 3, 3, 1);
+    return ge_finish(&x, pq, order, J13, J23, out);
+}
+
+/* "ge0": the enclosure as pre-registered (commit 9a15250, DERIVATION 3.2 and 7) -- J13 = I(1; 1, 3) - I(2; 1, 3),
+ * J23 = I(1; 3, 3) - I(2; 3, 3): each integral (and each derivative integral) is enclosed over the box by (2.1),
+ * exactly as for the naive version, and the enclosures are then subtracted.  These four lines are the body of the
+ * first implementation of rk_ge. */
+int rk_ge0(const double box[4], const double pq[2], int order, double out[32]) {
+    ctx x;
+    if (!setup(&x, box, order)) return 0;
+    need(&x, 1, 1, 3, 0); need(&x, 2, 1, 3, 0); need(&x, 1, 3, 3, 0); need(&x, 2, 3, 3, 0);
+    if (bad || !run_quad(&x)) return 0;
+    jet J13 = jsub(integral(&x, 1, 1, 3, 0), integral(&x, 2, 1, 3, 0));
+    jet J23 = jsub(integral(&x, 1, 3, 3, 0), integral(&x, 2, 3, 3, 0));
+    return ge_finish(&x, pq, order, J13, J23, out);
 }

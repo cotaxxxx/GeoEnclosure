@@ -9,8 +9,11 @@ refuses it.
 Usage:
     python3 -B smoke_checks.py [--record FILE] [--jobs N]
 The record goes to build/SMOKE_RECORD.local.json unless --record is given.  When the committed
-SMOKE_RECORD.json exists, the digests of the two small runs are compared with it: a mismatch
-means that this machine's floating point behaves differently from the working machine.
+SMOKE_RECORD.json exists, the two small runs are compared with it: the SHA-256 of the uncompressed
+ledger text and of the K box record of each version.  (The gzip files are not compared; their bytes
+depend on the compression library.)  A mismatch means that this machine's floating point behaves
+differently from the working machine.  SMOKE_REFERENCE_7e8815a.json holds the same digests for the
+naive and ge versions as produced by the code of commit 7e8815a.
 Exit status 0 only if every check holds.  These are the maker's own checks, not an audit.
 """
 import argparse
@@ -42,6 +45,17 @@ def sha256_file(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def content_digests(out, versions):
+    """SHA-256 of the uncompressed ledger text and of the K box record of each version.
+    The gzip files themselves are not compared: their bytes depend on the compression library."""
+    d = {}
+    for v in versions:
+        with gzip.open(os.path.join(out, f"LEDGER_{v}.jsonl.gz"), "rb") as f:
+            d[f"LEDGER_{v}.jsonl"] = hashlib.sha256(f.read()).hexdigest()
+        d[f"KBOX_{v}.json"] = sha256_file(os.path.join(out, f"KBOX_{v}.json"))
+    return d
 
 
 def check(name, ok, detail=""):
@@ -153,7 +167,7 @@ def main():
           f"{n_cmp} integrals; largest point relative width: kernel {wk:.2e}, re-reading {wc:.2e}")
 
     # ---- 3. the two versions at points, artificial coefficients only
-    for name in ("rk_naive", "rk_ge"):
+    for name in ("rk_naive", "rk_ge", "rk_ge0"):
         getattr(lib, name).restype = ctypes.c_int
 
     def ev(fn, box, pq, order):
@@ -169,10 +183,13 @@ def main():
     for P, Q in ((1, 1), (16, 1)):
         ok, r = ev("rk_naive", (1, 1, 1, 1), (P, Q), 2)
         good = good and bool(ok) and has(r[6], Fr(256, 225 * Q * (P + Q))) and has(r[15], Fr(2)) and has(r[5], Fr(0))
-        ok, g = ev("rk_ge", (1, 1, 1, 1), (P, Q), 2)
-        good = good and bool(ok) and has(g[6], Fr(64, 225)) and has(g[7], Fr(-4 * (P + Q), 15)) and has(g[8], Fr(4 * P, 15))
-        detail.append(f"({P},{Q}): N2 width {r[6][1] - r[6][0]:.1e}, S width {g[6][1] - g[6][0]:.1e}")
-    check("sphere: N2 = 256/(225 Q (P+Q)), S = 64/225, grad Psi = (-4(P+Q)/15, 4P/15), sum A = 2", good, "; ".join(detail))
+        for fn in ("rk_ge", "rk_ge0"):
+            ok, g = ev(fn, (1, 1, 1, 1), (P, Q), 2)
+            good = good and bool(ok) and has(g[6], Fr(64, 225)) and has(g[7], Fr(-4 * (P + Q), 15)) and has(g[8], Fr(4 * P, 15))
+            detail.append(f"({P},{Q}) {fn}: S width {g[6][1] - g[6][0]:.1e}")
+        detail.append(f"({P},{Q}): N2 width {r[6][1] - r[6][0]:.1e}")
+    check("sphere: N2 = 256/(225 Q (P+Q)), S = 64/225, grad Psi = (-4(P+Q)/15, 4P/15), sum A = 2 (ge and ge0)", good,
+          "; ".join(detail))
 
     good, n_pts = True, 0
     for P, Q in ((1, 1), (16, 1)):
@@ -181,21 +198,22 @@ def main():
             b = min(Fr(1), c + Fr(rng.randrange(1, 600), 1024))
             box = (float(b), float(b), float(c), float(c))
             ok1, r = ev("rk_naive", box, (P, Q), 0)
-            ok2, g = ev("rk_ge", box, (P, Q), 0)
             n_pts += 1
-            if not (ok1 and ok2):
-                good = False
-                continue
+            good = good and bool(ok1) and has(r[15], Fr(2))
             gfac = 4 * b / (Q * c * (P + Q * c * c))          # N1 = g Psi, the (P, Q) form of (3.6)
-            lo, hi = sorted((gfac * Fr(g[5][0]), gfac * Fr(g[5][1])))
-            good = good and max(lo, Fr(r[5][0])) <= min(hi, Fr(r[5][1]))                  # N1 against g Psi
-            good = good and max(Fr(r[3][0]), Fr(g[2][0])) <= min(Fr(r[3][1]), Fr(g[2][1]))  # mu1 against m
-            good = good and has(r[15], Fr(2))
-    check("points: N1 and g*Psi intersect, mu1 and m intersect, sum A contains 2", good, f"{n_pts} points")
+            for fn in ("rk_ge", "rk_ge0"):
+                ok2, g = ev(fn, box, (P, Q), 0)
+                if not (ok1 and ok2):
+                    good = False
+                    continue
+                lo, hi = sorted((gfac * Fr(g[5][0]), gfac * Fr(g[5][1])))
+                good = good and max(lo, Fr(r[5][0])) <= min(hi, Fr(r[5][1]))                  # N1 against g Psi
+                good = good and max(Fr(r[3][0]), Fr(g[2][0])) <= min(Fr(r[3][1]), Fr(g[2][1]))  # mu1 against m
+    check("points: N1 and g*Psi intersect, mu1 and m intersect (ge and ge0), sum A contains 2", good, f"{n_pts} points")
 
     good, worst = True, 0.0
     h = 2.0 ** -20
-    for fn in ("rk_naive", "rk_ge"):
+    for fn in ("rk_naive", "rk_ge", "rk_ge0"):
         for P, Q in ((1, 1), (16, 1)):
             for b, c in ((0.75, 0.5), (0.5, 0.375), (0.9375, 0.875), (0.25, 0.125)):
                 _, r0 = ev(fn, (b, b, c, c), (P, Q), 2)
@@ -210,14 +228,14 @@ def main():
                         good = good and err < 1e-6
     check("derivatives of F1, F2 agree with central differences (float sanity check)", good, f"largest relative gap {worst:.1e}")
 
-    good, n_box = True, 0
+    good, n_box, good2, n_pair = True, 0, True, 0
     for P, Q in ((1, 1), (16, 1)):
         for _ in range(30):
             c0 = Fr(rng.randrange(40, 900), 1024)
             b0 = min(Fr(1022, 1024), c0 + Fr(rng.randrange(1, 500), 1024))
             w = Fr(1, 1 << rng.randrange(6, 12))
             box = (float(b0), float(min(Fr(1), b0 + w)), float(c0), float(c0 + w))
-            for fn in ("rk_naive", "rk_ge"):
+            for fn in ("rk_naive", "rk_ge", "rk_ge0"):
                 ok, r = ev(fn, box, (P, Q), 2)
                 if not ok:
                     continue
@@ -227,13 +245,49 @@ def main():
                     c = box[2] + (box[3] - box[2]) * rng.random()
                     okp, rp = ev(fn, (b, b, c, c), (P, Q), 2)
                     good = good and bool(okp) and all(r[i][0] <= rp[i][1] and rp[i][0] <= r[i][1] for i in range(11))
+            # the two GeoEnclosure versions enclose the same functions: their enclosures must intersect
+            ok1, r1 = ev("rk_ge", box, (P, Q), 2)
+            ok0, r0 = ev("rk_ge0", box, (P, Q), 2)
+            if ok1 and ok0:
+                n_pair += 1
+                good2 = good2 and all(r1[i][0] <= r0[i][1] and r0[i][0] <= r1[i][1] for i in range(11))
     check("box enclosures contain the point enclosures inside them (values and derivatives)", good, f"{n_box} boxes")
+    check("ge and ge0 enclosures of the same box intersect in every output", good2, f"{n_pair} boxes")
 
     # ---- 4. small runs with artificial coefficients, re-reading, tampering, reruns
     tmp = tempfile.mkdtemp(prefix="roche_smoke_")
     py = [sys.executable, "-B"]
     summary = {}
     try:
+        # ge0 against the first implementation of the kernel (reference/roche_kernel_first.c), bit for bit
+        first_so = os.path.join(tmp, "libfirst.so")
+        cc = subprocess.run([os.environ.get("CC", "cc"), "-O2", "-std=c11", "-D_POSIX_C_SOURCE=200809L", "-Wall", "-Wextra",
+                             "-Werror", "-fno-fast-math", "-ffp-contract=off", "-fPIC", "-shared",
+                             os.path.join(HERE, "reference", "roche_kernel_first.c"), "-o", first_so, "-lm"],
+                            capture_output=True, text=True)
+        n_cmp, n_diff = 0, 0
+        if cc.returncode == 0:
+            first = ctypes.CDLL(first_so)
+            first.rk_set_mesh(11, 16)
+            valid = {0: [0, 1, 2, 3, 4, 5, 13, 14, 15], 1: [0, 1, 2, 3, 4, 5, 13, 14, 15, 6, 7, 8, 11, 12], 2: list(range(16))}
+            for _ in range(400):
+                c0 = rng.uniform(1 / 32, 0.98)
+                b0 = min(0.999, c0 + rng.uniform(0, 0.6))
+                w = rng.choice([0.0, 2.0 ** -12, 2.0 ** -8, 2.0 ** -5, 2.0 ** -3])
+                box = (D * 4)(b0, min(1.0, b0 + w), c0, min(1.0, c0 + w))
+                pq = (D * 2)(*rng.choice([(1.0, 1.0), (16.0, 1.0), (2.0, 5.0)]))
+                order = rng.randrange(3)
+                for fa, fb in (("rk_ge", "rk_ge0"), ("rk_naive", "rk_naive")):
+                    o1, o2 = (D * 32)(), (D * 32)()
+                    k1 = getattr(first, fa)(box, pq, order, o1)
+                    k2 = getattr(lib, fb)(box, pq, order, o2)
+                    n_cmp += 1
+                    if bool(k1) != bool(k2) or (k1 and any(o1[j].hex() != o2[j].hex() for i in valid[order]
+                                                           for j in (2 * i, 2 * i + 1))):
+                        n_diff += 1
+        check("ge0 equals the GeoEnclosure evaluation of the first kernel bit for bit; so does the naive evaluation",
+              cc.returncode == 0 and n_cmp == 800 and n_diff == 0, f"{n_cmp} comparisons, {n_diff} differences")
+
         def small_inputs(src, name, budget):
             with open(os.path.join(HERE, src), encoding="utf-8") as f:
                 d = json.load(f)
@@ -244,6 +298,8 @@ def main():
                 json.dump(d, f, indent=2)
             return path
 
+        with open(os.path.join(HERE, "SMOKE_REFERENCE_7e8815a.json"), encoding="utf-8") as f:
+            reference = json.load(f)
         runs = {}
         for tag, src, budget in (("A", "SMOKE_INPUTS_A.json", 4096), ("B", "SMOKE_INPUTS_B.json", 4096)):
             inp = small_inputs(src, f"SMOKE_{tag}_small", budget)
@@ -256,8 +312,7 @@ def main():
             summary[tag] = {k: {"status": v[k]["status"], "tests": v[k]["tests"], "open_boxes": v[k]["open_boxes"],
                                 "excluded_by": v[k]["excluded_by"], "criteria": v[k]["criteria"],
                                 "cpu_s": round(v[k]["cpu_s"], 2)} for k in v}
-            summary[tag]["digest"] = {n: sha256_file(os.path.join(out, n)) for n in
-                                      ("LEDGER_naive.jsonl.gz", "LEDGER_ge.jsonl.gz", "KBOX_naive.json", "KBOX_ge.json")}
+            summary[tag]["digest"] = content_digests(out, list(v))
             summary[tag]["cross_version"] = res.get("cross_version")
             summary[tag]["mu"] = {k: res["comparison"][k].get("mu") for k in v}
             summary[tag]["position"] = {k: res["comparison"][k].get("position") for k in v}
@@ -267,7 +322,17 @@ def main():
                   and v["naive"]["open_boxes"] > 0 and v["naive"]["tests"] == budget,
                   f"tests {v['naive']['tests']}, open {v['naive']['open_boxes']}")
             cv = res.get("cross_version") or {}
-            check(f"run {tag}: the two versions' position boxes and mu intervals intersect",
+            check(f"run {tag}: ge0 (GeoEnclosure as pre-registered) ends with a complete record", v["ge0"]["status"]
+                  in ("COVERED", "BUDGET") and (v["ge0"]["status"] == "COVERED" or v["ge0"]["tests"] == budget),
+                  f"{v['ge0']['status']}, tests {v['ge0']['tests']}, open {v['ge0']['open_boxes']}")
+            ref = reference["runs"][tag]
+            same = all(summary[tag]["digest"][f"LEDGER_{k}.jsonl"] == ref[k]["ledger_content_sha256"]
+                       and summary[tag]["digest"][f"KBOX_{k}.json"] == ref[k]["kbox_sha256"]
+                       and all(v[k][key] == ref[k][key] for key in ("status", "tests", "tests_boxes", "tests_kbox", "leaves",
+                                                                  "excluded_by", "open_boxes", "kernel_evaluations"))
+                       for k in ("naive", "ge"))
+            check(f"run {tag}: naive and ge are unchanged from commit 7e8815a (ledger contents, K box records, counts)", same)
+            check(f"run {tag}: every pair of versions agrees on the position box and on mu",
                   cv.get("position_boxes_intersect") is True and cv.get("mu_intervals_intersect") is True)
             q = run([sys.executable, "-I", "-B", "verify_certificate.py", "--jobs", str(args.jobs), out])
             with open(os.path.join(out, "INDEPENDENT_CHECK.json"), encoding="utf-8") as f:
@@ -283,9 +348,9 @@ def main():
         # rerun: identical ledgers and K box records
         out2 = os.path.join(tmp, "runA_again")
         run(py + ["run_case.py", "--inputs", inp, out2])
-        same = all(sha256_file(os.path.join(out, n)) == sha256_file(os.path.join(out2, n))
-                   for n in ("LEDGER_naive.jsonl.gz", "LEDGER_ge.jsonl.gz", "KBOX_naive.json", "KBOX_ge.json"))
-        check("rerun: ledgers and K box records are byte-identical", same)
+        vs = list(res["versions"])
+        same = content_digests(out, vs) == content_digests(out2, vs) and len(vs) == 3
+        check("rerun: ledger contents and K box records of the three versions are identical", same)
 
         def tampered(change, resum):
             d = os.path.join(tmp, "tamper_%d" % len(os.listdir(tmp)))
@@ -301,9 +366,9 @@ def main():
             with open(os.path.join(d, "INDEPENDENT_CHECK.json"), encoding="utf-8") as f:
                 return q.returncode, json.load(f)
 
-        def edit_ledger(fn):
+        def edit_ledger(fn, version="ge"):
             def change(d):
-                path = os.path.join(d, "LEDGER_ge.jsonl.gz")
+                path = os.path.join(d, f"LEDGER_{version}.jsonl.gz")
                 with gzip.open(path, "rt", encoding="utf-8") as f:
                     rows = [json.loads(line) for line in f]
                 rows = fn(rows)
@@ -331,6 +396,9 @@ def main():
         code, ic = tampered(edit_ledger(flip), True)
         check("tampering: a flipped sign is read with the opposite sign (INCONSISTENT)", code != 0
               and ic["versions"]["ge"]["status"] == "INCONSISTENT" and ic["versions"]["ge"]["excl"]["contradicted"] == 1)
+        code, ic = tampered(edit_ledger(flip, "ge0"), True)
+        check("tampering: a flipped sign in the ge0 ledger is read with the opposite sign (INCONSISTENT)", code != 0
+              and ic["versions"]["ge0"]["status"] == "INCONSISTENT" and ic["versions"]["ge0"]["excl"]["contradicted"] == 1)
         code, ic = tampered(edit_ledger(drop), True)
         check("tampering: a removed leaf breaks the tiling", code != 0 and ic["versions"]["ge"]["tiling"] is False)
         code, ic = tampered(edit_ledger(out_to_excl), True)
@@ -363,8 +431,9 @@ def main():
         with open(os.path.join(out3, "RESULT.json"), encoding="utf-8") as f:
             r3 = json.load(f)
         st = {k: v["status"] for k, v in r3["versions"].items()}
-        check("interrupt: the run ends as PARTIAL, later version recorded as not started, leaves still tile",
-              st == {"naive": "PARTIAL", "ge": "PARTIAL"} and r3["versions"]["ge"].get("not_started") is True
+        check("interrupt: the run ends as PARTIAL, later versions recorded as not started, leaves still tile",
+              st == {"naive": "PARTIAL", "ge": "PARTIAL", "ge0": "PARTIAL"} and r3["versions"]["ge"].get("not_started") is True
+              and r3["versions"]["ge0"].get("not_started") is True
               and r3["versions"]["naive"]["leaves"]["OPEN_STOPPED"] > 0, json.dumps(st))
 
         # refusals (nothing is evaluated)
@@ -393,6 +462,19 @@ def main():
                           "--code-commit", "none"])
             ok = ok and p.returncode != 0
         check("entrance script mechanics (artificial coefficients, other points) and refusal to overwrite a record", ok)
+        reh0 = os.path.join(tmp, "rehearsal_ge0.json")
+        p = run(py + ["entrance_check.py", "--ge0", "--rehearsal", "--inputs", "SMOKE_INPUTS_A.json", "--record", reh0,
+                      "--code-commit", "none"])
+        ok = p.returncode == 0 and os.path.isfile(reh0)
+        if ok:
+            with open(reh0, encoding="utf-8") as f:
+                rj = json.load(f)
+            summary["rehearsal_ge0"] = {"checks": rj["checks"], "worst_values": rj["worst_values"]}
+            ok = rj["rehearsal"] is True and rj["versions_measured"] == ["ge0"] and rj.get("record_only") is True
+        p = run(py + ["entrance_check.py", "--ge0", "--inputs", "SMOKE_INPUTS_A.json", "--record",
+                      os.path.join(tmp, "e3.json"), "--code-commit", "none"])
+        ok = ok and p.returncode != 0 and not os.path.exists(os.path.join(tmp, "e3.json"))
+        check("entrance script, ge0 mode: mechanics with artificial coefficients; artificial inputs refused without --rehearsal", ok)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -401,10 +483,11 @@ def main():
         with open(committed, encoding="utf-8") as f:
             ref = json.load(f)
         same = all(summary.get(tag, {}).get("digest") == ref["runs"][tag]["digest"] for tag in ("A", "B"))
-        check("this machine reproduces the ledgers and K box records of SMOKE_RECORD.json byte for byte", same)
+        check("this machine reproduces the ledger contents and K box records of SMOKE_RECORD.json (three versions)", same)
 
     files = ["src/roche_kernel.c", "run_case.py", "verify_certificate.py", "entrance_check.py", "smoke_checks.py",
-             "PLAN_INPUTS.json", "SMOKE_INPUTS_A.json", "SMOKE_INPUTS_B.json"]
+             "PLAN_INPUTS.json", "PLAN_ADDENDUM.json", "SMOKE_INPUTS_A.json", "SMOKE_INPUTS_B.json",
+             "SMOKE_REFERENCE_7e8815a.json", "reference/roche_kernel_first.c"]
     record = {"schema": 1, "state": "DIAGNOSTIC_ONLY",
               "note": "the maker's own checks with artificial coefficients; the Roche problem (3, 1) is not evaluated; not an audit",
               "date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "all_ok": all(r["ok"] for r in RESULTS),

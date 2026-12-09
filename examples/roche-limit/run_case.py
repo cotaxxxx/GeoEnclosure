@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runner for the Roche-limit example (naive and GeoEnclosure versions).
+"""Runner for the Roche-limit example (naive version and the two GeoEnclosure versions).
 
 Follows PLAN.md and DERIVATION.md.  All decisions that enter the ledger are made
 either by exact rational arithmetic (OUT, KBOX, the Krawczyk condition (5.2)) or by
@@ -7,6 +7,9 @@ reading the sign of an outward-rounded binary64 enclosure from the kernel.
 
 Usage:
     python3 -B run_case.py --inputs PLAN_INPUTS.json [--bundle-commit SHA --judge-execution ID] OUTPUT_DIRECTORY
+
+Three versions are run, one after the other, under the same conditions (PLAN_ADDENDUM.json):
+naive, ge (GeoEnclosure, amended enclosure) and ge0 (GeoEnclosure as pre-registered).
 
 The Roche problem itself ("artificial": false in the inputs) is refused unless
 --judge-execution is given: it is run once, on the research PC, after the audit.
@@ -33,6 +36,8 @@ KINDS = {"O": "OUT", "K": "KBOX", "E": "EXCL", "B": "OPEN_BUDGET", "D": "OPEN_DE
 # what the sign was read from (PLAN.md)
 CODES = {"naive": {1: "N1>0", 2: "N1<0", 3: "N2>0", 4: "N2<0"},
          "ge": {1: "Psi>0", 2: "Psi<0", 3: "Psi_b<0,S>0", 4: "Psi_b<0,S<0", 5: "S>0", 6: "S<0"}}
+CODES["ge0"] = CODES["ge"]          # same measured quantities and readings; only the enclosure of J13, J23 differs
+GE_LIKE = ("ge", "ge0")
 
 
 def sha256_file(path):
@@ -94,11 +99,11 @@ class Kernel:
         self.box = (ctypes.c_double * 4)()
         self.pq = (ctypes.c_double * 2)()
         self.out = (ctypes.c_double * 32)()
-        for name in ("rk_naive", "rk_ge"):
+        for name in ("rk_naive", "rk_ge", "rk_ge0"):
             fn = getattr(lib, name)
             fn.restype = ctypes.c_int
             fn.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
-        self.fn = {"naive": lib.rk_naive, "ge": lib.rk_ge}
+        self.fn = {"naive": lib.rk_naive, "ge": lib.rk_ge, "ge0": lib.rk_ge0}
         lib.rk_env.restype = ctypes.c_int
         lib.rk_set_mesh.restype = ctypes.c_int
         self.env = lib.rk_env()
@@ -371,7 +376,7 @@ class Engine:
                 s = iv(o, 15)
                 out["sum_A"] = [repr(float(s[0])), repr(float(s[1]))]
                 out["sum_A_contains_2"] = bool(s[0] <= 2 <= s[1])
-        if self.version == "ge":
+        if self.version in GE_LIKE:
             X = kb["X"]
             o = self.ev(X[0], X[1], X[2], X[3], 1)
             if o is not None:
@@ -474,10 +479,10 @@ class Engine:
             n = self.leaves_containing_L(ledger_path)
             if n:
                 inconsistent.append(f"{n} EXCL/OUT leaves contain the position box")
-            if self.version == "ge":
+            if self.version in GE_LIKE:
                 criteria["6_graph"] = bool(rd["psi_b_negative_on_X"] and codes.get(5, 0) + codes.get(6, 0) == 0
                                            and res["open_boxes"] == 0)
-        elif self.version == "ge":
+        elif self.version in GE_LIKE:
             criteria["6_graph"] = False
         if inconsistent:
             status = "INCONSISTENT"
@@ -564,6 +569,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", default=os.path.join(HERE, "PLAN_INPUTS.json"))
     ap.add_argument("--library", default=os.path.join(HERE, "build", "libroche_kernel.so"))
+    ap.add_argument("--addendum", default=os.path.join(HERE, "PLAN_ADDENDUM.json"))
     ap.add_argument("--versions", default="")
     ap.add_argument("--bundle-commit", default="")
     ap.add_argument("--judge-execution", default="")
@@ -604,7 +610,14 @@ def main():
         run["build_library_sha256_matches"] = build.get("library_sha256") == run["kernel_sha256"]
     with open(os.path.join(args.out, "PLAN_INPUTS.json"), "wb") as f:
         f.write(open(args.inputs, "rb").read())
-    versions = [v for v in (args.versions.split(",") if args.versions else plan.versions) if v]
+    # the versions and their order: PLAN_INPUTS.json, extended by PLAN_ADDENDUM.json (Judge ruling, section 8)
+    with open(args.addendum, encoding="utf-8") as f:
+        addendum = json.load(f)
+    all_versions = list(addendum["versions"])
+    assert all_versions[:len(plan.versions)] == plan.versions and set(all_versions) <= set(CODES)
+    run["addendum_sha256"] = sha256_file(args.addendum)
+    versions = [v for v in (args.versions.split(",") if args.versions else all_versions) if v]
+    assert set(versions) <= set(all_versions)
     results, engines = {}, {}
     stopped = False
     for version in versions:
@@ -628,19 +641,28 @@ def main():
             f.write("\n")
     result = {"schema": 1, "state": "DIAGNOSTIC_ONLY", "label": plan.raw.get("label"),
               "artificial": plan.artificial, "problem": {"P": frs(plan.P), "Q": frs(plan.Q)},
-              "inputs_sha256": run["inputs_sha256"], "budget_tests": plan.budget, "versions": results}
-    both = [engines[v].kbox for v in ("naive", "ge") if v in engines and engines[v].kbox is not None]
-    if len(both) == 2:
-        a, b = both
-        pos = all(max(a["L"][i], b["L"][i]) <= min(a["L"][i + 1], b["L"][i + 1]) for i in (0, 2))
-        val = None
-        if a.get("mu") and b.get("mu"):
-            val = bool(max(a["mu"][0], b["mu"][0]) <= min(a["mu"][1], b["mu"][1]))
-        result["cross_version"] = {"position_boxes_intersect": bool(pos), "mu_intervals_intersect": val}
-        if not pos or val is False:
+              "inputs_sha256": run["inputs_sha256"], "addendum_sha256": run["addendum_sha256"],
+              "budget_tests": plan.budget, "versions": results}
+    with_k = [v for v in versions if v in engines and engines[v].kbox is not None]
+    if len(with_k) >= 2:      # every pair of versions must agree on the position box and on mu
+        pairs, pos_all, vals = {}, True, []
+        for i, va in enumerate(with_k):
+            for vb in with_k[i + 1:]:
+                a, b = engines[va].kbox, engines[vb].kbox
+                pos = all(max(a["L"][j], b["L"][j]) <= min(a["L"][j + 1], b["L"][j + 1]) for j in (0, 2))
+                val = None
+                if a.get("mu") and b.get("mu"):
+                    val = bool(max(a["mu"][0], b["mu"][0]) <= min(a["mu"][1], b["mu"][1]))
+                pairs[f"{va}|{vb}"] = {"position_boxes_intersect": bool(pos), "mu_intervals_intersect": val}
+                pos_all = pos_all and pos
+                vals.append(val)
+        val_all = False if False in vals else (True if all(v is True for v in vals) else None)
+        result["cross_version"] = {"position_boxes_intersect": bool(pos_all), "mu_intervals_intersect": val_all,
+                                   "pairs": pairs}
+        if not pos_all or val_all is False:
             for v in results.values():
                 v["status"] = "INCONSISTENT"
-                v["inconsistencies"] = v.get("inconsistencies", []) + ["the two versions disagree"]
+                v["inconsistencies"] = v.get("inconsistencies", []) + ["two versions disagree"]
     result["comparison"] = {v: {k: r.get(k) for k in ("status", "tests", "tests_boxes", "tests_kbox", "open_boxes",
                                                       "depth_max", "cpu_s", "wall_s")}
                             | {"leaves": sum(r["leaves"].values()), "excluded_boxes": r["leaves"].get("EXCL", 0)}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "approval": "ROCHE_PRIMARY_THREE_VERSIONS_APPROVAL",
+  "ruling": "JUDGE_RULING_ROCHE_EXAMPLE_20261209.md section 8 (experimental-mathematics-ai-collaboration ddb7a19)",
+  "note": "Added after the pre-registration and after the audit of bundle 2e894e3. PLAN_INPUTS.json is unchanged; this file only adds the third version and its entrance record. Everything else (root box, budget, depth, bisection, quadrature, K box rule, criteria) is read from PLAN_INPUTS.json and is the same for all versions.",
+  "versions": ["naive", "ge", "ge0"],
+  "version_definitions": {
+    "naive": "as pre-registered (9a15250)",
+    "ge": "GeoEnclosure version with the enclosure of J13, J23 amended after the pre-registration (7e8815a, DERIVATION section 12)",
+    "ge0": "GeoEnclosure version as pre-registered (9a15250, DERIVATION 3.2 and 7): J13 = I(1;1,3) - I(2;1,3), J23 = I(1;3,3) - I(2;3,3), each integral enclosed over the box by (2.1) and the enclosures subtracted"
+  },
+  "entrance_ge0": {
+    "points": "the six points of PLAN_INPUTS.json, measured once",
+    "criteria": "the forms and thresholds of G1-G4 and T1 of PLAN_INPUTS.json, reported as Z1-Z4 and ZT",
+    "record_only": true,
+    "record": "ENTRANCE_CHECK_GE0.json"
+  }
+}
