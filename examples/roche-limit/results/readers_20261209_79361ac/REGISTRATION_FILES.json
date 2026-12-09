@@ -1,0 +1,102 @@
+[
+  {
+    "path": "OPERATOR_RESULT.json",
+    "bytes": 10483,
+    "sha256": "7216c717cbdf8d837bfcd330d8c176f6721a39c7deefc7a1634ecdb2440f3ffa"
+  },
+  {
+    "path": "logs/ARCHIVE_HASH.log",
+    "bytes": 29,
+    "sha256": "3bc4b5c2fa0afb2d6fd8697e820b9dc5d33f2296177acad4cf782f672296f990"
+  },
+  {
+    "path": "logs/EXTRACT.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/GIT_CHECKOUT.log",
+    "bytes": 130,
+    "sha256": "220e1705d1cc9031951c85fdeb8650e7f08cc262aafefd62d45a177ff0940b4e"
+  },
+  {
+    "path": "logs/GIT_FETCH.log",
+    "bytes": 122,
+    "sha256": "db53d71b2842e0add3d072c5750498eba56dc737fbbb19360dc81cd43f7749d4"
+  },
+  {
+    "path": "logs/GIT_IDENTITY.log",
+    "bytes": 41,
+    "sha256": "fc2bfe59240286aaf60d2123f5968ec005576e2b0c72ffcf486e883997bf2b2b"
+  },
+  {
+    "path": "logs/GIT_INIT.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/GIT_REMOTE.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/MANIFEST.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/REG_CHECKOUT.log",
+    "bytes": 82,
+    "sha256": "0ad00ee97cc91d563e5f3736881e0696469ce861803fa91d9277cd1095947d5a"
+  },
+  {
+    "path": "logs/REG_FETCH.log",
+    "bytes": 226,
+    "sha256": "7f6b7ec8f5e58bd9421f67453a1ade94745119cd86d33558dc6314255977bef2"
+  },
+  {
+    "path": "logs/REG_INIT.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/REG_PARENT.log",
+    "bytes": 41,
+    "sha256": "9ac5154768cd524d6f4011ae02c2885a54b6438ad26b99c2743dc0f7ad8f05a0"
+  },
+  {
+    "path": "logs/REG_REMOTE.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/RUN_READERS.log",
+    "bytes": 859,
+    "sha256": "0d9b5dee5c42b1395cb1563e74a904e35c555edefd13bcc1a1bbb24b9265a452"
+  },
+  {
+    "path": "logs/SYNTHETIC.log",
+    "bytes": 329,
+    "sha256": "1cc9df5c7d43a93fe028220c6193633cd16f6ead602c6aa371a9af9151b8a206"
+  },
+  {
+    "path": "operator_once.py",
+    "bytes": 7372,
+    "sha256": "fa9c8148faf096c1a038059a7b8215de33e950f047d0dc07f6fd69c1a639cffc"
+  },
+  {
+    "path": "output/comparison.json",
+    "bytes": 883,
+    "sha256": "7aadf09a89f69fedde58ead98c4113596b2f21e6e8efeea142e39a90eaf31bf3"
+  },
+  {
+    "path": "output/reader0.json",
+    "bytes": 149,
+    "sha256": "4445695f1c3290271856ef82747ab24742d37f20a1af27ce7685ee36dfc37ccc"
+  },
+  {
+    "path": "output/reader1.json",
+    "bytes": 58433,
+    "sha256": "f9fdc2e75ac776995114ba6178e4e88c1ec4245200f32c363cc826ce88b720f8"
+  }
+]

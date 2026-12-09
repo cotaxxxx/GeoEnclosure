@@ -1,0 +1,2 @@
+PASS: artificial peak, flat curve, five altered ledgers
+{"synthetic": "PASS", "split_rising_X": ["2087/8192", "1103/4096"], "children_proved": 2, "wrong_tag_after_split": "UNCONFIRMED", "concave_after_split": "VERIFIED", "one_child_only": "UNCONFIRMED", "pair_after_reader0_exit_2": "PASS", "depth_limit": 4, "call_limit": 8192}
