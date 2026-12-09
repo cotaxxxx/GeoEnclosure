@@ -49,3 +49,20 @@ reader の独立な方向重みの下端は親箱で0。左右に一度二分す
 ## 監査への引渡し
 
 RUN_PC.md は束の同一性、人工記録の再現、入口原票の再読、別承認時の実行方法を記す。現時点では入口の停止を受け、事前登録と失敗記録までを chat の監査に渡す。導出は Muse の査読対象。束内の SHA256SUMS.txt を照合できる。archive 自体の SHA-256 は外側の同名 .sha256 ファイルに置いた。
+
+## 2026-12-10 JST　入口判定の事後修正
+
+承認 LENS_CHECK_ENTRY_AMENDMENT_APPROVAL。上の STOP の記述は 53805549679cb5b8bb073cc45e458b870c100e4e の旧版についての報告である。入口の STOP、point_4・point_5・point_6 の CPU 秒 0.0、chat の監査 35cef526c2e6749038db24f9e212669fb82cf1d3、Judge の裁定 8fd45a68acf4ac1e7bad3ad7c6520d7c7f8941c8 を読んで修正した。監査による計時の刻みは約4ミリ秒。旧束を展開し、登録済みの原票を含む全ファイルの一致を確かめた。
+
+| 版 | 入口の判定 | point_0〜point_6 の順 | 費用見積もり（CPU 秒） |
+|---|---|---|---:|
+| 事前登録版 entry.py | STOP、4/7 | 合・合・合・合・否・否・否 | 166.6168463360002 |
+| 修正版 entry_amended.py | PASS、7/7 | 合・合・合・合・合・合・合 | 166.6168463360002 |
+
+二つの版は同じ7枚を読んだ。各系の CPU 時間を照合する式から下限 `0 < t` だけを外し、上限5秒と他の判定式をそのまま用いた。旧版の summary.json は entry_results/ にあり、新旧の点別合否・費用見積もりの対照は entry_amendment/assessment.json にある。修正版には測定用の入口がない。別承認後の起動用に、solver.py の入口判定の import 一行だけを切り替えた solver_amended.py を添えた。
+
+**同一性。** entry_results/identity.json が参照する FROZEN.sha256 のハッシュは `cd6acbcd86840aae08b635be09445663e0dc9184515c3b514f2671192cf906a2` である。新設の AMENDMENT.sha256 はこの旧一覧、旧 identity.json、旧 summary.json、7枚の原票、修正版の入口、起動用 solver、人工試験コードを結ぶ。assessment.json はこの新一覧の SHA-256 `e9437d83431ab6003d2b88037812942c1bc9c947bd1903d8eaac598e2c0fe763` を記録する。外側は改訂 archive の SHA-256、展開後は新しい SHA256SUMS.txt で照合できる。旧 archive（SHA-256 `a72e6f391f6f061d10f4ad139c08e44de0db8e36d876de99d04b88ce5563a37f`）も元の名前で枝と改訂 archive に収録した。
+
+**人工試験。** 改訂版の solver の計算関数で旧人工試験を再実行し、全台帳が旧記録とバイト一致した（SHA-256 `19c4bedc91b89c503c9b91e0e4db6ec2b9069ce9d8e7ba97d54a3d16b2f0fd16`）。判定上限2は両系統 BUDGET、上限32は solver COVERED（12判定）、reader VERIFIED（18判定）。改訂判定の人工原票8例でも期待どおりになった。正の短時間・0.0 の記録を受理し、1点の CPU 上限超過、経過上限超過、像数誤り、境界誤り、包囲幅超過、全体費用超過を検出した。人工の各版・各例の結果は entry_amendment/synthetic/ に保存した。
+
+今回実行したのは人工試験と保存済み入口の読み直しである。全域の本計算と研究 PC の実行は未実施。次は本修正の chat 監査。研究 PC 用の改訂手順は RUN_PC_AMENDED.md にある。証拠の格は DIAGNOSTIC_ONLY。
