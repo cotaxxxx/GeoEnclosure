@@ -1,0 +1,6 @@
+[start] 2026-12-10T06:03:37+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/primary
+[command] bash -c $'set -e\nrefs=$(env GIT_TERMINAL_PROMPT=0 git ls-remote --heads https://github.com/cotaxxxx/GeoEnclosure.git refs/heads/dig/lens-image-count-primary-result-20261210 refs/heads/dig/lens-image-count-check-result-20261210)\nif [ -n "$refs" ]; then\n    printf \'%s\\n\' "$refs"\n    exit 3\nfi\nprintf \'Both target refs are absent.\\n\'' 
+Both target refs are absent.
+
+[exit] 0 2026-12-10T06:03:37+09:00

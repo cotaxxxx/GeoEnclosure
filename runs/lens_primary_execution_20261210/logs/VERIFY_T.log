@@ -1,0 +1,12 @@
+[start] 2026-12-10T06:08:11+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/primary/lens_primary/examples/lens-image-count
+[command] python3 -I -B verify_certificate.py --jobs 4 ../../runs/lens_T 
+T / naive: reading LEDGER_T_naive.jsonl.gz
+    2000 / 2955 DEC leaves read (0 s)
+T / naive: tiling ok, DEC 2955 confirmed 2955 different 0 unread 0 written-equation-unconfirmed 0, status BUDGET
+T / ge: reading LEDGER_T_ge.jsonl.gz
+    2000 / 2460 DEC leaves read (1 s)
+T / ge: tiling ok, DEC 2460 confirmed 2460 different 0 unread 0 written-equation-unconfirmed 0, status COVERED
+T: AGREES
+
+[exit] 0 2026-12-10T06:08:14+09:00

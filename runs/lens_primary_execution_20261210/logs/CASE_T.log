@@ -1,0 +1,9 @@
+[start] 2026-12-10T06:07:24+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/primary/lens_primary/examples/lens-image-count
+[command] env --default-signal=INT python3 -B run_case.py --case T --bundle-commit a1251875ecbe7e8950f43040e98773c662db6179 --judge-execution 17f118b1bbfcc7ca298c15fe4005197dc1e0e332 ../../runs/lens_T 
+T / naive: start (budget 67108864)
+T / ge: start (budget 67108864)
+T / naive: BUDGET  tests=67108864 leaves=44680 open=40563 cpu=11.9s
+T / ge: COVERED  tests=1874392 leaves=3609 open=0 cpu=0.7s
+
+[exit] 0 2026-12-10T06:07:36+09:00

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "case": "T",
+  "problem": {
+    "u": "1",
+    "v": "1"
+  },
+  "what_this_is": "a re-reading by the maker's own code; not an audit",
+  "arithmetic": "integers, fixed point 2^-120; no floating point",
+  "result_sha256": "bd8ad6fecdc28bb84bb8de79046c500d93eb087541ef39c73ee51cd2d23004b0",
+  "versions": {
+    "naive": {
+      "leaves": 44680,
+      "tiling": {
+        "volume_sum_is_one": true,
+        "nested_leaves": 0,
+        "malformed": [],
+        "ok": true
+      },
+      "band_leaves": {
+        "count": 1162,
+        "not_inside_a_band": 0
+      },
+      "dec_leaves": {
+        "count": 2955,
+        "confirmed": 2955,
+        "different_count": 0,
+        "table_value_differs": 0,
+        "unread": 0,
+        "equation_as_written_not_confirmed": 0,
+        "leaves_bisected_here": 0,
+        "pieces_read": 2955,
+        "examples": [],
+        "seconds": 0.5
+      },
+      "open_leaves": 40563,
+      "status_read_here": "BUDGET",
+      "status_recorded": "BUDGET",
+      "matches_result_json": {
+        "leaf_counts": true,
+        "status": true
+      },
+      "agrees": true,
+      "inconsistent": false,
+      "ledger_sha256": "f4931dc5aaa1d2a14e993226143d89db8e409e1b43c2d37d47dceb43aadd14ac"
+    },
+    "ge": {
+      "leaves": 3609,
+      "tiling": {
+        "volume_sum_is_one": true,
+        "nested_leaves": 0,
+        "malformed": [],
+        "ok": true
+      },
+      "band_leaves": {
+        "count": 1149,
+        "not_inside_a_band": 0
+      },
+      "dec_leaves": {
+        "count": 2460,
+        "confirmed": 2460,
+        "different_count": 0,
+        "table_value_differs": 0,
+        "unread": 0,
+        "equation_as_written_not_confirmed": 0,
+        "leaves_bisected_here": 0,
+        "pieces_read": 2460,
+        "examples": [],
+        "seconds": 1.4
+      },
+      "open_leaves": 0,
+      "status_read_here": "COVERED",
+      "status_recorded": "COVERED",
+      "matches_result_json": {
+        "leaf_counts": true,
+        "status": true
+      },
+      "agrees": true,
+      "inconsistent": false,
+      "ledger_sha256": "5c95a081c4428b40fb0e56353ea85e447cc71db9cbff2e8ac8b41f68a4c2c7e0"
+    }
+  },
+  "cross_version": {
+    "naive|ge": {
+      "overlapping_dec_pairs": 2955,
+      "pairs_with_different_N": 0
+    }
+  },
+  "cross_version_matches_result_json": true,
+  "verdict": "AGREES"
+}

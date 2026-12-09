@@ -1,0 +1,36 @@
+[start] 2026-12-10T06:04:28+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/primary/lens_primary/examples/lens-image-count
+[command] env --default-signal=INT python3 -B run_case.py --case M --bundle-commit a1251875ecbe7e8950f43040e98773c662db6179 --judge-execution 17f118b1bbfcc7ca298c15fe4005197dc1e0e332 ../../runs/lens_M 
+M / naive: start (budget 67108864)
+  naive: 50000 boxes, 1826095 tests, queue 39175
+  naive: 100000 boxes, 5152993 tests, queue 68395
+  naive: 150000 boxes, 7522138 tests, queue 102643
+  naive: 200000 boxes, 9426837 tests, queue 139143
+  naive: 250000 boxes, 10090929 tests, queue 187861
+  naive: 300000 boxes, 11310410 tests, queue 234825
+  naive: 350000 boxes, 12143596 tests, queue 280427
+  naive: 400000 boxes, 13478739 tests, queue 325321
+  naive: 450000 boxes, 17472273 tests, queue 352299
+  naive: 500000 boxes, 20418477 tests, queue 385053
+  naive: 550000 boxes, 21887648 tests, queue 430879
+  naive: 600000 boxes, 24754164 tests, queue 461321
+  naive: 650000 boxes, 27076521 tests, queue 502159
+  naive: 700000 boxes, 28698061 tests, queue 548087
+  naive: 800000 boxes, 36129692 tests, queue 614175
+  naive: 850000 boxes, 43377699 tests, queue 638597
+  naive: 900000 boxes, 44936334 tests, queue 681597
+  naive: 950000 boxes, 52584701 tests, queue 710059
+  naive: 1000000 boxes, 54642716 tests, queue 749545
+  naive: 1050000 boxes, 56364960 tests, queue 790537
+  naive: 1100000 boxes, 57346889 tests, queue 839373
+  naive: 1150000 boxes, 58476070 tests, queue 888517
+  naive: 1200000 boxes, 59090057 tests, queue 938019
+  naive: 1250000 boxes, 60273266 tests, queue 987607
+  naive: 1300000 boxes, 61955372 tests, queue 1036379
+  naive: 1350000 boxes, 62541563 tests, queue 1086305
+  naive: 1400000 boxes, 63979759 tests, queue 1131623
+M / ge: start (budget 67108864)
+M / naive: BUDGET  tests=67108864 leaves=1304710 open=1155453 cpu=150.9s
+M / ge: COVERED  tests=563852 leaves=13351 open=0 cpu=1.4s
+
+[exit] 0 2026-12-10T06:07:02+09:00

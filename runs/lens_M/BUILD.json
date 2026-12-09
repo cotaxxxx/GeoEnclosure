@@ -1,0 +1,27 @@
+{
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "switches": [
+    "-O2",
+    "-std=c11",
+    "-D_POSIX_C_SOURCE=200809L",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared",
+    "-lm"
+  ],
+  "lk_env": 15,
+  "lk_env_meaning": "bit0 FLT_EVAL_METHOD==0, bit1 round-to-nearest, bit2 53-bit double, bit3 radix 2; need 15",
+  "library_sha256": "c534da401977084130799b892f9b8f9b4100cc6964f5050a2b2bf7f943beed8e",
+  "source_sha256": "02fb993a6397de28f3f4dabb84a0e3f6b07f90443e6cdfd523f98b56b5f71707",
+  "sha256sums_sha256": "3dcddd6368680b820f8d1554c9719b30ed661912abffc5ffd9a6bb0dad4f0b03",
+  "compile_log_sha256": "100c586f86b55a642615838ffe50320ddc182d4275451125c1ee0abc671cfd13",
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "cpu": "AMD Ryzen 9 9900X 12-Core Processor",
+  "logical_cpus": 24,
+  "python": "3.14.4"
+}

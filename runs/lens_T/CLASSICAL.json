@@ -1,0 +1,149 @@
+{
+  "literature_sha256": "c75fb075ed7dac5ca33147837c19f324a7c586ee7994a824ced15c8c154cecd0",
+  "used_here": {
+    "astroid": "y1 = -kappa cos^3(chi) / (1+gamma), y2 = kappa sin^3(chi) / (1-gamma), kappa = 2 gamma",
+    "cusps": "y1 = +-2 gamma/(1+gamma), y2 = +-2 gamma/(1-gamma)",
+    "cut": "|y| = 1",
+    "three_image_region": "gamma > 1/3",
+    "table": "4 / 2 / 3 / 1"
+  },
+  "statements": [
+    {
+      "id": "astroid",
+      "statement": "Astroid (tangential caustic): beta1 = -[2 b gamma/(1+gamma)] cos^3(chi), beta2 = +[2 b gamma/(1-gamma)] sin^3(chi); cusp tips beta_pm = 2 b gamma/(1 pm gamma) on the axes",
+      "sources": [
+        {
+          "source": "kochanek2004",
+          "where": "eq. (B.32) and the sentence after it, p. 26",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        },
+        {
+          "source": "finch2002",
+          "where": "eq. (13), preprint p. 7; only the cusp x* = 2 b gamma/(1+gamma) is printed separately",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        },
+        {
+          "source": "kochanek1991",
+          "where": "section 5, eq. (5.1), p. 364: u_c = 2 gamma (1+gamma)^-1 b (one cusp position only)",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        },
+        {
+          "source": "kovner1987",
+          "where": "Appendix B, eqs. (B5)-(B8), p. 39: implicit polar form with convergence; no cusp formula printed",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        }
+      ],
+      "agrees_with_this_bundle": "same formula as DERIVATION (4.1) with b = 1, including the minus sign of beta1"
+    },
+    {
+      "id": "critical_curve",
+      "statement": "Tangential critical line theta = b (1 - gamma cos 2 chi)/(1 - gamma^2)",
+      "sources": [
+        {
+          "source": "kochanek2004",
+          "where": "eq. (B.31), p. 26",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        },
+        {
+          "source": "finch2002",
+          "where": "eq. (12), preprint p. 7",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        }
+      ],
+      "agrees_with_this_bundle": "same as the ruling, section 3; not used by the computation"
+    },
+    {
+      "id": "cut",
+      "statement": "The radial (pseudo-)caustic or cut is the circle of radius b; an image disappears at the centre there",
+      "sources": [
+        {
+          "source": "kochanek2004",
+          "where": "p. 26: 'there is a circular radial pseudo-caustic at beta = b'",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        },
+        {
+          "source": "finch2002",
+          "where": "eq. (8) and footnote 6, preprint pp. 3, 6",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        },
+        {
+          "source": "kovner1987",
+          "where": "Appendix B section I, p. 39: 'the cut is just a circle of radius 1' (scaled units)",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        }
+      ],
+      "agrees_with_this_bundle": "Lemma C with u = v = 1"
+    },
+    {
+      "id": "threshold",
+      "statement": "The astroid lies inside the circle for gamma < 1/3; for 1/3 < |gamma| < 1 its tip extends outside (three-image region)",
+      "sources": [
+        {
+          "source": "kochanek2004",
+          "where": "p. 28: 'For 1/3 < |gamma| < 1, the tip of the astroid caustic extends outside the radial caustic'",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        },
+        {
+          "source": "finch2002",
+          "where": "preprint p. 7: 'the astroid caustic is completely interior to the radial caustic for gamma < 1/3'",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        },
+        {
+          "source": "keeton_kochanek_seljak1997",
+          "where": "preprint p. 18, section 4: 'gamma > 1/3'",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        },
+        {
+          "source": "huterer_keeton_ma2005",
+          "where": "p. 4, footnote 9",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        }
+      ],
+      "agrees_with_this_bundle": "DERIVATION (4.3)"
+    },
+    {
+      "id": "table",
+      "statement": "Image multiplicity 4 / 2 / 3 / 1 by region",
+      "sources": [
+        {
+          "source": "finch2002",
+          "where": "Fig. 1, preprint p. 4: source-plane regions labelled 4, 2, 1 (gamma = 0.2) and 4, 2, 3, 1 (gamma = 0.45)",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "maker"
+        },
+        {
+          "source": "kochanek2004",
+          "where": "no table; captions of Figs. B.15-B.18 and the text on pp. 27-28",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        },
+        {
+          "source": "kovner1987",
+          "where": "Fig. 5, p. 31 (regions marked I-IV) and the crossing rules on p. 29",
+          "confirmation": "PAGE_IMAGE",
+          "read_by": "helper"
+        }
+      ],
+      "agrees_with_this_bundle": "same table; no source read gives a proof in the form of DERIVATION section 4"
+    }
+  ],
+  "unconfirmed": [
+    "未確認: who first derived the astroid formula, the circle of radius b and the threshold 1/3 for this model. No source that was read says so. The earliest appearances found are Kovner (1987) for the cut and the multiplicity maps (implicit caustic, with convergence), Kochanek (1991) for one explicit cusp position, Keeton, Kochanek and Seljak (1997) for an explicit 'gamma > 1/3', Finch et al. (2002) for the explicit parametric astroid.",
+    "未確認: Kovner (1987) does not print the threshold as a formula; that panel c of his Fig. 5 (tips touching the cut) corresponds to gamma = (1 - kappa)/3 is an inference by the helper, not a printed statement.",
+    "未確認: Schneider, Ehlers and Falco (1992), Gravitational Lenses, p. 243 - QUOTED_BY Evans and Wilkinson (1998) only; the book could not be reached.",
+    "未確認: the journal pages of Finch et al., Keeton et al., Huterer et al. (only the arXiv preprints were read)."
+  ]
+}

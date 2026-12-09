@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "label": "PLAN",
+  "case": "T",
+  "artificial": false,
+  "problem": {
+    "u": "1",
+    "v": "1"
+  },
+  "root_box": {
+    "gamma": [
+      "5/16",
+      "23/64"
+    ],
+    "y1": [
+      "0",
+      "0"
+    ],
+    "y2": [
+      "7/8",
+      "9/8"
+    ]
+  },
+  "eta": "1/256",
+  "inputs_sha256": "4c8941855d65898073aa8c9d631fd7058199f1a6d3bdd967881fd67903982860",
+  "budget_tests": 67108864,
+  "versions": {
+    "naive": {
+      "version": "naive",
+      "tests": 67108864,
+      "newton_evaluations": 209514935,
+      "parameter_boxes_processed": 89359,
+      "count_attempts": 46441,
+      "count_failures": {
+        "kbox_failed": 33807,
+        "x_box_at_floor": 9678
+      },
+      "leaves": {
+        "DEC": 2955,
+        "BAND": 1162,
+        "OPEN_BUDGET": 40563,
+        "OPEN_DEPTH": 0,
+        "OPEN_STOPPED": 0
+      },
+      "leaves_total": 44680,
+      "band_leaves_by": {
+        "astroid": 478,
+        "cut": 684
+      },
+      "dec_leaves_by_N": {
+        "1": 2079,
+        "4": 876
+      },
+      "open_boxes": 40563,
+      "depth_max": {
+        "gamma": 8,
+        "y1": 0,
+        "y2": 8
+      },
+      "volume_fraction": {
+        "band": 0.0451812744140625,
+        "decided": 0.258087158203125,
+        "open": 0.6967315673828125,
+        "open_over_not_band": 0.7297003595685178
+      },
+      "volume_exact": {
+        "DEC": "8457/32768",
+        "BAND": "2961/65536",
+        "OPEN_BUDGET": "45661/65536",
+        "OPEN_DEPTH": "0",
+        "OPEN_STOPPED": "0"
+      },
+      "three_images": {
+        "dec_leaves": 0,
+        "gamma_lower_end_min": null,
+        "threshold_on_paper": "1/3",
+        "dec_leaves_with_gamma_lower_end_at_or_below_threshold": 0
+      },
+      "mismatches": [],
+      "mismatch_count": 0,
+      "criteria": {
+        "1_cover": true,
+        "2_band_leaves": true,
+        "3_no_open": false,
+        "4_table": true
+      },
+      "inconsistencies": [],
+      "status": "BUDGET",
+      "cpu_s": 11.870173160999999,
+      "wall_s": 11.87201738357544
+    },
+    "ge": {
+      "version": "ge",
+      "tests": 1874392,
+      "newton_evaluations": 0,
+      "parameter_boxes_processed": 7217,
+      "count_attempts": 4874,
+      "count_failures": {
+        "U_arc_at_floor": 2414
+      },
+      "leaves": {
+        "DEC": 2460,
+        "BAND": 1149,
+        "OPEN_BUDGET": 0,
+        "OPEN_DEPTH": 0,
+        "OPEN_STOPPED": 0
+      },
+      "leaves_total": 3609,
+      "band_leaves_by": {
+        "astroid": 888,
+        "cut": 261
+      },
+      "dec_leaves_by_N": {
+        "1": 199,
+        "2": 157,
+        "3": 1079,
+        "4": 1025
+      },
+      "open_boxes": 0,
+      "depth_max": {
+        "gamma": 10,
+        "y1": 0,
+        "y2": 10
+      },
+      "volume_fraction": {
+        "band": 0.0376739501953125,
+        "decided": 0.9623260498046875,
+        "open": 0.0,
+        "open_over_not_band": 0.0
+      },
+      "volume_exact": {
+        "DEC": "63067/65536",
+        "BAND": "2469/65536",
+        "OPEN_BUDGET": "0",
+        "OPEN_DEPTH": "0",
+        "OPEN_STOPPED": "0"
+      },
+      "three_images": {
+        "dec_leaves": 1079,
+        "gamma_lower_end_min": "10975/32768",
+        "threshold_on_paper": "1/3",
+        "dec_leaves_with_gamma_lower_end_at_or_below_threshold": 0
+      },
+      "mismatches": [],
+      "mismatch_count": 0,
+      "criteria": {
+        "1_cover": true,
+        "2_band_leaves": true,
+        "3_no_open": true,
+        "4_table": true
+      },
+      "inconsistencies": [],
+      "status": "COVERED",
+      "cpu_s": 0.6526430300000001,
+      "wall_s": 0.6526477336883545
+    }
+  },
+  "cross_version": {
+    "naive|ge": {
+      "overlapping_dec_pairs": 2955,
+      "pairs_with_different_N": 0,
+      "examples": []
+    }
+  },
+  "comparison": {
+    "naive": {
+      "status": "BUDGET",
+      "tests": 67108864,
+      "count_attempts": 46441,
+      "leaves_total": 44680,
+      "open_boxes": 40563,
+      "depth_max": {
+        "gamma": 8,
+        "y1": 0,
+        "y2": 8
+      },
+      "cpu_s": 11.870173160999999,
+      "wall_s": 11.87201738357544,
+      "dec_leaves": 2955,
+      "band_leaves": 1162,
+      "open_over_not_band": 0.7297003595685178
+    },
+    "ge": {
+      "status": "COVERED",
+      "tests": 1874392,
+      "count_attempts": 4874,
+      "leaves_total": 3609,
+      "open_boxes": 0,
+      "depth_max": {
+        "gamma": 10,
+        "y1": 0,
+        "y2": 10
+      },
+      "cpu_s": 0.6526430300000001,
+      "wall_s": 0.6526477336883545,
+      "dec_leaves": 2460,
+      "band_leaves": 1149,
+      "open_over_not_band": 0.0
+    }
+  }
+}

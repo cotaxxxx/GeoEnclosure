@@ -1,0 +1,6 @@
+[start] 2026-12-10T06:03:38+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/primary/lens_primary/examples/lens-image-count
+[command] bash -c $'set -euo pipefail\nprintf \'%s  SHA256SUMS.txt\\n\' "$1" | sha256sum -c -\nsha256sum --quiet -c SHA256SUMS.txt' lens-manifest 3dcddd6368680b820f8d1554c9719b30ed661912abffc5ffd9a6bb0dad4f0b03 
+SHA256SUMS.txt: OK
+
+[exit] 0 2026-12-10T06:03:38+09:00

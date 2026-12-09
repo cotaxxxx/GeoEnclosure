@@ -1,0 +1,4 @@
+T / naive: start (budget 67108864)
+T / ge: start (budget 67108864)
+T / naive: BUDGET  tests=67108864 leaves=44680 open=40563 cpu=11.9s
+T / ge: COVERED  tests=1874392 leaves=3609 open=0 cpu=0.7s

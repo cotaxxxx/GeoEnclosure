@@ -1,0 +1,30 @@
+[start] 2026-12-10T06:03:39+09:00
+[cwd] /home/daybreak/LENS_EXECUTION_20261210_17f118b/primary/lens_primary/examples/lens-image-count
+[command] python3 -B smoke_checks.py 
+ok   floating-point environment (lk_env = 15)  [15]
+ok   trigonometric table built
+ok   interval + - * / sqr contain the exact results (4000 random cases each)  [0]
+ok   interval sqrt contains the exact result  [0]
+ok   kernel table: c^2 + s^2 contains 1 and meets the re-reader's table  [0]
+ok   kernel table is near the library values (sanity, not rigorous)  [width 1.8e-14]
+ok   box classification: runner and re-reader agree (1200 random boxes)  [{"SPLIT": 436, "COUNT": 727, "BAND": 37}]
+ok   classification at known points (cusp tips, a point of the astroid, a point of the cut)
+ok   Lemma E as a floating-point identity (2000 random images of the artificial problem)  [3.6e-15]
+ok   exact images on the axis lie in the K boxes (naive) and in the root runs at angles 0 and pi (ge)  [N ge 4 naive 4]
+ok   ge and naive give the same count on random small boxes (artificial A, B)  [273 boxes read by both]
+ok   small run on artificial A (budget 65536) ends
+ok   small budget gives BUDGET for both versions  [{"naive": "BUDGET", "ge": "BUDGET"}]
+ok   rerun gives the same ledger content (uncompressed)
+ok   independent re-reading agrees with the small run  [AGREES]
+ok   re-reading notices a changed count  [INCONSISTENT]
+ok   re-reading notices a missing leaf  [INCONSISTENT]
+ok   ge covers artificial A within 2^20 tests and the re-reading agrees  [COVERED, 618868 tests, 8226 DEC leaves; re-reading AGREES]
+ok   the covered run shows all four counts  [{"1": 1195, "2": 3730, "3": 261, "4": 3040}]
+ok   SIGINT gives PARTIAL with a complete ledger  [["PARTIAL", "PARTIAL"]]
+ok   the lens problem is refused without --judge-execution
+ok   a changed budget is refused for the lens problem
+ok   no output was written for the refused runs
+same outcomes as the committed SMOKE_RECORD.json
+23 / 23 checks ok
+
+[exit] 0 2026-12-10T06:03:56+09:00
