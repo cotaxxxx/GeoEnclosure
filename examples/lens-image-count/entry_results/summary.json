@@ -1,0 +1,18 @@
+{
+  "cpu_max": {
+    "reader": 0.004027851000000027,
+    "solver": 0.04400330500000005
+  },
+  "forecast_cpu": 166.6168463360002,
+  "grade": "DIAGNOSTIC_ONLY",
+  "passes": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "status": "STOP"
+}

@@ -1,0 +1,51 @@
+{
+  "point": [
+    "1/4",
+    "-3/4",
+    "0"
+  ],
+  "reader": {
+    "cpu": 0.0,
+    "value": {
+      "circle": "in",
+      "count": 2,
+      "detail": {
+        "angle_coefficients": [
+          "0",
+          "-7/8",
+          "0",
+          "-23/8"
+        ],
+        "cube_sum": [
+          "117646896520964895777258075/77371252455336267181195264",
+          "29411724130241223944314575/19342813113834066795298816"
+        ],
+        "cut_margin": "7/16",
+        "projective_infinity": 1,
+        "radius_coefficients": [
+          "1/4",
+          "0",
+          "7/4"
+        ],
+        "tarski_K": 1,
+        "tarski_K2": 1
+      },
+      "star": "out"
+    }
+  },
+  "solver": {
+    "cpu": 0.0,
+    "value": {
+      "circle": "in",
+      "count": 2,
+      "detail": {
+        "astroid_polynomial": "-4173281/262144",
+        "cut_residual": "-7/16",
+        "route": "axis plus degenerate denominator"
+      },
+      "star": "out"
+    }
+  },
+  "status": "COMPLETE",
+  "wall": 0.2452946110006451
+}

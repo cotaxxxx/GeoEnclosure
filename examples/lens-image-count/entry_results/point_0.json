@@ -1,0 +1,59 @@
+{
+  "point": [
+    "1/4",
+    "1/16",
+    "1/16"
+  ],
+  "reader": {
+    "cpu": 0.003997545999999963,
+    "value": {
+      "circle": "in",
+      "count": 4,
+      "detail": {
+        "angle_coefficients": [
+          "-3/64",
+          "37/32",
+          "0",
+          "-27/32",
+          "3/64"
+        ],
+        "cube_sum": [
+          "600195105666703349620743/1208925819614629174706176",
+          "600195105666703349620745/1208925819614629174706176"
+        ],
+        "cut_margin": "127/128",
+        "projective_infinity": 0,
+        "radius_coefficients": [
+          "17/16",
+          "1/8",
+          "15/16"
+        ],
+        "tarski_K": 4,
+        "tarski_K2": 4
+      },
+      "star": "in"
+    }
+  },
+  "solver": {
+    "cpu": 0.04400330500000005,
+    "value": {
+      "circle": "in",
+      "count": 4,
+      "detail": {
+        "astroid_polynomial": "120509775/134217728",
+        "coefficients": [
+          "-225/256",
+          "15/4",
+          "-12015/2048",
+          "255/64",
+          "-127/128"
+        ],
+        "cut_residual": "-127/128",
+        "route": "positive Sturm roots"
+      },
+      "star": "in"
+    }
+  },
+  "status": "COMPLETE",
+  "wall": 0.4461605069991492
+}
