@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "label": "SMOKE_A",
+  "problem": {
+    "P": "1",
+    "Q": "1",
+    "artificial": true,
+    "note": "artificial coefficients for the working-machine checks; the Roche problem is (3, 1)"
+  },
+  "root_box": {
+    "b": [
+      "1/32",
+      "1"
+    ],
+    "c": [
+      "1/32",
+      "1"
+    ]
+  },
+  "needle": {
+    "c0": "1/32",
+    "mu_bound": "0",
+    "beta0": 7,
+    "note": "artificial: Lemma N is not derived for these coefficients"
+  },
+  "versions": [
+    "naive",
+    "ge"
+  ],
+  "budget_tests": 32768,
+  "max_depth": {
+    "b": 40,
+    "c": 40
+  },
+  "split": {
+    "rule": "bisect the wider direction",
+    "tie": "b"
+  },
+  "quadrature": {
+    "levels": 11,
+    "panels_per_level": 16,
+    "lower_rule": "G3",
+    "upper_rule": "L4"
+  },
+  "kbox": {
+    "trigger_depth": 12,
+    "newton_max_iterations": 50,
+    "newton_step_bits": 45,
+    "centre_grid_bits": 40,
+    "k_min": 5,
+    "k_max": 40,
+    "inclusion_fraction": "1/2"
+  },
+  "arithmetic": {
+    "format": "binary64",
+    "rounding": "round-to-nearest operations, then one step outward after every operation",
+    "contraction": "off",
+    "fast_math": "off"
+  },
+  "checker": {
+    "fixed_point_bits": 120,
+    "lower_rule": "G2",
+    "upper_rule": "L3",
+    "levels": 11,
+    "panels_ladder": [
+      2,
+      8,
+      32,
+      128
+    ],
+    "refine_depth_max": 12
+  },
+  "classical": {
+    "literature_file": ""
+  },
+  "entrance": {
+    "points": {
+      "R1": [
+        "5/8",
+        "3/8"
+      ],
+      "R2": [
+        "3/4",
+        "1/2"
+      ],
+      "R3": [
+        "1/2",
+        "1/4"
+      ]
+    },
+    "repetitions": 20,
+    "criteria": {
+      "K1_A_relative_width_max": "1/100000000",
+      "K2_sum_contains": "2",
+      "G1_F1_sign_decided": true,
+      "G2_F1_width_over_scale_max": "1/1048576",
+      "G3_F2_width_over_scale_max": "1/65536",
+      "G4_jacobian_width_over_row_max": "1/1024",
+      "T1_seconds_order1_max": "8/1000",
+      "T1_seconds_order2_max": "30/1000"
+    },
+    "stop_if_fails": [
+      "K1",
+      "K2",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "T1"
+    ],
+    "record_only": [
+      "N1",
+      "N2",
+      "N3",
+      "N4"
+    ],
+    "note": "rehearsal points for testing entrance_check.py; not the entrance points of PLAN_INPUTS.json"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "date": "2026-12-09",
+  "note": "Literature values for the classical Roche problem (mass ratio 0). Used only for the cross-check of DERIVATION section 11; never as an interval centre or in a judgment. 'confirmation' says how each number was read: PAGE_IMAGE = read on a scan of the source itself; OCR_ONLY = machine-read text of the source, page image not reached; SNIPPET_ONLY = full-text-search snippet, neither page nor full text reached; QUOTED_BY = known only through another author's quotation.",
+  "values": [
+    {"quantity": "mu_max", "value": "0.090068", "source": "Chandrasekhar 1963, ApJ 138, 1182: eq. (1) p. 1182 and Table 2 p. 1193 (p = 0)", "confirmation": "PAGE_IMAGE"},
+    {"quantity": "mu_max", "value": "0.090093", "source": "Chandrasekhar 1969, Ellipsoidal Figures of Equilibrium, ch. 8: eq. (32) and Table XVIII (p = 0)", "confirmation": "SNIPPET_ONLY"},
+    {"quantity": "mu_max", "value": "0.090093", "source": "Iurato, arXiv:1409.3858, p. 9 (no attribution given there)", "confirmation": "PAGE_IMAGE"},
+    {"quantity": "mu_max", "value": "0.09006", "source": "Darwin 1906 as quoted in Chandrasekhar 1963, footnote 1 p. 1182", "confirmation": "QUOTED_BY"},
+    {"quantity": "mu_max", "value": "0.092", "source": "Roche 1850 as quoted in Chandrasekhar 1963, footnote 1 p. 1182", "confirmation": "QUOTED_BY"},
+    {"quantity": "coefficient", "value": "2.44", "source": "Roche, Mem. Acad. Sci. Lett. Montpellier, Sect. Sci. 1 (1847-1850), p. 258: '2,44 fois le rayon de la planete'", "confirmation": "PAGE_IMAGE"},
+    {"quantity": "coefficient", "value": "2.4553", "source": "Darwin 1906, Proc. R. Soc. A 77, 422 (abstract), p. 423", "confirmation": "PAGE_IMAGE"},
+    {"quantity": "coefficient", "value": "2.455", "source": "Darwin 1906, Phil. Trans. A 206, 161, preface p. 162", "confirmation": "OCR_ONLY"},
+    {"quantity": "coefficient", "value": "2.45539", "source": "Darwin 1906, Phil. Trans. A 206, 161, section 20 (first method, Legendre's tables)", "confirmation": "OCR_ONLY"},
+    {"quantity": "coefficient", "value": "2.45521", "source": "Darwin 1906, Phil. Trans. A 206, 161, section 20 (second method, auxiliary tables)", "confirmation": "OCR_ONLY"},
+    {"quantity": "a2_over_a1", "value": "0.5114", "source": "Darwin 1906, Proc. R. Soc. A 77, 422 (abstract), p. 423: axes 10,000, 5114, 4827", "confirmation": "PAGE_IMAGE"},
+    {"quantity": "a3_over_a1", "value": "0.4827", "source": "Darwin 1906, Proc. R. Soc. A 77, 422 (abstract), p. 423: axes 10,000, 5114, 4827", "confirmation": "PAGE_IMAGE"},
+    {"quantity": "a2_over_a1", "value": "0.496", "source": "Roche as quoted by Darwin 1906 (abstract p. 423): axes 1000, 496, 469", "confirmation": "QUOTED_BY"},
+    {"quantity": "a3_over_a1", "value": "0.469", "source": "Roche as quoted by Darwin 1906 (abstract p. 423): axes 1000, 496, 469", "confirmation": "QUOTED_BY"}
+  ],
+  "sources": [
+    {
+      "key": "Chandrasekhar1963",
+      "reference": "S. Chandrasekhar, The Equilibrium and the Stability of the Roche Ellipsoids, Astrophys. J. 138, 1182-1213 (1963)",
+      "access": "https://articles.adsabs.harvard.edu/pdf/1963ApJ...138.1182C (scan, 32 pages)",
+      "file_sha256": "57dc6d53c4c58257df07d3aa22d7300fdbb3159ad12739c107d6f09edd944c1b",
+      "status": "CONFIRMED_ON_PAGE_IMAGES",
+      "read": [
+        "p. 1182 eq. (1): Omega^2/(pi G rho) = M'/(pi rho R'^3) <= 0.090068, for an infinitesimal homogeneous satellite in a circular Keplerian orbit.",
+        "p. 1182 footnote 1: 'Roche (1850) originally gave the value 0.092 for the constant on the right-hand side of this inequality. Darwin (1906) later gave the more precise value 0.09006. The value quoted, 0.090068, is that obtained in the present paper (see Table 2 in Sec. V below).'",
+        "p. 1185 eq. (23): [(3+p)a1^2 + a3^2]/[p a2^2 + a3^2] = (A1 a1^2 - A3 a3^2)/(A2 a2^2 - A3 a3^2); p. 1186 eq. (26): mu/(pi G rho) = 2 (a1 a2 a3)(A1 a1^2 - A3 a3^2)/[(3+p) a1^2 + a3^2], Omega^2 = (1+p) mu. With p = 0 this is the equilibrium condition (0.1)-(0.2) of DERIVATION.md (Chandrasekhar's A_i carry no factor a1 a2 a3).",
+        "p. 1187 Table 1 (p = 0), rows phi = 60, 61, 62 degrees: a2/a1 = .53013, .51373, .49714; a3/a1 = .50000, .48481, .46947; Omega^2 = .089946, .090068, .089977.",
+        "p. 1193 Table 2 (p = 0): angle 61.156 degrees, Omega^2_max = mu_max = 0.090068, a1bar = 1.5947, a2bar = 0.8151, a3bar = 0.7693 (abar_i = a_i/(a1 a2 a3)^(1/3)). The angle column is headed theta in print; the value agrees with phi = arccos(a3/a1).",
+        "p. 1192: the maxima 'were determined by interpolation' along the sequences.",
+        "No distance coefficient (2.44, 2.455, ...) is printed in the paper."
+      ],
+      "maker_arithmetic_not_printed": [
+        "a2/a1 = 0.8151/1.5947 = 0.5111, a3/a1 = 0.7693/1.5947 = 0.4824 (the ratios are not printed in Table 2).",
+        "The Table 2 maximum 0.090068 is digit for digit the Table 1 entry at phi = 61 degrees, although the maximum is stated to lie at 61.156 degrees."
+      ]
+    },
+    {
+      "key": "Chandrasekhar1969",
+      "reference": "S. Chandrasekhar, Ellipsoidal Figures of Equilibrium, Yale University Press (1969), chapter 8",
+      "access": "archive.org scans are lending-restricted; only full-text-search snippets were reached (no page numbers)",
+      "status": "未確認（ページも全文も読めていない。検索の断片のみ）",
+      "read": [
+        "Snippet: '... < 0-090093. (32)' with the footnote 'Roche originally gave the value 0-092 for the constant on the right-hand side of this inequality; the value quoted is that obtained from more recent investigations'.",
+        "Snippet of 'TABLE XVIII The Roche limit and the constants of the critical ellipsoid', p = 0 row: 0-090093 | 0-090093 | 1-5943 | 0-8152 | 0-7694 (one of three scans reads 0-090003 in one cell: an OCR variant).",
+        "Snippet of the table of Roche ellipsoids: the phi = 61 degrees row still shows 0-51373 | 0-48481 | 0-090068, as in 1963."
+      ],
+      "maker_arithmetic_not_printed": ["a2/a1 = 0.8152/1.5943 = 0.5113, a3/a1 = 0.7694/1.5943 = 0.4826."]
+    },
+    {
+      "key": "Roche1850",
+      "reference": "E. Roche, Memoire sur la figure d'une masse fluide, soumise a l'attraction d'un point eloigne, Academie des Sciences et Lettres de Montpellier, Memoires de la Section des Sciences, tome 1 (1847-1850), p. 243 (first part), p. 333 (second part)",
+      "access": "Google Books id UmoVAAAAQAAJ (full view; page images at 575 px width)",
+      "file_sha256": {"p258_image": "c453a090f1f3cd908ae7335b7c0a822dd22496dd90b0f851250b2da49fdccf7f", "p248_image": "326630540bca65d195540da414aa631cd9d3ba29e7e83344867b506758249113"},
+      "status": "PARTLY_CONFIRMED_ON_PAGE_IMAGES（読んだのは p. 243、248、258 の画像。全文は未確認）",
+      "read": [
+        "p. 248: for mu = 0 (fluid mass very small relative to the exterior point) the limiting value is V = 0,046.",
+        "p. 258 (no. 23, a satellite of the density of Saturn): equilibrium remains possible 'tant que V n'atteindra pas la limite 0,046, ce qui aurait lieu si le satellite se trouvait a 2,44 fois le rayon de la planete'. The digits 4 are blurred at this resolution; the reading agrees with Google's text snippet and with Darwin's quotation."
+      ],
+      "not_read": ["The page that defines V. That 2 V = 0.092 is the constant quoted by Chandrasekhar is the maker's arithmetic, not a statement read in Roche."]
+    },
+    {
+      "key": "Darwin1906",
+      "reference": "G. H. Darwin, On the Figure and Stability of a Liquid Satellite, Phil. Trans. R. Soc. A 206, 161-248 (1906); abstract in Proc. R. Soc. A 77, 422-425 (1906); reprinted in Scientific Papers vol. 3, paper 15",
+      "access": "abstract: PDF scan; memoir: OCR text of two archive.org scans (journal volume and Scientific Papers 3); royalsocietypublishing.org refused (403)",
+      "file_sha256": {"abstract_pdf": "66a6af47580229d8f19205de561bd04a3e475e71cf21a6fa98613478973d60e7", "memoir_ocr": "19965e13ac694633658fda2fa51922e09e79d93ca0193a65cec53cf029252281", "scientific_papers_ocr": "69223f38395150b1a56f892522ddec47ebb32ea7155539dbca6a9fd2d671155b"},
+      "status": "抄録はページ画像で確認。本論文は OCR の文字だけ（ページ画像は未確認）",
+      "read": [
+        "Abstract p. 423 (page image): Roche 'found that the nearest possible infinitesimal satellite ... has a radius vector equal to 2.44 radii of its spherical planet ... axes ... proportional to the numbers 1000, 496, 469. In the paper the problem is solved by more accurate methods than those used by Roche, and it is proved that the radius vector is 2.4553, and that the axes of the ellipsoid are proportional to 10,000, 5114, 4827. The closeness with which his numbers agree with these shows that he must have used his graphical constructions with great care.'",
+        "Memoir, section 20 (OCR): first method 'the minimum value of r is 2.45539'; second method 'the minimum of r is 2.45521'; adopted r/a = 2.4553 'with uncertainty of unity in the last place of decimals in r'; cos gamma = 0.4827, cos beta = 0.5114.",
+        "Memoir, preface (OCR): 'Roche assigned to the limit in question the numerical value 2.44; in the present paper I show that the true value is 2.455'. The limit is defined for an infinitesimal liquid satellite of the same density as the planet, always presenting the same aspect to it."
+      ]
+    },
+    {
+      "key": "Iurato2014",
+      "reference": "G. Iurato, arXiv:1409.3858",
+      "file_sha256": "b99679662aa7f51dea5a75265af2a084b24ae0d1acf2fc05fd3786814e5b000e",
+      "status": "CONFIRMED_ON_PAGE_IMAGES",
+      "read": ["p. 9: '... exceeds the limit Omega^2/(pi G rho) = M'/(pi rho R^3) <= 0.090093'. No source is attached to the number; the sentence follows Chandrasekhar's wording. No distance coefficient is printed."]
+    }
+  ],
+  "coefficient_scatter": {
+    "question": "Why is the coefficient quoted as 2.44, 2.455, 2.4554 or 2.456?",
+    "found_in_sources": [
+      "2.44 is Roche's own number (1850). Darwin (1906) attributes the difference from his value to Roche's graphical computation; he does not allege an error in Roche's equations.",
+      "2.455 and 2.4553 are Darwin's (1906): two computations gave 2.45539 and 2.45521, and he adopted 2.4553 with an uncertainty of one unit in the last place.",
+      "Chandrasekhar gives no distance coefficient. He gives the constant mu_max: 0.090068 in 1963 and 0.090093 in the 1969 book (the latter seen only as search snippets)."
+    ],
+    "maker_inference_not_in_sources": [
+      "With equal densities, coefficient = (4/(3 mu_max))^(1/3): 0.090068 gives 2.45540, 0.090093 gives 2.45518, 0.09006 gives 2.45548, 0.092 gives 2.43809. So '2.4554' matches the 1963 constant and '2.4552' the 1969 constant; the two differ in the fifth significant figure because the two constants differ (0.090068 against 0.090093).",
+      "In the 1963 paper the tabulated maximum equals the table entry at phi = 61 degrees although the maximum is placed at 61.156 degrees; the 1969 book prints a larger maximum and says it comes 'from more recent investigations'. Which constant is right is exactly what the guaranteed interval of this example decides; no statement about it is made here."
+    ],
+    "not_found": [
+      "未確認：2.456 を印刷している一次の出典は見つからなかった。2.4554 を印刷している一次の出典も見つからなかった（上の換算による推定だけ）。"
+    ]
+  },
+  "not_reached": [
+    "Chandrasekhar 1969: page scans and full text (lending-restricted).",
+    "Darwin 1906 memoir: page images (publisher site refused; archive.org download hosts not allowed by the network policy).",
+    "Roche: the full text of the memoir beyond the three page images; Roche's later papers."
+  ]
+}

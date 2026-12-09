@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "note": "the maker's own checks with artificial coefficients; the Roche problem (3, 1) is not evaluated; not an audit",
+  "date": "2026-12-09T04:55:16+0000",
+  "all_ok": true,
+  "checks": [
+    {
+      "check": "environment rk_env == 15",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "check": "interval operations contain the exact results (random, rational comparison)",
+      "ok": true,
+      "detail": "4000 operations, 0 failures"
+    },
+    {
+      "check": "mesh accepted (11 levels, 16 panels)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "mesh with a non-power-of-two panel count refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sphere values 1/(2p+1) and 2/((2p+1)(2p+3)) are enclosed",
+      "ok": true,
+      "detail": "largest relative width 4.23e-11"
+    },
+    {
+      "check": "kernel (G3/L4, binary64) and re-reading (G2/Simpson, integers) enclosures intersect",
+      "ok": true,
+      "detail": "35 integrals; largest point relative width: kernel 2.24e-08, re-reading 8.59e-09"
+    },
+    {
+      "check": "sphere: N2 = 256/(225 Q (P+Q)), S = 64/225, grad Psi = (-4(P+Q)/15, 4P/15), sum A = 2",
+      "ok": true,
+      "detail": "(1,1): N2 width 6.4e-13, S width 1.1e-13; (16,1): N2 width 6.8e-14, S width 1.1e-13"
+    },
+    {
+      "check": "points: N1 and g*Psi intersect, mu1 and m intersect, sum A contains 2",
+      "ok": true,
+      "detail": "80 points"
+    },
+    {
+      "check": "derivatives of F1, F2 agree with central differences (float sanity check)",
+      "ok": true,
+      "detail": "largest relative gap 4.6e-09"
+    },
+    {
+      "check": "box enclosures contain the point enclosures inside them (values and derivatives)",
+      "ok": true,
+      "detail": "120 boxes"
+    },
+    {
+      "check": "run A: GeoEnclosure version COVERED within the small budget",
+      "ok": true,
+      "detail": "tests 1302"
+    },
+    {
+      "check": "run A: naive version ends as BUDGET with open boxes recorded",
+      "ok": true,
+      "detail": "tests 4096, open 2108"
+    },
+    {
+      "check": "run A: the two versions' position boxes and mu intervals intersect",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run A: independent re-reading agrees (all EXCL signs, K box, statuses)",
+      "ok": true,
+      "detail": "naive: 922/922, ge: 620/620"
+    },
+    {
+      "check": "run B: GeoEnclosure version COVERED within the small budget",
+      "ok": true,
+      "detail": "tests 792"
+    },
+    {
+      "check": "run B: naive version ends as BUDGET with open boxes recorded",
+      "ok": true,
+      "detail": "tests 4096, open 1543"
+    },
+    {
+      "check": "run B: the two versions' position boxes and mu intervals intersect",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "run B: independent re-reading agrees (all EXCL signs, K box, statuses)",
+      "ok": true,
+      "detail": "naive: 1204/1204, ge: 353/353"
+    },
+    {
+      "check": "rerun: ledgers and K box records are byte-identical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tampering: an edited ledger without new hashes is reported (hash mismatch)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tampering: a flipped sign is read with the opposite sign (INCONSISTENT)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tampering: a removed leaf breaks the tiling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tampering: a leaf closed by S relabelled as closed by Psi is not confirmed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tampering: a displaced K box is not confirmed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "interrupt: the run ends as PARTIAL, later version recorded as not started, leaves still tile",
+      "ok": true,
+      "detail": "{\"naive\": \"PARTIAL\", \"ge\": \"PARTIAL\"}"
+    },
+    {
+      "check": "the runner refuses the Roche problem without --judge-execution and writes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "the entrance script refuses artificial inputs without --rehearsal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "the entrance script refuses --rehearsal with the Roche problem",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "entrance script mechanics (artificial coefficients, other points) and refusal to overwrite a record",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "runs": {
+    "A": {
+      "naive": {
+        "status": "BUDGET",
+        "tests": 4096,
+        "open_boxes": 2108,
+        "excluded_by": {
+          "N1<0": 722,
+          "N2>0": 200
+        },
+        "criteria": {
+          "1_cover": true,
+          "2_leaf_kinds": false,
+          "3_kbox": true,
+          "4_position": true,
+          "5_value": true
+        },
+        "cpu_s": 1.31
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 1302,
+        "open_boxes": 0,
+        "excluded_by": {
+          "Psi>0": 157,
+          "Psi<0": 203,
+          "Psi_b<0,S>0": 124,
+          "Psi_b<0,S<0": 132,
+          "S<0": 4
+        },
+        "criteria": {
+          "1_cover": true,
+          "2_leaf_kinds": true,
+          "3_kbox": true,
+          "4_position": true,
+          "5_value": true,
+          "6_graph": false
+        },
+        "cpu_s": 1.02
+      },
+      "digest": {
+        "LEDGER_naive.jsonl.gz": "58a5525edd7df256155988e465ba69a09e90281c555546ad5b53933a293bf246",
+        "LEDGER_ge.jsonl.gz": "9d6991517bb44a3dba819c168612d76a1faad37c2ac2c06c6b42fa74abae6104",
+        "KBOX_naive.json": "525d239536f461c9540912350924166937c0b3805d1e96ec92126dc11e3bfe2a",
+        "KBOX_ge.json": "305655b8b77383befb9fe7bbfea32d8979a021576166bb409a1aad04ec178be5"
+      },
+      "cross_version": {
+        "position_boxes_intersect": true,
+        "mu_intervals_intersect": true
+      },
+      "mu": {
+        "naive": [
+          "0.25373171491775565",
+          "0.25373171521152016"
+        ],
+        "ge": [
+          "0.25373171502848846",
+          "0.2537317151007881"
+        ]
+      },
+      "position": {
+        "naive": [
+          "0.5104188865792331",
+          "0.5104188866277163",
+          "0.44058622134030173",
+          "0.4405862213738581"
+        ],
+        "ge": [
+          "0.5104188865849015",
+          "0.5104188866220478",
+          "0.4405862213428256",
+          "0.44058622137133424"
+        ]
+      },
+      "rereading": {
+        "naive": {
+          "status": "BUDGET",
+          "excl": {
+            "total": 922,
+            "confirmed": 922,
+            "contradicted": 0,
+            "not_confirmed": 0,
+            "evaluations": 922,
+            "seconds": 0.3
+          },
+          "mu": [
+            "0.25373171477737133",
+            "0.25373171535201644"
+          ]
+        },
+        "ge": {
+          "status": "COVERED",
+          "excl": {
+            "total": 620,
+            "confirmed": 620,
+            "contradicted": 0,
+            "not_confirmed": 0,
+            "evaluations": 954,
+            "seconds": 3.5
+          },
+          "mu": [
+            "0.25373171500025049",
+            "0.25373171512913723"
+          ]
+        }
+      }
+    },
+    "B": {
+      "naive": {
+        "status": "BUDGET",
+        "tests": 4096,
+        "open_boxes": 1543,
+        "excluded_by": {
+          "N1<0": 1068,
+          "N2>0": 103,
+          "N2<0": 33
+        },
+        "criteria": {
+          "1_cover": true,
+          "2_leaf_kinds": false,
+          "3_kbox": true,
+          "4_position": true,
+          "5_value": true
+        },
+        "cpu_s": 1.24
+      },
+      "ge": {
+        "status": "COVERED",
+        "tests": 792,
+        "open_boxes": 0,
+        "excluded_by": {
+          "Psi>0": 58,
+          "Psi<0": 133,
+          "Psi_b<0,S>0": 68,
+          "Psi_b<0,S<0": 90,
+          "S<0": 4
+        },
+        "criteria": {
+          "1_cover": true,
+          "2_leaf_kinds": true,
+          "3_kbox": true,
+          "4_position": true,
+          "5_value": true,
+          "6_graph": false
+        },
+        "cpu_s": 0.65
+      },
+      "digest": {
+        "LEDGER_naive.jsonl.gz": "579ad288fdf02072a2ae418dd5c921163b57c3148068f847cf3834af8c591ed6",
+        "LEDGER_ge.jsonl.gz": "d87609f74afcecd2863fbdb8dcf6a4d2049a4e0498d2729d99fbff3601ff328f",
+        "KBOX_naive.json": "e1c719309bd42f8731a4fa5b4932dbe0354ec369e1301d95e62abf10e6718b4c",
+        "KBOX_ge.json": "788573e85a05c250125352f4027aa6385daef46ec91ca0aaf2417864581fe16b"
+      },
+      "cross_version": {
+        "position_boxes_intersect": true,
+        "mu_intervals_intersect": true
+      },
+      "mu": {
+        "naive": [
+          "0.017436836553164775",
+          "0.01743683657604785"
+        ],
+        "ge": [
+          "0.017436836562306463",
+          "0.01743683656690608"
+        ]
+      },
+      "position": {
+        "naive": [
+          "0.5120476124608982",
+          "0.5120476125051058",
+          "0.5060245355777166",
+          "0.5060245356147337"
+        ],
+        "ge": [
+          "0.5120476124668571",
+          "0.5120476124991469",
+          "0.506024535580531",
+          "0.5060245356119194"
+        ]
+      },
+      "rereading": {
+        "naive": {
+          "status": "BUDGET",
+          "excl": {
+            "total": 1204,
+            "confirmed": 1204,
+            "contradicted": 0,
+            "not_confirmed": 0,
+            "evaluations": 1209,
+            "seconds": 0.3
+          },
+          "mu": [
+            "0.017436836541169301",
+            "0.017436836588046845"
+          ]
+        },
+        "ge": {
+          "status": "COVERED",
+          "excl": {
+            "total": 353,
+            "confirmed": 353,
+            "contradicted": 0,
+            "not_confirmed": 0,
+            "evaluations": 421,
+            "seconds": 1.1
+          },
+          "mu": [
+            "0.017436836560486391",
+            "0.017436836568729755"
+          ]
+        }
+      }
+    },
+    "rehearsal": {
+      "checks": {
+        "K1": true,
+        "K2": true,
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "T1": true,
+        "N1": true,
+        "N2": true,
+        "N3": true,
+        "N4": true
+      },
+      "worst_values": {
+        "K1": 9.32476801702298e-12,
+        "N2": 2.3914588892918983e-11,
+        "N3": 1.2354784327555336e-10,
+        "N4": 5.7639316161636e-10,
+        "T1_order1_seconds": 0.00058603505,
+        "T1_order2_seconds": 0.0009243811499999998,
+        "G2": 1.855356901347225e-11,
+        "G3": 1.263405041749075e-10,
+        "G4": 4.2074054522200776e-10
+      }
+    }
+  },
+  "sha256": {
+    "src/roche_kernel.c": "9922d8b651b576d2b6db8420e2f3afb2941706aad3a6bd8e059c869eea5383d5",
+    "run_case.py": "e2246eef3074a6e2ee8e14f73c18652e01b5678bd1d828d598d907e1888c18d1",
+    "verify_certificate.py": "be15b3ae778ec3bd19a922512cf3806881178e2408a86dd190a9a935aab78f65",
+    "entrance_check.py": "b7201c9840f75968719c75f8f00b5fbfa220a6cf2f40ee6879ea90b2440539c3",
+    "smoke_checks.py": "7c15157724aeee8a766995812f41dd8c4f9466b25a32ee0ed40e8f362a4cd984",
+    "PLAN_INPUTS.json": "ae80b3027b404902bbf0522568c3e9a5d6ccf3f2fe7d3c7b83a71ef2302a5c1d",
+    "SMOKE_INPUTS_A.json": "399b528dad1e95e8f1e4814a96e887831020c196f1095ccc3d6314672c17ff02",
+    "SMOKE_INPUTS_B.json": "8fbe4dc81a86f99d10d23855a5770a54bfb6e8cea6fcd440217a60ba05b703ad"
+  },
+  "kernel_library_sha256": "3391e400acf00c2080a4a49fcdec13a0809b13f3d62c98feb8be57079d08ea76",
+  "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "seconds": 140.9
+}
