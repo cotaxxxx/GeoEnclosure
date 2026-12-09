@@ -1,0 +1,92 @@
+[
+  {
+    "path": "OPERATOR_RESULT.json",
+    "bytes": 8078,
+    "sha256": "74f3b0242a913cb588f0c6b7f21d7d471e010ebcd13bbad72af9ba8bfb3701e7"
+  },
+  {
+    "path": "logs/ARCHIVE_HASH.log",
+    "bytes": 29,
+    "sha256": "3bc4b5c2fa0afb2d6fd8697e820b9dc5d33f2296177acad4cf782f672296f990"
+  },
+  {
+    "path": "logs/CHECK_READER.log",
+    "bytes": 137,
+    "sha256": "69da1aa8639a1fdfc53a360cd5abc0fbf1e8caa7e5ce438c23edc8a4800bd093"
+  },
+  {
+    "path": "logs/CHECK_SOLVER.log",
+    "bytes": 456,
+    "sha256": "1827a7f14fde4efff753861fc8773279fde9a7e9c18680f006b2b31b3aebddee"
+  },
+  {
+    "path": "logs/ENTRY_VERIFY.log",
+    "bytes": 200,
+    "sha256": "def818d1e5a7bdc83727a9605d3f7489068817e315bd38f38a37ed7aea08f630"
+  },
+  {
+    "path": "logs/EXTRACT.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/GIT_CHECKOUT.log",
+    "bytes": 130,
+    "sha256": "8087c9d1de8c53753115d7ac9a526b52d66a999fc4b373ce91817115e99049dd"
+  },
+  {
+    "path": "logs/GIT_FETCH.log",
+    "bytes": 122,
+    "sha256": "2b758f89639409a474c70d66b8bd4bd27371687f36102e11e0e5b45c7fca8afa"
+  },
+  {
+    "path": "logs/GIT_IDENTITY.log",
+    "bytes": 41,
+    "sha256": "3ca0761e854fc79644eb38eecf8be87e2795248aeb4eea2b2cf343be4e3612aa"
+  },
+  {
+    "path": "logs/GIT_INIT.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/GIT_REMOTE.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/MANIFEST.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "logs/SYNTHETIC.log",
+    "bytes": 88,
+    "sha256": "4110c124da1fe3b3fa2012bbd5eac820b8ec2b016aa8734f2bb106e3169ad053"
+  },
+  {
+    "path": "logs/SYNTHETIC_CAMPAIGN.log",
+    "bytes": 56,
+    "sha256": "d2b247ed40a5f1ca706b334830d2d9a3b0cd661943857f8e014794000375ec8c"
+  },
+  {
+    "path": "output/identity.json",
+    "bytes": 235,
+    "sha256": "6755c61771e3f96fe97660899741e7022ab365e2aeed42271b0f02c0fb77a14b"
+  },
+  {
+    "path": "output/ledger.jsonl",
+    "bytes": 90727,
+    "sha256": "8a8276543be40935a1f962755ff167be3adabea820e162b74ce4c4b5b24f92ce"
+  },
+  {
+    "path": "output/reader.json",
+    "bytes": 149,
+    "sha256": "04a47c1f8cc80abbb58ebc28cb73493fbb3ba38e885c24004fda15005fc3ebb0"
+  },
+  {
+    "path": "output/result.json",
+    "bytes": 578,
+    "sha256": "3a10c77a8ecba6b3d4678553b1c4c613f210dc235154545c0c351a40f074ac76"
+  }
+]

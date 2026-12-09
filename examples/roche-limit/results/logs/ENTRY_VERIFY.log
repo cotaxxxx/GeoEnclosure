@@ -1,0 +1,1 @@
+{"passes": [true, true, true, true], "estimated_seconds": 19381.374431231947, "solver_max_cpu": 0.03604924799999987, "reader_max_cpu": 0.15521952299999997, "gate": "PASS", "grade": "DIAGNOSTIC_ONLY"}
