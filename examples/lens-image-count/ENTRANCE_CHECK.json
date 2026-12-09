@@ -1,0 +1,838 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "what": "entrance check, measured once",
+ "code_commit": "019ecb88bc7617e6638014c8d0390dd02d07114b",
+ "measured": "2026-12-09T20:36:46+0000",
+ "inputs_sha256": "4c8941855d65898073aa8c9d631fd7058199f1a6d3bdd967881fd67903982860",
+ "kernel_sha256": "e304d5f7f50478cbe4707548845859db3a6e886297a5e845de49742531ea4125",
+ "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "problem": {
+  "u": "1",
+  "v": "1",
+  "artificial": false,
+  "note": "y1 = (1-gamma) x1 - u x1/r, y2 = (1+gamma) x2 - v x2/r; the lens problem is (u, v) = (1, 1)"
+ },
+ "points": {
+  "E1": {
+   "gamma": "3/8",
+   "y1": "1/8",
+   "y2": "1/4",
+   "table": 4,
+   "classification": [
+    "COUNT",
+    4
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 4,
+    "N_Phi": 4,
+    "N_minus": 0,
+    "tests": 22,
+    "newton": 0,
+    "runs": [
+     [
+      16384,
+      22528,
+      1
+     ],
+     [
+      26624,
+      32768,
+      1
+     ],
+     [
+      40960,
+      49152,
+      1
+     ],
+     [
+      0,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.11048543456039646,
+    "rho_min": 0.6616116523516812,
+    "seconds_per_point": 1.3912849999999851e-05,
+    "seconds_per_test": 6.324022727272659e-07,
+    "deepest_arc_level": 5
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 4,
+    "tests": 1000,
+    "deepest": 22,
+    "newton": 2869,
+    "by_lemma_R": 38,
+    "by_F": 441,
+    "krawczyk": 16,
+    "kboxes": [
+     [
+      "-0x1.56c8983bee363p+0",
+      "0x1.85dc0f4c6c9e7p-2",
+      "0x1.0000000000000p-4"
+     ],
+     [
+      "0x1.c6e7f7e8d86f7p+0",
+      "0x1.38106b4fb1b23p-2",
+      "0x1.0000000000000p-3"
+     ],
+     [
+      "-0x1.1345f6f630305p-2",
+      "0x1.c11c625143b75p-1",
+      "0x1.d5ba6069bf836p-6"
+     ],
+     [
+      "-0x1.a3cd0de4d1c1bp-4",
+      "-0x1.108ebea714d04p-1",
+      "0x1.15902839a4494p-5"
+     ]
+    ],
+    "seconds_per_point": 0.0001862680000000002,
+    "seconds_per_test": 1.862680000000002e-07,
+    "kbox_radii": [
+     0.0625,
+     0.125,
+     0.028669923928639394,
+     0.033882216038486096
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 4,
+    "N_Phi": 4,
+    "N_minus": 0,
+    "equation_as_written_confirmed": 4,
+    "seconds_per_point": 0.0017904609999999932
+   }
+  },
+  "E2": {
+   "gamma": "3/8",
+   "y1": "3/4",
+   "y2": "1/4",
+   "table": 2,
+   "classification": [
+    "COUNT",
+    2
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 2,
+    "N_Phi": 2,
+    "N_minus": 0,
+    "tests": 16,
+    "newton": 0,
+    "runs": [
+     [
+      28672,
+      40960,
+      1
+     ],
+     [
+      0,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.1429564815952157,
+    "rho_min": 0.1303136553198972,
+    "seconds_per_point": 7.237350000000032e-06,
+    "seconds_per_test": 4.52334375000002e-07,
+    "deepest_arc_level": 4
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 2,
+    "tests": 985,
+    "deepest": 29,
+    "newton": 2812,
+    "by_lemma_R": 21,
+    "by_F": 462,
+    "krawczyk": 7,
+    "kboxes": [
+     [
+      "0x1.659d330c19730p+1",
+      "0x1.f6ba0f031cfefp-3",
+      "0x1.0000000000000p-1"
+     ],
+     [
+      "-0x1.0956de97c0864p-2",
+      "-0x1.dd8574c4c30fep-4",
+      "0x1.22f5470da2c8ap-8"
+     ]
+    ],
+    "seconds_per_point": 0.00017579594999999996,
+    "seconds_per_test": 1.7847304568527916e-07,
+    "kbox_radii": [
+     0.5,
+     0.004439668509472425
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 2,
+    "N_Phi": 2,
+    "N_minus": 0,
+    "equation_as_written_confirmed": 2,
+    "seconds_per_point": 0.0009637480000000004
+   }
+  },
+  "E3": {
+   "gamma": "1/2",
+   "y1": "1/32",
+   "y2": "5/4",
+   "table": 3,
+   "classification": [
+    "COUNT",
+    3
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 3,
+    "N_Phi": 4,
+    "N_minus": 1,
+    "tests": 28,
+    "newton": 0,
+    "runs": [
+     [
+      12288,
+      20480,
+      1
+     ],
+     [
+      22528,
+      28672,
+      1
+     ],
+     [
+      45056,
+      49152,
+      -1
+     ],
+     [
+      0,
+      10240,
+      1
+     ]
+    ],
+    "dphi_min": 0.0261126755083782,
+    "rho_min": 0.15484941563910556,
+    "seconds_per_point": 1.2023149999999816e-05,
+    "seconds_per_test": 4.293982142857077e-07,
+    "deepest_arc_level": 7
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 3,
+    "tests": 967,
+    "deepest": 23,
+    "newton": 2842,
+    "by_lemma_R": 8,
+    "by_F": 459,
+    "krawczyk": 12,
+    "kboxes": [
+     [
+      "-0x1.6d7cf6f949c1ap+0",
+      "0x1.47293c51e14fdp+0",
+      "0x1.0000000000000p-4"
+     ],
+     [
+      "0x1.ad223cbd2bbb7p+0",
+      "0x1.3a24c778cda67p+0",
+      "0x1.0000000000000p-3"
+     ],
+     [
+      "-0x1.8707a2ebbc0b6p-3",
+      "0x1.7e9fcf493a078p+0",
+      "0x1.0000000000000p-5"
+     ]
+    ],
+    "seconds_per_point": 0.00017232715000000016,
+    "seconds_per_test": 1.7820801447776645e-07,
+    "kbox_radii": [
+     0.0625,
+     0.125,
+     0.03125
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 3,
+    "N_Phi": 4,
+    "N_minus": 1,
+    "equation_as_written_confirmed": 3,
+    "seconds_per_point": 0.0017541689999999999
+   }
+  },
+  "E4": {
+   "gamma": "3/8",
+   "y1": "1",
+   "y2": "2",
+   "table": 1,
+   "classification": [
+    "COUNT",
+    1
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 1,
+    "N_Phi": 2,
+    "N_minus": 1,
+    "tests": 16,
+    "newton": 0,
+    "runs": [
+     [
+      40960,
+      45056,
+      -1
+     ],
+     [
+      0,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.9722718241315005,
+    "rho_min": 0.7968969947381814,
+    "seconds_per_point": 7.513249999999833e-06,
+    "seconds_per_test": 4.6957812499998955e-07,
+    "deepest_arc_level": 4
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 1,
+    "tests": 133,
+    "deepest": 12,
+    "newton": 384,
+    "by_lemma_R": 7,
+    "by_F": 58,
+    "krawczyk": 1,
+    "kboxes": [
+     [
+      "0x1.7ac336b3761e8p+1",
+      "0x1.d69cf1e44c4b1p+0",
+      "0x1.0000000000000p-1"
+     ]
+    ],
+    "seconds_per_point": 2.6972100000000053e-05,
+    "seconds_per_test": 2.0279774436090265e-07,
+    "kbox_radii": [
+     0.5
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 1,
+    "N_Phi": 2,
+    "N_minus": 1,
+    "equation_as_written_confirmed": 1,
+    "seconds_per_point": 0.0005229140000000063
+   }
+  },
+  "E5": {
+   "gamma": "3/8",
+   "y1": "5/32",
+   "y2": "3/8",
+   "table": 4,
+   "classification": [
+    "COUNT",
+    4
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 4,
+    "N_Phi": 4,
+    "N_minus": 0,
+    "tests": 26,
+    "newton": 0,
+    "runs": [
+     [
+      16384,
+      23552,
+      1
+     ],
+     [
+      25600,
+      32768,
+      1
+     ],
+     [
+      40960,
+      49152,
+      1
+     ],
+     [
+      0,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.0708028433789875,
+    "rho_min": 0.5145145654396014,
+    "seconds_per_point": 1.0553400000000088e-05,
+    "seconds_per_test": 4.059000000000034e-07,
+    "deepest_arc_level": 6
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 4,
+    "tests": 1392,
+    "deepest": 25,
+    "newton": 3961,
+    "by_lemma_R": 32,
+    "by_F": 637,
+    "krawczyk": 18,
+    "kboxes": [
+     [
+      "-0x1.2b5da8bc4c857p+0",
+      "0x1.377e77fd26082p-1",
+      "0x1.0000000000000p-5"
+     ],
+     [
+      "0x1.cd7fa7f0637c0p+0",
+      "0x1.caf5c55e5a3e2p-2",
+      "0x1.0000000000000p-3"
+     ],
+     [
+      "-0x1.cfad3b47e5b54p-2",
+      "0x1.da275a1e84377p-1",
+      "0x1.0000000000000p-6"
+     ],
+     [
+      "-0x1.8e15b0cc833eap-4",
+      "-0x1.bfb5c6acf48eap-2",
+      "0x1.caa35077a5d56p-6"
+     ]
+    ],
+    "seconds_per_point": 0.0002541387499999999,
+    "seconds_per_test": 1.8257094109195392e-07,
+    "kbox_radii": [
+     0.03125,
+     0.125,
+     0.015625,
+     0.027993038731975638
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 4,
+    "N_Phi": 4,
+    "N_minus": 0,
+    "equation_as_written_confirmed": 4,
+    "seconds_per_point": 0.0018716919999999942
+   }
+  },
+  "E6": {
+   "gamma": "3/8",
+   "y1": "7/32",
+   "y2": "1/2",
+   "table": 2,
+   "classification": [
+    "COUNT",
+    2
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 2,
+    "N_Phi": 2,
+    "N_minus": 0,
+    "tests": 26,
+    "newton": 0,
+    "runs": [
+     [
+      40960,
+      49152,
+      1
+     ],
+     [
+      0,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.21268446152876475,
+    "rho_min": 0.3453203916154422,
+    "seconds_per_point": 1.1506949999999515e-05,
+    "seconds_per_test": 4.4257499999998137e-07,
+    "deepest_arc_level": 6
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 2,
+    "tests": 727,
+    "deepest": 24,
+    "newton": 5124,
+    "by_lemma_R": 35,
+    "by_F": 318,
+    "krawczyk": 6,
+    "kboxes": [
+     [
+      "0x1.e12854865af75p+0",
+      "0x1.277af55ec6143p-1",
+      "0x1.0000000000000p-2"
+     ],
+     [
+      "-0x1.8f3dfa42b7e5cp-4",
+      "-0x1.56a572fefcf84p-2",
+      "0x1.64e32cd1fe3d6p-6"
+     ]
+    ],
+    "seconds_per_point": 0.0002079524500000006,
+    "seconds_per_test": 2.860418844566721e-07,
+    "kbox_radii": [
+     0.25,
+     0.021782678384599873
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 2,
+    "N_Phi": 2,
+    "N_minus": 0,
+    "equation_as_written_confirmed": 2,
+    "seconds_per_point": 0.0009198460000000019
+   }
+  },
+  "E7": {
+   "gamma": "3/8",
+   "y1": "15/32",
+   "y2": "0",
+   "table": 4,
+   "classification": [
+    "COUNT",
+    4
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 4,
+    "N_Phi": 4,
+    "N_minus": 0,
+    "tests": 48,
+    "newton": 0,
+    "runs": [
+     [
+      20480,
+      29184,
+      1
+     ],
+     [
+      30208,
+      35328,
+      1
+     ],
+     [
+      36352,
+      45056,
+      1
+     ],
+     [
+      57344,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.0055780626644594804,
+    "rho_min": 0.5312499999999996,
+    "seconds_per_point": 3.13753e-05,
+    "seconds_per_test": 6.536520833333333e-07,
+    "deepest_arc_level": 8
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 4,
+    "tests": 3579,
+    "deepest": 28,
+    "newton": 10388,
+    "by_lemma_R": 26,
+    "by_F": 1724,
+    "krawczyk": 18,
+    "kboxes": [
+     [
+      "-0x1.b333333333334p-1",
+      "0x0.0p+0",
+      "0x1.b333333333334p-7"
+     ],
+     [
+      "0x1.2cccccccccccdp+1",
+      "0x0.0p+0",
+      "0x1.0000000000000p-2"
+     ],
+     [
+      "-0x1.3ffffffffffffp-1",
+      "-0x1.7cd02f606ec1dp-2",
+      "0x1.745d1745d1745p-7"
+     ],
+     [
+      "-0x1.3ffffffffffffp-1",
+      "0x1.7cd02f606ec1dp-2",
+      "0x1.745d1745d1745p-7"
+     ]
+    ],
+    "seconds_per_point": 0.00064823715,
+    "seconds_per_test": 1.8112242246437554e-07,
+    "kbox_radii": [
+     0.013281250000000001,
+     0.25,
+     0.011363636363636362,
+     0.011363636363636362
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 4,
+    "N_Phi": 4,
+    "N_minus": 0,
+    "equation_as_written_confirmed": 4,
+    "seconds_per_point": 0.002705497000000001
+   }
+  },
+  "E8": {
+   "gamma": "1/4",
+   "y1": "3/4",
+   "y2": "3/8",
+   "table": 2,
+   "classification": [
+    "COUNT",
+    2
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 2,
+    "N_Phi": 2,
+    "N_minus": 0,
+    "tests": 16,
+    "newton": 0,
+    "runs": [
+     [
+      32768,
+      40960,
+      1
+     ],
+     [
+      0,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.3661370617293297,
+    "rho_min": 0.04192530767157864,
+    "seconds_per_point": 1.0808600000000029e-05,
+    "seconds_per_test": 6.755375000000018e-07,
+    "deepest_arc_level": 4
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 2,
+    "tests": 1015,
+    "deepest": 31,
+    "newton": 2821,
+    "by_lemma_R": 28,
+    "by_F": 469,
+    "krawczyk": 8,
+    "kboxes": [
+     [
+      "0x1.27733cc40eaafp+1",
+      "0x1.d17ec6a0303bcp-2",
+      "0x1.0000000000000p-2"
+     ],
+     [
+      "-0x1.4d98fc1e50304p-3",
+      "-0x1.763cb3a443628p-4",
+      "0x1.7e7e25862cabep-9"
+     ]
+    ],
+    "seconds_per_point": 0.00022888959999999985,
+    "seconds_per_test": 2.2550699507389147e-07,
+    "kbox_radii": [
+     0.25,
+     0.0029181881719407545
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 2,
+    "N_Phi": 2,
+    "N_minus": 0,
+    "equation_as_written_confirmed": 2,
+    "seconds_per_point": 0.0014170399999999944
+   }
+  },
+  "E9": {
+   "gamma": "1/4",
+   "y1": "1",
+   "y2": "9/16",
+   "table": 1,
+   "classification": [
+    "COUNT",
+    1
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 1,
+    "N_Phi": 2,
+    "N_minus": 1,
+    "tests": 20,
+    "newton": 0,
+    "runs": [
+     [
+      36864,
+      38912,
+      -1
+     ],
+     [
+      0,
+      8192,
+      1
+     ]
+    ],
+    "dphi_min": 0.8472281978139264,
+    "rho_min": 0.04672904300790639,
+    "seconds_per_point": 1.3766499999999515e-05,
+    "seconds_per_test": 6.883249999999757e-07,
+    "deepest_arc_level": 5
+   },
+   "naive": {
+    "ok": true,
+    "reason": null,
+    "N": 1,
+    "tests": 272,
+    "deepest": 20,
+    "newton": 893,
+    "by_lemma_R": 17,
+    "by_F": 117,
+    "krawczyk": 2,
+    "kboxes": [
+     [
+      "0x1.50817ef62bc9ap+1",
+      "0x1.4721ae7746273p-1",
+      "0x1.0000000000000p-2"
+     ]
+    ],
+    "seconds_per_point": 8.001720000000018e-05,
+    "seconds_per_test": 2.941808823529418e-07,
+    "kbox_radii": [
+     0.25
+    ]
+   },
+   "reread": {
+    "counted": true,
+    "N": 1,
+    "N_Phi": 2,
+    "N_minus": 1,
+    "equation_as_written_confirmed": 1,
+    "seconds_per_point": 0.0008873900000000018
+   }
+  },
+  "E10": {
+   "gamma": "11/32",
+   "y1": "0",
+   "y2": "65/64",
+   "table": 3,
+   "classification": [
+    "COUNT",
+    3
+   ],
+   "ge": {
+    "ok": true,
+    "reason": null,
+    "N": 3,
+    "N_Phi": 4,
+    "N_minus": 1,
+    "tests": 84,
+    "newton": 0,
+    "runs": [
+     [
+      8192,
+      14880,
+      1
+     ],
+     [
+      14912,
+      17856,
+      1
+     ],
+     [
+      17888,
+      24576,
+      1
+     ],
+     [
+      48128,
+      50176,
+      -1
+     ]
+    ],
+    "dphi_min": 0.00013380435890320006,
+    "rho_min": 0.010734488026445941,
+    "seconds_per_point": 6.59768000000005e-05,
+    "seconds_per_test": 7.854380952381011e-07,
+    "deepest_arc_level": 12
+   },
+   "naive": {
+    "ok": false,
+    "reason": "x_box_at_floor",
+    "N": 0,
+    "tests": 12975,
+    "deepest": 32,
+    "newton": 41170,
+    "by_lemma_R": 21,
+    "by_F": 6012,
+    "krawczyk": 24,
+    "kboxes": [],
+    "seconds_per_point": 0.00238094585,
+    "seconds_per_test": 1.8350257032755296e-07,
+    "kbox_radii": []
+   },
+   "reread": {
+    "counted": true,
+    "N": 3,
+    "N_Phi": 4,
+    "N_minus": 1,
+    "equation_as_written_confirmed": 3,
+    "seconds_per_point": 0.003774841000000001
+   }
+  }
+ },
+ "criteria": {
+  "G1": true,
+  "G2": true,
+  "V1": true,
+  "V2": true,
+  "T1": true,
+  "X1": true,
+  "N1": false,
+  "N2": true
+ },
+ "stop_if_fails": [
+  "G1",
+  "G2",
+  "V1",
+  "V2",
+  "T1",
+  "X1"
+ ],
+ "record_only": [
+  "N1",
+  "N2"
+ ],
+ "proceed": true
+}
