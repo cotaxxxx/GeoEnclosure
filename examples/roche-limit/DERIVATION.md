@@ -28,3 +28,9 @@ Gauss–Legendre 32点の平均則。節点と正規化した重みは有理区�
 Roche 自身が同密度で 2.44 を記し、Darwin は同じ設定で従来の図式計算を再検討して 2.455 を記した。2.4554、2.456 の個別の使用例を同じ入力からの丸めとする根拠は今回の一次資料にない。短報に採る場合は出典ごとの仮定と有効桁を確認する。歴史値は初期点・判定・検算の数値基準に使わない。
 
 [Roche, 自著の解説 p.2](https://www.academie-sciences.fr/pdf/dossiers/Roche/Roche_pdf/Roche_oeuvre.pdf) ／ [G. H. Darwin, On the Figure and Stability of a Liquid Satellite, preface](https://doi.org/10.1017/CBO9780511703492.018) ／ [Chandrasekhar, ApJ 138 (1963), 1182](https://doi.org/10.1086/147716)
+
+## 追記　事前登録後の reader による閉区間の二分
+
+ROCHE_CHECK_READER_AMENDMENT_APPROVAL による修正。判断材料は PLAN の追記に記した検算側の行10・44の端点であり、正の束・その結果・chat の検査コードと正の束の監査・Muse 査読は参照していない。実台帳での修正版の成否は未確認。
+
+親 X=[a,b] と m=(a+b)/2 に対し、[a,m]∪[m,b]=X であり、共通端 m も被覆される。各子の全 x に対して唯一の平衡形 h(x) を reader 自身の残差上界で包む。両子で同じ厳密不等式（U の上端が内部下界未満、S>0、S<0、または C<0）が成立すれば、どの x∈X でもその不等式が成立する。これは有限二分木について帰納的に成り立つ。最大候補の凸包で必要な C<0 も同じ子ごとに確認でき、親に戻す際は子の上端の最大を上界に採る。片子の成功や、親の solver 区間との交差だけから親の符号は結論できない。
