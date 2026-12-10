@@ -1,0 +1,42 @@
+{
+  "approval": "FIVE_BODY_CHECK_PREREG_APPROVAL",
+  "ruling": "302fcca200971c2da358f5af072515d8239500b8",
+  "base": "a500f38f4cb50bb98cf19a5059388989056f1360",
+  "grade": "DIAGNOSTIC_ONLY",
+  "entry": [
+    "1/3",
+    "31/32",
+    "127/128",
+    "1"
+  ],
+  "production": [
+    "1/1024",
+    "1/2",
+    "3/4",
+    "63/64",
+    "255/256",
+    "1"
+  ],
+  "solver_bits": 88,
+  "reader_bits": 68,
+  "reader_depth": 112,
+  "solver_depth": 120,
+  "caps": {
+    "solver": 100000,
+    "reader": 1000000
+  },
+  "mu_width_bits": 32,
+  "point_bits": 60,
+  "sqrt_bits": 160,
+  "entry_limits": {
+    "each_cpu": 45,
+    "pair_wall": 100,
+    "forecast_base": 60,
+    "forecast_factor": 36,
+    "forecast_limit": 7200
+  },
+  "synthetic_caps": [
+    2,
+    10000
+  ]
+}
