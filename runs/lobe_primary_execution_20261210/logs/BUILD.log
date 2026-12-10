@@ -1,0 +1,51 @@
+[start] 2026-12-10T13:37:06+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/primary/lobe_primary/examples/roche-lobe
+[command] ./build.sh 
+.gitignore: OK
+AMENDMENT_1.md: OK
+AMENDMENT_1_INPUTS.json: OK
+DERIVATION.md: OK
+ENTRANCE_CHECK.json: OK
+LITERATURE.json: OK
+PLAN.md: OK
+PLAN_INPUTS.json: OK
+README.md: OK
+SMOKE_RECORD.json: OK
+TRIAL_RECORD.json: OK
+build.sh: OK
+entrance_check.py: OK
+run_case.py: OK
+smoke_checks.py: OK
+src/lobe_kernel.c: OK
+trial_runs.py: OK
+verify_certificate.py: OK
+{
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "switches": [
+    "-O2",
+    "-std=c11",
+    "-D_POSIX_C_SOURCE=200809L",
+    "-D_DEFAULT_SOURCE",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared",
+    "-lm"
+  ],
+  "rb_env": 15,
+  "rb_env_meaning": "bit0 FLT_EVAL_METHOD==0, bit1 round-to-nearest, bit2 53-bit double, bit3 radix 2; need 15",
+  "library_sha256": "8322d8e446b132d855053e56fa71d18d7e8a1b3030b6da0ada463a0456ca1b03",
+  "source_sha256": "30ea6fcdf84c5f9261e177834aee8f5ac047da10b9b96782be25f7726ae38b58",
+  "sha256sums_sha256": "890fac7d12da18116957ac96b64c17670ea63bea6e766cdae08297b5f7b7659c",
+  "compile_log_sha256": "f73be57aef8385639b3d6f392511bf2c35e5c1bc90eb7b34e50d6d901a28a200",
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "cpu": "AMD Ryzen 9 9900X 12-Core Processor",
+  "logical_cpus": 24,
+  "python": "3.14.4"
+}
+
+[exit] 0 2026-12-10T13:37:06+09:00

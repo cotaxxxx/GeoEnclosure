@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "example": "roche-lobe",
+  "approval": "ROCHE_LOBE_PRIMARY_PREREG_APPROVAL",
+  "ruling": "experimental-mathematics-ai-collaboration 935dc69ce0638975e58cbb01f6d91adb708fa5f5 docs/roche_lobe_20261210/",
+  "problem": {"q": "0", "note": "f_q(r) = r^2 + 2/r + q (r-1)^2; q = 0 is the circular restricted three-body problem"},
+  "root_box": {"mu": ["0", "1/2"]},
+  "form_switch": "3/8",
+  "cases": {
+    "W": {"bands": []},
+    "M": {"bands": [["0", "1/16384"], ["127/256", "1/2"]]}
+  },
+  "versions": ["naive", "ge"],
+  "budget_tests": 67108864,
+  "tests_per_parameter_box_max": 1024,
+  "max_depth": 48,
+  "bracket": {"phase1_halvings_max": 40, "phase2_halvings_per_side_max": 6},
+  "naive": {"scan_j_max": 40, "x_far_left": "-2", "x_far_right": "2"},
+  "ge": {"t1": ["1/4", "1"], "t2": ["1/4", "2"], "s3": ["1/4", "1"], "sigma": ["1/4", "2"]},
+  "checker": {"leaf_bisection_levels_max": 6, "bracket_search_steps": 24, "fixed_point_bits": 160},
+  "artificial": {
+    "problems": {"A": {"q": "1"}, "B": {"q": "-1/4"}},
+    "cases": ["W", "M"],
+    "trial_budgets": [16384, 262144, 4194304]
+  },
+  "entrance": {
+    "points": {
+      "E1": "1/1099511627776", "E2": "1/16777216", "E3": "1/16384", "E4": "1/1024", "E5": "1/64",
+      "E6": "1/8", "E7": "1/4", "E8": "3/8", "E9": "511/1024", "E10": "1/2"
+    },
+    "criteria": {
+      "G2_ge_tests_per_point_max": 1024,
+      "T1_seconds_per_test_max": 1e-05,
+      "T1_checker_seconds_per_point_max": 1.0,
+      "N1_points": ["E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9"],
+      "N2_naive_tests_per_point_max": 1024,
+      "N3_points": ["E1", "E10"],
+      "stop_if_fails": ["G1", "G2", "V1", "X1", "T1"],
+      "record_only": ["N1", "N2", "N3"]
+    }
+  },
+  "literature_file": "LITERATURE.json"
+}

@@ -1,0 +1,10 @@
+[start] 2026-12-10T13:39:15+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/primary/lobe_primary/examples/roche-lobe
+[command] python3 -I -B verify_certificate.py --jobs 4 ../../runs/lobe_W 
+naive: {'count': 161673, 'confirmed': 161673, 'opposite': 0, 'unread': 0, 'leaves_bisected_here': 0, 'pieces_max': 1, 'as_written_not_confirmed': 0, 'recorded_values_not_compatible': 0, 'seconds': 242.91}  problems []
+ge: {'count': 8, 'confirmed': 8, 'opposite': 0, 'unread': 0, 'leaves_bisected_here': 0, 'pieces_max': 1, 'as_written_not_confirmed': 0, 'recorded_values_not_compatible': 0, 'seconds': 0.04}  problems []
+naive-r1: {'count': 87876, 'confirmed': 87876, 'opposite': 0, 'unread': 0, 'leaves_bisected_here': 0, 'pieces_max': 1, 'as_written_not_confirmed': 0, 'recorded_values_not_compatible': 0, 'seconds': 132.26}  problems []
+ge-r1: {'count': 8, 'confirmed': 8, 'opposite': 0, 'unread': 0, 'leaves_bisected_here': 0, 'pieces_max': 1, 'as_written_not_confirmed': 0, 'recorded_values_not_compatible': 0, 'seconds': 0.04}  problems []
+AGREES
+
+[exit] 0 2026-12-10T13:45:31+09:00

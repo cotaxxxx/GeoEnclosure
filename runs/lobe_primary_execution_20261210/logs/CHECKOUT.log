@@ -1,0 +1,6 @@
+[start] 2026-12-10T13:37:06+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/primary/lobe_primary
+[command] git checkout --detach ee4107468d55751fc55249acba81b462877dab9c 
+HEAD is now at ee41074 Roche lobe: entrance check record (measured once at 2b68faa)
+
+[exit] 0 2026-12-10T13:37:06+09:00

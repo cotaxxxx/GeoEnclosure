@@ -1,0 +1,107 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "what": "re-reading by the maker's own code; not an audit",
+ "problem": "real",
+ "q": "0",
+ "case": "M",
+ "versions": {
+  "naive": {
+   "leaves": 1882,
+   "problems": [],
+   "kinds": {
+    "D": 1868,
+    "B": 2,
+    "O": 0,
+    "X": 12,
+    "S": 0
+   },
+   "tests_on_leaves": 191645,
+   "reread": {
+    "count": 1868,
+    "confirmed": 1868,
+    "opposite": 0,
+    "unread": 0,
+    "leaves_bisected_here": 0,
+    "pieces_max": 1,
+    "as_written_not_confirmed": 0,
+    "recorded_values_not_compatible": 0,
+    "seconds": 2.7
+   },
+   "status_in_result": "UNRESOLVED"
+  },
+  "ge": {
+   "leaves": 23,
+   "problems": [],
+   "kinds": {
+    "D": 21,
+    "B": 2,
+    "O": 0,
+    "X": 0,
+    "S": 0
+   },
+   "tests_on_leaves": 1227,
+   "reread": {
+    "count": 21,
+    "confirmed": 21,
+    "opposite": 0,
+    "unread": 0,
+    "leaves_bisected_here": 0,
+    "pieces_max": 1,
+    "as_written_not_confirmed": 0,
+    "recorded_values_not_compatible": 0,
+    "seconds": 0.11
+   },
+   "status_in_result": "COVERED"
+  },
+  "naive-r1": {
+   "leaves": 1459,
+   "problems": [],
+   "kinds": {
+    "D": 1457,
+    "B": 2,
+    "O": 0,
+    "X": 0,
+    "S": 0
+   },
+   "tests_on_leaves": 410033,
+   "reread": {
+    "count": 1457,
+    "confirmed": 1457,
+    "opposite": 0,
+    "unread": 0,
+    "leaves_bisected_here": 0,
+    "pieces_max": 1,
+    "as_written_not_confirmed": 0,
+    "recorded_values_not_compatible": 0,
+    "seconds": 2.09
+   },
+   "status_in_result": "COVERED"
+  },
+  "ge-r1": {
+   "leaves": 23,
+   "problems": [],
+   "kinds": {
+    "D": 21,
+    "B": 2,
+    "O": 0,
+    "X": 0,
+    "S": 0
+   },
+   "tests_on_leaves": 5510,
+   "reread": {
+    "count": 21,
+    "confirmed": 21,
+    "opposite": 0,
+    "unread": 0,
+    "leaves_bisected_here": 0,
+    "pieces_max": 1,
+    "as_written_not_confirmed": 0,
+    "recorded_values_not_compatible": 0,
+    "seconds": 0.11
+   },
+   "status_in_result": "COVERED"
+  }
+ },
+ "verdict": "AGREES"
+}

@@ -1,0 +1,31 @@
+[start] 2026-12-10T13:37:06+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/primary/lobe_primary/examples/roche-lobe
+[command] python3 -B smoke_checks.py 
+ok   floating-point environment (rb_env = 15)  [15]
+ok   interval + - * / sqr contain the exact results (4000 random cases each)  [0]
+ok   interval sqrt contains the exact result  [0]
+ok   cube-root enclosures: the cubes of the ends bracket the mu box (kernel and re-reader)  [0]
+ok   section 7 formulas equal the definitions in exact rationals (re-reader's copy, q = 1 and -1/4)  [0]
+ok   kernel formulas meet the re-reader's at the same arguments and are narrow  [0]
+ok   potential as written: distance form, derivative, value at the triangular points (exact, artificial q)  [0]
+ok   kernel's potential and derivative as written contain the exact values  [0]
+ok   mu = 1/2 (problem A): L1 at the midpoint in both versions; the naive version cannot read C2 > C3 there; the other does  [naive difference_not_positive, ge read True]
+ok   naive and GeoEnclosure values are compatible on random small boxes (artificial A, B)  [398 boxes read by both]
+ok   the compatibility test rejects values that cannot both hold
+ok   classification: bands, band edges and 3/8 (case M)
+ok   small run on problem A, case W (budget 16384) ends; all four versions ran  [{"naive": "BUDGET", "ge": "COVERED", "naive-r1": "BUDGET", "ge-r1": "COVERED"}]
+ok   the GeoEnclosure versions cover [0, 1/2]; the naive versions run out of budget
+ok   rerun gives the same ledger content (uncompressed)
+ok   independent re-reading agrees with the small run  [AGREES]
+ok   re-reading notices a changed bound in a GeoEnclosure leaf  [INCONSISTENT]
+ok   re-reading notices a changed enclosure in a naive leaf  [INCONSISTENT]
+ok   re-reading notices a missing leaf  [INCONSISTENT]
+ok   re-reading notices an open leaf relabelled as decided  [INCONSISTENT]
+ok   SIGINT (started with env --default-signal=INT) gives PARTIAL, with ledgers that still tile [0, 1/2]  [["PARTIAL", "PARTIAL", "PARTIAL", "PARTIAL"]]
+ok   the real problem is refused without --judge-execution
+ok   a changed budget is refused for the real problem
+ok   no output was written for the refused runs
+same outcomes as the committed SMOKE_RECORD.json
+24 / 24 checks ok
+
+[exit] 0 2026-12-10T13:37:13+09:00

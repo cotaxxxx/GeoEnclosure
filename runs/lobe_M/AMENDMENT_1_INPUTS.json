@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "amends": "PLAN_INPUTS.json (unchanged, pre-registered at 561e364)",
+  "versions_added": {
+    "naive-r1": {"base": "naive", "bracket_phase2_halvings_per_side_max": 40},
+    "ge-r1": {"base": "ge", "bracket_phase2_halvings_per_side_max": 40}
+  },
+  "versions_to_run": ["naive", "ge", "naive-r1", "ge-r1"],
+  "note": "Everything else is as in PLAN_INPUTS.json. All four versions run under the same budget and rules."
+}

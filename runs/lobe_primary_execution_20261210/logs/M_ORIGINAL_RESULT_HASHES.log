@@ -1,0 +1,15 @@
+[start] 2026-12-10T13:45:52+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/primary/lobe_primary
+[command] bash -c $'set -eu\ncd "$1"\nsha256sum --strict -c RESULT_SHA256SUMS.txt' lobe-original runs/lobe_M 
+AMENDMENT_1_INPUTS.json: OK
+BUILD.json: OK
+INPUTS.json: OK
+LEDGER_M_ge-r1.jsonl.gz: OK
+LEDGER_M_ge.jsonl.gz: OK
+LEDGER_M_naive-r1.jsonl.gz: OK
+LEDGER_M_naive.jsonl.gz: OK
+RESULT.json: OK
+RUN.json: OK
+run.log: OK
+
+[exit] 0 2026-12-10T13:45:52+09:00

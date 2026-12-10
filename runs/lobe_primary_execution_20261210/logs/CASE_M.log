@@ -1,0 +1,55 @@
+[start] 2026-12-10T13:39:15+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/primary/lobe_primary/examples/roche-lobe
+[command] env --default-signal=INT python3 -B run_case.py --problem real --case M --bundle-commit ee4107468d55751fc55249acba81b462877dab9c --judge-execution 2780ca8479b782c7458800859bfa8e2b34fcf067 ../../runs/lobe_M 
+real / M / naive: start (budget 67108864)
+real / M / naive: UNRESOLVED, 365170 tests, leaves {'DEC': 1868, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 12, 'OPEN_STOPPED': 0}
+real / M / ge: start (budget 67108864)
+real / M / ge: COVERED, 1382 tests, leaves {'DEC': 21, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / M / naive-r1: start (budget 67108864)
+real / M / naive-r1: COVERED, 816084 tests, leaves {'DEC': 1457, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / M / ge-r1: start (budget 67108864)
+real / M / ge-r1: COVERED, 6277 tests, leaves {'DEC': 21, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+[
+ {
+  "version": "naive",
+  "status": "UNRESOLVED",
+  "tests": 365170,
+  "dec_leaves": 1868,
+  "open_leaves": 12,
+  "open_over_not_band": 4.2973540726074127e-14,
+  "dec_mu_lower_end_min": 6.103515625e-05,
+  "half_minus_dec_mu_upper_end_max": 0.00390625
+ },
+ {
+  "version": "ge",
+  "status": "COVERED",
+  "tests": 1382,
+  "dec_leaves": 21,
+  "open_leaves": 0,
+  "open_over_not_band": 0.0,
+  "dec_mu_lower_end_min": 6.103515625e-05,
+  "half_minus_dec_mu_upper_end_max": 0.00390625
+ },
+ {
+  "version": "naive-r1",
+  "status": "COVERED",
+  "tests": 816084,
+  "dec_leaves": 1457,
+  "open_leaves": 0,
+  "open_over_not_band": 0.0,
+  "dec_mu_lower_end_min": 6.103515625e-05,
+  "half_minus_dec_mu_upper_end_max": 0.00390625
+ },
+ {
+  "version": "ge-r1",
+  "status": "COVERED",
+  "tests": 6277,
+  "dec_leaves": 21,
+  "open_leaves": 0,
+  "open_over_not_band": 0.0,
+  "dec_mu_lower_end_min": 6.103515625e-05,
+  "half_minus_dec_mu_upper_end_max": 0.00390625
+ }
+]
+
+[exit] 0 2026-12-10T13:39:15+09:00

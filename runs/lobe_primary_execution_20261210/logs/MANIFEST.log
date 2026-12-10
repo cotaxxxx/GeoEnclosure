@@ -1,0 +1,6 @@
+[start] 2026-12-10T13:37:06+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/primary/lobe_primary/examples/roche-lobe
+[command] bash -c $'set -euo pipefail\nprintf \'%s  SHA256SUMS.txt\\n\' "$1" | sha256sum -c -\nsha256sum --quiet -c SHA256SUMS.txt' lobe-manifest 890fac7d12da18116957ac96b64c17670ea63bea6e766cdae08297b5f7b7659c 
+SHA256SUMS.txt: OK
+
+[exit] 0 2026-12-10T13:37:06+09:00

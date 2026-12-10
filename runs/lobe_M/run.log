@@ -1,0 +1,8 @@
+real / M / naive: start (budget 67108864)
+real / M / naive: UNRESOLVED, 365170 tests, leaves {'DEC': 1868, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 12, 'OPEN_STOPPED': 0}
+real / M / ge: start (budget 67108864)
+real / M / ge: COVERED, 1382 tests, leaves {'DEC': 21, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / M / naive-r1: start (budget 67108864)
+real / M / naive-r1: COVERED, 816084 tests, leaves {'DEC': 1457, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / M / ge-r1: start (budget 67108864)
+real / M / ge-r1: COVERED, 6277 tests, leaves {'DEC': 21, 'BAND': 2, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}

@@ -1,0 +1,22 @@
+real / W / naive: start (budget 67108864)
+  naive: 50000 boxes, 6019874 tests, queue 19859
+  naive: 100000 boxes, 12740591 tests, queue 36459
+  naive: 150000 boxes, 19719681 tests, queue 56631
+  naive: 200000 boxes, 26861769 tests, queue 71689
+  naive: 250000 boxes, 34117768 tests, queue 105765
+  naive: 300000 boxes, 41476193 tests, queue 112493
+  naive: 350000 boxes, 48906595 tests, queue 119865
+  naive: 400000 boxes, 56183869 tests, queue 153675
+  naive: 450000 boxes, 63470551 tests, queue 167915
+real / W / naive: BUDGET, 67108864 tests, leaves {'DEC': 161673, 'BAND': 0, 'OPEN_BUDGET': 151731, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / W / ge: start (budget 67108864)
+real / W / ge: COVERED, 572 tests, leaves {'DEC': 8, 'BAND': 0, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / W / naive-r1: start (budget 67108864)
+  naive-r1: 50000 boxes, 13523475 tests, queue 16189
+  naive-r1: 100000 boxes, 26628532 tests, queue 40219
+  naive-r1: 150000 boxes, 39522376 tests, queue 47759
+  naive-r1: 200000 boxes, 52353370 tests, queue 66023
+  naive-r1: 250000 boxes, 65052125 tests, queue 86933
+real / W / naive-r1: BUDGET, 67108864 tests, leaves {'DEC': 87876, 'BAND': 0, 'OPEN_BUDGET': 82331, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / W / ge-r1: start (budget 67108864)
+real / W / ge-r1: COVERED, 2816 tests, leaves {'DEC': 8, 'BAND': 0, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}

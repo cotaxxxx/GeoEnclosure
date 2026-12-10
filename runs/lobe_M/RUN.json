@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "started": "2026-12-10T13:39:15+0900",
+ "finished": "2026-12-10T13:39:15+0900",
+ "argv": [
+  "--problem",
+  "real",
+  "--case",
+  "M",
+  "--bundle-commit",
+  "ee4107468d55751fc55249acba81b462877dab9c",
+  "--judge-execution",
+  "2780ca8479b782c7458800859bfa8e2b34fcf067",
+  "../../runs/lobe_M"
+ ],
+ "bundle_commit": "ee4107468d55751fc55249acba81b462877dab9c",
+ "judge_execution": "2780ca8479b782c7458800859bfa8e2b34fcf067",
+ "budget": 67108864,
+ "versions": [
+  "naive",
+  "ge",
+  "naive-r1",
+  "ge-r1"
+ ],
+ "library_sha256": "8322d8e446b132d855053e56fa71d18d7e8a1b3030b6da0ada463a0456ca1b03",
+ "inputs_sha256": "1081f4f114079667688a1d116f387e2a132aef6ce94ca3df72f60332d483b368",
+ "runner_sha256": "d6fe012f46050498a890247b8227b1d50df0959975353fffe4dc19dfcafac138",
+ "python": "3.14.4"
+}
