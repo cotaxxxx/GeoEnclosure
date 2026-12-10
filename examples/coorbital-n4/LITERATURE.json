@@ -1,0 +1,36 @@
+{
+  "date_jst": "2026-12-11",
+  "approval": "COORBITAL_N4_PRIMARY_PREREG_APPROVAL",
+  "ruling": "9a78e35e317b6d8a0f09fd2237983db319c40d1e",
+  "status": "KNOWN_ANALYTICALLY",
+  "scope": "平面・ニュートン力、主星1と等質量4衛星の非合体の無限小質量極限。回転・鏡映・番号の付け替えを除く。",
+  "sources": [
+    {
+      "authors": "Alain Albouy and Yanning Fu",
+      "title": "Relative equilibria of four identical satellites",
+      "arxiv": "0902.3215v1",
+      "journal": "Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+      "volume": 465,
+      "year": 2009,
+      "pages": "2633–2645",
+      "doi": "10.1098/rspa.2009.0115",
+      "access": "原論文PDFの定理（印刷前版p.4）、§2の式(1),(2)、§3の対称性、§4の命題4・5とその証明の説明。巻・ページ・DOIは第一著者の掲載目録でも確認。",
+      "url": "https://arxiv.org/pdf/0902.3215",
+      "bibliography": "https://perso.imcce.fr/alain-albouy/albo_preprint.html",
+      "result": "E1=(60,120,120,60)度、E2=(a,b,a,d)で0<b<a<180<d、2a+b+d=360、E3=正方形。全解の鏡映対称性を証明。対角線を軸とする2解と隙間を通る軸の2解のうち正方形が共通。§4では以前の対称配置の分類の一部に完全な証明も与える。"
+    },
+    {
+      "authors": "Josep M. Cors, Jaume Llibre and Mercè Ollé",
+      "title": "Central configurations of the planar coorbital satellite problem",
+      "year": 2004,
+      "volume": 89,
+      "pages": "319–342",
+      "doi": "10.1023/B:CELE.0000043569.25307.ab",
+      "url": "https://web.mat.upc.edu/merce.olle/articles/030402olle.pdf",
+      "access": "著者掲載の原論文PDF、§2の原方程式、§3の表3・§§5–6。証明の補完関係はAlbouy–Fu §4も照合。",
+      "result": "対称配置の分類と数値表を区別。表3は正方形を省く2列。第2列を巡回して E2 の探索中心を選べる。数表を排除条件に用いない。"
+    }
+  ],
+  "collision_bound": "上記定理の各解の数値隙間に依存せず、四体の力の釣合いから各隙間>1/256周を直接導く。小さい前向きギャップuの力を打ち消すために直前のギャップはπu以下になり、この含意を3回適用すると全周に届かない。定数つきの証明をDERIVATION.mdに固定する。",
+  "role": "既知の正答との照合。Geo版が利用する分類文献の部分は鏡映対称性まで。根箱での存在・一意性と3類以外の排除は各版の計算に残す。"
+}
