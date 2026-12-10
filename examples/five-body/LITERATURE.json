@@ -1,0 +1,222 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "how_read_levels": {
+  "page_image": "ページの画像を見た",
+  "text_layer": "論文そのものの文字",
+  "abstract_only": "要旨のページだけ",
+  "search_snippet": "検索の道具が返した抜粋だけ（要旨のページより弱い）",
+  "citation_of_citation": "別の論文がそう書いている",
+  "not_verified": "未確認"
+ },
+ "summary": [
+  "全 μ で数を確定した証明は、読めた範囲にはない。ただし候補が 1 つある：J. F. Barros, Celest. Mech. Dyn. Astron. 135:12 (2023), DOI 10.1007/s10569-023-10127-6。検索の抜粋によれば、中心つき正三角形の制限 (4+1) 体問題の中心配置を中心の質量を動かして数え、分かれを saddle-node と分類したとある。本文も要旨のページも開けていない（出版社のホストがこの作業機から届かない）。未確認。",
+  "Garcia-Azpeitia & Ize, arXiv:1303.6327 (Celest. Mech. Dyn. Astron. 110 (2011) 217), Cor. 16, Prop. 17, 19：n >= 3 の輪と任意の中心の質量で、臨界点は対称な半直線の上だけ／頂点を通る半直線にちょうど 2 個／反対側の半直線に少なくとも 1 個、中心の質量が 0 に近いとさらに 2 個、大きいと 1 個だけ。しきい値は量で与えられておらず、中間の質量と上界は扱われていない。p.16-17 はページ画像。",
+  "Zotos & Suraj, arXiv:1801.01378：9／15／10 と μ* = 0.98617276 は数値（p.4 ページ画像）。μ* での数は書かれていない。",
+  "Arustamyan ほか, arXiv:2106.11416：中心の質量が十分小さいとき 15 個以上（定理 3.2）。全部の数は問いとして残す。",
+  "Bang & Elmabsout 2003/2004、Ollongren 1988、Kalvouridis、Arribas & Elipe 2004、Barros & Leandro 2011/2014、Kulevich-Roberts-Smith 2009、Leandro 2006 は開けなかった（引用の引用のみ）。Garcia-Azpeitia & Ize p.17 は『[Bang & Elmabsout 2004] では、ほかに臨界点があるかは開いたまま』と書く。",
+  "正三角形の制限四体問題（μ = 1）：Figueras-Tucker-Zgliczynski, arXiv:2204.08812 定理 6（文字）：8、9、10 個のいずれか。等質量は 10 個の領域。もとは Barros & Leandro（引用の引用）。"
+ ],
+ "seen_by_the_maker": [
+  {
+   "source": "Garcia-Azpeitia & Ize, arXiv:1303.6327",
+   "page": "p. 17 (Prop. 18, 19 and the text between)",
+   "how_read": "page_image",
+   "note": "'We proved that there may be more critical points only if phi = pi/n.' / 'in [3], the question of the existence of more critical points was left open.'"
+  }
+ ],
+ "other_pages": "残りの項目は、作った者の助手の処理（同じセッション）が読んだもの",
+ "entries": [
+  {
+   "item": 1,
+   "statement": "Zotos & Suraj: effective potential and constant k; primaries' positions; mass parameter.",
+   "source": "E.E. Zotos, Md S. Suraj, 'Basins of attraction of equilibrium points in the planar circular restricted five-body problem', arXiv:1801.01378 (Astrophys. Space Sci. 2018)",
+   "locator": "Sect. 2, p. 2-3, Eqs. (1)-(3); Sect. 3, p. 3",
+   "how_read": "text_layer",
+   "quotation": "'The dimensionless masses of the primaries are m0 = beta m, m1 = m2 = m3 = m = 1, while the positions of their centers are: (x0, y0) = (0, 0), (x1, y1) = (1/sqrt(3), 0), (x2, y2) = (-x1/2, 1/2), and (x3, y3) = (x2, -y2).' ... 'According to Ollongren (1988) the time-independent effective potential function of the CR5BP is Omega(x, y) = k sum_{i=0}^{3} m_i/r_i + (1/2)(x^2 + y^2), (1) where k = 1/(3(1 + beta sqrt(3))), (2)' ... 'we can easily define a mass parameter mu = 1/(1 + beta) ... Therefore we have that mu (0, 1] when beta in [0, infinity).'",
+   "convention_note": "Triangle side a = 1 (circumradius 1/sqrt(3)), peripheral masses 1, central mass beta, rotating frame with unit angular velocity; k = 1/(3(1+beta*sqrt(3))) multiplies ALL four mass terms. mu = 1/(1+beta): mu=1 is NO central mass (restricted 4-body), mu->0 is infinite central mass. The fraction layout of Eq. (2) is reconstructed from the text layer ('k = 1 / 3(1 + beta sqrt 3)'); the page image of p. 3 was rendered but not inspected.",
+   "remarks": "The printed sentence literally reads 'mu (0, 1]' (the 'in' symbol is lost in the text layer)."
+  },
+  {
+   "item": 1,
+   "statement": "Zotos & Suraj: number of equilibrium points is 9 for mu in (0, 0.98617275], 15 for mu in [0.98617276, 1), 10 for mu = 1; critical value mu* = 0.98617276. Obtained numerically (no proof).",
+   "source": "arXiv:1801.01378",
+   "locator": "Sect. 3, p. 4, text after Eq. (9); Fig. 2, Fig. 3",
+   "how_read": "page_image",
+   "quotation": "'The corresponding coordinates (x, y) of the libration points can be determined by solving numerically the system of the first order derivatives Omega_x(x, y) = 0, Omega_y(x, y) = 0. (9) The total number of libration points in the CR5BP is a function of the mass parameter mu. In particular - When mu in (0, 0.98617275] there exist nine equilibrium points: three collinear and six non-collinear points (see panel (a) of Fig. 2). - When mu in [0.98617276, 1) there exist fifteen equilibrium points: five collinear and ten non-collinear points (see panel (b) of Fig. 2). - When mu = 1 there are ten libration points, as in the restricted equilateral four-body problem with three equal masses. The value mu* = 0.98617276 is a critical value of the mass parameter, since it delimits the point where the number of the equilibrium points changes.'",
+   "convention_note": "mu = 1/(1+beta). mu* = 0.98617276 corresponds to beta* = 1/mu* - 1 = 0.0140211 (my arithmetic, not printed in the paper). 'Collinear' = on the x axis (the symmetry axis through P1).",
+   "remarks": "The statement is asserted without any proof or error analysis; the only method named is numerical solution of Eq. (9). The two intervals leave the gap (0.98617275, 0.98617276) and the count exactly at the bifurcation value is not discussed (a secondary search snippet about the ring-problem literature says 4N points at the critical beta; unverified). Abstract and conclusions both say 'We numerically explore(d)'. The critical value is given to 8 digits with no uncertainty."
+  },
+  {
+   "item": 1,
+   "statement": "Zotos & Suraj: all equilibrium points lie on (evolve along) the three symmetry axes; this is an observation from the numerics, not a theorem.",
+   "source": "arXiv:1801.01378",
+   "locator": "Sect. 3, p. 4-5 (text across the page break) and Fig. 3 (p. 4); Sect. 2 p. 3 for the symmetry lines",
+   "how_read": "text_layer (Fig. 3 itself seen as page_image)",
+   "quotation": "'When mu = mu* three additional pairs of libration points appear. ... Our analysis suggests that L1, L8, L9, L11, L12, and L14 collide with the origin when mu = 1. We observe that all the equilibrium points evolve along the axes of symmetry y = 0, y = sqrt(3) and y = -sqrt(3).' Also (Sect. 2): 'we obtain the two additional lines of symmetry of the system, that is y = sqrt(3) and y = -sqrt(3).'",
+   "convention_note": "As printed the lines are 'y = sqrt(3)' and 'y = -sqrt(3)'; from Fig. 3 these are evidently the lines y = +-sqrt(3) x (an 'x' is missing in the text layer, twice).",
+   "remarks": "Wording is 'We observe' / 'Our analysis suggests'. Sect. 4.2 adds: 'there are fifteen equilibrium points: five on the x axis and ten with y != 0'."
+  },
+  {
+   "item": 1,
+   "statement": "Zotos & Suraj's description of Ollongren (1988): nine libration points in total.",
+   "source": "arXiv:1801.01378",
+   "locator": "Sect. 1, p. 2",
+   "how_read": "text_layer (of Zotos & Suraj); citation_of_citation for Ollongren",
+   "quotation": "'... a mass of beta > 0 times the mass of one of the three primary bodies is situated at the centre of mass. For beta = 0, this particular case of the restricted five-body problem is reduced to the restricted four-body problem. He has obtained nine libration points in total, where three of them become stable when beta > 43.18, while for smaller values all the libration points are linearly unstable.'",
+   "convention_note": "beta = central mass / peripheral mass.",
+   "remarks": "Zotos & Suraj do not comment on the discrepancy between 'nine in total' (attributed to Ollongren, apparently without a restriction on beta) and their own 15 points for beta < ~0.014."
+  },
+  {
+   "item": 2,
+   "statement": "Arustamyan et al.: theorems. Thm 2.1 generic finiteness and non-degeneracy; Thm 2.2 generic lower bound n+1; Thm 3.1 generic upper bound 4^{n+2}; Thm 3.2 N(n) >= 5n-5; Question 1 asks whether N(n) = 5n-5.",
+   "source": "N. Arustamyan, C. Cox, E. Lundberg, S. Perry, Z. Rosen, 'On the Number of Equilibria Balancing Newtonian Point Masses with a Central Force', arXiv:2106.11416v1 (J. Math. Phys. 62, 112901 (2021) per search listing)",
+   "locator": "Thm 2.1 p. 4; Thm 2.2 p. 5; Thm 3.1 p. 8; Conjecture 1 p. 10; Thm 3.2 p. 10; Claims 1-2 p. 11; Question 1 p. 13",
+   "how_read": "text_layer",
+   "quotation": "'Theorem 2.1. For a generic set of parameters (i.e., outside a set of measure zero), the potential function F defined in (1) has finitely many critical points all of which are non-degenerate' | 'Theorem 2.2. For a generic set of parameters, the number of critical points of F is bounded from below by n + 1.' | 'Theorem 3.1. For a generic set of parameters, the maximum number N(n) of equilibria for Problem 1 satisfies N(n) <= 4^{n+2}.' | 'Theorem 3.2. The maximum number N(n) of solutions to (6) satisfies the lower bound N(n) >= 5n - 5 for all n >= 2.' | 'Claim 1. There are two equilibria on each of the rays of type A. Claim 2. For m sufficiently large, there are three equilibria on each of the rays of type B.' | 'Our results show that 5n - 5 <= N(n) <= 4^{n+2}. ... Question 1. Does the maximum number of equilibria for Problem 1 satisfy N(n) = 5n - 5?'",
+   "convention_note": "IMPORTANT: their n counts ALL point masses including the central one. The triangle-plus-centre problem is n = 4 (written 'n = 3 + 1' in their Fig. 1), so 5n - 5 = 15. Their potential is F(z) = |z|^2/2 + sum m_i/|z - z_i| (Eq. (1)). In the proof of Thm 3.2 the centre has unit mass and the n-1 peripheral masses m sit on the unit circle; 'm sufficiently large' = central mass relatively small. Type A rays pass through the peripheral primaries (angle 2k pi/(n-1)); type B rays are the bisecting rays (printed as angle (2k+1)pi/n, presumably (2k+1)pi/(n-1)).",
+   "remarks": "Theorem 3.2 proves only EXISTENCE of at least 2(n-1) + 3(n-1) = 5n-5 on-axis equilibria for sufficiently small relative central mass (intermediate value theorem on rays). It does not prove 'exactly', does not exclude off-axis equilibria, gives no explicit threshold, and says nothing for other central masses. Fig. 1 caption: 'In the n = 3 + 1 case, the peripheral masses each have mass 1 and the small central mass has mass 1/100.'"
+  },
+  {
+   "item": 2,
+   "statement": "Arustamyan et al.: what they say is known. Equilateral triangle WITHOUT central mass: KRS09 upper bound 196 by BKK, BL14 complete classification / sharp bound 10 by rigorous numerics. Ring with central mass: only Kalvouridis' numerical investigation, 5n-5 'conjectured' from numerics. They do NOT cite Bang & Elmabsout, Arribas & Elipe, Ollongren or Zotos, and attribute nothing to Barros & Leandro about the centred triangle.",
+   "source": "arXiv:2106.11416v1",
+   "locator": "Abstract p. 1; Introduction p. 2; Sect. 3.1 p. 7-8; proof of Thm 3.2 p. 11; reference list p. 14-15",
+   "how_read": "text_layer",
+   "quotation": "Abstract: 'Previous numerical observations indicate that these configurations can produce as many as 5n-5 equilibria. We verify analytically that the ring configuration has at least 5n-5 equilibria when the central mass is sufficiently small.' | Intro: 'Previous work on Problem 1 has been restricted to special cases emerging from the above-mentioned application in celestial mechanics. In [KRS09], the authors use BKK (Bernstein-Khovanskii-Kushnirenko) theory to prove an upper bound on the number of equilibria for the case of n = 3 point masses located at the vertices of an equilateral triangle. A complete classification of the number of equilibria was provided in [BL14] using rigorous numerical analysis. In [Kal98], the author performs a numerical investigation of the number of equilibria when the point masses are located at vertices of a regular (n - 1)-gon along with a point mass located at the center, and when the central mass is sufficiently small in comparison with the peripheral masses the system is conjectured to have 5n - 5 equilibria based on numerical computations. We verify this analytically in Theorem 3.2 below.' | Sect. 3.1: 'In [KRS09], the authors consider a special class of equilateral triangle examples, where they use BKK theory to obtain an upper bound of 196. The sharp upper bound of 10 was obtained later [BL14] using a rigorous computational study of the bifurcation curve (a curve in the reduced parameter space separating cases according to number of equilibria).' | Proof of Thm 3.2: 'We will show that this configuration admits (at least) 5n - 5 equilibria, which agrees with numerical evidence from [Kal98].'",
+   "convention_note": "Here 'n = 3 point masses at the vertices of an equilateral triangle' is the restricted FOUR-body problem (no central mass). [Kal98] = Kalvouridis, Astrophys. Space Sci. 260(3):309-325, Nov 1998; [BL14] = Barros & Leandro SIAM J. Math. Anal. 46(2):1185-1203; [KRS09] = Kulevich, Roberts, Smith, Qual. Theory Dyn. Syst. 8(2):357-370.",
+   "remarks": "As of June 2021 these authors regarded the count for the ring-with-centre as known only numerically. grep of the full text for 'Bang' / 'Elmabsout' / 'Arribas' / 'Ollongren' / 'Zotos' gives no hits (they were evidently unaware of Garcia-Azpeitia & Ize 2011, which already contains the small-central-mass existence result; see item 7)."
+  },
+  {
+   "item": 3,
+   "statement": "Bang & Elmabsout 2004 (and 2003): PAPERS NOT READ. According to Garcia-Azpeitia & Ize, B&E 2004 proves existence (and stability) of three Z_n-orbits of equilibria (i.e. 3N points: two on each vertex ray, one outside on each bisector ray) for every central mass, and LEFT OPEN the question of the existence of more critical points. No source I could read says B&E prove a 3N/4N/5N count.",
+   "source": "C. Garcia-Azpeitia, J. Ize, 'Global bifurcation of planar and spatial periodic solutions in the restricted n-body problem', arXiv:1303.6327 (Celest. Mech. Dyn. Astron. 110 (2011) 217-227 per the citation in arXiv:1601.06160); their refs [2] = Bang & Elmabsout, J Phys 36(45):11435-11450 (2003), [3] = Bang & Elmabsout, Celestial Mech Dynam Astronom 89(4):305-318 (2004)",
+   "locator": "arXiv:1303.6327 PDF p. 17, text after the proof of Proposition 17 and before Proposition 18; reference list p. 22",
+   "how_read": "citation_of_citation (the citing paper itself read as page_image, p. 16-17)",
+   "quotation": "'In the article [3], the existence of these three orbits of equilibrium points is proven, as well as their stability. However, our proofs are simpler.' ... 'Now, in [3], the question of the existence of more critical points was left open. Actually, for n = 2 and mu > 0 we can prove the following: Proposition 18 ...' ; and p. 15: 'In [2], one may find an integral representation which is used to prove the next corollary.'",
+   "convention_note": "In Garcia-Azpeitia & Ize: n = number of peripheral bodies (mass 1 each, on the unit circle after scaling), mu = central mass (so mu here is NOT Zotos' mu; mu/1 = beta). phi = 0 is the ray through a primary, phi = pi/n the bisector ray.",
+   "remarks": "This is the strongest evidence obtained on item 3 and it is second-hand. It indicates: (i) B&E 2004 = existence + linear stability of 3N on-axis equilibria, for general N (the citing papers state results for general n, with stability of S3 for n >= 7); (ii) B&E did not prove that there are no others; (iii) the integral representation from B&E 2003 is the tool Garcia-Azpeitia & Ize use to show all equilibria are on the axes (whether B&E themselves state that corollary is not known to me)."
+  },
+  {
+   "item": 3,
+   "statement": "Independent second-hand descriptions of Bang & Elmabsout 2004: positions S1 > 1 and 0 < S2 < 1 on the semi-axis theta = 0 and S3 > 1 on theta = pi/n; S1, S2 unstable for every m0 > 0, S3 linearly stable for n >= 7 if m0/M large; method = means of functions on regular n-gons (B&E 2003). Errors in B&E's computations on p. 312-313 are reported.",
+   "source": "J. Xie, B. Liu, Q. Zhou, 'Linear stability of the elliptic relative equilibria for the restricted N-body problem: two special cases', arXiv:2310.00286v2; C. Chu, 'On the linear stability of elliptic relative equilibrium in planar restricted (n+1)-body problem', arXiv:2611.29743; R. Calleja, E. Doedel, C. Garcia-Azpeitia, 'Symmetry-breaking for a restricted n-body problem in the Maxwell-ring configuration', arXiv:1601.06160",
+   "locator": "arXiv:2310.00286v2 Sect. 1 (before Theorem 1.4) and Remark A.4; arXiv:2611.29743 Sect. 1 (before Theorem 1.9); arXiv:1601.06160 Sect. 2 (after Eq. (2))",
+   "how_read": "citation_of_citation (citing papers read in text_layer)",
+   "quotation": "Xie-Liu-Zhou: 'In [1], D. Bang and B.Elmabsout determine the positions of relative equilibrium for the massless body lying (up to rotations of angle 2 pi/n) on the semi-axes theta = 0 and theta = pi/n (see Figure 3): (i) On the semi-axis theta = 0, there are two solutions rho = S1 > 1, and rho = S2, 0 < S2 < 1; (ii) On the semi-axis theta = pi/n, there is one solution rho = S3 > 1. ... In the same paper, D. Bang and B.Elmabsout have proved that S1 and S2 are spectrally unstable for every m0 > 0, while S3 is linearly stable for n >= 7 if m0/m is sufficiently large. Their analysis was based on the methods which analytically compute means of functions on regular n-gons and study cyclic quantities of the complex variables in [2].' | Remark A.4: 'In the case theta = pi/n, there are errors in the original computations of omega^2 on p. 312 and l3(s, pi/n) on p. 313 in [1] by D. Bang and B. Elmabsout.' | Calleja-Doedel-Garcia-Azpeitia: 'In this respect the existence of three Z_n-orbits of equilibria for any value of mu is proved in [1,3]. For small mu, two additional Z_n-orbits of equilibria appear close to the origin [3]; see Figure 1.' (their [1] = Bang & Elmabsout 2004, [3] = Garcia-Azpeitia & Ize 2011)",
+   "convention_note": "Xie-Liu-Zhou: n peripheral masses m, central mass m0, M = n m. The 'm0/m' fraction is reconstructed from a broken text layer ('if mm0 is sufficiently large'); Chu prints 'm0/M'.",
+   "remarks": "Three independent citing papers describe B&E 2004 as giving exactly three on-axis families (3N equilibria); none says B&E count 4N or 5N or prove completeness. The page numbers 312-313 cited for B&E's computations are consistent with the 305-318 page range. A search-engine summary of a record on portal.mardi4nfdi.de (zbMATH-type review, page not opened) says: N equal masses on a regular N-gon around central mass m0; 'the cases m0 = 0 and m0 > 0 are analyzed separately'; existence of relative equilibria and linear stability are established (search_snippet only)."
+  },
+  {
+   "item": 4,
+   "statement": "Ollongren 1988: PAPER NOT READ. Only second-hand: 'nine libration points in total', three of them stable for beta > 43.18 (per Zotos & Suraj). Whether Ollongren restricts the parameter range or proves the count is unknown to me.",
+   "source": "A. Ollongren, J. Symbolic Computation 6 (1988) 117-126, DOI 10.1016/S0747-7171(88)80027-0 (bibliographic data from search listing of Crossref/OpenAlex records); description from arXiv:1801.01378 Sect. 1 p. 2",
+   "locator": "see item 1, fourth entry",
+   "how_read": "citation_of_citation",
+   "quotation": "(Zotos & Suraj) 'He has obtained nine libration points in total, where three of them become stable when beta > 43.18, while for smaller values all the libration points are linearly unstable.'",
+   "convention_note": "beta = central mass in units of a peripheral mass.",
+   "remarks": "sciencedirect.com was not tried after two other hosts were refused by the session network policy. The title ('an analysis with computer algebra') suggests computation, but that is an inference from the title only."
+  },
+  {
+   "item": 5,
+   "statement": "Kalvouridis 1998/1999 ring problem: PAPER NOT READ. Second-hand: numerical investigation; 5(n-1) [= 5N] equilibria for sufficiently small central mass is 'conjectured ... based on numerical computations' (Arustamyan et al.). Zone names A1, A2, B, C1, C2 and exact thresholds could not be verified.",
+   "source": "T.J. Kalvouridis, 'A planar case of the n + 1 body problem: the ring problem', Astrophys. Space Sci. 260(3):309-325 (Nov 1998 per Arustamyan et al.'s reference list); described in arXiv:2106.11416v1 p. 2 and p. 11",
+   "locator": "arXiv:2106.11416v1 Introduction p. 2",
+   "how_read": "citation_of_citation",
+   "quotation": "'In [Kal98], the author performs a numerical investigation of the number of equilibria when the point masses are located at vertices of a regular (n - 1)-gon along with a point mass located at the center, and when the central mass is sufficiently small in comparison with the peripheral masses the system is conjectured to have 5n - 5 equilibria based on numerical computations.'",
+   "convention_note": "Arustamyan's n includes the centre.",
+   "remarks": "Search-engine summaries (search_snippet only, pages not opened, sources not identified precisely) say of the ring-problem literature: equilibrium points group in zones of N points on circles, 'from a minimum of three to a maximum of five zones', 'when beta = beta*_N there are 4N equilibrium points', and '3P, 4P or 5P equilibrium points, depending on the ratio of the ring particle mass to the central body mass'; a Croustalloudi paper is summarised as 'five equilibrium zones when beta is below a critical value, and three zones when beta is at or above it'. None of these snippets indicates a proof."
+  },
+  {
+   "item": 5,
+   "statement": "Arribas & Elipe 2004: PAPER NOT READ. Second-hand: they 'pointed out' the two extra bisector-ray equilibria (r4, r5) for small central mass; grouped by Garcia-Azpeitia & Ize among papers 'where a numerical classification ... is done'.",
+   "source": "M. Arribas, A. Elipe, 'Bifurcations and equilibria in the extended n-body ring problem', Mech Res Comm 31(1):1-8 (2004), as cited in arXiv:1303.6327 ref. [1]",
+   "locator": "arXiv:1303.6327 p. 17 (after proof of Proposition 19) and Introduction p. 2",
+   "how_read": "citation_of_citation",
+   "quotation": "'The existence of the solutions r4 e^{i pi/n} and r5 e^{i pi/n} was pointed out in the paper [1].' ; Introduction: 'we mention some of the more recent papers in the bibliography, in particular [1], [3], [14] and [5], where a numerical classification of the different types of orbits is done.'",
+   "convention_note": "",
+   "remarks": "A search-engine summary of a ResearchGate listing says the paper finds 'the equilibria, their linear stability, and the bifurcations as a function of the central primary's mass, parameter beta' (search_snippet)."
+  },
+  {
+   "item": 6,
+   "statement": "Equilateral restricted four-body problem (no central mass): Barros & Leandro proved exactly 8, 9 or 10 relative equilibria depending on the three primary masses (computer-assisted, algebraic/tropical geometry); Kulevich-Roberts-Smith proved finiteness with upper bound 196 (BKK); Figueras-Tucker-Zgliczynski gave a new computer-assisted proof (interval/real analysis). Equal masses give 10.",
+   "source": "J.-Ll. Figueras, W. Tucker, P. Zgliczynski, 'The number of relative equilibria in the PCR4PB', arXiv:2204.08812v1 (read directly); Barros & Leandro SIAM J. Math. Anal. 43 (2011) 634-661 and 46 (2014) 1185-1203, Kulevich-Roberts-Smith QTDS 8 (2009) 357-370 (NOT read)",
+   "locator": "arXiv:2204.08812v1 Abstract; Introduction p. 2; Sect. 5 Theorems 6-9 (p. 10-11); Fig. caption 'Near equal masses yield ten relative equilibria'",
+   "how_read": "text_layer for Figueras et al.; citation_of_citation for Barros & Leandro and Kulevich et al.",
+   "quotation": "'Looking at the restricted 4-body problem (i.e. when one of the planets has an infinitesimally small mass), Kulevich et al [7] proved finiteness with an upper bound of 196 relative equilibria. This, however, was assumed to be a great overestimation, and later Barros and Leandro [2, 3] proved that there could only be 8, 9 or 10 relative equilibria - depending on the three primary masses. The proof is based on techniques from algebraic (or tropical) geometry, used to count solutions to systems of very large polyomial equations.' | 'Theorem 6. For each m in M there are exactly 8,9 or 10 relative equilibria (i.e., solutions to the critical equation grad_z V(z; m) = 0) in C. This result was originally established by Barros and Leandro [3] using algebraic techniques.' | 'Theorem 7. ... (a) For parameters (s, t) = (1/4, 1/4), there are exactly 8 solutions in C. (b) For parameters (s, t) = (9/20, 3/5), there are exactly 10 solutions in C.' | 'Theorem 8 ... (b) For all parameters (s, t) in P2, no solution in C bifurcates. It follows that the number of solutions in P1 and P2 is constant (8 and 10, respectively).' and 'the parameter set P2 = [0, 0.5] x [0.58, 0.67]. ... region contains the point of equal masses.'",
+   "convention_note": "Masses normalised (their Fig. 2: 'Equal masses: m1 = m2 = m3 = 1/3'); (s, t) are their reduced mass coordinates.",
+   "remarks": "The '10 for equal masses' conclusion is: equal-mass point lies in P2 (their sentence) + Theorem 8(b). I did not locate a sentence 'for equal masses there are exactly 10' as a stand-alone theorem. Method in both proofs is computer-assisted."
+  },
+  {
+   "item": 6,
+   "statement": "Further second-hand descriptions of Barros & Leandro 2011/2014 and of Leandro 2006 / Pedersen / Simo / Arenstorf.",
+   "source": "J.A. Zepeda Ramirez, M. Alvarez-Ramirez, 'Equilibrium points and their linear stability in the planar equilateral restricted four-body problem: a review and new results', arXiv:2206.14856; arXiv:2510.25649 ('Degeneracy of Planar Central Configurations in the N-Body Problem'); arXiv:2106.11416",
+   "locator": "arXiv:2206.14856 Sect. 1 p. 2-3 and Sect. 3; arXiv:2510.25649 Introduction",
+   "how_read": "citation_of_citation (citing papers in text_layer)",
+   "quotation": "Zepeda & Alvarez: 'These studies were eventually completed by Barros and Leandro [6, 7]. They were able to give a mathematically rigorous computer-assisted proof proving that, B is a simple, closed, continuous curve, which lies inside the triangle Sigma formed by the positive masses. Besides, Leandro and Barros also confirmed that there are either 8, 9, or 10 equilibrium solutions (depending on the primary masses), and proved that 6 of them are outside of the Lagrange equilateral triangle formed by the primary bodies.' ... 'The finiteness of the number of equilibria (central configurations) in the ERFBP is demonstrated by Kulevic et al. [15]. They used tools from algebraic geometry to state that the number of equilibria in the ERFBP is finite for any choice of masses, and is bounded above by ...' ... 'He [Pedersen] proved that, on the bifurcation curve B, there are 9 equilibrium points.' | arXiv:2510.25649: 'any 3-body equilateral triangle central configuration generates exactly 8, 9 or 10 (depending on the primary masses m1, m2, m3) planar four-body central configurations with m4 = 0. Besides this, Barros and Leandro ([3, 4], 2011, 2014) also proved that for the planar restricted 4-body problem the set of degenerate central configurations form a simple closed analytic curve confirming a numerical conclusion by Pedersen ([28], 1944), and the bifurcation set in the mass space is a simple closed continuous curve.'",
+   "convention_note": "",
+   "remarks": "Leandro 2006 (J. Differential Equations 226, 323-351) appears only in the reference list of arXiv:2206.14856 ([16]); I found no description of its content in what I read: not_verified."
+  },
+  {
+   "item": 7,
+   "statement": "Garcia-Azpeitia & Ize prove, for n >= 3 peripheral bodies and ALL central masses mu >= 0: (a) every critical point lies on a symmetry ray (phi = 0 or pi/n), because V_phi = -sin(n phi) * omega with omega > 0; (b) on each vertex ray (phi = 0) there are EXACTLY two critical points for mu > 0 (one in (0,1), one in (1, inf)), both saddles; (c) on each bisector ray (phi = pi/n) there is at least one (r3 > 1, a minimum); (d) for mu near zero there are at least two more on the bisector ray (r4 < r5 < 1), and for mu large r3 is the only one there. The exact count on the bisector ray for intermediate mu is NOT determined.",
+   "source": "C. Garcia-Azpeitia, J. Ize, arXiv:1303.6327",
+   "locator": "Sect. 5 'The Maxwell's Saturn ring': Corollary 16 (p. 15), Proposition 17 and proof (p. 16-17), Proposition 18 (p. 17, n = 2), Proposition 19 (p. 17), Theorems 20-21 (p. 18); Proposition 2 (p. 4) for the Morse relation",
+   "how_read": "page_image (p. 16, 17); text_layer (p. 4, 15, 18)",
+   "quotation": "'Corollary 16 For alpha in (1, 3), the derivative V_r(r, phi) [sic; V_phi in the displayed formula] is the product of -sin(n phi) with a positive function omega(r, phi), V_phi(r, phi) = -sin(n phi) omega(r, phi).' | 'Proposition 17 For alpha in (1, 3) and n >= 3 there are three orbits of critical points. We are showing only the points of the Z_n-orbits with phi in [0, pi/n]: (a) If mu in (0, inf), there are two saddle points at r2 and r1, with 0 < r2 < 1 < r1, and there is a minimum point at r3 e^{i pi/n}, with r3 > 1. (b) If mu = 0, there are two saddle points at r1 and r2 e^{i pi/n}, with 0 < r2 < 1 < r1, and there is a minimum point at r3 e^{i pi/n}, with r3 > 1. Furthermore, there are no other critical points when phi in [0, pi/n).' | Proof: 'Since V_phi(r, phi) = -sin(n phi) omega(r, phi), with a positive function omega(r, phi), then V_phi(r, phi) = 0 only for phi = k pi/n. ... Consequently, the critical points must be in phi in {0, pi/n}' | 'We proved that there may be more critical points only if phi = pi/n. And indeed, for n >= 3 we can find more critical points when mu is near zero. Proposition 19 For n >= 3 and mu near zero the potential has also a minimum and a saddle point at r4 e^{i pi/n} and r5 e^{i pi/n} with r4 < r5 < 1. On the other hand, for mu large, r3 e^{i pi/n} is the only critical point on that line.' | 'Theorem 20 The potential has two Z_n-orbits of saddle points for n >= 2, and one more when n >= 3 and mu is near zero.' | 'Theorem 21 The potential has one Z_n-orbit of minimum points for n >= 2, and one more when n >= 3 and mu is near zero.' | Proposition 2: 'if the potential is a Morse function, then #saddle points = n - 1 + #minimum points' (their n there = number of primaries).",
+   "convention_note": "Potential V(u) = |u|^2/2 + (1/(s+mu)) sum_j phi_alpha(|u - e^{i j zeta}|) + (mu/(s+mu)) phi_alpha(|u|), Newtonian case alpha = 2; n unit masses on the unit circle, mu = central mass (= Zotos' beta; NOT Zotos' mu), s = (1/2^alpha) sum_{j=1}^{n-1} 1/sin^{alpha-1}(j zeta/2), zeta = 2 pi/n. Sign convention: V = +(gravitational) so that minima of V are the 'triangular-type' points and saddles the 'collinear-type' ones. Formula layout of V and s reconstructed from a broken text layer.",
+   "remarks": "Consequence for N = 3 (my inference, not a quotation): all equilibria are on the three symmetry lines; total = 3*(2 + k(mu)) where k(mu) >= 1 is the number of critical points on one bisector ray; k = 1 (9 points) for mu large, k >= 3 (>= 15 points) for mu near 0; no explicit thresholds, and no proof that k is never larger than 3, never takes other values, or changes only once. 'mu near zero' and 'mu large' are not quantified ('by continuity'; 'it is easy to see'). The corollary rests on an integral representation from Bang & Elmabsout 2003 (not read by me); the authors say 'a direct proof of the integral representation and of this corollary will be given in the last section' (not inspected by me). Corollary 16 as printed has a typo (V_r for V_phi)."
+  },
+  {
+   "item": 7,
+   "statement": "J.F. Barros 2023 (Celest. Mech. Dyn. Astron. 135, article 12) is, by its abstract, the paper that counts the central configurations of the restricted (4+1)-body problem with primaries at a CENTERED EQUILATERAL TRIANGLE (and (5+1) with a centered square) as the central mass varies, via the bifurcation set, classifying bifurcations as saddle-node. PAPER NOT READ; this is the prime candidate for a rigorous count for all central masses.",
+   "source": "J.F. Barros, 'Bifurcations and enumeration of central configurations of some planar restricted problems', Celest. Mech. Dyn. Astron. 135:12 (2023), DOI 10.1007/s10569-023-10127-6 (bibliographic data and abstract text as reported by the web-search tool from the Springer page, which I could not open myself)",
+   "locator": "abstract",
+   "how_read": "search_snippet (abstract as relayed by search tool; weaker than abstract_only)",
+   "quotation": "Relayed abstract sentence: 'In this work, we count (classes of) central configurations of the restricted (5+1) and (4+1)-body problems whose primaries form either a centered square or a centered equilateral triangle. In addition, we classify the bifurcations as saddle-node bifurcations.' The search summary adds (paraphrase) that the counting is done 'as the value of the mass of the central body varies' by 'studying the bifurcation set'.",
+   "convention_note": "'Classes of central configurations' = counted up to symmetry, so numbers in that paper may be per symmetry class rather than 9/15.",
+   "remarks": "I could not confirm the theorem statement, the counts, the range of central mass covered, the bifurcation value, or whether the proof is computer-assisted (Barros' earlier work with Leandro is described by others as rigorous computer-assisted). No arXiv version was found. MUST be read from the publisher before any claim of 'proved for all central masses' is made."
+  },
+  {
+   "item": 7,
+   "statement": "No other paper proving the full count for the centred triangle for all central masses was found in arXiv full texts or search results (Arustamyan et al. 2021 give only a lower bound for small central mass; Calleja-Doedel-Garcia-Azpeitia 2016 restate existence results).",
+   "source": "arXiv:2106.11416, arXiv:1601.06160, web searches",
+   "locator": "see items 2 and 3",
+   "how_read": "text_layer / search_snippet",
+   "quotation": "Calleja et al.: 'the existence of three Z_n-orbits of equilibria for any value of mu is proved in [1,3]. For small mu, two additional Z_n-orbits of equilibria appear close to the origin [3]'",
+   "convention_note": "",
+   "remarks": "Barrabes-Cors-Hall, Henot-Rousseau, Fakis-Kalvouridis, Barrio-Blesa-Serrano ('Qualitative analysis of the (N+1)-body ring problem', Chaos Solitons Fractals 36 (2008) 1067-1088), Ascencio-Barrabes-Cors-Vidal (SIAM, Manev potential) were not opened."
+  }
+ ],
+ "is_count_proved_for_all_central_masses": {
+  "answer": "Not established by anything I was able to read; possibly yes in one paper I could not open. PROVED (read by me, arXiv:1303.6327, page images p. 16-17): for every central mass, all equilibria lie on the symmetry axes; exactly two on each vertex ray; at least one on each bisector ray; at least three on each bisector ray when the central mass is near zero, exactly one when it is large -> 9 for large central mass, >= 15 for small central mass, with unquantified thresholds and no control for intermediate values or of an upper bound 3 on the bisector ray. NUMERICAL ONLY (read by me): the 9/15/10 trichotomy and the critical value mu* = 0.98617276 of Zotos & Suraj (arXiv:1801.01378, page image p. 4). OPEN/UNKNOWN TO ME: whether Barros 2023 (CMDA 135:12) rigorously proves the complete count as a function of the central mass - its abstract (seen only as a search-tool relay) says it counts the central configurations for the centered equilateral triangle as the central mass varies.",
+  "basis": [
+   "arXiv:1303.6327 Corollary 16, Propositions 17 and 19, Theorems 20-21 - page_image/text_layer",
+   "arXiv:1303.6327 p. 17: 'in [3] [Bang & Elmabsout 2004], the question of the existence of more critical points was left open' - citation_of_citation for B&E",
+   "arXiv:2106.11416 Abstract/Intro/Thm 3.2: count for the ring with centre known only from Kalvouridis' numerics; they prove only '>= 5n-5 for sufficiently small central mass' - text_layer",
+   "arXiv:1801.01378 Sect. 3 - page_image: numerical",
+   "Barros 2023 abstract - search_snippet only, paper not read"
+  ],
+  "caveat": "Bang & Elmabsout 2004 itself was not read; the statement that it does not prove a complete count rests on four citing papers (Garcia-Azpeitia & Ize 2011, Calleja et al. 2016, Xie-Liu-Zhou 2023/24, Chu) which consistently describe it as proving existence and stability of three on-axis families."
+ },
+ "not_verified": [
+  "Bang & Elmabsout 2004, Celest. Mech. Dyn. Astron. 89, 305-318 (DOI 10.1023/B:CELE.0000043568.88562.bf): not read, not even the abstract (link.springer.com refused by session network policy). Only citation_of_citation.",
+  "Bang & Elmabsout 2003, J. Phys. A 36, 11435-11450: not read. Only citation_of_citation (integral representation used for Corollary 16 of arXiv:1303.6327).",
+  "Elmabsout's earlier papers: not read (one search snippet mentions an Elmabsout 1994 stability result for nu >= 7).",
+  "Ollongren 1988, J. Symbolic Computation 6, 117-126: not read; 'nine libration points', 'beta > 43.18' only via Zotos & Suraj.",
+  "Kalvouridis 1998/1999, Astrophys. Space Sci. 260, 309-325: not read; zone names A1, A2, B, C1, C2 and thresholds unverified. Publication year is given as Nov 1998 by Arustamyan et al. and as 1999 elsewhere.",
+  "Arribas & Elipe 2004, Mech. Res. Comm. 31, 1-8: not read.",
+  "Barros & Leandro 2011 and 2014 (SIAM J. Math. Anal.): not read; described consistently by three arXiv papers.",
+  "Kulevich, Roberts & Smith 2009: not read; bound 196 via two arXiv papers.",
+  "Leandro 2006, J. Differential Equations 226: not read, no description found.",
+  "Barros 2023, CMDA 135:12: not read; abstract only as relayed by search tool.",
+  "The critical beta values of the ring-problem literature and the claim '4N equilibria at beta = beta*': search snippets only.",
+  "The proof of the integral representation in the last section of arXiv:1303.6327 was not inspected."
+ ],
+ "not_reached": [
+  "ADS, Semantic Scholar, ResearchGate, ScienceDirect, SIAM, zbMATH/MaRDI pages (not attempted after link.springer.com and ddd.uab.cat were refused by the session network policy)",
+  "Barrabes-Cors-Hall; Henot-Rousseau; Fakis & Kalvouridis; Barrio-Blesa-Serrano 2008; Croustalloudi & Kalvouridis; Ascencio-Barrabes-Cors-Vidal 2023",
+  "Published journal version of Arustamyan et al. (J. Math. Phys. 62, 112901) - only arXiv v1 read; of Zotos & Suraj - only the arXiv version read",
+  "Rendered page images exist but were not inspected for: Zotos p. 3 and 5, Arustamyan p. 2, 11-13, Garcia-Azpeitia & Ize p. 15"
+ ]
+}

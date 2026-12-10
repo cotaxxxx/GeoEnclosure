@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "example": "five-body",
+  "problem": {"c": "1"},
+  "artificial": {
+    "problems": {"A": {"c": "27/8"}, "B": {"c": "8/27"}},
+    "trial_budgets": [16384, 262144, 4194304]
+  },
+  "versions": ["naive", "ge"],
+  "budget_tests": 67108864,
+  "bisection_rule": "split the dimension with the smallest level; ties: first dimension first; midpoint; breadth first",
+  "ge": {
+    "rays": ["A", "B"],
+    "s_root": ["0", "4"],
+    "s_far": "4",
+    "level_max": 40,
+    "critical_leaf_level_min": 22
+  },
+  "naive": {
+    "root_box": {"mu": ["0", "1"], "x": ["-4", "4"], "y": ["-4", "4"]},
+    "level_max_per_dimension": 26,
+    "lemma_far_radius": "4",
+    "lemma_outer_disk": "sqrt(k)/4",
+    "lemma_centre_disk": "min(1/5, (k beta / (c + 112 k))^(1/3))"
+  },
+  "checker": {"fixed_point_bits": 120, "sub_levels_max": 6},
+  "entrance": {
+    "ge_level": 10,
+    "ge_points": {
+      "B0": {"ray": "B", "s": "0", "note": "origin leaf (mu -> 1)"},
+      "B1": {"ray": "B", "s": "177/1000", "note": "near the reported fold"},
+      "B2": {"ray": "B", "s": "239/1000", "note": "near the reported zero of n"},
+      "B3": {"ray": "B", "s": "577/1000", "note": "pole of B (mu -> 0)"},
+      "B4": {"ray": "B", "s": "935/1000", "note": "near the reported zero of n"},
+      "B5": {"ray": "B", "s": "2", "note": "outside"},
+      "A0": {"ray": "A", "s": "0", "note": "origin leaf"},
+      "A1": {"ray": "A", "s": "3/10", "note": "between the centre and the primary"},
+      "A2": {"ray": "A", "s": "577/1000", "note": "primary (mu -> 0)"},
+      "A3": {"ray": "A", "s": "118/100", "note": "near the reported zero of n"}
+    },
+    "naive_level": 10,
+    "naive_points": {
+      "N1": {"mu": "1/2", "x": "29/100", "y": "0", "note": "near a reported equilibrium"},
+      "N2": {"mu": "1/2", "x": "1/10", "y": "1/5", "note": "generic point"},
+      "N3": {"mu": "1/2", "x": "3", "y": "3", "note": "far (lemma F)"},
+      "N4": {"mu": "1/2", "x": "577/1000", "y": "0", "note": "primary (lemma S)"},
+      "N5": {"mu": "0", "x": "1/2", "y": "1/2", "note": "box touching mu = 0"},
+      "N6": {"mu": "1", "x": "0", "y": "0", "note": "box touching mu = 1 at the centre"},
+      "N7": {"mu": "9862/10000", "x": "-177/1000", "y": "0", "note": "near the reported fold"}
+    },
+    "time_per_test_max_microseconds": 50
+  }
+}
