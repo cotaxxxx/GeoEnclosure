@@ -1,0 +1,336 @@
+{
+  "family": "successive gap differences",
+  "reader_children": {
+    "both": {
+      "calls": 3,
+      "verified": true
+    },
+    "right_unresolved": {
+      "calls": 3,
+      "verified": false
+    }
+  },
+  "runs": {
+    "geo_2": {
+      "reader": {
+        "calls": 2,
+        "cap": 2,
+        "classes": [
+          "E3"
+        ],
+        "count": null,
+        "nodes": {
+          "SPLIT": 1
+        },
+        "pending": [],
+        "reason": "source incomplete: BUDGET",
+        "status": "UNCONFIRMED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 2,
+        "classes": [
+          "E3"
+        ],
+        "count": null,
+        "nodes": {
+          "SPLIT": 1
+        },
+        "pending": [
+          [
+            "V",
+            "0"
+          ],
+          [
+            "V",
+            "1"
+          ],
+          [
+            "E",
+            ""
+          ]
+        ],
+        "reason": "decision limit",
+        "status": "BUDGET"
+      }
+    },
+    "geo_8192": {
+      "reader": {
+        "calls": 59,
+        "cap": 8192,
+        "classes": [
+          "E3"
+        ],
+        "count": 1,
+        "nodes": {
+          "E3": 6,
+          "NO": 24,
+          "SPLIT": 28
+        },
+        "pending": [],
+        "reason": null,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 59,
+        "cap": 8192,
+        "classes": [
+          "E3"
+        ],
+        "count": 1,
+        "nodes": {
+          "E3": 6,
+          "NO": 24,
+          "SPLIT": 28
+        },
+        "pending": [],
+        "reason": null,
+        "status": "COVERED"
+      }
+    },
+    "geo_reader_2_full_source": {
+      "reader": {
+        "calls": 2,
+        "cap": 2,
+        "classes": [
+          "E3"
+        ],
+        "count": null,
+        "nodes": {
+          "SPLIT": 2
+        },
+        "pending": [],
+        "reason": "decision limit",
+        "status": "BUDGET"
+      }
+    },
+    "naive_2": {
+      "reader": {
+        "calls": 2,
+        "cap": 2,
+        "classes": [
+          "E3"
+        ],
+        "count": null,
+        "nodes": {
+          "SPLIT": 1
+        },
+        "pending": [],
+        "reason": "source incomplete: BUDGET",
+        "status": "UNCONFIRMED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 2,
+        "classes": [
+          "E3"
+        ],
+        "count": null,
+        "nodes": {
+          "SPLIT": 1
+        },
+        "pending": [
+          [
+            "A",
+            "0"
+          ],
+          [
+            "A",
+            "1"
+          ]
+        ],
+        "reason": "decision limit",
+        "status": "BUDGET"
+      }
+    },
+    "naive_8192": {
+      "reader": {
+        "calls": 228,
+        "cap": 8192,
+        "classes": [
+          "E3"
+        ],
+        "count": 1,
+        "nodes": {
+          "E3": 8,
+          "NO": 99,
+          "OUT": 7,
+          "SPLIT": 113
+        },
+        "pending": [],
+        "reason": null,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 228,
+        "cap": 8192,
+        "classes": [
+          "E3"
+        ],
+        "count": 1,
+        "nodes": {
+          "E3": 8,
+          "NO": 99,
+          "OUT": 7,
+          "SPLIT": 113
+        },
+        "pending": [],
+        "reason": null,
+        "status": "COVERED"
+      }
+    },
+    "naive_reader_2_full_source": {
+      "reader": {
+        "calls": 2,
+        "cap": 2,
+        "classes": [
+          "E3"
+        ],
+        "count": null,
+        "nodes": {
+          "SPLIT": 2
+        },
+        "pending": [],
+        "reason": "decision limit",
+        "status": "BUDGET"
+      }
+    }
+  },
+  "status": "PASS",
+  "tamper": {
+    "geo_class": {
+      "calls": 8,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "E2": 1,
+        "NO": 3,
+        "SPLIT": 4
+      },
+      "pending": [],
+      "reason": "unconfirmed leaf V 0111 E2",
+      "status": "UNCONFIRMED"
+    },
+    "geo_count": {
+      "calls": 59,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "E3": 6,
+        "NO": 24,
+        "SPLIT": 28
+      },
+      "pending": [],
+      "reason": "missing coverage or wrong class count",
+      "status": "UNCONFIRMED"
+    },
+    "geo_false_exclusion": {
+      "calls": 33,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "NO": 4,
+        "SPLIT": 4
+      },
+      "pending": [],
+      "reason": "unconfirmed leaf V 0111 NO",
+      "status": "UNCONFIRMED"
+    },
+    "geo_missing": {
+      "calls": 8,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "NO": 3,
+        "SPLIT": 4
+      },
+      "pending": [],
+      "reason": "broken partition",
+      "status": "UNCONFIRMED"
+    },
+    "naive_class": {
+      "calls": 45,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "E2": 1,
+        "NO": 19,
+        "OUT": 1,
+        "SPLIT": 24
+      },
+      "pending": [],
+      "reason": "unconfirmed leaf A 001010111111111 E2",
+      "status": "UNCONFIRMED"
+    },
+    "naive_count": {
+      "calls": 228,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "E3": 8,
+        "NO": 99,
+        "OUT": 7,
+        "SPLIT": 113
+      },
+      "pending": [],
+      "reason": "missing coverage or wrong class count",
+      "status": "UNCONFIRMED"
+    },
+    "naive_false_exclusion": {
+      "calls": 69,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "NO": 20,
+        "OUT": 1,
+        "SPLIT": 24
+      },
+      "pending": [],
+      "reason": "unconfirmed leaf A 001010111111111 NO",
+      "status": "UNCONFIRMED"
+    },
+    "naive_missing": {
+      "calls": 45,
+      "cap": 8192,
+      "classes": [
+        "E3"
+      ],
+      "count": null,
+      "nodes": {
+        "NO": 19,
+        "OUT": 1,
+        "SPLIT": 24
+      },
+      "pending": [],
+      "reason": "broken partition",
+      "status": "UNCONFIRMED"
+    }
+  },
+  "two_class_labels": {
+    "left_left": true,
+    "left_right": false,
+    "right_left": false,
+    "right_right": true
+  }
+}
