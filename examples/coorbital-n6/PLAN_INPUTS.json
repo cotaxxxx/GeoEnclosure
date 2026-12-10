@@ -1,0 +1,82 @@
+{
+  "grade": "DIAGNOSTIC_ONLY",
+  "approval": "COORBITAL_N6_PRIMARY_PREREG_APPROVAL",
+  "request": "d4bc5382d40a1cbdfb0d026351d9edb82cf5b8f6",
+  "literature": "bfc76a4248988f8e67d0aa024ffe72d7cd870b8a",
+  "scale_bits": 48,
+  "gap_turns": "1/256",
+  "precision": [
+    45,
+    65
+  ],
+  "production_cap": 524288,
+  "reader_cap": 2097152,
+  "depth": 105,
+  "reader_extra_depth": 12,
+  "radius_bits": [
+    8,
+    10,
+    12,
+    16
+  ],
+  "polish_steps": 2,
+  "polish_at": "1/32",
+  "classes": [
+    {
+      "id": "R",
+      "degree_gaps": [
+        "60",
+        "60",
+        "60",
+        "60",
+        "60",
+        "60"
+      ]
+    },
+    {
+      "id": "B",
+      "degree_gaps": [
+        "47.5240066",
+        "40.5198694",
+        "40.5198694",
+        "47.5240066",
+        "91.9561240",
+        "91.9561240"
+      ]
+    },
+    {
+      "id": "C",
+      "degree_gaps": [
+        "30.0127857",
+        "28.5367337",
+        "30.0127857",
+        "36.3094839",
+        "198.8187272",
+        "36.3094839"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "chart": "V",
+      "turns": [
+        "1/8",
+        "3/8"
+      ]
+    },
+    {
+      "chart": "E",
+      "turns": [
+        "1/16",
+        "3/16",
+        "5/16"
+      ]
+    }
+  ],
+  "entry_cpu_s": 12,
+  "entry_wall_s": 180,
+  "synthetic_caps": [
+    2,
+    8192
+  ]
+}
