@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:30:34+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary
+[command] env GIT_TERMINAL_PROMPT=0 git clone --single-branch --branch claude-code/bh-shadow-20261210 --no-tags https://github.com/cotaxxxx/GeoEnclosure.git bh_primary 
+Cloning into 'bh_primary'...
+
+[exit] 0 2026-12-10T18:30:35+09:00

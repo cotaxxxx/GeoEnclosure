@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "started": "2026-12-10T18:31:27+0900",
+ "finished": "2026-12-10T18:32:16+0900",
+ "argv": [
+  "--problem",
+  "real",
+  "--bundle-commit",
+  "78bb49783acc8bdabe3e06e3e27980c5dee9f41a",
+  "--judge-execution",
+  "4d13d82024c6fdeddd7f3f509252a304c1b417fe",
+  "../../runs/bh_shadow"
+ ],
+ "bundle_commit": "78bb49783acc8bdabe3e06e3e27980c5dee9f41a",
+ "judge_execution": "4d13d82024c6fdeddd7f3f509252a304c1b417fe",
+ "budget": 67108864,
+ "versions": [
+  "naive",
+  "ge"
+ ],
+ "library_sha256": "6f7331c6b0c9c85462daa3605ed35212974c7bd8adc9e9abbfef0f44b396032c",
+ "inputs_sha256": "fd794c5c04d2e9fbd2b24ba7c47a3aa9924791fb21e6c1d1f0dfab0c190524e3",
+ "runner_sha256": "fde33d5232407545edfc4e28a4b3dcf48c683d6826da82e66ed7909167706633",
+ "python": "3.14.4"
+}

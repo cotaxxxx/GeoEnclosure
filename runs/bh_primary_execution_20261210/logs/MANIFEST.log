@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:30:35+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/bh_primary/examples/bh-shadow
+[command] bash -c $'set -euo pipefail\nprintf \'%s  SHA256SUMS.txt\\n\' "$1" | sha256sum -c -\nsha256sum --quiet -c SHA256SUMS.txt' bh-manifest 8fd01ede2d93e46f0259566aac89e25a8496867b6ec2460ba8877c28c2192a57 
+SHA256SUMS.txt: OK
+
+[exit] 0 2026-12-10T18:30:35+09:00

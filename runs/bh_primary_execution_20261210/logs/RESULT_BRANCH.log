@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:35:34+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/bh_primary
+[command] git switch -c dig/bh-shadow-primary-result-20261210 
+Switched to a new branch 'dig/bh-shadow-primary-result-20261210'
+
+[exit] 0 2026-12-10T18:35:34+09:00

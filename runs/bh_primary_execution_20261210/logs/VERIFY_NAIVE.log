@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:33:48+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/bh_primary/examples/bh-shadow
+[command] env --default-signal=INT python3 -B verify_certificate.py --problem real --jobs 4 ../../runs/bh_shadow/LEDGER_naive.jsonl.gz ../../runs/bh_shadow/VERIFY_naive.json 
+{"verdict": "AGREES", "leaves": {"IN": {"read": 47571, "unread": 0, "opposite": 0}, "OUT": {"read": 151959, "unread": 0, "opposite": 0}, "BAND": {"read": 0, "unread": 0, "opposite": 0}}, "unread": 0, "opposite": 0, "tiling": {"boxes": 1667463, "disjoint_and_filling": true, "beta_chains_ok": true, "three_dimensional": true}, "elapsed_s": 26.29}
+
+[exit] 0 2026-12-10T18:34:15+09:00

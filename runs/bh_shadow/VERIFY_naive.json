@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "problem": "real",
+ "ledger": "LEDGER_naive.jsonl.gz",
+ "verdict": "AGREES",
+ "leaves": {
+  "IN": {
+   "read": 47571,
+   "unread": 0,
+   "opposite": 0
+  },
+  "OUT": {
+   "read": 151959,
+   "unread": 0,
+   "opposite": 0
+  },
+  "BAND": {
+   "read": 0,
+   "unread": 0,
+   "opposite": 0
+  }
+ },
+ "unread": 0,
+ "opposite": 0,
+ "tiling": {
+  "boxes": 1667463,
+  "disjoint_and_filling": true,
+  "beta_chains_ok": true,
+  "three_dimensional": true
+ },
+ "cells": 24716,
+ "statistics": {
+  "pos_calls": 9362,
+  "neg_calls": 22927,
+  "sub_boxes": 32
+ },
+ "fixed_point_bits": 120,
+ "jobs": 4,
+ "elapsed_s": 26.29
+}

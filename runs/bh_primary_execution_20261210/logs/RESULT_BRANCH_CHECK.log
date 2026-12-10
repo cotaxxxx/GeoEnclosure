@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:30:34+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary
+[command] bash -c $'set -eu\nhits=$(env GIT_TERMINAL_PROMPT=0 git ls-remote --heads https://github.com/cotaxxxx/GeoEnclosure.git "refs/heads/$1" "refs/heads/$2")\nif test -n "$hits"; then\n    printf \'%s\\n\' "$hits"\n    exit 3\nfi\nprintf \'Both result refs are absent.\\n\'' bh-result-refs dig/bh-shadow-primary-result-20261210 dig/bh-shadow-check-result-20261210 
+Both result refs are absent.
+
+[exit] 0 2026-12-10T18:30:34+09:00

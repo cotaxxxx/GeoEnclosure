@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "state": "DIAGNOSTIC_ONLY",
+  "example": "bh-shadow",
+  "problem": {"q": "0", "a_max": "1023/1024"},
+  "artificial": {
+    "problems": {
+      "A": {"q": "5/8", "a_max": "39/64"},
+      "B": {"q": "-7/8", "a_max": "175/128"}
+    },
+    "trial_budgets": [16384, 262144, 4194304]
+  },
+  "root_box": {"a_min": "0", "alpha": ["-8", "8"], "beta": ["0", "8"]},
+  "epsilon_band": "1/2",
+  "versions": ["naive", "ge"],
+  "budget_tests": 67108864,
+  "tests_per_box_max": 1024,
+  "level_max_per_dimension": 26,
+  "bisection_rule": "split the dimension with the smallest level; ties: a, then alpha, then beta; midpoint",
+  "r_far": "32",
+  "naive": {
+    "dimensions": ["a", "alpha", "beta"],
+    "side_lower_start_j_max": 40,
+    "side_halvings_max": 40,
+    "side_upper_start": "32",
+    "scan_piece_width_min": "1/1099511627776",
+    "band_margin": "7/8"
+  },
+  "ge": {
+    "dimensions": ["a", "alpha"],
+    "float_bisection_steps": 60,
+    "witness_c3_factor": "17/16",
+    "bracket_delta0_floor": "1/1099511627776",
+    "bracket_delta0_box_fraction": "1/8",
+    "bracket_doublings_max": 11,
+    "shift": "1/16",
+    "close_gap_max": "5/16"
+  },
+  "checker": {
+    "fixed_point_bits": 120,
+    "sub_levels_max": 6,
+    "scan_pieces_max": 4096,
+    "scan_piece_width_min": "1/1073741824"
+  },
+  "entrance": {
+    "column_levels": 12,
+    "points": {
+      "E1": {"a": "0", "alpha": "3", "beta": "2", "note": "a = 0 face"},
+      "E2": {"a": "1/2", "alpha": "0", "beta": "1/2", "note": "deep inside"},
+      "E3": {"a": "1/2", "alpha": "0", "beta": "6", "note": "outside, above"},
+      "E4": {"a": "1/2", "alpha": "-239/32", "beta": "1", "note": "column chosen to contain the line s = 0"},
+      "E5": {"a": "1023/1024", "alpha": "0", "beta": "1", "note": "largest a"},
+      "E6": {"a": "1023/1024", "alpha": "-17/8", "beta": "1/4", "note": "largest a, left of the line"},
+      "E7": {"a": "1023/1024", "alpha": "-2", "beta": "1/4", "note": "largest a, near the prograde end"},
+      "E8": {"a": "1/1024", "alpha": "5", "beta": "1", "note": "small a"},
+      "E9": {"a": "1/1048576", "alpha": "5", "beta": "1", "note": "very small a"},
+      "E10": {"a": "1/2", "alpha": "0", "beta": "11/2", "note": "outside, near the rim"},
+      "E11": {"a": "1/2", "alpha": "0", "beta": "5", "note": "inside, near the rim"},
+      "E12": {"a": "1/2", "alpha": "6", "beta": "0", "note": "beta = 0, near the right end"},
+      "E13": {"a": "1/2", "alpha": "13/2", "beta": "0", "note": "beta = 0, right of the right end"}
+    },
+    "time_per_test_max_microseconds": 50
+  }
+}

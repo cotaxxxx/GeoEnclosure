@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:30:36+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/bh_primary/examples/bh-shadow
+[command] python3 -B -c import\ json\;\ v\ =\ json.load\(open\(\"build/BUILD.json\"\)\)\[\"sk_env\"\]\;\ assert\ v\ ==\ 15\;\ print\(\"sk_env\ =\"\,\ v\) 
+sk_env = 15
+
+[exit] 0 2026-12-10T18:30:36+09:00

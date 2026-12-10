@@ -1,0 +1,42 @@
+[start] 2026-12-10T18:31:26+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/bh_primary/examples/bh-shadow
+[command] env --default-signal=INT python3 -B run_case.py --problem real --bundle-commit 78bb49783acc8bdabe3e06e3e27980c5dee9f41a --judge-execution 4d13d82024c6fdeddd7f3f509252a304c1b417fe ../../runs/bh_shadow 
+real / naive: start (budget 67108864)
+  naive: 200000 boxes, 6019738 tests, queue 166913
+  naive: 400000 boxes, 12456434 tests, queue 340811
+  naive: 800000 boxes, 27386176 tests, queue 634077
+  naive: 1000000 boxes, 35395175 tests, queue 769939
+  naive: 1200000 boxes, 43337176 tests, queue 919787
+  naive: 1400000 boxes, 51319738 tests, queue 1068967
+  naive: 1600000 boxes, 56904753 tests, queue 1240041
+  naive: 1800000 boxes, 64515547 tests, queue 1404907
+real / naive: BUDGET, 67108873 tests, leaves {'IN': 47571, 'OUT': 151959, 'BAND': 0, 'OPEN_BUDGET': 1467933, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+real / ge: start (budget 67108864)
+  ge: 400000 boxes, 3008075 tests, queue 1801
+real / ge: COVERED, 3089598 tests, leaves {'IN': 195742, 'OUT': 203791, 'BAND': 200946, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+[
+ {
+  "version": "naive",
+  "status": "BUDGET",
+  "tests": 67108873,
+  "in": 47571,
+  "out": 151959,
+  "band": 0,
+  "open_leaves": 1467933,
+  "read_volume_fraction": 0.5486278533935547,
+  "band_volume_fraction": 0.0
+ },
+ {
+  "version": "ge",
+  "status": "COVERED",
+  "tests": 3089598,
+  "in": 195742,
+  "out": 203791,
+  "band": 200946,
+  "open_leaves": 0,
+  "read_volume_fraction": 0.9958068883114365,
+  "band_volume_fraction": 0.004193111688563515
+ }
+]
+
+[exit] 0 2026-12-10T18:32:16+09:00

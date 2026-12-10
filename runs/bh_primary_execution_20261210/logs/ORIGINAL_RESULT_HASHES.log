@@ -1,0 +1,12 @@
+[start] 2026-12-10T18:35:34+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/bh_primary
+[command] bash -c $'set -eu\ncd "$1"\nsha256sum --strict -c RESULT_SHA256SUMS.txt' bh-hashes runs/bh_shadow 
+BUILD.json: OK
+INPUTS.json: OK
+LEDGER_ge.jsonl.gz: OK
+LEDGER_naive.jsonl.gz: OK
+RESULT.json: OK
+RUN.json: OK
+run.log: OK
+
+[exit] 0 2026-12-10T18:35:34+09:00

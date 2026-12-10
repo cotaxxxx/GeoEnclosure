@@ -1,0 +1,41 @@
+[start] 2026-12-10T18:30:36+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/bh_primary/examples/bh-shadow
+[command] env --default-signal=INT python3 -B smoke_checks.py /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/smoke /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/primary/SMOKE_PC.json 
+ok   floating-point environment 15
+ok   interval operations enclose exact values 0
+ok   division by an interval containing 0 is refused 
+ok   sqrt of an interval touching 0 is refused 
+ok   kernel formulas at points agree with exact rationals 0 of 10800
+ok   box enclosures contain sampled exact values 0 of 18000
+ok   re-reader polynomial and mean-value form enclose exact values 0 of 600
+ok   POS holds below the rim value and fails above; NEG the other way 0 of 120
+ok   bisection order a, alpha, beta, a [(1, 0, 0), (1, 1, 0), (1, 1, 1), (2, 1, 1)]
+ok   tiling accepts a bisection tree 
+ok   tiling rejects a missing box 
+ok   tiling rejects an overlapping box 
+ok   tiling rejects a box off the rule 
+ok   column closes with shifted cuts and a band not wider than epsilon [('I', 0.0, 3.1523800532296224), ('B', 3.1523800532296224, 3.2113081446662823), ('O', 3.2113081446662823, 8.0)]
+ok   column with a gap wider than 5 epsilon / 8 is bisected 
+ok   column without a lower bound is bisected 
+ok   column entirely outside 
+ok   column with no inside leaf 
+ok   square roots rounded the right way 
+ok   ge kernel: L <= U with a small gap {'returned': True, 'reason': None, 'tests': 7, 'L': 20.486840886804238, 'U': 20.488314229852573, 'witness': 2.45502930196695, 'witness_index': 1, 'r_plus': [1.5589722622814117, 1.559016994374948], 's': [2.492944524562822, 2.4932840887498973], 'bracket': [2.4548918019669497, 2.45516680196695], 'c1': 2.45502930196695, 'bracket_upper': 20.488317134356073}
+ok   naive kernel reads an inside box {'kind': 'I', 'reason': None, 'tests': 37, 'mismatch': False, 'roots': 0, 'side': 1, 'eta': [20.310763019869906, 20.663585970903544], 'witness': 2.455003124442781, 'bracket': [2.454888908656779, 2.4551173402287825]}
+ok   naive kernel reads an outside box {'kind': 'O', 'reason': None, 'tests': 91, 'mismatch': False, 'roots': 2, 'side': 2, 'eta': [20.310763019869906, 20.663585970903544], 'witness': 4.769549406493919, 'bracket': [2.454888908656779, 2.4551173402287825]}
+ok   naive kernel refuses a box touching a = 0 {'kind': None, 'reason': 'a_touches_zero', 'tests': 0, 'mismatch': False, 'roots': -1, 'side': 0, 'eta': [0.0, 0.0], 'witness': 0.0, 'bracket': [0.0, 0.0]}
+ok   ge kernel reads a column touching a = 0 {'returned': True, 'reason': None, 'tests': 7, 'L': 20.83332950025244, 'U': 20.833334686388934, 'witness': 2.5000000057499996, 'witness_index': 1, 'r_plus': [1.612372427530828, 1.6123724356957951], 's': [2.5997448550616546, 2.5997449713915914], 'bracket': [2.4998625057499995, 2.5001375057499997], 'c1': 2.5000000057499996, 'bracket_upper': 20.833336872525333}
+ok   two runs give identical ledgers 
+ok   small run stops at the budget {'naive': ('BUDGET', 65538), 'ge': ('BUDGET', 65539)}
+ok   real problem refused without --judge-execution refused: the real problem (q = 0) runs only with --judge-execution (research PC, after approval)
+ok   real problem refuses a changed budget refused: budget and versions are fixed for the real problem
+ok   existing output directory refused 
+ok   re-reading agrees on the small run {'IN': {'read': 89, 'unread': 0, 'opposite': 0}, 'OUT': {'read': 274, 'unread': 0, 'opposite': 0}, 'BAND': {'read': 89, 'unread': 0, 'opposite': 0}}
+ok   re-reading does not agree: an inside leaf relabelled outside INCONSISTENT
+ok   re-reading does not agree: a leaf removed NOT_ALL_READ
+ok   re-reading agrees on a naive ledger with leaves {'IN': {'read': 103, 'unread': 0, 'opposite': 0}, 'OUT': {'read': 796, 'unread': 0, 'opposite': 0}, 'BAND': {'read': 0, 'unread': 0, 'opposite': 0}}
+ok   cross-version: none on the run, noticed after a change ({'naive_leaves_compared': 899, 'naive_leaves_without_closed_column': 0, 'pairs_not_consistent': 0, 'examples': []}, 1)
+ok   SIGINT gives PARTIAL with a complete ledger ('PARTIAL', {'boxes': 148115, 'disjoint_and_filling': True, 'beta_chains_ok': True, 'three_dimensional': False})
+35 of 35
+
+[exit] 0 2026-12-10T18:30:56+09:00

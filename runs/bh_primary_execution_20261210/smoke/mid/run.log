@@ -1,0 +1,4 @@
+A / naive: start (budget 2097152)
+A / naive: BUDGET, 2097157 tests, leaves {'IN': 103, 'OUT': 796, 'BAND': 0, 'OPEN_BUDGET': 112661, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}
+A / ge: start (budget 2097152)
+A / ge: COVERED, 1572471 tests, leaves {'IN': 101937, 'OUT': 107200, 'BAND': 105537, 'OPEN_BUDGET': 0, 'OPEN_DEPTH': 0, 'OPEN_STOPPED': 0}

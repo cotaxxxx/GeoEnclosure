@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "problem": "B",
+ "q": "-7/8",
+ "artificial": true,
+ "versions": {
+  "ge": {
+   "status": "PARTIAL",
+   "tests": 1298994,
+   "budget": 40000000,
+   "boxes_read": 177099,
+   "read_failures": {
+    "gap_too_wide": 147799,
+    "no_bracket": 315
+   },
+   "leaves": {
+    "IN": 28202,
+    "OUT": 28985,
+    "BAND": 28202,
+    "OPEN_BUDGET": 0,
+    "OPEN_DEPTH": 0,
+    "OPEN_STOPPED": 119130
+   },
+   "open_leaves": 119130,
+   "volume_fraction": {
+    "IN": "1033813033328516061871/4722366482869645213696",
+    "OUT": "890648094876726929669/2361183241434822606848",
+    "BAND": "6197785082041520967/4722366482869645213696",
+    "OPEN_BUDGET": "0",
+    "OPEN_DEPTH": "0",
+    "OPEN_STOPPED": "52765/131072"
+   },
+   "volume_fraction_float": {
+    "IN": 0.21891842513254028,
+    "OUT": 0.3772041403849309,
+    "BAND": 0.0013124320411225913,
+    "OPEN_BUDGET": 0.0,
+    "OPEN_DEPTH": 0.0,
+    "OPEN_STOPPED": 0.40256500244140625
+   },
+   "read_volume_fraction_float": 0.5961225655174711,
+   "read_leaves_by_max_level": {
+    "3": 5,
+    "4": 26,
+    "5": 43,
+    "6": 121,
+    "7": 2620,
+    "8": 19034,
+    "9": 35338
+   },
+   "mismatch_count": 0,
+   "mismatches": [],
+   "cpu_s": 3.632
+  }
+ },
+ "table": [
+  {
+   "version": "ge",
+   "status": "PARTIAL",
+   "tests": 1298994,
+   "in": 28202,
+   "out": 28985,
+   "band": 28202,
+   "open_leaves": 119130,
+   "read_volume_fraction": 0.5961225655174711,
+   "band_volume_fraction": 0.0013124320411225913
+  }
+ ]
+}
