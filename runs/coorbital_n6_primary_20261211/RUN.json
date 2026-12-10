@@ -1,0 +1,414 @@
+{
+  "host": "daybreak-works",
+  "pid": 110783,
+  "started_jst": "2026-12-11T06:53:12+09:00",
+  "outcome": "SEQUENCE_FINISHED",
+  "approval": "252ac0dd115fcee18bfd1337bac257310f933624",
+  "bundle": "8ceff0232c22bbcb4abdbdee2e839b41ef14a232",
+  "archive_sha256": "d4fdc59658e5a411ff2a7422f3e1ca7b6d4754552ecd9c29a3b77714d33afaf3",
+  "openblas_num_threads": 1,
+  "python": "3.13.14",
+  "branch": "dig/coorbital-n6-primary-result-20261211",
+  "registered": false,
+  "stages": {
+    "naive": {
+      "exit_code": 0,
+      "calls": 139715,
+      "cap": 524288,
+      "classes": [
+        "R",
+        "B",
+        "C"
+      ],
+      "count": 3,
+      "cpu_ns": 65499775651,
+      "grade": "DIAGNOSTIC_ONLY",
+      "ledger_sha256": "b7d333bba68e2efd90d08013f840a5473c9028826868e19481cbe3f7e0c01009",
+      "nodes": {
+        "B": 16,
+        "C": 8,
+        "NO": 69387,
+        "OUT": 440,
+        "R": 2,
+        "SPLIT": 69852
+      },
+      "pending": [],
+      "reason": null,
+      "status": "COVERED"
+    },
+    "naive_reader": {
+      "exit_code": 0,
+      "calls": 139715,
+      "cap": 2097152,
+      "classes": [
+        "R",
+        "B",
+        "C"
+      ],
+      "count": 3,
+      "cpu_ns": 31257373571,
+      "grade": "DIAGNOSTIC_ONLY",
+      "nodes": {
+        "B": 16,
+        "C": 8,
+        "NO": 69387,
+        "OUT": 440,
+        "R": 2,
+        "SPLIT": 69852
+      },
+      "pending": [],
+      "reader_ledger_sha256": "007f5989a2f4ac366a1e5d2975eee7d48fed95990f0e5c6bb2c3be08fd7405d2",
+      "reason": null,
+      "source_ledger_sha256": "b7d333bba68e2efd90d08013f840a5473c9028826868e19481cbe3f7e0c01009",
+      "status": "VERIFIED"
+    },
+    "geo": {
+      "exit_code": 0,
+      "calls": 1890,
+      "cap": 524288,
+      "classes": [
+        "R",
+        "B",
+        "C"
+      ],
+      "count": 3,
+      "cpu_ns": 983275147,
+      "grade": "DIAGNOSTIC_ONLY",
+      "ledger_sha256": "8e9ea8af7a36e06441a1686229176c615bafdd2fbc73b95d69098c7d364535a1",
+      "nodes": {
+        "B": 2,
+        "C": 3,
+        "NO": 916,
+        "OUT": 17,
+        "R": 3,
+        "SPLIT": 939
+      },
+      "pending": [],
+      "reason": null,
+      "status": "COVERED"
+    },
+    "geo_reader": {
+      "exit_code": 0,
+      "calls": 1890,
+      "cap": 2097152,
+      "classes": [
+        "R",
+        "B",
+        "C"
+      ],
+      "count": 3,
+      "cpu_ns": 640468700,
+      "grade": "DIAGNOSTIC_ONLY",
+      "nodes": {
+        "B": 2,
+        "C": 3,
+        "NO": 916,
+        "OUT": 17,
+        "R": 3,
+        "SPLIT": 939
+      },
+      "pending": [],
+      "reader_ledger_sha256": "3a364646c00f624eb9ab2afd8435b42d0931c164c35f0dd065f075a135a4dd91",
+      "reason": null,
+      "source_ledger_sha256": "8e9ea8af7a36e06441a1686229176c615bafdd2fbc73b95d69098c7d364535a1",
+      "status": "VERIFIED"
+    }
+  },
+  "steps": [
+    {
+      "name": "GNU_ENV",
+      "command": [
+        "env",
+        "--version"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d",
+      "start_jst": "2026-12-11T06:53:12+09:00",
+      "pid": 110812,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:12+09:00"
+    },
+    {
+      "name": "GNU_SHA256",
+      "command": [
+        "sha256sum",
+        "--version"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d",
+      "start_jst": "2026-12-11T06:53:12+09:00",
+      "pid": 110813,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:12+09:00"
+    },
+    {
+      "name": "GIT_INIT",
+      "command": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/checkout",
+      "start_jst": "2026-12-11T06:53:12+09:00",
+      "pid": 110823,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:12+09:00"
+    },
+    {
+      "name": "GIT_REMOTE",
+      "command": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/cotaxxxx/GeoEnclosure.git"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/checkout",
+      "start_jst": "2026-12-11T06:53:12+09:00",
+      "pid": 110827,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:12+09:00"
+    },
+    {
+      "name": "GIT_FETCH_PIN",
+      "command": [
+        "git",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "8ceff0232c22bbcb4abdbdee2e839b41ef14a232"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/checkout",
+      "start_jst": "2026-12-11T06:53:12+09:00",
+      "pid": 110832,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "GIT_CHECKOUT",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "8ceff0232c22bbcb4abdbdee2e839b41ef14a232"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/checkout",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110854,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "RESULT_REF_BEFORE",
+      "command": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/dig/coorbital-n6-primary-result-20261211"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/checkout",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110856,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "ARCHIVE_SHA256",
+      "command": [
+        "sha256sum",
+        "-c",
+        "coorbital-n6-primary.tar.gz.sha256"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110860,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "EXTRACT",
+      "command": [
+        "tar",
+        "xzf",
+        "coorbital-n6-primary.tar.gz"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110861,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "MANIFEST",
+      "command": [
+        "sha256sum",
+        "--quiet",
+        "-c",
+        "SHA256SUMS.txt"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110863,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "FROZEN",
+      "command": [
+        "sha256sum",
+        "--quiet",
+        "-c",
+        "FROZEN.sha256"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110864,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "ARTIFICIAL",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "synthetic.py",
+        "../artificial"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110865,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "COMPARE_ARTIFICIAL_RESULT",
+      "command": [
+        "cmp",
+        "synthetic_results/results.json",
+        "../artificial/results.json"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110867,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "COMPARE_ARTIFICIAL_LEDGER",
+      "command": [
+        "cmp",
+        "synthetic_results/ledger.jsonl.gz",
+        "../artificial/ledger.jsonl.gz"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110868,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:13+09:00"
+    },
+    {
+      "name": "ENTRY_VERIFY",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "entry.py",
+        "verify"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:53:13+09:00",
+      "pid": 110869,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:53:14+09:00"
+    },
+    {
+      "name": "NAIVE_SOLVER",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "execute.py",
+        "solver",
+        "naive",
+        "../naive",
+        "--execution-approval",
+        "252ac0dd115fcee18bfd1337bac257310f933624"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:53:14+09:00",
+      "pid": 110871,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:54:19+09:00"
+    },
+    {
+      "name": "NAIVE_READER",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "execute.py",
+        "reader",
+        "naive",
+        "../naive_reader",
+        "--source",
+        "../naive",
+        "--execution-approval",
+        "252ac0dd115fcee18bfd1337bac257310f933624"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:54:19+09:00",
+      "pid": 111019,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:54:51+09:00"
+    },
+    {
+      "name": "GEO_SOLVER",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "execute.py",
+        "solver",
+        "geo",
+        "../geo",
+        "--execution-approval",
+        "252ac0dd115fcee18bfd1337bac257310f933624"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:54:51+09:00",
+      "pid": 111167,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:54:52+09:00"
+    },
+    {
+      "name": "GEO_READER",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "execute.py",
+        "reader",
+        "geo",
+        "../geo_reader",
+        "--source",
+        "../geo",
+        "--execution-approval",
+        "252ac0dd115fcee18bfd1337bac257310f933624"
+      ],
+      "cwd": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary",
+      "start_jst": "2026-12-11T06:54:52+09:00",
+      "pid": 111172,
+      "exit_code": 0,
+      "end_jst": "2026-12-11T06:54:53+09:00"
+    }
+  ],
+  "current": "GEO_READER",
+  "manifest_sha256": "61f6d41cc7c8484333d6b876588babecd32167f6258c10fac2f728e79e06a58b",
+  "frozen_sha256": "d747433838fc01f5f46ece5a207819c1b2c1b5bee704caaae1dbb1100fdad122",
+  "execution_end_jst": "2026-12-11T06:54:53+09:00"
+}

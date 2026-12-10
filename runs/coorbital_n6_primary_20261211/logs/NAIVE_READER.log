@@ -1,0 +1,5 @@
+[start] 2026-12-11T06:54:19+09:00
+[cwd] /home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary
+[command] env --default-signal=INT python3 -B execute.py reader naive ../naive_reader --source ../naive --execution-approval 252ac0dd115fcee18bfd1337bac257310f933624
+{"calls":139715,"cap":2097152,"classes":["R","B","C"],"count":3,"cpu_ns":31257373571,"grade":"DIAGNOSTIC_ONLY","nodes":{"B":16,"C":8,"NO":69387,"OUT":440,"R":2,"SPLIT":69852},"pending":[],"reader_ledger_sha256":"007f5989a2f4ac366a1e5d2975eee7d48fed95990f0e5c6bb2c3be08fd7405d2","reason":null,"source_ledger_sha256":"b7d333bba68e2efd90d08013f840a5473c9028826868e19481cbe3f7e0c01009","status":"VERIFIED"}
+[exit] 0 2026-12-11T06:54:51+09:00

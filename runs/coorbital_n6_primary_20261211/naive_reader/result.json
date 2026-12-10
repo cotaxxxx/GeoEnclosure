@@ -1,0 +1,25 @@
+{
+  "calls": 139715,
+  "cap": 2097152,
+  "classes": [
+    "R",
+    "B",
+    "C"
+  ],
+  "count": 3,
+  "cpu_ns": 31257373571,
+  "grade": "DIAGNOSTIC_ONLY",
+  "nodes": {
+    "B": 16,
+    "C": 8,
+    "NO": 69387,
+    "OUT": 440,
+    "R": 2,
+    "SPLIT": 69852
+  },
+  "pending": [],
+  "reader_ledger_sha256": "007f5989a2f4ac366a1e5d2975eee7d48fed95990f0e5c6bb2c3be08fd7405d2",
+  "reason": null,
+  "source_ledger_sha256": "b7d333bba68e2efd90d08013f840a5473c9028826868e19481cbe3f7e0c01009",
+  "status": "VERIFIED"
+}

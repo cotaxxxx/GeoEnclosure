@@ -1,0 +1,5 @@
+[start] 2026-12-11T06:54:51+09:00
+[cwd] /home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/run/coorbital-n6-primary
+[command] env --default-signal=INT python3 -B execute.py solver geo ../geo --execution-approval 252ac0dd115fcee18bfd1337bac257310f933624
+{"calls":1890,"cap":524288,"classes":["R","B","C"],"count":3,"cpu_ns":983275147,"grade":"DIAGNOSTIC_ONLY","ledger_sha256":"8e9ea8af7a36e06441a1686229176c615bafdd2fbc73b95d69098c7d364535a1","nodes":{"B":2,"C":3,"NO":916,"OUT":17,"R":3,"SPLIT":939},"pending":[],"reason":null,"status":"COVERED"}
+[exit] 0 2026-12-11T06:54:52+09:00

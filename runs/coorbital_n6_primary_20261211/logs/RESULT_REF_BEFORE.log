@@ -1,0 +1,4 @@
+[start] 2026-12-11T06:53:13+09:00
+[cwd] /home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/checkout
+[command] git ls-remote origin refs/heads/dig/coorbital-n6-primary-result-20261211
+[exit] 0 2026-12-11T06:53:13+09:00
