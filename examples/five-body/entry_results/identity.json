@@ -1,0 +1,8 @@
+{
+  "code_commit": "2142a142806a60ffcee0292ef1ee30ba7ff8d76d",
+  "frozen_sha256": "33d311e8691dbdc70fe15a1facdfcc1b87e970bc5f6cd26acf1c2bc724f9d419",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "sympy": "1.14.0",
+  "utc": "2026-12-10T20:46:54.346616+00:00"
+}
