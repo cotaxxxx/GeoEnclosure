@@ -1,0 +1,1189 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "note": "artificial problems only (q != 0)",
+ "rows": [
+  {
+   "problem": "A",
+   "q": "5/8",
+   "budget": 16384,
+   "version": "naive",
+   "run": {
+    "status": "BUDGET",
+    "tests": 16407,
+    "budget": 16384,
+    "boxes_read": 1115,
+    "read_failures": {
+     "a_touches_zero": 164,
+     "side_undecided": 951
+    },
+    "leaves": {
+     "IN": 0,
+     "OUT": 0,
+     "BAND": 0,
+     "OPEN_BUDGET": 1116,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 1116,
+    "volume_fraction": {
+     "IN": "0",
+     "OUT": "0",
+     "BAND": "0",
+     "OPEN_BUDGET": "1",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.0,
+     "OUT": 0.0,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 1.0,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.0,
+    "read_leaves_by_max_level": {},
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 0.031
+   },
+   "cross_version": {
+    "naive_leaves_compared": 0,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "A",
+    "ledger": "LEDGER_naive.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 1116,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": true
+    },
+    "cells": 0,
+    "statistics": {
+     "pos_calls": 0,
+     "neg_calls": 0,
+     "sub_boxes": 0
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 0.02
+   }
+  },
+  {
+   "problem": "A",
+   "q": "5/8",
+   "budget": 16384,
+   "version": "ge",
+   "run": {
+    "status": "BUDGET",
+    "tests": 16390,
+    "budget": 16384,
+    "boxes_read": 2355,
+    "read_failures": {
+     "gap_too_wide": 2174,
+     "no_bracket": 84
+    },
+    "leaves": {
+     "IN": 0,
+     "OUT": 97,
+     "BAND": 0,
+     "OPEN_BUDGET": 2162,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 2162,
+    "volume_fraction": {
+     "IN": "0",
+     "OUT": "825/2048",
+     "BAND": "0",
+     "OPEN_BUDGET": "1223/2048",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.0,
+     "OUT": 0.40283203125,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 0.59716796875,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.40283203125,
+    "read_leaves_by_max_level": {
+     "3": 14,
+     "4": 30,
+     "5": 46,
+     "6": 7
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 0.064
+   },
+   "cross_version": {
+    "naive_leaves_compared": 0,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "A",
+    "ledger": "LEDGER_ge.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 97,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 2259,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": false
+    },
+    "cells": 97,
+    "statistics": {
+     "pos_calls": 0,
+     "neg_calls": 297,
+     "sub_boxes": 200
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 0.06
+   }
+  },
+  {
+   "problem": "A",
+   "q": "5/8",
+   "budget": 262144,
+   "version": "naive",
+   "run": {
+    "status": "BUDGET",
+    "tests": 262150,
+    "budget": 262144,
+    "boxes_read": 16241,
+    "read_failures": {
+     "a_touches_zero": 852,
+     "horizon_value_not_positive": 73,
+     "scan_pattern": 329,
+     "side_undecided": 14983
+    },
+    "leaves": {
+     "IN": 0,
+     "OUT": 3,
+     "BAND": 0,
+     "OPEN_BUDGET": 16235,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 16235,
+    "volume_fraction": {
+     "IN": "0",
+     "OUT": "3/8192",
+     "BAND": "0",
+     "OPEN_BUDGET": "8189/8192",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.0,
+     "OUT": 0.0003662109375,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 0.9996337890625,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.0003662109375,
+    "read_leaves_by_max_level": {
+     "5": 3
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 0.481
+   },
+   "cross_version": {
+    "naive_leaves_compared": 3,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "A",
+    "ledger": "LEDGER_naive.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 3,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 16238,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": true
+    },
+    "cells": 3,
+    "statistics": {
+     "pos_calls": 0,
+     "neg_calls": 3,
+     "sub_boxes": 0
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 0.28
+   }
+  },
+  {
+   "problem": "A",
+   "q": "5/8",
+   "budget": 262144,
+   "version": "ge",
+   "run": {
+    "status": "BUDGET",
+    "tests": 262150,
+    "budget": 262144,
+    "boxes_read": 36995,
+    "read_failures": {
+     "gap_too_wide": 33970,
+     "no_bracket": 130
+    },
+    "leaves": {
+     "IN": 2503,
+     "OUT": 2895,
+     "BAND": 2503,
+     "OPEN_BUDGET": 31206,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 31206,
+    "volume_fraction": {
+     "IN": "41858715223485529653/590295810358705651712",
+     "OUT": "144097939046040415893/295147905179352825856",
+     "BAND": "365504145352189089/590295810358705651712",
+     "OPEN_BUDGET": "7213/16384",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.0709114218480548,
+     "OUT": 0.48822280801375256,
+     "BAND": 0.0006191881069426579,
+     "OPEN_BUDGET": 0.44024658203125,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.5591342298618074,
+    "read_leaves_by_max_level": {
+     "3": 14,
+     "4": 30,
+     "5": 46,
+     "6": 173,
+     "7": 3193,
+     "8": 1942
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 1.273
+   },
+   "cross_version": {
+    "naive_leaves_compared": 3,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "A",
+    "ledger": "LEDGER_ge.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 2503,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 2895,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 2503,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 34101,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": false
+    },
+    "cells": 2895,
+    "statistics": {
+     "pos_calls": 2503,
+     "neg_calls": 3565,
+     "sub_boxes": 670
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 1.25
+   }
+  },
+  {
+   "problem": "A",
+   "q": "5/8",
+   "budget": 4194304,
+   "version": "naive",
+   "run": {
+    "status": "BUDGET",
+    "tests": 4194335,
+    "budget": 4194304,
+    "boxes_read": 219244,
+    "read_failures": {
+     "a_touches_zero": 5460,
+     "horizon_value_not_positive": 5497,
+     "scan_pattern": 8969,
+     "side_undecided": 195924
+    },
+    "leaves": {
+     "IN": 590,
+     "OUT": 2804,
+     "BAND": 0,
+     "OPEN_BUDGET": 212457,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 212457,
+    "volume_fraction": {
+     "IN": "319/32768",
+     "OUT": "5587/131072",
+     "BAND": "0",
+     "OPEN_BUDGET": "124209/131072",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.009735107421875,
+     "OUT": 0.04262542724609375,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 0.9476394653320312,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.05236053466796875,
+    "read_leaves_by_max_level": {
+     "5": 569,
+     "6": 2825
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 6.529
+   },
+   "cross_version": {
+    "naive_leaves_compared": 3394,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "A",
+    "ledger": "LEDGER_naive.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 590,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 2804,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 215851,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": true
+    },
+    "cells": 953,
+    "statistics": {
+     "pos_calls": 126,
+     "neg_calls": 908,
+     "sub_boxes": 0
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 4.63
+   }
+  },
+  {
+   "problem": "A",
+   "q": "5/8",
+   "budget": 4194304,
+   "version": "ge",
+   "run": {
+    "status": "COVERED",
+    "tests": 1572471,
+    "budget": 4194304,
+    "boxes_read": 214399,
+    "read_failures": {
+     "gap_too_wide": 107043,
+     "no_bracket": 156
+    },
+    "leaves": {
+     "IN": 101937,
+     "OUT": 107200,
+     "BAND": 105537,
+     "OPEN_BUDGET": 0,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 0,
+    "volume_fraction": {
+     "IN": "599871578698031501272843/2417851639229258349412352",
+     "OUT": "57831767178473170458106939/77371252455336267181195264",
+     "BAND": "343594758526088682357349/77371252455336267181195264",
+     "OPEN_BUDGET": "0",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.2481010699602947,
+     "OUT": 0.7474580718705237,
+     "BAND": 0.0044408581691815574,
+     "OPEN_BUDGET": 0.0,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.9955591418308184,
+    "read_leaves_by_max_level": {
+     "3": 14,
+     "4": 30,
+     "5": 46,
+     "6": 173,
+     "7": 3193,
+     "8": 19673,
+     "9": 140007,
+     "10": 39101,
+     "11": 4580,
+     "12": 2122,
+     "13": 198
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 11.271
+   },
+   "cross_version": {
+    "naive_leaves_compared": 3394,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "A",
+    "ledger": "LEDGER_ge.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 101937,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 107200,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 105537,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 107200,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": false
+    },
+    "cells": 107200,
+    "statistics": {
+     "pos_calls": 105537,
+     "neg_calls": 107886,
+     "sub_boxes": 686
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 31.95
+   }
+  },
+  {
+   "problem": "B",
+   "q": "-7/8",
+   "budget": 16384,
+   "version": "naive",
+   "run": {
+    "status": "BUDGET",
+    "tests": 16388,
+    "budget": 16384,
+    "boxes_read": 1075,
+    "read_failures": {
+     "a_touches_zero": 162,
+     "horizon_value_not_positive": 8,
+     "side_undecided": 905
+    },
+    "leaves": {
+     "IN": 0,
+     "OUT": 0,
+     "BAND": 0,
+     "OPEN_BUDGET": 1076,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 1076,
+    "volume_fraction": {
+     "IN": "0",
+     "OUT": "0",
+     "BAND": "0",
+     "OPEN_BUDGET": "1",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.0,
+     "OUT": 0.0,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 1.0,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.0,
+    "read_leaves_by_max_level": {},
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 0.031
+   },
+   "cross_version": {
+    "naive_leaves_compared": 0,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "B",
+    "ledger": "LEDGER_naive.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 1076,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": true
+    },
+    "cells": 0,
+    "statistics": {
+     "pos_calls": 0,
+     "neg_calls": 0,
+     "sub_boxes": 0
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 0.02
+   }
+  },
+  {
+   "problem": "B",
+   "q": "-7/8",
+   "budget": 16384,
+   "version": "ge",
+   "run": {
+    "status": "BUDGET",
+    "tests": 16385,
+    "budget": 16384,
+    "boxes_read": 2302,
+    "read_failures": {
+     "gap_too_wide": 2122,
+     "no_bracket": 103
+    },
+    "leaves": {
+     "IN": 0,
+     "OUT": 77,
+     "BAND": 0,
+     "OPEN_BUDGET": 2149,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 2149,
+    "volume_fraction": {
+     "IN": "0",
+     "OUT": "499/2048",
+     "BAND": "0",
+     "OPEN_BUDGET": "1549/2048",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.0,
+     "OUT": 0.24365234375,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 0.75634765625,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.24365234375,
+    "read_leaves_by_max_level": {
+     "3": 5,
+     "4": 26,
+     "5": 43,
+     "6": 3
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 0.062
+   },
+   "cross_version": {
+    "naive_leaves_compared": 0,
+    "naive_leaves_without_closed_column": 0,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "B",
+    "ledger": "LEDGER_ge.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 77,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 2226,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": false
+    },
+    "cells": 77,
+    "statistics": {
+     "pos_calls": 0,
+     "neg_calls": 157,
+     "sub_boxes": 80
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 0.04
+   }
+  },
+  {
+   "problem": "B",
+   "q": "-7/8",
+   "budget": 262144,
+   "version": "naive",
+   "run": {
+    "status": "BUDGET",
+    "tests": 262153,
+    "budget": 262144,
+    "boxes_read": 17268,
+    "read_failures": {
+     "a_touches_zero": 980,
+     "horizon_value_not_positive": 762,
+     "scan_pattern": 71,
+     "side_undecided": 15282
+    },
+    "leaves": {
+     "IN": 168,
+     "OUT": 5,
+     "BAND": 0,
+     "OPEN_BUDGET": 16923,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 16923,
+    "volume_fraction": {
+     "IN": "9/256",
+     "OUT": "5/8192",
+     "BAND": "0",
+     "OPEN_BUDGET": "7899/8192",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.03515625,
+     "OUT": 0.0006103515625,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 0.9642333984375,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.0357666015625,
+    "read_leaves_by_max_level": {
+     "4": 40,
+     "5": 133
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 0.495
+   },
+   "cross_version": {
+    "naive_leaves_compared": 24,
+    "naive_leaves_without_closed_column": 149,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "B",
+    "ledger": "LEDGER_naive.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 168,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 5,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 17096,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": true
+    },
+    "cells": 53,
+    "statistics": {
+     "pos_calls": 52,
+     "neg_calls": 5,
+     "sub_boxes": 0
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 0.35
+   }
+  },
+  {
+   "problem": "B",
+   "q": "-7/8",
+   "budget": 262144,
+   "version": "ge",
+   "run": {
+    "status": "BUDGET",
+    "tests": 262148,
+    "budget": 262144,
+    "boxes_read": 35991,
+    "read_failures": {
+     "gap_too_wide": 33998,
+     "no_bracket": 207
+    },
+    "leaves": {
+     "IN": 1459,
+     "OUT": 1786,
+     "BAND": 1459,
+     "OPEN_BUDGET": 32420,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 32420,
+    "volume_fraction": {
+     "IN": "4855062096904948745/73786976294838206464",
+     "OUT": "88751557320954575643/295147905179352825856",
+     "BAND": "103736532667094209/295147905179352825856",
+     "OPEN_BUDGET": "20747/32768",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.06579836091270468,
+     "OUT": 0.3007019726839085,
+     "BAND": 0.00035147304401180325,
+     "OPEN_BUDGET": 0.633148193359375,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.3665003335966132,
+    "read_leaves_by_max_level": {
+     "3": 5,
+     "4": 26,
+     "5": 43,
+     "6": 121,
+     "7": 2620,
+     "8": 430
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 1.221
+   },
+   "cross_version": {
+    "naive_leaves_compared": 24,
+    "naive_leaves_without_closed_column": 149,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "B",
+    "ledger": "LEDGER_ge.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 1459,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 1786,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 1459,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 34206,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": false
+    },
+    "cells": 1786,
+    "statistics": {
+     "pos_calls": 1459,
+     "neg_calls": 2236,
+     "sub_boxes": 450
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 0.98
+   }
+  },
+  {
+   "problem": "B",
+   "q": "-7/8",
+   "budget": 4194304,
+   "version": "naive",
+   "run": {
+    "status": "BUDGET",
+    "tests": 4194327,
+    "budget": 4194304,
+    "boxes_read": 206803,
+    "read_failures": {
+     "a_touches_zero": 5460,
+     "horizon_value_not_positive": 19775,
+     "scan_pattern": 9401,
+     "side_undecided": 162077
+    },
+    "leaves": {
+     "IN": 5418,
+     "OUT": 4672,
+     "BAND": 0,
+     "OPEN_BUDGET": 186624,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 186624,
+    "volume_fraction": {
+     "IN": "7795/65536",
+     "OUT": "7055/131072",
+     "BAND": "0",
+     "OPEN_BUDGET": "108427/131072",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.1189422607421875,
+     "OUT": 0.05382537841796875,
+     "BAND": 0.0,
+     "OPEN_BUDGET": 0.8272323608398438,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.17276763916015625,
+    "read_leaves_by_max_level": {
+     "4": 40,
+     "5": 982,
+     "6": 9068
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 6.336
+   },
+   "cross_version": {
+    "naive_leaves_compared": 10082,
+    "naive_leaves_without_closed_column": 8,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "B",
+    "ledger": "LEDGER_naive.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 5418,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 4672,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 0,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 196714,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": true
+    },
+    "cells": 1981,
+    "statistics": {
+     "pos_calls": 850,
+     "neg_calls": 1576,
+     "sub_boxes": 0
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 4.34
+   }
+  },
+  {
+   "problem": "B",
+   "q": "-7/8",
+   "budget": 4194304,
+   "version": "ge",
+   "run": {
+    "status": "BUDGET",
+    "tests": 4194307,
+    "budget": 4194304,
+    "boxes_read": 557608,
+    "read_failures": {
+     "gap_too_wide": 287385,
+     "no_bracket": 440
+    },
+    "leaves": {
+     "IN": 264275,
+     "OUT": 269783,
+     "BAND": 267494,
+     "OPEN_BUDGET": 18043,
+     "OPEN_DEPTH": 0,
+     "OPEN_STOPPED": 0
+    },
+    "open_leaves": 18043,
+    "volume_fraction": {
+     "IN": "3925074382229705589153425/9671406556917033397649408",
+     "OUT": "2793736482419080032091679/4835703278458516698824704",
+     "BAND": "39149064182829609100593/9671406556917033397649408",
+     "OPEN_BUDGET": "12979/1048576",
+     "OPEN_DEPTH": "0",
+     "OPEN_STOPPED": "0"
+    },
+    "volume_fraction_float": {
+     "IN": 0.40584317897612054,
+     "OUT": 0.5777311637097888,
+     "BAND": 0.004047918361453849,
+     "OPEN_BUDGET": 0.012377738952636719,
+     "OPEN_DEPTH": 0.0,
+     "OPEN_STOPPED": 0.0
+    },
+    "read_volume_fraction_float": 0.9835743426859095,
+    "read_leaves_by_max_level": {
+     "3": 5,
+     "4": 26,
+     "5": 43,
+     "6": 121,
+     "7": 2620,
+     "8": 19034,
+     "9": 132977,
+     "10": 379232
+    },
+    "mismatch_count": 0,
+    "mismatches": [],
+    "cpu_s": 30.249
+   },
+   "cross_version": {
+    "naive_leaves_compared": 10082,
+    "naive_leaves_without_closed_column": 8,
+    "pairs_not_consistent": 0,
+    "examples": []
+   },
+   "re_reading": {
+    "schema": 1,
+    "state": "DIAGNOSTIC_ONLY",
+    "problem": "B",
+    "ledger": "LEDGER_ge.jsonl.gz",
+    "verdict": "AGREES",
+    "leaves": {
+     "IN": {
+      "read": 264275,
+      "unread": 0,
+      "opposite": 0
+     },
+     "OUT": {
+      "read": 269783,
+      "unread": 0,
+      "opposite": 0
+     },
+     "BAND": {
+      "read": 267494,
+      "unread": 0,
+      "opposite": 0
+     }
+    },
+    "unread": 0,
+    "opposite": 0,
+    "tiling": {
+     "boxes": 287826,
+     "disjoint_and_filling": true,
+     "beta_chains_ok": true,
+     "three_dimensional": false
+    },
+    "cells": 269783,
+    "statistics": {
+     "pos_calls": 267494,
+     "neg_calls": 270269,
+     "sub_boxes": 486
+    },
+    "fixed_point_bits": 120,
+    "jobs": 4,
+    "elapsed_s": 78.88
+   }
+  }
+ ]
+}

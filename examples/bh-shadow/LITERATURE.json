@@ -1,0 +1,226 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "how_read_levels": {
+  "page_image": "a rendered image of the page was looked at",
+  "text_layer": "extracted text or HTML only",
+  "citation_of_citation": "another paper says the source says so",
+  "not_verified": "未確認"
+ },
+ "summary": [
+  "原典（Bardeen 1973、Chandrasekhar 1983、Teo 2003、Bardeen-Press-Teukolsky 1972、Synge 1966、Luminet 1979、de Vries 2000）は開けなかった。すべて『引用の引用』または『未確認』。",
+  "縁の式、赤道面の光子軌道の半径、a = 0 の 3√3 は、公開の arXiv 論文のページ画像で確かめた（ページは arXiv 版の番号。雑誌版のページは確かめていない）。",
+  "個数の主張（内側 0、外側 2）は Gralla & Lupsasca (arXiv:1910.12881v3) Sec. IV B に述べられている。そこにあるのは連続性と偶奇による説明で、定理と証明の形ではない。書かれた証明は見つけていない。",
+  "同論文の脚注 7 は『r > r+ の実根は偶数個』と書く。R(r+) = 0 となる直線（DERIVATION.md 4節）で開区間の根が 1 個になることは、読んだ範囲では書かれていない。"
+ ],
+ "seen_by_the_maker": [
+  {
+   "source": "Perlick & Tsupko, arXiv:2105.07101",
+   "page": "arXiv p. 19, eqs. (55)-(58)",
+   "how_read": "page_image",
+   "note": "lambda(r_p), eta(r_p) with m = 1 equal the formulas of the ruling; text says Bardeen's eq. (42b) is misprinted (which misprint is not said)."
+  },
+  {
+   "source": "Gralla & Lupsasca, arXiv:1910.12881v3",
+   "page": "arXiv p. 9, eqs. (121)-(125), footnote 7, Fig. 2",
+   "how_read": "page_image",
+   "note": "parity argument R(r_pm) >= 0; regions I-IV."
+  }
+ ],
+ "other_pages": "the remaining page_image entries were read by a helper process of the maker (same session), not by the maker directly",
+ "entries": [
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Critical (spherical photon orbit) parametrisation lambda(r_p), eta(r_p) and Bardeen celestial coordinates alpha, beta for a distant observer at inclination theta_O.",
+   "source": "V. Perlick, O. Yu. Tsupko, 'Calculating black hole shadows: review of analytical studies', arXiv:2105.07101 (version downloaded from arxiv.org/pdf/2105.07101 on 2026-12-10; 42 pages)",
+   "locator": "arXiv p. 19, eqs. (55)-(58); Table I on p. 20",
+   "how_read": "page_image",
+   "quotation_or_formula": "(55) lambda = L/E, eta = Q/E^2.  (57) alpha(r_p) = - lambda(r_p)/sin(theta_O),  beta(r_p) = ± sqrt( eta(r_p) + a^2 cos^2(theta_O) - lambda(r_p)^2 cot^2(theta_O) ).  (58) lambda(r_p) = [ -r_p^2 (r_p - 3m) - a^2 (r_p + m) ] / [ a (r_p - m) ],  eta(r_p) = r_p^3 ( 4 a^2 m - r_p (r_p - 3m)^2 ) / [ a^2 (r_p - m)^2 ].  Followed by: 'Eqs (57) together with (58) give us Bardeen's formulas for the shadow curve, see Eqs. (42a) and (42b) together with (48) and (49) in Bardeen [39]. Note, however, that the Eq.(42b) is misprinted there.'",
+   "convention_note": "Mass is m (not set to 1); xi of the task is called lambda here; eta = Q/E^2 with Q = K - (L - aE)^2 (eq. 56 and preceding text). With m = 1 eq. (58) is literally xi = (r^2(3-r) - a^2(r+1))/(a(r-1)), eta = r^3(4a^2 - r(r-3)^2)/(a^2(r-1)^2). alpha carries the minus sign. Impact parameters have dimension of length; divide by r_O for angles.",
+   "remarks": "Table I (p. 20, text_layer only) gives the locators in the originals: Bardeen [39] alpha,beta = eqs. (42a),(42b), lambda,eta = eqs. (48),(49); Chandrasekhar [40] alpha,beta = eq. (192) p. 347, xi,eta = eqs. (224),(225) p. 351; Cunha-Herdeiro eqs. (4),(5),(7); Gralla-Lupsasca [115] (44a,b),(45a,b); Johannsen [56] (26),(27),(A3),(A4). Table header notes 'some authors use (42a) with another sign'. IMPORTANT: Perlick-Tsupko state Bardeen's printed eq. (42b) contains a misprint (they do not say what it is)."
+  },
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Bardeen 1973 original: alpha, beta eqs. (42a),(42b); lambda, eta on spherical photon orbits eqs. (48),(49).",
+   "source": "J. M. Bardeen, 'Timelike and null geodesics in the Kerr metric', in Black Holes (Les Houches 1972), eds. C. DeWitt and B. S. DeWitt, Gordon and Breach, New York 1973, pp. 215-239",
+   "locator": "eqs. (41a),(41b) [definition of lambda, eta], (42a),(42b), (48),(49) - equation numbers as reported by Perlick-Tsupko p. 19 and Table I, and by Tsukamoto 2018 p. 12 ('Equations (5.4) and (5.5) are equal to Eqs. (48) and (49) obtained by Bardeen [15]')",
+   "how_read": "citation_of_citation",
+   "quotation_or_formula": "Not read. Two independent opened papers (Perlick-Tsupko arXiv:2105.07101 p. 19, page_image; Tsukamoto arXiv:1708.07427v2 p. 12, page_image) agree that Bardeen's eqs. (48),(49) are the lambda(r), eta(r) formulas.",
+   "convention_note": "Per Perlick-Tsupko: Bardeen uses lambda = L/E, eta = Q/E^2; origin of (alpha,beta) fixed by L = 0 rays; eq. (42b) is misprinted in the book.",
+   "remarks": "archive.org holds a scan (identifier blackholes0000unse, Gordon and Breach 1973) but it is access-restricted (lending only); page numbers 215-239 not checked by me."
+  },
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Chandrasekhar: alpha, beta eq. (192) p. 347; xi, eta eqs. (224),(225) p. 351.",
+   "source": "S. Chandrasekhar, The Mathematical Theory of Black Holes, Oxford Univ. Press 1983, sec. 63",
+   "locator": "eq. (192) p. 347; eqs. (224),(225) p. 351 - as listed in Perlick-Tsupko Table I (arXiv p. 20); discussion of beta(alpha) on pp. 357-358 per Perlick-Tsupko text",
+   "how_read": "citation_of_citation",
+   "quotation_or_formula": "Not read. Only the locators are confirmed second-hand (text_layer of Perlick-Tsupko Table I).",
+   "convention_note": "Per Perlick-Tsupko Table I Chandrasekhar uses xi and eta and calls alpha, beta 'celestial coordinates'.",
+   "remarks": "Edition/page numbers are those quoted by Perlick-Tsupko, who cite the 1983 OUP edition."
+  },
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Critical curve parametrisation and image coordinates, with the radial potential in exactly the task's form.",
+   "source": "S. E. Gralla, D. E. Holz, R. M. Wald, 'Black Hole Shadows, Photon Rings, and Lensing Rings', arXiv:1906.00873v2 [astro-ph.HE] 17 Jun 2019",
+   "locator": "arXiv p. 12, Appendix A.2, eqs. (A16), (A18a), (A18b), (A19), (A20a), (A20b)",
+   "how_read": "page_image",
+   "quotation_or_formula": "(A16) (alpha, beta) = ( - lambda/sin(theta_o), ± sqrt( q^2 + a^2 cos^2(theta_o) - lambda^2 cot^2(theta_o) ) ).  (A18a) R(r) = (r^2 + a^2 - a lambda)^2 - Delta [ q^2 + (a - lambda)^2 ],  Delta = r^2 + a^2 - 2Mr.  (A18b) Theta(theta) = q^2 + a^2 cos^2(theta) - lambda^2 cot^2(theta).  'Photon orbits at r = r~ occur when R(r~) = R'(r~) = 0. This is possible in the range r~ in [r~_-, r~_+]'.  (A20a) lambda~ = - [ r~^2 (r~ - 3M) + a^2 (r~ + M) ] / [ a (r~ - M) ].  (A20b) q~ = [ r~^(3/2) / ( a (r~ - M) ) ] sqrt( 4 a^2 M - r~ (r~ - 3M)^2 ).",
+   "convention_note": "lambda = xi; q = sqrt(eta) (q^2 = Carter constant per E^2), so only eta >= 0 is covered; assumes 0 < a < M. They cite Bardeen [7] for image coordinates and Teo 2003 [18] for photon orbits.",
+   "remarks": "Edge-on case stated: for theta_o = pi/2 the parameter r~ ranges over the full interval [r~_-, r~_+]; in general only the subset where beta is real."
+  },
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Double-root (R = R' = 0) derivation of the critical parametrisation.",
+   "source": "S. E. Gralla, A. Lupsasca, 'Null geodesics of the Kerr exterior', arXiv:1910.12881v3 [gr-qc] 20 Jul 2020",
+   "locator": "arXiv p. 8, eqs. (103)-(109); radial potential eq. (7) on p. 2 (eq. (7) text_layer only)",
+   "how_read": "page_image",
+   "quotation_or_formula": "(7) R(r) = (r^2 + a^2 - a lambda)^2 - Delta(r) [ eta + (lambda - a)^2 ].  (107) lambda~ = a + (r~/a) [ r~ - 2 Delta(r~)/(r~ - M) ].  (108) eta~ = [ r~^3 / ( a^2 (r~ - M)^2 ) ] [ 4 M a^2 - r~ (r~ - 3M)^2 ].  (109) = (r~^3/a^2) [ 4 M Delta(r~)/(r~ - M)^2 - r~ ].",
+   "convention_note": "lambda = xi; eta as in the task; derived for 0 < a < M and r~ != M. (107) is algebraically identical to the task's xi(r) (my own algebra check, not a statement in the source).",
+   "remarks": "This paper derives the formulas rather than quoting Bardeen."
+  },
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Spherical photon orbit constants and shadow-edge coordinates in another notation.",
+   "source": "P. V. P. Cunha, C. A. R. Herdeiro, 'Shadows and strong gravitational lensing: a brief review', arXiv:1801.00860v2 [gr-qc] 11 Feb 2019",
+   "locator": "arXiv p. 10, eqs. (4), (5), (7)",
+   "how_read": "page_image",
+   "quotation_or_formula": "eta ≡ L/E, chi = Q/E^2.  (4) eta = ( r^3 + a^2 r + M a^2 - 3 M r^2 ) / ( a (M - r) ).  (5) chi = [ r^2/(r^2 - a^2) ] ( 3 r^2 + a^2 - eta^2 ) >= 0.  (7) x = - eta/sin(theta_o),  y = ± sqrt( chi + a^2 cos^2(theta_o) - eta^2/tan^2(theta_o) ).",
+   "convention_note": "NOTATION TRAP: here eta is the azimuthal impact parameter (the task's xi) and chi is the task's eta. chi is given implicitly through eta, not as the explicit r^3(...) formula. Formulas attributed to refs [28,47] (4),(5) and to Bardeen [19] (7).",
+   "remarks": "Numerical spot check by me (a=0.5, M=1, r=3): (4) gives -1 and (5) gives 27, same as the task's xi, eta formulas."
+  },
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Teo's spherical photon orbit solution (as restated by Teo himself in a later open-access paper).",
+   "source": "E. Teo, 'Spherical orbits around a Kerr black hole', arXiv:2007.04022 (version served 2026-12-10), restating E. Teo, Gen. Rel. Grav. 35 (2003) 1909",
+   "locator": "arXiv p. 36, Appendix B, eqs. (B.1a),(B.1b); Xi defined in eq. (3.7) p. 9",
+   "how_read": "page_image",
+   "quotation_or_formula": "'... we arrive at the solution that was obtained in [24]:'  (B.1a) Phi = - [ r Delta - M (r^2 - a^2) ] / [ a (r - M) ].  (B.1b) Q = - r^3 Xi / [ a^2 (r - M)^2 ],  with (3.7) Xi ≡ r^3 - 6 M r^2 + 9 M^2 r - 4 M a^2.",
+   "convention_note": "Phi = L_z/E (task's xi), Q = Carter constant / E^2 (task's eta), after the redefinition Phi/E -> Phi, Q/E^2 -> Q. Xi = r(r-3M)^2 - 4Ma^2, so (B.1b) equals the task's eta.",
+   "remarks": "Teo 2003 itself (GRG 35, 1909) was NOT opened: this is the author's own restatement, i.e. citation_of_citation with respect to the 2003 paper."
+  },
+  {
+   "topic": "rim parametrisation xi(r), eta(r) and screen coordinates",
+   "statement": "Johannsen & Psaltis 2010 as a source of the critical formulas.",
+   "source": "T. Johannsen, D. Psaltis, 'Testing the no-hair theorem with observations in the electromagnetic spectrum: II. Black-hole images', arXiv:1005.1931v2 [astro-ph.HE] 1 Jun 2010",
+   "locator": "whole text searched (10 pages)",
+   "how_read": "text_layer",
+   "quotation_or_formula": "No xi(r), eta(r) critical-orbit formulas found in the text layer; the appendix (eqs. A3, A4) concerns ray-tracing initial conditions.",
+   "convention_note": "n/a",
+   "remarks": "Not a usable source for item (a). Perlick-Tsupko Table I points instead to a different paper, Johannsen [56], eqs. (26),(27),(A3),(A4), which was not opened."
+  },
+  {
+   "topic": "equatorial photon orbit radii r_pro, r_retro",
+   "statement": "Equatorial circular photon orbit radii r = 2M[1 + cos((2/3) arccos(∓ a/M))], minus = prograde, plus = retrograde.",
+   "source": "E. Teo, arXiv:2007.04022, citing [25] = J. M. Bardeen, W. H. Press, S. A. Teukolsky 1972",
+   "locator": "arXiv p. 9, eq. (3.8)",
+   "how_read": "page_image",
+   "quotation_or_formula": "'The two largest roots of Xi are given by [25]  r_{1,2} ≡ 2M [ 1 + cos( (2/3) arccos( ∓ a/M ) ) ],  (3.8)  and are the radii of the prograde and retrograde photon orbits, respectively. They lie in the ranges M <= r_1 < 3M < r_2 <= 4M.'",
+   "convention_note": "Upper sign (minus) = r_1 = prograde; lower sign (plus) = r_2 = retrograde. Matches the task.",
+   "remarks": "The ranges sentence continues on arXiv p. 10 (text_layer). Teo cites BPT without an equation number, so 'eq. (2.18)' of BPT is NOT confirmed by anything I read."
+  },
+  {
+   "topic": "equatorial photon orbit radii r_pro, r_retro",
+   "statement": "Same radii, alternative prints.",
+   "source": "Gralla, Holz, Wald arXiv:1906.00873v2; Gralla, Lupsasca arXiv:1910.12881v3",
+   "locator": "GHW p. 12 eq. (A19); GL p. 8 eqs. (110), (113), (119), (120) and p. 9 text below eq. (121)",
+   "how_read": "page_image",
+   "quotation_or_formula": "GHW (A19): r~_± ≡ 2M [ 1 + cos( (2/3) arccos( ± a/M ) ) ], photon orbits exist for r~ in [r~_-, r~_+].  GL (110): eta~ = 0: 4 M a^2 - r~ (r~ - 3M)^2 = 0;  (119) r~_2 = 2M + 2M cos[ 4 pi/3 + (2/3) arccos(a/M) ];  (120) r~_3 = 2M + 2M cos[ (2/3) arccos(a/M) ];  'with the boundary values r~_2 and r~_3 corresponding to prograde and retrograde circular equatorial (eta~ = 0) orbits, respectively.'",
+   "convention_note": "GHW: lower sign = inner (prograde) radius. GL writes the prograde root with a 4 pi/3 phase instead of arccos(-a/M); cos(4pi/3 + x) = cos(2pi/3 - x), so it is the same number (my own trig check).",
+   "remarks": "Perlick-Tsupko p. 14 (text_layer) state in words: exactly two circular light orbits in the equatorial plane of the domain of outer communication, prograde radius from 3m down to m, retrograde from 3m up to 4m as |a| goes 0 -> m."
+  },
+  {
+   "topic": "equatorial photon orbit radii r_pro, r_retro",
+   "statement": "Bardeen, Press & Teukolsky 1972, ApJ 178, 347, eq. (2.18).",
+   "source": "J. M. Bardeen, W. H. Press, S. A. Teukolsky, 'Rotating black holes: locally nonrotating frames, energy extraction, and scalar synchrotron radiation', ApJ 178 (1972) 347",
+   "locator": "eq. (2.18) (number as given in the task; unconfirmed)",
+   "how_read": "not_verified",
+   "quotation_or_formula": "Not read.",
+   "convention_note": "n/a",
+   "remarks": "ADS scan hosts failed TLS verification in this session (see not_reached). Only confirmation: Teo 2020 attributes eq. (3.8) to this paper."
+  },
+  {
+   "topic": "a = 0: circle of radius sqrt(27)",
+   "statement": "Schwarzschild: critical impact parameter b_cr = 3 sqrt(3) m, photon sphere r_ph = 3m; shadow angular radius sin^2(alpha_sh) = 27 m^2 (1 - 2m/r_O)/r_O^2 (Synge).",
+   "source": "Perlick & Tsupko arXiv:2105.07101, attributing the formula to J. L. Synge, MNRAS 131 (1966) 463 [their ref. 37]",
+   "locator": "arXiv p. 4 eq. (2); p. 5 eqs. (6),(7); p. 6 eq. (8)",
+   "how_read": "page_image",
+   "quotation_or_formula": "p. 4: 'Synge calculated, for a static observer at radius r_O, the escape cone of light which is the complement of the shadow cone: sin^2(alpha_esc) = 27 m^2 (1 - 2m/r_O) / r_O^2  (2)'.  p. 5 eq. (6): sin^2(alpha_sh) = 27 m^2 (1 - 2m/r_O)/r_O^2, or sin(alpha_sh) = 3 sqrt(3) m sqrt(1 - 2m/r_O)/r_O.  p. 6 eq. (8) [text_layer only]: b_cr = 3 sqrt(3) m, r_ph = 3m, attributed to refs [53,54].",
+   "convention_note": "m = GM/c^2. For r_O -> infinity, r_O sin(alpha_sh) -> 3 sqrt(3) m = sqrt(27) m, i.e. the circle radius in impact-parameter units. Perlick-Tsupko note 'Neither of them [Synge; Zeldovich-Novikov] actually used the word shadow' - Synge's result is the escape cone, alpha_sh = pi - alpha_esc.",
+   "remarks": "Synge 1966 itself not opened (citation_of_citation for the original). Eq. (8) on p. 6 was read as text only; eqs. (2),(6),(7) as page images."
+  },
+  {
+   "topic": "a = 0: circle of radius sqrt(27)",
+   "statement": "Schwarzschild critical curve is a circle of radius b = 3 sqrt(3) M.",
+   "source": "Gralla, Holz, Wald arXiv:1906.00873v2",
+   "locator": "arXiv p. 1, Introduction",
+   "how_read": "page_image",
+   "quotation_or_formula": "'For Schwarzschild, the bound orbits occur at r = 3M and the critical curve is a circle of apparent radius (i.e., impact parameter) b = 3 sqrt(3) M ≈ 5.2M (see, e.g., [8, 9]).'  Ref. [8] = J.-P. Luminet, 'Image of a spherical black hole with thin accretion disk'.",
+   "convention_note": "G = c = 1.",
+   "remarks": "Luminet 1979 A&A 75, 228 not opened: citation_of_citation for Luminet. Cunha-Herdeiro p. 12 (text_layer) give for a = 0: chi + eta^2 = 3 r^2 with r = 3M, i.e. radius^2 = 27 M^2."
+  },
+  {
+   "topic": "root-count statement (inside 0, outside 2) and its proof",
+   "statement": "Root count of the radial potential: outside the outer critical curve C+ there are exactly two real roots outside the horizon (and two real roots inside the inner horizon); inside C+ there are no real roots outside the horizon.",
+   "source": "S. E. Gralla, A. Lupsasca, 'Null geodesics of the Kerr exterior', arXiv:1910.12881v3 [gr-qc] 20 Jul 2020",
+   "locator": "Sec. IV B 'Classification of roots', arXiv pp. 8-10: eqs. (99)-(125), footnote 7 (p. 9), Fig. 2 (p. 9), Fig. 3 and list I-IV (p. 10)",
+   "how_read": "page_image",
+   "quotation_or_formula": "p. 9: 'The critical curves C± divide the allowed region of parameter space into four subregions as depicted in Fig. 2. Since complex roots appear in conjugate pairs, and all roots must vary smoothly in the (lambda, eta)-plane, each subregion corresponds to a definite number of real roots (either zero, two, or four). Furthermore, the expressions (95) for the roots {r1, r2, r3, r4} are smooth functions in each subregion, so any real roots retain their ordering throughout a subregion. Moreover, real roots may move through the inner and outer event horizons only via a double root at the horizon,[7] meaning that real roots also retain their ordering relative to the horizons within each subregion. Thus, to determine the character of the roots throughout any subregion, it suffices to evaluate the formulas (95) at a single point therein. Doing so results in the general classification: I. Four real roots, two outside horizon: r1 < r2 < r- < r+ < r3 < r4. II. Four real roots, all inside horizon: r1 < r2 < r3 < r4 < r- < r+. III. Two real roots, both inside horizon: r1 < r2 < r- < r+ and r3 = conj(r4). IV. No real roots: r1 = conj(r2) and r3 = conj(r4). Notice that there are never any real roots between the inner and outer horizons r- and r+. On the critical curve C+, we have r3 = r4 > r+ ...'.  Footnote 7: 'The radial potential is nonnegative at both horizons and positive at infinity: R(r±) = (r±^2 + a^2 - a lambda)^2 >= 0 and R(±infinity) = +infinity. As such, there must always be an even number of real roots in each of the ranges r < r-, r- < r < r+, and r > r+.'  Fig. 3 caption: 'The outer critical curve C+ is the boundary between rays with two roots outside the horizon (region I) and with no roots outside the horizon (regions II, III, IV).'  p. 10: 'Ia. r+ < r < r3 (white hole to black hole). Ib. r4 < r < infinity (scattering). II, III, IV. r+ < r < infinity (fly in or out).'",
+   "convention_note": "Stated for 0 < a < M (a = M and r~ = M excluded, p. 8), M general, lambda = xi, and for (lambda, eta) in the 'allowed region' eq. (24) (a lower bound on eta that admits eta < 0 vortical rays; eq. (24) itself was not read in full). C+ is the curve (107),(108) for r~ in [r~_2, r~_3], equivalently eta~ >= 0.",
+   "remarks": "Assessment: this is the statement the task asks about, with an argument, but at physics level of rigour: continuity of roots + parity argument (footnote 7) + 'evaluate the explicit Ferrari-type root formulas (95) at a single point in each region' (the evaluations are asserted, not displayed) and 'Examining each case, we find' for the extent of the curves. It is a proof sketch rather than a fully written-out theorem/proof. Two caveats for the task's wording: (1) in region I there are four real roots in total (two more below r-), so 'exactly two roots outside the horizon' is right but R has four real roots; (2) region I contains two kinds of motion: Ib scattering from infinity (r >= r4) AND Ia bound white-hole-to-black-hole motion (r+ < r <= r3). 'Outside the curve => scattered' holds only for rays arriving from infinity. 'Inside the curve' here means regions II, III, IV of the allowed (lambda, eta) region."
+  },
+  {
+   "topic": "root-count statement (inside 0, outside 2) and its proof",
+   "statement": "Root-count statement in the other candidate sources.",
+   "source": "Perlick & Tsupko arXiv:2105.07101; Gralla, Holz, Wald arXiv:1906.00873v2; Cunha & Herdeiro arXiv:1801.00860v2; Chandrasekhar 1983",
+   "locator": "keyword search of the text layers ('exactly two', 'real root', 'roots', 'outside the horizon')",
+   "how_read": "text_layer",
+   "quotation_or_formula": "No statement or proof of the root count found in Perlick-Tsupko, GHW or Cunha-Herdeiro. Perlick-Tsupko argue geometrically via limiting spherical orbits ('two geodesics must have the same constants of motion if one of them approaches the other asymptotically', p. 16) and state without proof that there are 'always exactly two circular light orbits' in the equatorial plane outside the horizon (p. 14).",
+   "convention_note": "n/a",
+   "remarks": "Keyword search only, not a full read, so absence is 'not found' rather than 'proved absent'. Chandrasekhar was not opened at all (not_verified)."
+  },
+  {
+   "topic": "family with a constant added to Delta (Kerr-Newman form), used for the artificial problems",
+   "statement": "Kerr-Newman critical-curve formulas (Delta = r^2 - 2Mr + a^2 + Q^2).",
+   "source": "N. Tsukamoto, 'Black hole shadow in an asymptotically-flat, stationary, and axisymmetric spacetime: The Kerr-Newman and rotating regular black holes', arXiv:1708.07427 (version served 2026-12-10; 25 pages)",
+   "locator": "arXiv p. 10 eqs. (5.1),(5.2); p. 12 eqs. (5.3),(5.4),(5.5); general formulas p. 8 eqs. (4.10)-(4.12), p. 9 eq. (4.13); metric functions eq. (2.2) p. 4 (text_layer)",
+   "how_read": "page_image",
+   "quotation_or_formula": "(2.2) Delta(r) ≡ r^2 - 2 m(r) r + a^2;  (5.1) m(r) = M - Q^2/(2r)  [so Delta = r^2 - 2Mr + a^2 + Q^2].  (5.2) xi_- = [ 2 r_0 (2 M r_0 - Q^2) - (r_0 + M)(r_0^2 + a^2) ] / [ a (r_0 - M) ].  (5.3) eta_- = r_0^2 { 4 a^2 (M r_0 - Q^2) - [ r_0 (r_0 - 3M) + 2 Q^2 ]^2 } / [ a^2 (r_0 - M)^2 ].  'Equations (5.2) and (5.3) are equal to Eqs. (51) and (52) in Ref. [18] and Eqs. (6) and (7) in Ref. [19].'  Q = 0: (5.4) xi_- = [ 4 M r_0^2 - (r_0 + M)(r_0^2 + a^2) ] / [ a (r_0 - M) ],  (5.5) eta_- = r_0^3 [ 4 a^2 M - r_0 (r_0 - 3M)^2 ] / [ a^2 (r_0 - M)^2 ];  'Equations (5.4) and (5.5) are equal to Eqs. (48) and (49) obtained by Bardeen [15].'  Celestial coordinates: (4.12) alpha = xi_-/sin(theta_i);  (4.13) beta = sigma_theta sqrt( eta_- + (a - xi_-)^2 - ( a sin(theta_i) - xi_-/sin(theta_i) )^2 ).",
+   "convention_note": "SIGN: Tsukamoto's alpha = + xi/sin(theta_i), without the minus sign of Bardeen/Perlick-Tsupko/GHW (mirror-reflected image). (4.13) expands to eta + a^2 cos^2(theta_i) - xi^2 cot^2(theta_i) (my own algebra). Q here is the electric charge, not the Carter constant. Ref. [18] = A. de Vries, Class. Quantum Grav. 17, 123 (2000). Black hole condition M^2 - a^2 - Q^2 >= 0.",
+   "remarks": "de Vries 2000 itself not opened: its eqs. (51),(52) are citation_of_citation. Setting Q = 0 in (5.2),(5.3) reproduces (5.4),(5.5) (my check)."
+  }
+ ],
+ "not_verified": [
+  "J. M. Bardeen 1973, 'Timelike and null geodesics in the Kerr metric' (Black Holes, Les Houches 1972), eqs. (42a),(42b),(48),(49): original page not seen; archive.org copy (blackholes0000unse) is lending-restricted. The alleged misprint in eq. (42b) is reported by Perlick-Tsupko only.",
+  "S. Chandrasekhar 1983, The Mathematical Theory of Black Holes, sec. 63, eq. (192) p. 347 and eqs. (224),(225) p. 351: not opened; locators from Perlick-Tsupko Table I only.",
+  "E. Teo 2003, Gen. Rel. Grav. 35, 1909: not opened; formulas known only via Teo's own restatement in arXiv:2007.04022 eqs. (B.1a,b).",
+  "Bardeen, Press & Teukolsky 1972, ApJ 178, 347, eq. (2.18): not opened; the equation number 2.18 is unconfirmed.",
+  "J. L. Synge 1966, MNRAS 131, 463: not opened; formula attributed by Perlick-Tsupko eq. (2).",
+  "J.-P. Luminet 1979, A&A 75, 228: not opened; cited by GHW p. 1 for b = 3 sqrt(3) M.",
+  "A. de Vries 2000, Class. Quantum Grav. 17, 123, eqs. (51),(52): not opened; equality with Tsukamoto (5.2),(5.3) asserted by Tsukamoto.",
+  "Any fully rigorous theorem-proof treatment of the root count (item d): none found; Gralla-Lupsasca Sec. IV B is a proof sketch. Chandrasekhar's treatment not checked.",
+  "Journal (print) versions and journal page numbers of all arXiv papers used: not checked."
+ ],
+ "not_reached": [
+  {
+   "host": "articles.adsabs.harvard.edu, adsabs.harvard.edu, ui.adsabs.harvard.edu",
+   "wanted": "scans of BPT 1972, Synge 1966, Luminet 1979",
+   "reason": "TLS certificate verification failed through the session proxy (curl error 60); TLS verification was not disabled"
+  },
+  {
+   "host": "academic.oup.com",
+   "wanted": "Synge 1966 MNRAS PDF",
+   "reason": "HTTP 403 from proxy: host not allowed by session network settings"
+  },
+  {
+   "host": "www.physics.nus.edu.sg",
+   "wanted": "author copy of Teo 2003",
+   "reason": "HTTP 403 from proxy: host not allowed"
+  },
+  {
+   "host": "ia600907.us.archive.org",
+   "wanted": "search-inside snippets of the 1973 Black Holes volume",
+   "reason": "HTTP 403 from proxy: host not allowed; the item is also access-restricted on archive.org"
+  }
+ ]
+}
