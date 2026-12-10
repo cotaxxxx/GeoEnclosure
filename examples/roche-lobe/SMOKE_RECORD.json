@@ -1,0 +1,128 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "checks": [
+  {
+   "name": "floating-point environment (rb_env = 15)",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "name": "interval + - * / sqr contain the exact results (4000 random cases each)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "interval sqrt contains the exact result",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "cube-root enclosures: the cubes of the ends bracket the mu box (kernel and re-reader)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "section 7 formulas equal the definitions in exact rationals (re-reader's copy, q = 1 and -1/4)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "kernel formulas meet the re-reader's at the same arguments and are narrow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "potential as written: distance form, derivative, value at the triangular points (exact, artificial q)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "kernel's potential and derivative as written contain the exact values",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "mu = 1/2 (problem A): L1 at the midpoint in both versions; the naive version cannot read C2 > C3 there; the other does",
+   "ok": true,
+   "detail": "naive difference_not_positive, ge read True"
+  },
+  {
+   "name": "naive and GeoEnclosure values are compatible on random small boxes (artificial A, B)",
+   "ok": true,
+   "detail": "398 boxes read by both"
+  },
+  {
+   "name": "the compatibility test rejects values that cannot both hold",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "classification: bands, band edges and 3/8 (case M)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small run on problem A, case W (budget 16384) ends; all four versions ran",
+   "ok": true,
+   "detail": "{\"naive\": \"BUDGET\", \"ge\": \"COVERED\", \"naive-r1\": \"BUDGET\", \"ge-r1\": \"COVERED\"}"
+  },
+  {
+   "name": "the GeoEnclosure versions cover [0, 1/2]; the naive versions run out of budget",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rerun gives the same ledger content (uncompressed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "independent re-reading agrees with the small run",
+   "ok": true,
+   "detail": "AGREES"
+  },
+  {
+   "name": "re-reading notices a changed bound in a GeoEnclosure leaf",
+   "ok": true,
+   "detail": "INCONSISTENT"
+  },
+  {
+   "name": "re-reading notices a changed enclosure in a naive leaf",
+   "ok": true,
+   "detail": "INCONSISTENT"
+  },
+  {
+   "name": "re-reading notices a missing leaf",
+   "ok": true,
+   "detail": "INCONSISTENT"
+  },
+  {
+   "name": "re-reading notices an open leaf relabelled as decided",
+   "ok": true,
+   "detail": "INCONSISTENT"
+  },
+  {
+   "name": "SIGINT (started with env --default-signal=INT) gives PARTIAL, with ledgers that still tile [0, 1/2]",
+   "ok": true,
+   "detail": "[\"PARTIAL\", \"PARTIAL\", \"PARTIAL\", \"PARTIAL\"]"
+  },
+  {
+   "name": "the real problem is refused without --judge-execution",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a changed budget is refused for the real problem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no output was written for the refused runs",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "passed": 24,
+ "total": 24
+}

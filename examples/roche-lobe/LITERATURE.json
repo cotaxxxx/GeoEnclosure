@@ -1,0 +1,227 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "date": "2026-12-10",
+ "what": "Literature for Worked Example 4 (order of the Jacobi constants at the Lagrange points; Roche lobe). Each entry says how the page was read. Nothing is filled from memory.",
+ "how_read_legend": {
+  "page_image": "rendered PDF page viewed as PNG",
+  "text_layer": "pdftotext extraction only",
+  "citation_of_citation": "another paper says the source says so",
+  "not_verified": "not opened"
+ },
+ "items": {
+  "a": "ordering C1 > C2 > C3 > C4 = C5",
+  "b": "small-mu expansions and the value at L4, L5",
+  "c": "Roche-lobe overflow through L1",
+  "d": "proof of the ordering for all mass ratios"
+ },
+ "summary": {
+  "a": "The ordering is stated (without proof) in several arXiv papers, read on the page. None of the classical books (Szebehely 1967; Murray & Dermott 1999) could be opened: NOT VERIFIED there.",
+  "b": "C1, C2, C3 series to second order are printed in Morais & Giuppone (2012), eqs. (29)-(31), in the same convention as this example (their eq. (23)); they cite Murray & Dermott (1999) in general terms. The Murray & Dermott page itself: NOT VERIFIED. C4 = C5 = 3 - mu + mu^2 follows from Nicholls (2018), Lemma 2.",
+  "c": "Only recent papers were read (text layer). Kuiper 1941, Kopal 1959, Paczynski 1971, Eggleton 1983: citation of citation only, originals NOT VERIFIED.",
+  "d": "Nicholls (2018), pp. 4-5, proves C1 > C2 and C1 > C3 for all mu in (0,1) by the reflection argument (the same identity as DERIVATION (4.1), up to the factor from H = -Omega) and that L4, L5 are global extrema (C2, C3 > C4). For C2 > C3 (mu < 1/2) it only says 'One can furthermore show'. No written proof of C2 > C3 for all mass ratios was found. Nicholls attributes the argument to the book of Frauenfelder & van Koert, which could not be opened. Whether that book or Szebehely proves C2 > C3 is unknown.",
+  "relation_to_DERIVATION": "Lemma 12 and Lemma 34 of DERIVATION.md are therefore known arguments. Lemma 23 (C2 > C3 by concavity and a chord) was written by the maker without a source; whether it is in the literature is NOT KNOWN."
+ },
+ "entries": [
+  {
+   "item": "a",
+   "statement": "Ordering of critical values for mu<1/2: H(L1)<H(L2)<H(L3)<H(L4)=H(L5), i.e. with C=-2H: C1>C2>C3>C4=C5. Stated without proof or citation.",
+   "source": "Albers, Frauenfelder, van Koert, Paternain (2010/2012), \"The contact geometry of the restricted 3-body problem\" (running head \"Contacting the Moon\"), arXiv:1010.2140 (Comm. Pure Appl. Math. 65, 2012 - journal reference not checked here)",
+   "locator": "arXiv PDF p. 9, unnumbered display between eqs. (11) and (12)",
+   "how_read": "page_image",
+   "quotation_or_formula": "\"In case where the mass of the moon is less than the mass of the earth, i.e. mu < 1/2 the critical points are ordered by action in the following way  H(L1) < H(L2) < H(L3) < H(L4) = H(L5).\"",
+   "convention_note": "H = (1/2)((p1+q2)^2+(p2-q1)^2) + U(q), U = -(1-mu)/|q-E| - mu/|q-M| - |q|^2/2 = -Omega (no mu(1-mu) term). Jacobi constant C = -2H, so inequalities reverse. l1 between the bodies, l2 beyond the moon (lighter), l3 beyond the earth (heavier): same labelling as the task.",
+   "remarks": "Assertion only; no proof and no reference given at that place.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "a",
+   "statement": "Ordering for 0<mu<=1/2 with equality L2=L3 allowed: L1(mu) < L2(mu) <= L3(mu) < L4(mu) = L5(mu) (Hamiltonian values).",
+   "source": "Liu, Salomao (2026), \"The dynamics through the first two Lagrange necks in the small-mass restricted three-body problem\", arXiv:2611.09034v1 [math-ph], 6 Nov 2026",
+   "locator": "arXiv PDF p. 2, text after eq. (1.1)",
+   "how_read": "text_layer",
+   "quotation_or_formula": "\"The primaries at -mu and 1-mu have masses 1-mu and mu. We call them the Earth and the Moon and assume 0 < mu <= 1/2. The Lagrange points are l_i(mu) and their values are L_i(mu), ordered by L1(mu) < L2(mu) <= L3(mu) < L4(mu) = L5(mu). The points l1 and l2 lie on opposite sides of the Moon, with l1 facing the Earth.\"",
+   "convention_note": "H_mu = (1/2)((p1-q2)^2+(p2+q1)^2) - mu/|q-(1-mu)| - (1-mu)/|q+mu| - |q|^2/2; values L_i = H at l_i = -Omega(L_i) = -C_i/2. Same geometry as the task.",
+   "remarks": "Stated as known, no proof/citation at that place. Not rendered to image.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "a",
+   "statement": "Ordering in Jacobi-constant form: C4 = C5 = 3 < C3 < C2 < C1 (paper assumes mu small).",
+   "source": "Belbruno (2024/2025), \"Cantor set structure of the weak stability boundary for infinitely many cycles in the restricted three-body problem\", arXiv:2407.00853v2 [math.DS] (first author taken from memory of arXiv listing was NOT checked on the page; title/arXiv id read from page)",
+   "locator": "arXiv PDF p. 4, text after eq. (2.4); definitions eqs. (2.2)-(2.3)",
+   "how_read": "page_image",
+   "quotation_or_formula": "\"(2.1) has five equilibrium points, L_i, i = 1,2,3,4,5, the Euler-Lagrange points, where y' = y'' = 0, where C = C_i, C4 = C5 = 3 < C3 < C2 < C1.\"  with (2.2) Omega = (1/2)[(y1-mu)^2+y2^2] + (1-mu)/r1 + mu/r2 + (1/2)mu(1-mu), (2.3) J = 2 Omega - |y'|^2.",
+   "convention_note": "DIFFERENT normalisation: Omega includes +mu(1-mu)/2, so C here = C_task + mu(1-mu); hence C4 = 3 exactly instead of 3 - mu + mu^2. Coordinates centred on P1 (mass 1-mu at origin, mu at (1,0)). Ordering unaffected by the constant shift.",
+   "remarks": "Assertion only, no proof. Author name should be confirmed from the title page before citing (I did not print the author line).",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "a",
+   "statement": "Equal-mass case mu=1/2: H(L1) = -2, H(L2) = H(L3) ~ -1.728398, c3 = H(L4)=H(L5) = -11/8; i.e. C1 = 4, C2 = C3 ~ 3.456796, C4 = C5 = 2.75.",
+   "source": "Kim, Ruck (2026), \"On the contact geometry of the equal mass restricted three-body problem\", arXiv:2611.40330v1 [math.SG], 30 Nov 2026",
+   "locator": "arXiv PDF p. 2 (Introduction, around eq. (1)); \"c2 < c3 = -11/8\" appears later in the text (text lines near Lemma 2.1 discussion)",
+   "how_read": "text_layer",
+   "quotation_or_formula": "\"The first critical point is L1 = (0,0,0,0), with critical value c1 := H(L1) = -2. The second critical value is realized by the two points L2/L3 = (+-q_c, 0, 0, -+q_c) ... Numerically, q_c ~ 1.198406 and c2 := H(L2) = H(L3) ~ -1.728398.\"",
+   "convention_note": "Hamiltonian convention, C = -2H (the C values in the statement are my conversion, not printed). Primaries at +-1/2.",
+   "remarks": "Confirms C2 = C3 at mu = 1/2 (by symmetry, numerically quoted). Text layer of that line is slightly garbled by pdftotext; not rendered.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "a",
+   "statement": "Partial ordering with partial proof: H(L1) < H(L2), H(L3) < H(L4) = H(L5) for all mu in (0,1); plus unproved remark that H(L2) < H(L3) when the body at -mu is strictly heavier, equality exactly at mu = 1/2.",
+   "source": "Nicholls (2018), \"Syzygies for periodic orbits in the restricted three-body problem\", arXiv:1807.06351v2 [math.DS], 9 Nov 2018",
+   "locator": "arXiv PDF pp. 4-5, Section 2, Lemma 2 (p. 5) and the unnumbered displays before it",
+   "how_read": "page_image",
+   "quotation_or_formula": "\"u(x) - u(x') = - 2(1-mu) rho^3 / (1 - rho^2) < 0 ... V(l1) = u(l1) < u(l1') <= u(l2) = V(l2) ... Analogously ... V(l1) = u(l1) < u(l3) = V(l3). ... H(L1) < H(L2), H(L3). One can furthermore show, that if the sun is strictly heavier than earth, then H(L2) is strictly less than H(L3) and they are equal exactly at mu = 1/2.\"  Lemma 2: \"... H(L4) = H(L5) = (mu(1-mu) - 3)/2 ... their energies are ordered by H(L1) < H(L2), H(L3) < H(L4) = H(L5).\"",
+   "convention_note": "V = -Omega (no mu(1-mu) term), H(L_i) = V(l_i), C = -2H. \"earth\" e at (1-mu,0) with mass mu, \"sun\" s at (-mu,0) with mass 1-mu; l1 in (-mu,1-mu), l2 > 1-mu, l3 < -mu: same labelling as the task. H(L4) = (mu(1-mu)-3)/2 gives C4 = 3 - mu + mu^2 in the task convention.",
+   "remarks": "Says the ordering argument follows ref. [4] = Frauenfelder & van Koert, \"The restricted three body problem and holomorphic curves\" (book), which I could not open. Lemma 2 as printed says \"They are all saddle points of H\" for all five (sic).",
+   "read_by": "helper; the maker also looked at the page image (Nicholls p. 5; Morais & Giuppone p. 6)"
+  },
+  {
+   "item": "b",
+   "statement": "Series for C at L1, L2, L3 to 2nd order in mu: C1 ~ 3 + 3^{4/3} mu^{2/3} - (10/3) mu + (1/9) 3^{2/3} mu^{4/3} - (52/81) 3^{1/3} mu^{5/3} + (62/81) mu^2; C2 ~ 3 + 3^{4/3} mu^{2/3} - (14/3) mu + (1/9) 3^{2/3} mu^{4/3} - (56/81) 3^{1/3} mu^{5/3} + (98/81) mu^2; C3 ~ 3 + mu - (1/48) mu^2.",
+   "source": "Morais, Giuppone (2012), \"Stability of prograde and retrograde planets in circular binary systems\", arXiv:1204.4718v2 [astro-ph.EP] (MNRAS style preprint)",
+   "locator": "arXiv PDF p. 6, Section 4, eqs. (29), (30), (31); Jacobi constant defined in eq. (23)",
+   "how_read": "page_image",
+   "quotation_or_formula": "\"The collinear Lagrange points have y = 0 while the coordinate x can be obtained as series expansions in mu (Murray & Dermott 1999). The Jacobi constant at L1, L2, L3, including terms up to 2nd order in mu is  C1 ~ 3 + 3^{4/3} mu^{2/3} - (10/3) mu + (1/9) 3^{2/3} mu^{4/3} - (52/81) 3^{1/3} mu^{5/3} + (62/81) mu^2 (29);  C2 ~ 3 + 3^{4/3} mu^{2/3} - (14/3) mu + (1/9) 3^{2/3} mu^{4/3} - (56/81) 3^{1/3} mu^{5/3} + (98/81) mu^2 (30);  C3 ~ 3 + mu - (1/48) mu^2 (31).\"",
+   "convention_note": "Eq. (23): C = x^2 + y^2 + 2((1-mu)/r0 + mu/r2) - xdot^2 - ydot^2, r0^2 = (x+mu)^2+y^2, r2^2 = (1-mu-x)^2+y^2: exactly the task convention (no mu(1-mu) term). L1 between the stars, L2/L3 the outer points (L2 on the secondary side).",
+   "remarks": "The paper cites Murray & Dermott (1999) for the series of the POSITIONS and for the Jacobi constant definition; the C series (29)-(31) are presented as the authors' own evaluation, with no M&D equation number. Leading terms agree with the formulas in the task. The paper also states \"If C < C2 or C < C3 escapes are possible through L2 or L3\" and \"Since C > C3 escape through L3 is not possible\" for its parameter range.",
+   "read_by": "helper; the maker also looked at the page image (Nicholls p. 5; Morais & Giuppone p. 6)"
+  },
+  {
+   "item": "b",
+   "statement": "C at L4/L5: H(L4) = H(L5) = (mu(1-mu) - 3)/2, i.e. C4 = 3 - mu + mu^2 in the task convention; = 3 exactly in the convention with +mu(1-mu) added to 2*Omega.",
+   "source": "Nicholls (2018), arXiv:1807.06351v2, Lemma 2; and arXiv:2407.00853v2 (C4 = C5 = 3 with Omega containing +mu(1-mu)/2)",
+   "locator": "1807.06351 PDF p. 5, Lemma 2; 2407.00853 PDF p. 4, eqs. (2.2)-(2.4) and following text",
+   "how_read": "page_image",
+   "quotation_or_formula": "\"H(L4) = H(L5) = (mu(1-mu) - 3)/2\"  /  \"C4 = C5 = 3 < C3 < C2 < C1\"",
+   "convention_note": "First: C = -2H, no mu(1-mu) term -> 3 - mu + mu^2. Second: includes mu(1-mu) -> 3. The task's \"3 - mu (+mu^2 depending on convention)\" is therefore: 3 - mu + mu^2 exact in the task convention; 3 - mu is only its first-order truncation.",
+   "remarks": "The conversion to C is mine (one line of algebra), the printed formulas are as quoted.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "b",
+   "statement": "Murray & Dermott (1999) Solar System Dynamics, sec. 3.5-3.7, eqs. 3.9x giving C_L1 ~ 3 + 3^{4/3} mu2^{2/3} - 10 mu2/3, C_L2 ~ ... - 14 mu2/3, C_L3 ~ 3 + mu2, C_L4 ~ 3 - mu2.",
+   "source": "Murray & Dermott (1999), Solar System Dynamics, Cambridge Univ. Press",
+   "locator": "not seen",
+   "how_read": "not_verified",
+   "quotation_or_formula": "",
+   "convention_note": "not checked",
+   "remarks": "Book page not obtained (authors' site ssdbook.maths.qmul.ac.uk blocked by session network policy; no open scan found). Only indirect support: Morais & Giuppone 2012 cite M&D for the position series and print C-series with the same leading terms. Equation numbers 3.9x remain unconfirmed.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "c",
+   "statement": "When the donor fills its Roche lobe, matter is funnelled through the first/inner Lagrangian point L1 into the companion's lobe; attributed to Kuiper 1941.",
+   "source": "Godon et al. (2018/2019), \"L1 stream deflection and ballistic launching at the disk bow shock: an absorption-line velocity analysis in semi-detached binaries\", arXiv:1811.12313 (ApJ in press per preprint header; author list not printed by me)",
+   "locator": "arXiv PDF p. 2, Section 1 Introduction, 2nd paragraph",
+   "how_read": "text_layer",
+   "quotation_or_formula": "\"In these systems, the secondary reaches its Roche limit and, consequently, funnels matter through the first Lagrangian point (L1) into the Roche lobe of the primary (Kuiper 1941; Kruszewski 1966; Prendergast & Taam 1974).\"  Also: \"the radius R_L of a sphere which has the same volume as the Roche lobe (Kopal 1959). This radius can be approximated by the following expressions (Paczynski 1971)\".",
+   "convention_note": "n/a",
+   "remarks": "This is citation_of_citation for Kuiper 1941, Kopal 1959 and Paczynski 1971: the originals were NOT opened. First-author name \"Godon\" is from memory of the arXiv listing and was not read off the page - confirm before citing.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "c",
+   "statement": "A star that fills its Roche lobe produces outflow through L1 towards the companion; Roche-lobe radius from Eggleton (1983) fit.",
+   "source": "Marchant, Bodensteiner (2023), \"The Evolution of Massive Binary Stars\", arXiv:2311.01865v1 [astro-ph.SR] (Annual Reviews style)",
+   "locator": "arXiv PDF p. 11, Section 3 \"Binary interaction processes\", first paragraph",
+   "how_read": "text_layer",
+   "quotation_or_formula": "\"As a star evolves, it can eventually fill its Roche lobe, producing outflows through the first Lagrangian point L1 towards its companion. In binary evolution models, Roche lobes are approximated by a volume-equivalent radius, normally computed through the fit made by Eggleton (1983) in terms of the mass ratio\"",
+   "convention_note": "n/a",
+   "remarks": "Modern review; Eggleton 1983 itself not opened (citation_of_citation for that).",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "c",
+   "statement": "Mass is transferred through the inner Lagrangian point connecting the two Roche lobes.",
+   "source": "Hurley, Tout, Pols (2002), \"Evolution of binary stars and the effect of tides on binary populations\", arXiv:astro-ph/0201220 (MNRAS 329, 897 - journal ref from memory, not checked)",
+   "locator": "arXiv PDF p. 8, Section 2.6 \"Roche-Lobe Overflow\"",
+   "how_read": "text_layer",
+   "quotation_or_formula": "\"The mass loss rate from the primary is limited only by the sonic expansion rate of its envelope as mass is transferred through the inner Lagrangian point connecting the Roche-lobes of the two stars.\"  (p. 1: \"If either star fills its Roche-lobe then gas flows ...\")",
+   "convention_note": "n/a",
+   "remarks": "Two-column text extraction; quote reassembled from the right-hand column lines.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "d",
+   "statement": "Proof valid for all mu in (0,1) that the L1 value is extremal among the collinear points: V(l1) < V(l2) and V(l1) < V(l3) (C1 > C2, C1 > C3), by reflecting l1 through the nearer primary; and H(L3),H(L2) < H(L4) because l4, l5 are global maxima of V.",
+   "source": "Nicholls (2018), arXiv:1807.06351v2",
+   "locator": "PDF pp. 4-5, text before Lemma 2 and Lemma 2",
+   "how_read": "page_image",
+   "quotation_or_formula": "\"u(x) - u(x') = -2(1-mu) rho^3/(1-rho^2) < 0. So the values of u and thus of V in between s and e are always smaller than symmetrically on the other side of e. ... V(l1) = u(l1) < u(l1') <= u(l2) = V(l2), as l2 was the maximum of u for all points larger than 1-mu. Analogously by estimating the difference of u for a point x in (-mu, 1-mu) and its opposite to the sun, we get V(l1) = u(l1) < u(l3) = V(l3).\"",
+   "convention_note": "as in the item-a entry for this paper",
+   "remarks": "This is a genuine all-mu proof of C1 > max(C2,C3) and of min(C2,C3) > C4 (the L3-side reflection is only said to be \"analogous\"). The remaining inequality C2 > C3 for mu < 1/2 is NOT proved there: \"One can furthermore show ...\" with no argument. I re-derived the displayed identity by hand and it is correct for mass mu at 1-mu.",
+   "read_by": "helper; the maker also looked at the page image (Nicholls p. 5; Morais & Giuppone p. 6)"
+  },
+  {
+   "item": "d",
+   "statement": "\"L1 has the smallest action of all five critical points\" for mu in (0,1) - asserted (\"it can be shown\"), no proof.",
+   "source": "Kim? / author not printed by me, \"Dihedral homology and the moon\", arXiv:1204.4549",
+   "locator": "arXiv PDF p. 8",
+   "how_read": "text_layer",
+   "quotation_or_formula": "\"When mu in (0,1) it can be shown that L1 has the smallest action of all five critical points of U.\"",
+   "convention_note": "Hamiltonian convention (U = -Omega). NB this paper's text labels \"L2 lies to the right of E, and L3 lies to the left of M\" - labelling of L2/L3 differs from the task; only the L1 statement is used.",
+   "remarks": "No proof given. Author line not checked - confirm before citing.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  },
+  {
+   "item": "d",
+   "statement": "A complete proof of C1 > C2 > C3 > C4 for all 0 < mu < 1/2 (specifically of the step C2 > C3).",
+   "source": "none found",
+   "locator": "",
+   "how_read": "not_verified",
+   "quotation_or_formula": "",
+   "convention_note": "",
+   "remarks": "NOT FOUND. Every source opened either asserts the full ordering without proof (arXiv:1010.2140 p.9; 2611.09034 p.2; 2407.00853 p.4) or proves only C1 > C2,C3 > C4 (1807.06351). Szebehely (1967) ch. 4 and Frauenfelder & van Koert (2018 book, cited by Nicholls as the source of the ordering argument) could not be opened, so whether they contain a proof of C2 > C3 is unknown.",
+   "read_by": "helper (a subagent of the maker); not re-read by the maker"
+  }
+ ],
+ "not_verified": [
+  "Szebehely (1967) Theory of Orbits, ch. 4 (secs 4.6-4.7): not opened. archive.org item theoryoforbitsre0000szeb exists (Academic Press 1967) but is access-restricted (lending only), and the archive.org data node needed for search-inside was blocked by the session network policy.",
+  "Murray & Dermott (1999) Solar System Dynamics sec. 3.5-3.7 and eq. numbers 3.9x: not opened.",
+  "Kuiper (1941) ApJ 93, 133: original not opened (only cited by arXiv:1811.12313).",
+  "Kopal (1959) Close Binary Systems: not opened (only cited by arXiv:1811.12313 for the volume-equivalent radius).",
+  "Paczynski (1971) ARA&A 9, 183: not opened (only cited by arXiv:1811.12313 for the Roche-radius approximations).",
+  "Eggleton (1983) ApJ 268, 368: not opened (only cited by arXiv:2311.01865 and astro-ph/0201220).",
+  "Frank, King & Raine, Accretion Power in Astrophysics: not attempted/opened.",
+  "Frauenfelder & van Koert (2018), The Restricted Three-Body Problem and Holomorphic Curves: not opened (a draft PDF is indexed at opus.bibliothek.uni-augsburg.de but that host is blocked).",
+  "C2 = C3 at mu = 1/2 as a statement in a classical text: only seen in arXiv:2611.40330 (numerical value) and arXiv:1807.06351 / 2611.09034 (assertion).",
+  "Journal references, and author names flagged in remarks (2407.00853, 1811.12313, 1204.4549), were not read off the pages."
+ ],
+ "not_reached": [
+  {
+   "host": "articles.adsabs.harvard.edu / adsabs.harvard.edu / ui.adsabs.harvard.edu",
+   "reason": "curl TLS verification fails (server sends leaf certificate without the Sectigo intermediate); verification was not disabled. Via WebFetch the scan URL redirects to scixplorer.org."
+  },
+  {
+   "host": "scixplorer.org",
+   "reason": "blocked by session network policy (proxy 403 / DNS not resolvable)"
+  },
+  {
+   "host": "www.annualreviews.org",
+   "reason": "not resolvable from this session (outside allowed domains)"
+  },
+  {
+   "host": "ssdbook.maths.qmul.ac.uk",
+   "reason": "blocked by session network policy (403)"
+  },
+  {
+   "host": "farside.ph.utexas.edu",
+   "reason": "blocked by session network policy (403)"
+  },
+  {
+   "host": "ia801609.us.archive.org (archive.org data node; archive.org itself reachable)",
+   "reason": "blocked by session network policy (403); the Szebehely scan is lending-restricted anyway"
+  },
+  {
+   "host": "opus.bibliothek.uni-augsburg.de",
+   "reason": "blocked by session network policy (403)"
+  }
+ ],
+ "caveats": [
+  "Author names of arXiv:2407.00853, 1811.12313 and 1204.4549 and all journal references were not read off the pages; confirm before citing.",
+  "Journal versions were not read; arXiv versions only."
+ ]
+}
