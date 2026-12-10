@@ -1,0 +1,43 @@
+{
+  "cpu_max_ns": {
+    "reader": 487091,
+    "solver": 53604446
+  },
+  "decisions": [
+    {
+      "pass": true,
+      "reason": null
+    },
+    {
+      "pass": true,
+      "reason": null
+    },
+    {
+      "pass": true,
+      "reason": null
+    },
+    {
+      "pass": true,
+      "reason": null
+    },
+    {
+      "pass": true,
+      "reason": null
+    },
+    {
+      "pass": true,
+      "reason": null
+    },
+    {
+      "pass": true,
+      "reason": null
+    },
+    {
+      "pass": true,
+      "reason": null
+    }
+  ],
+  "forecast_ns": 36986064384,
+  "grade": "DIAGNOSTIC_ONLY",
+  "status": "PASS"
+}

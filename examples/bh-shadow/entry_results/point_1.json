@@ -1,0 +1,58 @@
+{
+  "coordinates": [
+    "0",
+    "5",
+    "-14143/10000"
+  ],
+  "reader": {
+    "cpu_ns": 319374,
+    "raw": {
+      "count": 2,
+      "detail": {
+        "critical": [
+          "-2",
+          "-3",
+          "0",
+          "1"
+        ],
+        "horizon_numerator": "4",
+        "infinity_signs": [
+          1,
+          -1
+        ],
+        "left_signs": [
+          -1,
+          -1
+        ],
+        "minimum_sign": -1,
+        "radial": [
+          "2800024449/100000000",
+          "4",
+          "-2100024449/100000000",
+          "4",
+          "1"
+        ]
+      },
+      "side": "outside"
+    }
+  },
+  "solver": {
+    "cpu_ns": 53604446,
+    "raw": {
+      "count": 2,
+      "detail": {
+        "quartic_in_r_minus_horizon": [
+          "1",
+          "8",
+          "-300024449/100000000",
+          "-1100024449/50000000",
+          "16"
+        ],
+        "sturm_count": 2
+      },
+      "side": "outside"
+    }
+  },
+  "status": "COMPLETE",
+  "wall_ns": 615819107
+}

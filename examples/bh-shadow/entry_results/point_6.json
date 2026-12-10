@@ -1,0 +1,71 @@
+{
+  "coordinates": [
+    "31/32",
+    "0",
+    "0"
+  ],
+  "reader": {
+    "cpu_ns": 487091,
+    "raw": {
+      "count": 0,
+      "detail": {
+        "critical": [
+          "-7938/3940225",
+          "-7884419/3940225",
+          "0",
+          "1"
+        ],
+        "horizon_numerator": "4096/1985",
+        "infinity_signs": [
+          1,
+          1,
+          1,
+          -1
+        ],
+        "left_signs": [
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "minimum_sign": 1,
+        "radial": [
+          "15748993/3940225",
+          "31505924/3940225",
+          "27577606/3940225",
+          "4",
+          "1"
+        ]
+      },
+      "side": "inside"
+    }
+  },
+  "solver": {
+    "cpu_ns": 51429014,
+    "raw": {
+      "count": 0,
+      "detail": {
+        "bisections": 1,
+        "critical_radius": [
+          "4994/1985",
+          "4"
+        ],
+        "envelope_signs": [
+          -1,
+          -1
+        ],
+        "quartic_in_r_minus_horizon": [
+          "1",
+          "8192/1985",
+          "5820416/788045",
+          "66109579264/7821346625",
+          "16777216/3940225"
+        ],
+        "sturm_count": 0
+      },
+      "side": "inside"
+    }
+  },
+  "status": "COMPLETE",
+  "wall_ns": 466815938
+}

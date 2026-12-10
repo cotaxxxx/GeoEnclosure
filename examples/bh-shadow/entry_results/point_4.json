@@ -1,0 +1,45 @@
+{
+  "coordinates": [
+    "1/3",
+    "-6145/1024",
+    "0"
+  ],
+  "reader": {
+    "cpu_ns": 41909,
+    "raw": {
+      "count": 2,
+      "detail": {
+        "horizon_numerator": "-3/5120"
+      },
+      "side": "outside"
+    }
+  },
+  "solver": {
+    "cpu_ns": 43054667,
+    "raw": {
+      "count": 2,
+      "detail": {
+        "bisections": 3,
+        "critical_radius": [
+          "83/40",
+          "47/20"
+        ],
+        "envelope_signs": [
+          1,
+          1
+        ],
+        "quartic_in_r_minus_horizon": [
+          "1",
+          "36/5",
+          "-84996101/5242880",
+          "-764757529/16384000",
+          "9/26214400"
+        ],
+        "sturm_count": 2
+      },
+      "side": "outside"
+    }
+  },
+  "status": "COMPLETE",
+  "wall_ns": 431188160
+}
