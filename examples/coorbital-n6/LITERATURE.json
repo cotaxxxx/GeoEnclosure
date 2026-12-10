@@ -1,0 +1,78 @@
+{
+  "date_jst": "2026-12-11",
+  "approval": "COORBITAL_N6_PRIMARY_PREREG_APPROVAL",
+  "request": "d4bc5382d40a1cbdfb0d026351d9edb82cf5b8f6",
+  "question": "等質量の無限小衛星6個の衝突のないNewton角方程式を、回転・鏡映・番号の置換で割った類の総数。",
+  "decision": "CONTINUE",
+  "finding": "調べた範囲でN=6の類数の完全な証明は確認できない。数値報告は正六角形と非正則2類、合計3。先行証明の不存在・優先権は主張しない。",
+  "sources": [
+    [
+      "Cors, Llibre & Ollé (2004)",
+      "https://web.mat.upc.edu/merce.olle/articles/030402olle.pdf",
+      "著者掲載の原典PDF、§3、Table 5（著者版p.8）、Tables 4–7",
+      "Table 5 の2列は正六角形を省いた数値解。最大ギャップは約91.956124°、198.818727°。掲載値は探索候補で完全性証明ではない。"
+    ],
+    [
+      "Salo & Yoder (1988)",
+      "https://ntrs.nasa.gov/citations/19890031746",
+      "NASAの原論文要旨。ADSスキャン取得不可。N=6の行は二次資料（下記Llibre）で確認",
+      "N=2〜9の平衡と安定性。6で3類という数値の帰属と別論文の原表を区別。"
+    ],
+    [
+      "Llibre (2017) lecture, p.61",
+      "https://www.sistemesdinamics.cat/jornades_dir/2_jornada/jllibre2jsdc_04-10-2017.pdf",
+      "著者講演PDFの表、Salo & Yoderの二次引用",
+      "N=6,3; N=7,5; N=8,3。"
+    ],
+    [
+      "Albouy & Fu (2009)",
+      "https://arxiv.org/pdf/0902.3215",
+      "原論文PDF",
+      "4衛星の非衝突極限を3類に分類。"
+    ],
+    [
+      "Huangfu & Meng (2026), arXiv:2610.31036v1",
+      "https://arxiv.org/html/2610.31036v1",
+      "原論文HTML/PDF、Theorem 1.1、§1.1、Proposition 4.4、§7、§10–11",
+      "5〜8の鏡映対称性、6のギャップ下界。完全分類は5だけ。6〜8を分類しないことを本文で明記。有限衛星質量の配置への逆向き継続も対象外。"
+    ],
+    [
+      "Albouy, Cabral & Santos (2013), problem 14",
+      "https://arxiv.org/pdf/1305.3191",
+      "原論文PDF、問題14",
+      "対称性とN≥9での正多角形の問い。6の個数の定理は提示していない。"
+    ],
+    [
+      "Casasayas, Llibre & Nunes (1994)",
+      "https://doi.org/10.1007/BF00693325",
+      "所属機関掲載の原要旨、境界値は問題集の二次引用",
+      "十分大きいNでの一意性。問題集が引用する範囲 N>exp(73) は6を含まない。"
+    ],
+    [
+      "Moeckel (1994), Linear stability of relative equilibria with a dominant mass",
+      "https://doi.org/10.1007/BF02219187",
+      "著者所属機関の原要旨・書誌",
+      "支配質量があるときの線形安定性の規準。6衛星の全類を数えるという記述は要旨にない。"
+    ],
+    [
+      "Deng & Xu (2026), arXiv:2608.19958",
+      "https://arxiv.org/abs/2608.19958",
+      "要旨の転載・Huangfu & Meng §1.1の引用。本文は未確認",
+      "1+5凸配置の対称性、条件つきの1+N安定性。"
+    ],
+    [
+      "Deng, Hampton & Wang, Theorem 6",
+      "https://arxiv.org/html/2610.31036v1#S1.SS1",
+      "Huangfu & Meng §1.1経由の二次引用",
+      "5衛星の凸配置の対称性。"
+    ]
+  ],
+  "forward_search": {
+    "queries": [
+      "Huangfu Meng 2610.31036 cited by / six satellites classification / November–December 2026",
+      "2025–2026 1+6 1+N coorbital equal mass central configurations proof six satellites; coorbital/ring/Maxwell",
+      "arXiv全文検索: Huangfu Meng reflection symmetry central configurations equal-mass coorbital six satellites classification"
+    ],
+    "result": "特定できた同題文献は原論文・転載・関連する5衛星の研究。6の完全分類を与える後続論文は検索結果に見つからなかった。OpenAlexとSemantic Scholarの被引用APIからは記録を取得できず、被引用数は不明。別模型（固定の正多角形と質量のない試験粒子、有限の等質量六体、線形安定性だけ）は今回の数に使わない。"
+  }
+}
