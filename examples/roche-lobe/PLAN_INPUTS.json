@@ -1,0 +1,59 @@
+{
+  "approval": "ROCHE_LOBE_CHECK_PREREG_APPROVAL",
+  "ruling": "935dc69ce0638975e58cbb01f6d91adb708fa5f5",
+  "base": "4470ed915ebe34bf7da38a05a58d2e7b92195ec1",
+  "grade": "DIAGNOSTIC_ONLY",
+  "lower": [
+    "1/8",
+    "9/64",
+    "1/4"
+  ],
+  "entry": [
+    "1/16777216",
+    "1/1024",
+    "1/5",
+    "8388607/16777216",
+    "1/2"
+  ],
+  "points": [
+    "1/32",
+    "2/32",
+    "3/32",
+    "4/32",
+    "5/32",
+    "6/32",
+    "7/32",
+    "8/32",
+    "9/32",
+    "10/32",
+    "11/32",
+    "12/32",
+    "13/32",
+    "14/32",
+    "15/32",
+    "1/2"
+  ],
+  "steps": {
+    "solver": 96,
+    "reader": 88
+  },
+  "depth": {
+    "solver": 8,
+    "reader": 8
+  },
+  "calls": {
+    "solver": 128,
+    "reader": 256
+  },
+  "entry_limits": {
+    "width": "1/1152921504606846976",
+    "cpu_each": 2,
+    "wall_pair": 20,
+    "forecast_base": 10,
+    "forecast_limit": 600
+  },
+  "synthetic_caps": [
+    2,
+    32
+  ]
+}
