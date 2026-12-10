@@ -1,0 +1,6 @@
+[start] 2026-12-10T13:39:59+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/archive/roche-lobe-check
+[command] env --default-signal=INT python3 -B synthetic.py ../lobe_synthetic.json 
+{'solver_2': ('BUDGET', 2), 'solver_32': ('COVERED', 5), 'reader_2': ('BUDGET', 2), 'reader_32': ('VERIFIED', 7)}
+
+[exit] 0 2026-12-10T13:39:59+09:00

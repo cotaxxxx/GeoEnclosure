@@ -1,0 +1,12 @@
+{
+  "calls": 18,
+  "cpu_ns": 31169663,
+  "grade": "DIAGNOSTIC_ONLY",
+  "leaves": 2,
+  "ledger_sha256": "3401a547f52aca5580b972a615cc57ef279773b00a2f69442a6f06fa9db269e0",
+  "limit": 128,
+  "points": 16,
+  "position": "point 1/2",
+  "reason": null,
+  "status": "COVERED"
+}

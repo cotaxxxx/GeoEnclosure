@@ -1,0 +1,6 @@
+[start] 2026-12-10T13:39:59+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/archive/roche-lobe-check
+[command] env --default-signal=INT python3 -B entry.py verify 
+{"forecast_ns": 12082149760, "grade": "DIAGNOSTIC_ONLY", "max_cpu_ns": {"reader": 5009280, "solver": 6248235}, "rows": [{"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}], "status": "PASS"}
+
+[exit] 0 2026-12-10T13:39:59+09:00

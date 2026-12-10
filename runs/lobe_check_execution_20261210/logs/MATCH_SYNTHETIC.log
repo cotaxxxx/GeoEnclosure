@@ -1,0 +1,5 @@
+[start] 2026-12-10T13:39:59+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/archive/roche-lobe-check
+[command] cmp synthetic_results.json ../lobe_synthetic.json 
+
+[exit] 0 2026-12-10T13:39:59+09:00

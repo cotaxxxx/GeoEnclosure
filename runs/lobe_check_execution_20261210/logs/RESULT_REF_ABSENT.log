@@ -1,0 +1,5 @@
+[start] 2026-12-10T13:40:57+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/lobe_check
+[command] bash -c $'set -euo pipefail\nrefs=$(env GIT_TERMINAL_PROMPT=0 git ls-remote --heads origin "refs/heads/$1")\nif test -n "$refs"; then\n    printf \'%s\\n\' "$refs"\n    exit 3\nfi' lobe-ref dig/roche-lobe-check-result-20261210 
+
+[exit] 0 2026-12-10T13:40:57+09:00

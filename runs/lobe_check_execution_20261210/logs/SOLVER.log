@@ -1,0 +1,6 @@
+[start] 2026-12-10T13:40:20+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/archive/roche-lobe-check
+[command] env --default-signal=INT python3 -B solver.py ../lobe_solver --execution-approval 2780ca8479b782c7458800859bfa8e2b34fcf067 
+{"calls": 18, "cpu_ns": 31169663, "grade": "DIAGNOSTIC_ONLY", "leaves": 2, "ledger_sha256": "3401a547f52aca5580b972a615cc57ef279773b00a2f69442a6f06fa9db269e0", "limit": 128, "points": 16, "position": "point 1/2", "reason": null, "status": "COVERED"}
+
+[exit] 0 2026-12-10T13:40:20+09:00

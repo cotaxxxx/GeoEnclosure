@@ -1,0 +1,7 @@
+[start] 2026-12-10T13:40:57+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/lobe_check
+[command] python3 -B -c $'from pathlib import Path\nimport hashlib\nimport json\nimport sys\n\nfor argument in sys.argv[1:]:\n    directory = Path(argument)\n    result = json.loads((directory / "result.json").read_text(encoding="utf-8"))\n    with (directory / "ledger.jsonl").open("rb") as ledger:\n        assert hashlib.file_digest(ledger, "sha256").hexdigest() == result["ledger_sha256"], directory\n    print(directory.name, result["status"], result["ledger_sha256"])' /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/archive/lobe_solver /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/archive/lobe_reader 
+lobe_solver COVERED 3401a547f52aca5580b972a615cc57ef279773b00a2f69442a6f06fa9db269e0
+lobe_reader VERIFIED 72dbdf2891332378a516f563266bc4e5d40af9afc4f60cfa23b4eb5c3688ffe5
+
+[exit] 0 2026-12-10T13:40:57+09:00

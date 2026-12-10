@@ -1,0 +1,6 @@
+[start] 2026-12-10T13:39:59+09:00
+[cwd] /home/daybreak/ROCHE_LOBE_EXECUTION_20261210_2780ca8/check/lobe_check
+[command] git checkout --detach 0bfc30d8f3598da72854ea054c171275026b903a 
+HEAD is now at 0bfc30d Register the five one-shot Roche-lobe entry records and reproducible independent check bundle
+
+[exit] 0 2026-12-10T13:39:59+09:00

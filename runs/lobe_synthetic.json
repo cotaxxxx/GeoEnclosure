@@ -1,0 +1,1156 @@
+{
+  "corruptions": {
+    "endpoint_equality": {
+      "ledger": [
+        {
+          "action": "SPLIT",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": ""
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/4"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "0"
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/4",
+            "1/2"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "1"
+        },
+        {
+          "kind": "leaf_verified",
+          "order": [
+            ">",
+            ">",
+            ">",
+            "="
+          ],
+          "source": "",
+          "stratum": "open"
+        }
+      ],
+      "summary": {
+        "calls": 3,
+        "extra_depth": 1,
+        "extra_splits": 1,
+        "leaves": 1,
+        "limit": 32,
+        "points": 0,
+        "position": "source atom:",
+        "reason": "order, equality or normalized constants",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "missing_leaf": {
+      "ledger": [],
+      "summary": {
+        "calls": 0,
+        "extra_depth": 0,
+        "extra_splits": 0,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "position": "source open:",
+        "reason": "missing or displaced box",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "missing_point": {
+      "ledger": [
+        {
+          "action": "SPLIT",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": ""
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/4"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "0"
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/4",
+            "1/2"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "1"
+        },
+        {
+          "kind": "leaf_verified",
+          "order": [
+            ">",
+            ">",
+            ">",
+            "="
+          ],
+          "source": "",
+          "stratum": "open"
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/2",
+            "1/2"
+          ],
+          "own_lower": [
+            "1",
+            "1",
+            "1"
+          ],
+          "source": "",
+          "stratum": "atom",
+          "sub": ""
+        },
+        {
+          "kind": "leaf_verified",
+          "order": [
+            ">",
+            "=",
+            ">",
+            "="
+          ],
+          "source": "",
+          "stratum": "atom"
+        },
+        {
+          "C": [
+            [
+              "207/64",
+              "207/64"
+            ],
+            [
+              "199/64",
+              "199/64"
+            ],
+            [
+              "193/64",
+              "193/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/8"
+        },
+        {
+          "C": [
+            [
+              "55/16",
+              "55/16"
+            ],
+            [
+              "51/16",
+              "51/16"
+            ],
+            [
+              "49/16",
+              "49/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/4"
+        }
+      ],
+      "summary": {
+        "calls": 7,
+        "extra_depth": 1,
+        "extra_splits": 1,
+        "leaves": 2,
+        "limit": 32,
+        "points": 2,
+        "position": "point 1/2",
+        "reason": "missing or displaced point",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "one_child_only": {
+      "ledger": [
+        {
+          "action": "SPLIT",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": ""
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/4"
+          ],
+          "own_lower": [
+            "1",
+            "1",
+            "1"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "0"
+        },
+        {
+          "action": "SPLIT",
+          "kind": "reader_box",
+          "mass": [
+            "1/4",
+            "1/2"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "1"
+        },
+        {
+          "action": "UNRESOLVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/4",
+            "3/8"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "10"
+        }
+      ],
+      "summary": {
+        "calls": 4,
+        "extra_depth": 2,
+        "extra_splits": 2,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "position": "open:/10",
+        "reason": "UNRESOLVED",
+        "status": "UNRESOLVED"
+      }
+    },
+    "swap_order": {
+      "ledger": [],
+      "summary": {
+        "calls": 0,
+        "extra_depth": 0,
+        "extra_splits": 0,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "position": "source open:",
+        "reason": "order, equality or normalized constants",
+        "status": "UNCONFIRMED"
+      }
+    },
+    "wrong_value": {
+      "ledger": [
+        {
+          "action": "SPLIT",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": ""
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/4"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "0"
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/4",
+            "1/2"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "1"
+        },
+        {
+          "kind": "leaf_verified",
+          "order": [
+            ">",
+            ">",
+            ">",
+            "="
+          ],
+          "source": "",
+          "stratum": "open"
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/2",
+            "1/2"
+          ],
+          "own_lower": [
+            "1",
+            "1",
+            "1"
+          ],
+          "source": "",
+          "stratum": "atom",
+          "sub": ""
+        },
+        {
+          "kind": "leaf_verified",
+          "order": [
+            ">",
+            "=",
+            ">",
+            "="
+          ],
+          "source": "",
+          "stratum": "atom"
+        },
+        {
+          "C": [
+            [
+              "207/64",
+              "207/64"
+            ],
+            [
+              "199/64",
+              "199/64"
+            ],
+            [
+              "193/64",
+              "193/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/8"
+        },
+        {
+          "C": [
+            [
+              "55/16",
+              "55/16"
+            ],
+            [
+              "51/16",
+              "51/16"
+            ],
+            [
+              "49/16",
+              "49/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/4"
+        },
+        {
+          "C": [
+            [
+              "15/4",
+              "15/4"
+            ],
+            [
+              "13/4",
+              "13/4"
+            ],
+            [
+              "13/4",
+              "13/4"
+            ],
+            [
+              "11/4",
+              "11/4"
+            ],
+            [
+              "11/4",
+              "11/4"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/2"
+        }
+      ],
+      "summary": {
+        "calls": 7,
+        "extra_depth": 1,
+        "extra_splits": 1,
+        "leaves": 2,
+        "limit": 32,
+        "points": 2,
+        "position": "point 1/2",
+        "reason": "critical-value gap",
+        "status": "UNCONFIRMED"
+      }
+    }
+  },
+  "entry_tests": {
+    "cpu_upper": {
+      "forecast_ns": 522000000256,
+      "grade": "DIAGNOSTIC_ONLY",
+      "max_cpu_ns": {
+        "reader": 2000000001,
+        "solver": 0
+      },
+      "rows": [
+        {
+          "pass": false,
+          "reason": "per-role CPU upper limit"
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "status": "STOP"
+    },
+    "forecast_upper": {
+      "forecast_ns": 778000000000,
+      "grade": "DIAGNOSTIC_ONLY",
+      "max_cpu_ns": {
+        "reader": 2000000000,
+        "solver": 2000000000
+      },
+      "rows": [
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "status": "STOP"
+    },
+    "wall_upper": {
+      "forecast_ns": 10000000000,
+      "grade": "DIAGNOSTIC_ONLY",
+      "max_cpu_ns": {
+        "reader": 0,
+        "solver": 0
+      },
+      "rows": [
+        {
+          "pass": false,
+          "reason": "wall upper limit"
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "status": "STOP"
+    },
+    "wrong_order": {
+      "forecast_ns": 10000000000,
+      "grade": "DIAGNOSTIC_ONLY",
+      "max_cpu_ns": {
+        "reader": 0,
+        "solver": 0
+      },
+      "rows": [
+        {
+          "pass": false,
+          "reason": "critical-value gap"
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "status": "STOP"
+    },
+    "zero_cpu": {
+      "forecast_ns": 10000000000,
+      "grade": "DIAGNOSTIC_ONLY",
+      "max_cpu_ns": {
+        "reader": 0,
+        "solver": 0
+      },
+      "rows": [
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "status": "PASS"
+    }
+  },
+  "model": "polynomial levels with consecutive gaps u, u(1-2u), u, 0",
+  "runs": {
+    "reader_2": {
+      "ledger": [
+        {
+          "action": "SPLIT",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": ""
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/4"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "0"
+        }
+      ],
+      "summary": {
+        "calls": 2,
+        "extra_depth": 1,
+        "extra_splits": 1,
+        "leaves": 0,
+        "limit": 2,
+        "points": 0,
+        "position": "open:/1",
+        "reason": "BUDGET",
+        "status": "BUDGET"
+      }
+    },
+    "reader_32": {
+      "ledger": [
+        {
+          "action": "SPLIT",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "own_lower": [
+            "0",
+            "0",
+            "0"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": ""
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "0",
+            "1/4"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "0"
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/4",
+            "1/2"
+          ],
+          "own_lower": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "source": "",
+          "stratum": "open",
+          "sub": "1"
+        },
+        {
+          "kind": "leaf_verified",
+          "order": [
+            ">",
+            ">",
+            ">",
+            "="
+          ],
+          "source": "",
+          "stratum": "open"
+        },
+        {
+          "action": "PROVED",
+          "kind": "reader_box",
+          "mass": [
+            "1/2",
+            "1/2"
+          ],
+          "own_lower": [
+            "1",
+            "1",
+            "1"
+          ],
+          "source": "",
+          "stratum": "atom",
+          "sub": ""
+        },
+        {
+          "kind": "leaf_verified",
+          "order": [
+            ">",
+            "=",
+            ">",
+            "="
+          ],
+          "source": "",
+          "stratum": "atom"
+        },
+        {
+          "C": [
+            [
+              "207/64",
+              "207/64"
+            ],
+            [
+              "199/64",
+              "199/64"
+            ],
+            [
+              "193/64",
+              "193/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/8"
+        },
+        {
+          "C": [
+            [
+              "55/16",
+              "55/16"
+            ],
+            [
+              "51/16",
+              "51/16"
+            ],
+            [
+              "49/16",
+              "49/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/4"
+        },
+        {
+          "C": [
+            [
+              "15/4",
+              "15/4"
+            ],
+            [
+              "13/4",
+              "13/4"
+            ],
+            [
+              "13/4",
+              "13/4"
+            ],
+            [
+              "11/4",
+              "11/4"
+            ],
+            [
+              "11/4",
+              "11/4"
+            ]
+          ],
+          "kind": "reader_point",
+          "mass": "1/2"
+        }
+      ],
+      "summary": {
+        "calls": 7,
+        "extra_depth": 1,
+        "extra_splits": 1,
+        "leaves": 2,
+        "limit": 32,
+        "points": 3,
+        "position": "point 1/2",
+        "reason": null,
+        "status": "VERIFIED"
+      }
+    },
+    "solver_2": {
+      "ledger": [
+        {
+          "action": "LEAF",
+          "claim": {
+            "normalized_lower": [
+              "1/8",
+              "9/64",
+              "1/4"
+            ],
+            "order": [
+              ">",
+              ">",
+              ">",
+              "="
+            ]
+          },
+          "kind": "box",
+          "margins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "path": "",
+          "stratum": "open"
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "normalized_lower": [
+              "1/8",
+              "9/64",
+              "1/4"
+            ],
+            "order": [
+              ">",
+              "=",
+              ">",
+              "="
+            ]
+          },
+          "kind": "box",
+          "margins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "mass": [
+            "1/2",
+            "1/2"
+          ],
+          "path": "",
+          "stratum": "atom"
+        }
+      ],
+      "summary": {
+        "calls": 2,
+        "leaves": 2,
+        "limit": 2,
+        "points": 0,
+        "position": "point 1/8",
+        "reason": "BUDGET",
+        "status": "BUDGET"
+      }
+    },
+    "solver_32": {
+      "ledger": [
+        {
+          "action": "LEAF",
+          "claim": {
+            "normalized_lower": [
+              "1/8",
+              "9/64",
+              "1/4"
+            ],
+            "order": [
+              ">",
+              ">",
+              ">",
+              "="
+            ]
+          },
+          "kind": "box",
+          "margins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "mass": [
+            "0",
+            "1/2"
+          ],
+          "path": "",
+          "stratum": "open"
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "normalized_lower": [
+              "1/8",
+              "9/64",
+              "1/4"
+            ],
+            "order": [
+              ">",
+              "=",
+              ">",
+              "="
+            ]
+          },
+          "kind": "box",
+          "margins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "mass": [
+            "1/2",
+            "1/2"
+          ],
+          "path": "",
+          "stratum": "atom"
+        },
+        {
+          "C": [
+            [
+              "207/64",
+              "207/64"
+            ],
+            [
+              "199/64",
+              "199/64"
+            ],
+            [
+              "193/64",
+              "193/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ],
+            [
+              "185/64",
+              "185/64"
+            ]
+          ],
+          "kind": "point",
+          "mass": "1/8"
+        },
+        {
+          "C": [
+            [
+              "55/16",
+              "55/16"
+            ],
+            [
+              "51/16",
+              "51/16"
+            ],
+            [
+              "49/16",
+              "49/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ],
+            [
+              "45/16",
+              "45/16"
+            ]
+          ],
+          "kind": "point",
+          "mass": "1/4"
+        },
+        {
+          "C": [
+            [
+              "15/4",
+              "15/4"
+            ],
+            [
+              "13/4",
+              "13/4"
+            ],
+            [
+              "13/4",
+              "13/4"
+            ],
+            [
+              "11/4",
+              "11/4"
+            ],
+            [
+              "11/4",
+              "11/4"
+            ]
+          ],
+          "kind": "point",
+          "mass": "1/2"
+        }
+      ],
+      "summary": {
+        "calls": 5,
+        "leaves": 2,
+        "limit": 32,
+        "points": 3,
+        "position": "point 1/2",
+        "reason": null,
+        "status": "COVERED"
+      }
+    }
+  },
+  "status": "PASS"
+}
