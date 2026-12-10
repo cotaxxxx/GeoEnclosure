@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/5d5ea02a0617/examples/coorbital-n6/synthetic.py", line 75, in <module>
+    result,trace=run()
+                 ^^^^^
+  File "/workspace/scratch/5d5ea02a0617/examples/coorbital-n6/synthetic.py", line 31, in run
+    ensure(producer["status"]=="BUDGET" and reader["status"]=="BUDGET","small budget")
+  File "/workspace/scratch/5d5ea02a0617/examples/coorbital-n6/synthetic.py", line 16, in ensure
+    raise ValueError(why)
+ValueError: small budget
