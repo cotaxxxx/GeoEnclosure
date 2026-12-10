@@ -1,0 +1,7 @@
+[start] 2026-12-10T18:37:00+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/archive/bh-shadow-check
+[command] python3 -c import\ sys\,\ sympy\;\ assert\ sys.version_info\ \>=\ \(3\,\ 10\)\;\ assert\ sympy.__version__==\"1.14.0\"\;\ print\(\"SymPy\"\,\ sympy.__version__\)\;\ print\(\"Interpreter\"\,\ sys.executable\) 
+SymPy 1.14.0
+Interpreter /home/daybreak/paper1-certchain-202609/.venv-cert202609/bin/python3
+
+[exit] 0 2026-12-10T18:37:01+09:00

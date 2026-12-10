@@ -1,0 +1,5 @@
+[start] 2026-12-10T18:38:05+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/bh_check
+[command] bash -c $'set -eu\nlisted=$(env GIT_TERMINAL_PROMPT=0 git ls-remote --heads origin "refs/heads/$1")\nif test -n "$listed"; then\n    printf \'%s\\n\' "$listed"\n    exit 3\nfi' bh-ref dig/bh-shadow-check-result-20261210 
+
+[exit] 0 2026-12-10T18:38:05+09:00

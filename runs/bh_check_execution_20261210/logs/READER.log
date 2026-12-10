@@ -1,0 +1,5 @@
+[start] 2026-12-10T18:37:31+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/archive/bh-shadow-check
+[command] bash -c $'output=$1\nerror=$2\nshift 2\nexec "$@" >"$output" 2>"$error"' bh-streams /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/logs/READER.stdout /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/logs/READER.stderr env --default-signal=INT python3 -B reader.py ../shadow_solver ../shadow_reader 
+
+[exit] 0 2026-12-10T18:37:31+09:00

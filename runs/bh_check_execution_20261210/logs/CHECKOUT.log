@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:37:00+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/bh_check
+[command] git checkout --detach a3846b5aa8a91fff909483e94a62e263a782c75c 
+HEAD is now at a3846b5 Register the one-shot Kerr entry receipts, exact horizon-line counterexample and independent check archive
+
+[exit] 0 2026-12-10T18:37:00+09:00

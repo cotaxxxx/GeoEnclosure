@@ -1,0 +1,14 @@
+{
+  "calls": 52,
+  "cpu_ns": 146343382,
+  "extra_depth": 1,
+  "grade": "DIAGNOSTIC_ONLY",
+  "leaves": 1,
+  "ledger_sha256": "679668a4aca5ff3bc578c64b1394d6a1d155c6240b8c01a064a79b3d0deb206b",
+  "limit": 256,
+  "points": 48,
+  "reason": null,
+  "splits": 1,
+  "status": "VERIFIED",
+  "where": "point 31/32,6,4"
+}

@@ -1,0 +1,5 @@
+[start] 2026-12-10T18:37:00+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/archive/bh-shadow-check
+[command] sha256sum --quiet -c FROZEN.sha256 
+
+[exit] 0 2026-12-10T18:37:00+09:00

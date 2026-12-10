@@ -1,0 +1,910 @@
+{
+  "corruptions": {
+    "horizon_as_outside": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        }
+      ],
+      "summary": {
+        "calls": 1,
+        "extra_depth": 0,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "reason": "incorrect count or mask",
+        "splits": 0,
+        "status": "UNCONFIRMED",
+        "where": "producer box "
+      }
+    },
+    "missing_leaf": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        }
+      ],
+      "summary": {
+        "calls": 1,
+        "extra_depth": 0,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "reason": "'path'",
+        "splits": 0,
+        "status": "UNCONFIRMED",
+        "where": "producer box "
+      }
+    },
+    "one_child_only": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "independent_weight": [
+            "0",
+            "2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "",
+          "v": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "action": "PROVED",
+          "independent_weight": [
+            "1",
+            "1"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "0",
+          "v": [
+            "0",
+            "1/2"
+          ]
+        },
+        {
+          "action": "SPLIT",
+          "independent_weight": [
+            "0",
+            "2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "1",
+          "v": [
+            "1/2",
+            "1"
+          ]
+        },
+        {
+          "action": "UNRESOLVED",
+          "independent_weight": [
+            "0",
+            "2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "10",
+          "v": [
+            "1/2",
+            "3/4"
+          ]
+        }
+      ],
+      "summary": {
+        "calls": 5,
+        "extra_depth": 2,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "reason": "UNRESOLVED",
+        "splits": 2,
+        "status": "UNRESOLVED",
+        "where": "source  reader 10"
+      }
+    },
+    "point_change": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "independent_weight": [
+            "0",
+            "2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "",
+          "v": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "action": "PROVED",
+          "independent_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "0",
+          "v": [
+            "0",
+            "1/2"
+          ]
+        },
+        {
+          "action": "PROVED",
+          "independent_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "1",
+          "v": [
+            "1/2",
+            "1"
+          ]
+        },
+        {
+          "claim": {
+            "horizon": 1,
+            "inside": 0,
+            "outside": 2,
+            "rim": null
+          },
+          "kind": "leaf_verified",
+          "source": ""
+        },
+        {
+          "coordinates": [
+            "0"
+          ],
+          "count": 0,
+          "kind": "reader_point",
+          "side": "inside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              1
+            ],
+            "left_signs": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "1/2"
+          ],
+          "count": 0,
+          "kind": "reader_point",
+          "side": "inside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              1
+            ],
+            "left_signs": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "1"
+          ],
+          "count": null,
+          "kind": "reader_point",
+          "side": "rim",
+          "trace": {
+            "infinity_signs": [
+              1
+            ],
+            "left_signs": [
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "3/2"
+          ],
+          "count": 2,
+          "kind": "reader_point",
+          "side": "outside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "2"
+          ],
+          "count": 1,
+          "kind": "reader_point",
+          "side": "horizon",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "9/4"
+          ],
+          "count": 2,
+          "kind": "reader_point",
+          "side": "outside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "5/2"
+          ],
+          "count": 2,
+          "kind": "reader_point",
+          "side": "outside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "calls": 11,
+        "extra_depth": 1,
+        "leaves": 1,
+        "limit": 32,
+        "points": 6,
+        "reason": "point classification or root count",
+        "splits": 1,
+        "status": "UNCONFIRMED",
+        "where": "point 5/2"
+      }
+    },
+    "swapped_sides": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        }
+      ],
+      "summary": {
+        "calls": 1,
+        "extra_depth": 0,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "reason": "incorrect count or mask",
+        "splits": 0,
+        "status": "UNCONFIRMED",
+        "where": "producer box "
+      }
+    },
+    "wrong_count": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        }
+      ],
+      "summary": {
+        "calls": 1,
+        "extra_depth": 0,
+        "leaves": 0,
+        "limit": 32,
+        "points": 0,
+        "reason": "incorrect count or mask",
+        "splits": 0,
+        "status": "UNCONFIRMED",
+        "where": "producer box "
+      }
+    }
+  },
+  "gate_tests": {
+    "cpu_upper": {
+      "cpu_max_ns": {
+        "reader": 0,
+        "solver": 5000000001
+      },
+      "decisions": [
+        {
+          "pass": false,
+          "reason": "solver CPU upper limit"
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "forecast_ns": 670000000128,
+      "grade": "DIAGNOSTIC_ONLY",
+      "status": "STOP"
+    },
+    "wall_upper": {
+      "cpu_max_ns": {
+        "reader": 0,
+        "solver": 0
+      },
+      "decisions": [
+        {
+          "pass": false,
+          "reason": "wall upper limit"
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "forecast_ns": 30000000000,
+      "grade": "DIAGNOSTIC_ONLY",
+      "status": "STOP"
+    },
+    "wrong_count": {
+      "cpu_max_ns": {
+        "reader": 0,
+        "solver": 0
+      },
+      "decisions": [
+        {
+          "pass": false,
+          "reason": "reader classification/count"
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "forecast_ns": 30000000000,
+      "grade": "DIAGNOSTIC_ONLY",
+      "status": "STOP"
+    },
+    "zero_cpu": {
+      "cpu_max_ns": {
+        "reader": 0,
+        "solver": 0
+      },
+      "decisions": [
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        },
+        {
+          "pass": true,
+          "reason": null
+        }
+      ],
+      "forecast_ns": 30000000000,
+      "grade": "DIAGNOSTIC_ONLY",
+      "status": "PASS"
+    }
+  },
+  "runs": {
+    "reader_2": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "independent_weight": [
+            "0",
+            "2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "",
+          "v": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "summary": {
+        "calls": 2,
+        "extra_depth": 0,
+        "leaves": 0,
+        "limit": 2,
+        "points": 0,
+        "reason": "BUDGET",
+        "splits": 1,
+        "status": "BUDGET",
+        "where": "source  reader 0"
+      }
+    },
+    "reader_32": {
+      "ledger": [
+        {
+          "identities": {
+            "minimum": "value at y=1 is (z-2)^2-1"
+          },
+          "kind": "independent_algebra"
+        },
+        {
+          "action": "SPLIT",
+          "independent_weight": [
+            "0",
+            "2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "",
+          "v": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "action": "PROVED",
+          "independent_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "0",
+          "v": [
+            "0",
+            "1/2"
+          ]
+        },
+        {
+          "action": "PROVED",
+          "independent_weight": [
+            "1/2",
+            "3/2"
+          ],
+          "kind": "reader_box",
+          "source": "",
+          "sub": "1",
+          "v": [
+            "1/2",
+            "1"
+          ]
+        },
+        {
+          "claim": {
+            "horizon": 1,
+            "inside": 0,
+            "outside": 2,
+            "rim": null
+          },
+          "kind": "leaf_verified",
+          "source": ""
+        },
+        {
+          "coordinates": [
+            "0"
+          ],
+          "count": 0,
+          "kind": "reader_point",
+          "side": "inside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              1
+            ],
+            "left_signs": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "1/2"
+          ],
+          "count": 0,
+          "kind": "reader_point",
+          "side": "inside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              1
+            ],
+            "left_signs": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "1"
+          ],
+          "count": null,
+          "kind": "reader_point",
+          "side": "rim",
+          "trace": {
+            "infinity_signs": [
+              1
+            ],
+            "left_signs": [
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "3/2"
+          ],
+          "count": 2,
+          "kind": "reader_point",
+          "side": "outside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "2"
+          ],
+          "count": 1,
+          "kind": "reader_point",
+          "side": "horizon",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "9/4"
+          ],
+          "count": 2,
+          "kind": "reader_point",
+          "side": "outside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        },
+        {
+          "coordinates": [
+            "5/2"
+          ],
+          "count": 2,
+          "kind": "reader_point",
+          "side": "outside",
+          "trace": {
+            "infinity_signs": [
+              1,
+              -1
+            ],
+            "left_signs": [
+              -1,
+              -1
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "calls": 11,
+        "extra_depth": 1,
+        "leaves": 1,
+        "limit": 32,
+        "points": 7,
+        "reason": null,
+        "splits": 1,
+        "status": "VERIFIED",
+        "where": "point 5/2"
+      }
+    },
+    "solver_2": {
+      "ledger": [
+        {
+          "identities": {
+            "manufactured": "(y-1)^2=(z-1)(3-z), y>0; constant=(z-2)^2"
+          },
+          "kind": "algebra"
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "horizon": 1,
+            "inside": 0,
+            "outside": 2,
+            "rim": null
+          },
+          "kind": "box",
+          "path": "",
+          "v": [
+            "0",
+            "1"
+          ],
+          "weight": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "summary": {
+        "calls": 2,
+        "leaves": 1,
+        "limit": 2,
+        "points": 0,
+        "reason": "BUDGET",
+        "status": "BUDGET",
+        "where": "point 0"
+      }
+    },
+    "solver_32": {
+      "ledger": [
+        {
+          "identities": {
+            "manufactured": "(y-1)^2=(z-1)(3-z), y>0; constant=(z-2)^2"
+          },
+          "kind": "algebra"
+        },
+        {
+          "action": "LEAF",
+          "claim": {
+            "horizon": 1,
+            "inside": 0,
+            "outside": 2,
+            "rim": null
+          },
+          "kind": "box",
+          "path": "",
+          "v": [
+            "0",
+            "1"
+          ],
+          "weight": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "coordinates": [
+            "0"
+          ],
+          "count": 0,
+          "kind": "point",
+          "positive_roots": 0,
+          "side": "inside"
+        },
+        {
+          "coordinates": [
+            "1/2"
+          ],
+          "count": 0,
+          "kind": "point",
+          "positive_roots": 0,
+          "side": "inside"
+        },
+        {
+          "coordinates": [
+            "1"
+          ],
+          "count": null,
+          "kind": "point",
+          "positive_roots": 1,
+          "side": "rim"
+        },
+        {
+          "coordinates": [
+            "3/2"
+          ],
+          "count": 2,
+          "kind": "point",
+          "positive_roots": 2,
+          "side": "outside"
+        },
+        {
+          "coordinates": [
+            "2"
+          ],
+          "count": 1,
+          "kind": "point",
+          "positive_roots": 1,
+          "side": "horizon"
+        },
+        {
+          "coordinates": [
+            "9/4"
+          ],
+          "count": 2,
+          "kind": "point",
+          "positive_roots": 2,
+          "side": "outside"
+        },
+        {
+          "coordinates": [
+            "5/2"
+          ],
+          "count": 2,
+          "kind": "point",
+          "positive_roots": 2,
+          "side": "outside"
+        }
+      ],
+      "summary": {
+        "calls": 9,
+        "leaves": 1,
+        "limit": 32,
+        "points": 7,
+        "reason": null,
+        "status": "COVERED",
+        "where": "point 5/2"
+      }
+    }
+  },
+  "status": "PASS"
+}

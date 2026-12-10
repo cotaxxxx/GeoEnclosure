@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:38:05+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/bh_check
+[command] git switch -c dig/bh-shadow-check-result-20261210 
+Switched to a new branch 'dig/bh-shadow-check-result-20261210'
+
+[exit] 0 2026-12-10T18:38:05+09:00

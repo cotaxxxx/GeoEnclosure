@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:37:01+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/archive/bh-shadow-check
+[command] env --default-signal=INT python3 -B entry.py verify 
+{"cpu_max_ns": {"reader": 487091, "solver": 53604446}, "decisions": [{"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}, {"pass": true, "reason": null}], "forecast_ns": 36986064384, "grade": "DIAGNOSTIC_ONLY", "status": "PASS"}
+
+[exit] 0 2026-12-10T18:37:01+09:00

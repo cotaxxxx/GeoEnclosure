@@ -1,0 +1,7 @@
+[start] 2026-12-10T18:38:05+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/bh_check
+[command] python3 -B -c $'from pathlib import Path\nimport hashlib\nimport json\nimport sys\n\nfor argument in sys.argv[1:]:\n    directory = Path(argument)\n    result = json.loads((directory / "result.json").read_text(encoding="utf-8"))\n    with (directory / "ledger.jsonl").open("rb") as ledger:\n        assert hashlib.file_digest(ledger, "sha256").hexdigest() == result["ledger_sha256"], directory\n    print(directory.name, result["status"], result["ledger_sha256"])' /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/archive/shadow_solver /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/archive/shadow_reader 
+shadow_solver COVERED 2d93e43dadaf1a885f745ca9546e16048cdef769975e2ace1aab3d634f1ae1fa
+shadow_reader VERIFIED 679668a4aca5ff3bc578c64b1394d6a1d155c6240b8c01a064a79b3d0deb206b
+
+[exit] 0 2026-12-10T18:38:05+09:00

@@ -1,0 +1,6 @@
+[start] 2026-12-10T18:37:01+09:00
+[cwd] /home/daybreak/BH_SHADOW_EXECUTION_20261210_4d13d82/check/archive/bh-shadow-check
+[command] env --default-signal=INT python3 -B synthetic.py ../shadow_synthetic.json 
+{'solver_2': ('BUDGET', 2), 'solver_32': ('COVERED', 9), 'reader_2': ('BUDGET', 2), 'reader_32': ('VERIFIED', 11)}
+
+[exit] 0 2026-12-10T18:37:01+09:00
