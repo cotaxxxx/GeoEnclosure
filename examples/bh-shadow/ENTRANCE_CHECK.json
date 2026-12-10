@@ -1,0 +1,1233 @@
+{
+ "schema": 1,
+ "state": "DIAGNOSTIC_ONLY",
+ "problem": "real",
+ "q": "0",
+ "a_scale": "1",
+ "level": 12,
+ "criteria": {
+  "G1_ge_returns_everywhere": true,
+  "V1_re_reading_reads_all_written_leaves": true,
+  "X1_versions_do_not_clash": true,
+  "T1_time_per_test": true,
+  "N1_naive_reads_E2_E3_E5": true,
+  "N2_naive_does_not_read_E1_E4": true,
+  "N3_ge_closes_every_column": false
+ },
+ "stop_criteria": [
+  "G1_ge_returns_everywhere",
+  "V1_re_reading_reads_all_written_leaves",
+  "X1_versions_do_not_clash",
+  "T1_time_per_test"
+ ],
+ "stop_criteria_all_true": true,
+ "points": {
+  "E1": {
+   "note": "a = 0 face",
+   "point": [
+    "0",
+    "3",
+    "2"
+   ],
+   "cell": [
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     2816
+    ],
+    [
+     12,
+     1024
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 17.976509534532063,
+    "U": 18.00294337658352,
+    "witness": 3.000081345953089,
+    "r_plus": [
+     1.999999970255856,
+     2.000000000000001
+    ],
+    "s": [
+     3.9999999405117106,
+     4.000732659362261
+    ],
+    "bracket": [
+     2.9995625769272865,
+     3.0006001149788917
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      4.232494481335098
+     ],
+     [
+      "B",
+      4.232494481335098,
+      4.250346265492204
+     ],
+     [
+      "O",
+      4.250346265492204,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 6.370075000177166e-06,
+    "microseconds_per_test": 0.9100107143110238
+   },
+   "naive": {
+    "kind": null,
+    "reason": "a_touches_zero",
+    "tests": 0,
+    "roots": -1,
+    "side": 0,
+    "eta": [
+     0.0,
+     0.0
+    ],
+    "mismatch": false,
+    "seconds_per_call": 4.730635000669281e-06,
+    "microseconds_per_test": 4.730635000669281
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0007765730001665361
+    }
+   },
+   "versions_clash": false
+  },
+  "E2": {
+   "note": "deep inside",
+   "point": [
+    "1/2",
+    "0",
+    "1/2"
+   ],
+   "cell": [
+    [
+     12,
+     2050
+    ],
+    [
+     12,
+     2048
+    ],
+    [
+     12,
+     256
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 25.968755695134593,
+    "U": 25.977899269951727,
+    "witness": 2.8833911029841586,
+    "r_plus": [
+     1.8658848164593407,
+     1.8660256790863257
+    ],
+    "s": [
+     3.73176963291868,
+     3.7340054340530013
+    ],
+    "bracket": [
+     2.882872333958356,
+     2.883909872009961
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      5.089818827339004
+     ],
+     [
+      "B",
+      5.089818827339004,
+      5.102979450277233
+     ],
+     [
+      "O",
+      5.102979450277233,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 4.597720001129346e-06,
+    "microseconds_per_test": 0.656817143018478
+   },
+   "naive": {
+    "kind": "I",
+    "reason": null,
+    "tests": 26,
+    "roots": 0,
+    "side": 1,
+    "eta": [
+     25.682049544205608,
+     26.26299398342799
+    ],
+    "mismatch": false,
+    "seconds_per_call": 5.352069999844389e-06,
+    "microseconds_per_test": 0.20584884614786111
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0007319510000343143
+    },
+    "naive": {
+     "results": [
+      [
+       "I",
+       "read"
+      ]
+     ],
+     "seconds": 0.0003928060000362166
+    }
+   },
+   "versions_clash": false
+  },
+  "E3": {
+   "note": "outside, above",
+   "point": [
+    "1/2",
+    "0",
+    "6"
+   ],
+   "cell": [
+    [
+     12,
+     2050
+    ],
+    [
+     12,
+     2048
+    ],
+    [
+     12,
+     3072
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 25.968755695134593,
+    "U": 25.977899269951727,
+    "witness": 2.8833911029841586,
+    "r_plus": [
+     1.8658848164593407,
+     1.8660256790863257
+    ],
+    "s": [
+     3.73176963291868,
+     3.7340054340530013
+    ],
+    "bracket": [
+     2.882872333958356,
+     2.883909872009961
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      5.089818827339004
+     ],
+     [
+      "B",
+      5.089818827339004,
+      5.102979450277233
+     ],
+     [
+      "O",
+      5.102979450277233,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 4.457969998838962e-06,
+    "microseconds_per_test": 0.6368528569769946
+   },
+   "naive": {
+    "kind": "O",
+    "reason": null,
+    "tests": 92,
+    "roots": 2,
+    "side": 2,
+    "eta": [
+     25.682049544205608,
+     26.26299398342799
+    ],
+    "mismatch": false,
+    "seconds_per_call": 1.0345590001179516e-05,
+    "microseconds_per_test": 0.11245206523021213
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0007527860002483067
+    },
+    "naive": {
+     "results": [
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 4.154799989919411e-05
+    }
+   },
+   "versions_clash": false
+  },
+  "E4": {
+   "note": "column chosen to contain the line s = 0",
+   "point": [
+    "1/2",
+    "-239/32",
+    "1"
+   ],
+   "cell": [
+    [
+     12,
+     2050
+    ],
+    [
+     12,
+     136
+    ],
+    [
+     12,
+     512
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 4,
+    "L": null,
+    "U": -48.498909612235735,
+    "witness": 1.8665968959976609,
+    "r_plus": [
+     1.8658848164593407,
+     1.8660256790863257
+    ],
+    "s": [
+     -0.004423450308000732,
+     -0.0003669573124671643
+    ],
+    "bracket": null,
+    "column_closed": true,
+    "leaves": [
+     [
+      "O",
+      0.0,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 3.717924998909439e-06,
+    "microseconds_per_test": 0.9294812497273597
+   },
+   "naive": {
+    "kind": null,
+    "reason": "horizon_value_not_positive",
+    "tests": 44,
+    "roots": -1,
+    "side": 2,
+    "eta": [
+     0.0,
+     0.0
+    ],
+    "mismatch": false,
+    "seconds_per_call": 5.739010000525013e-06,
+    "microseconds_per_test": 0.13043204546647758
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 5.913799986956292e-05
+    }
+   },
+   "versions_clash": false
+  },
+  "E5": {
+   "note": "largest a",
+   "point": [
+    "1023/1024",
+    "0",
+    "1"
+   ],
+   "cell": [
+    [
+     12,
+     4095
+    ],
+    [
+     12,
+     2048
+    ],
+    [
+     12,
+     512
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 9,
+    "L": 22.324479088719002,
+    "U": 22.346744441436424,
+    "witness": 2.4167732876127914,
+    "r_plus": [
+     1.0441833829135283,
+     1.0493906861537914
+    ],
+    "s": [
+     2.0883667658270553,
+     2.1026838076103185
+    ],
+    "bracket": [
+     2.414698211509581,
+     2.418848363716002
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      4.718260176030885
+     ],
+     [
+      "B",
+      4.718260176030885,
+      4.73384034811446
+     ],
+     [
+      "O",
+      4.73384034811446,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 4.517980000855459e-06,
+    "microseconds_per_test": 0.5019977778728288
+   },
+   "naive": {
+    "kind": "I",
+    "reason": null,
+    "tests": 36,
+    "roots": 0,
+    "side": 1,
+    "eta": [
+     22.180286975375797,
+     22.507890812077044
+    ],
+    "mismatch": false,
+    "seconds_per_call": 5.9265849995426835e-06,
+    "microseconds_per_test": 0.16462736109840787
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0014965899999879184
+    },
+    "naive": {
+     "results": [
+      [
+       "I",
+       "read"
+      ]
+     ],
+     "seconds": 0.0005110329998387897
+    }
+   },
+   "versions_clash": false
+  },
+  "E6": {
+   "note": "largest a, left of the line",
+   "point": [
+    "1023/1024",
+    "-17/8",
+    "1/4"
+   ],
+   "cell": [
+    [
+     12,
+     4095
+    ],
+    [
+     12,
+     1504
+    ],
+    [
+     12,
+     128
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 4,
+    "L": null,
+    "U": -1.250882043822239,
+    "witness": 1.0596747140523093,
+    "r_plus": [
+     1.0441833829135283,
+     1.0493906861537914
+    ],
+    "s": [
+     -0.034558038860444736,
+     -0.01972365763153094
+    ],
+    "bracket": null,
+    "column_closed": true,
+    "leaves": [
+     [
+      "O",
+      0.0,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 3.974779999680322e-06,
+    "microseconds_per_test": 0.9936949999200805
+   },
+   "naive": {
+    "kind": null,
+    "reason": "side_undecided",
+    "tests": 43,
+    "roots": -1,
+    "side": 0,
+    "eta": [
+     0.0,
+     0.0
+    ],
+    "mismatch": false,
+    "seconds_per_call": 5.894239998269768e-06,
+    "microseconds_per_test": 0.13707534879697134
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 4.683599991039955e-05
+    }
+   },
+   "versions_clash": false
+  },
+  "E7": {
+   "note": "largest a, near the prograde end",
+   "point": [
+    "1023/1024",
+    "-2",
+    "1/4"
+   ],
+   "cell": [
+    [
+     12,
+     4095
+    ],
+    [
+     12,
+     1536
+    ],
+    [
+     12,
+     128
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 12,
+    "L": 3.2193650908358036,
+    "U": 4.25089834476492,
+    "witness": 1.1766485729447553,
+    "r_plus": [
+     1.0441833829135283,
+     1.0493906861537914
+    ],
+    "s": [
+     0.09031989082705548,
+     0.10512378428016624
+    ],
+    "bracket": [
+     1.1600479641190717,
+     1.193249181770439
+    ],
+    "column_closed": false,
+    "leaves": null,
+    "seconds_per_call": 4.802239998298319e-06,
+    "microseconds_per_test": 0.4001866665248599
+   },
+   "naive": {
+    "kind": null,
+    "reason": "side_undecided",
+    "tests": 16,
+    "roots": -1,
+    "side": 0,
+    "eta": [
+     -60.53144057897655,
+     77.77808442806827
+    ],
+    "mismatch": false,
+    "seconds_per_call": 4.546005000065634e-06,
+    "microseconds_per_test": 0.2841253125041021
+   },
+   "re_reading": {},
+   "versions_clash": false
+  },
+  "E8": {
+   "note": "small a",
+   "point": [
+    "1/1024",
+    "5",
+    "1"
+   ],
+   "cell": [
+    [
+     12,
+     4
+    ],
+    [
+     12,
+     3328
+    ],
+    [
+     12,
+     512
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 1.980403340989633,
+    "U": 2.0243971805551673,
+    "witness": 3.0012192043785832,
+    "r_plus": [
+     1.9999992563961444,
+     1.9999995240935968
+    ],
+    "s": [
+     4.0048765569207045,
+     4.006101367062687
+    ],
+    "bracket": [
+     3.0007004353527806,
+     3.001737973404386
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      1.38488387274516
+     ],
+     [
+      "B",
+      1.38488387274516,
+      1.4446096983459469
+     ],
+     [
+      "O",
+      1.4446096983459469,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 4.527950000010605e-06,
+    "microseconds_per_test": 0.646850000001515
+   },
+   "naive": {
+    "kind": null,
+    "reason": "side_undecided",
+    "tests": 21,
+    "roots": -1,
+    "side": 0,
+    "eta": [
+     -17.70619457082248,
+     20.95792042415371
+    ],
+    "mismatch": false,
+    "seconds_per_call": 5.012755000279867e-06,
+    "microseconds_per_test": 0.23870261906094606
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0007306979996428709
+    }
+   },
+   "versions_clash": false
+  },
+  "E9": {
+   "note": "very small a",
+   "point": [
+    "1/1048576",
+    "5",
+    "1"
+   ],
+   "cell": [
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     3328
+    ],
+    [
+     12,
+     512
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 1.9608823763585328,
+    "U": 2.004894673691424,
+    "witness": 3.00013554448425,
+    "r_plus": [
+     1.999999970255856,
+     2.000000000000001
+    ],
+    "s": [
+     3.9999999405117106,
+     4.001220463775103
+    ],
+    "bracket": [
+     2.9996167754584473,
+     3.0006543135100525
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      1.3778179764970888
+     ],
+     [
+      "B",
+      1.3778179764970888,
+      1.437843758442281
+     ],
+     [
+      "O",
+      1.437843758442281,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 6.056319998606341e-06,
+    "microseconds_per_test": 0.8651885712294772
+   },
+   "naive": {
+    "kind": null,
+    "reason": "a_touches_zero",
+    "tests": 0,
+    "roots": -1,
+    "side": 0,
+    "eta": [
+     0.0,
+     0.0
+    ],
+    "mismatch": false,
+    "seconds_per_call": 3.6584300005415573e-06,
+    "microseconds_per_test": 3.658430000541557
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0007119920001059654
+    }
+   },
+   "versions_clash": false
+  },
+  "E10": {
+   "note": "outside, near the rim",
+   "point": [
+    "1/2",
+    "0",
+    "11/2"
+   ],
+   "cell": [
+    [
+     12,
+     2050
+    ],
+    [
+     12,
+     2048
+    ],
+    [
+     12,
+     2816
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 25.968755695134593,
+    "U": 25.977899269951727,
+    "witness": 2.8833911029841586,
+    "r_plus": [
+     1.8658848164593407,
+     1.8660256790863257
+    ],
+    "s": [
+     3.73176963291868,
+     3.7340054340530013
+    ],
+    "bracket": [
+     2.882872333958356,
+     2.883909872009961
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      5.089818827339004
+     ],
+     [
+      "B",
+      5.089818827339004,
+      5.102979450277233
+     ],
+     [
+      "O",
+      5.102979450277233,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 4.494775000694063e-06,
+    "microseconds_per_test": 0.642110714384866
+   },
+   "naive": {
+    "kind": "O",
+    "reason": null,
+    "tests": 116,
+    "roots": 2,
+    "side": 2,
+    "eta": [
+     25.682049544205608,
+     26.26299398342799
+    ],
+    "mismatch": false,
+    "seconds_per_call": 1.0105789999670379e-05,
+    "microseconds_per_test": 0.08711887930750326
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0007046900000204914
+    },
+    "naive": {
+     "results": [
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 3.9047000427672174e-05
+    }
+   },
+   "versions_clash": false
+  },
+  "E11": {
+   "note": "inside, near the rim",
+   "point": [
+    "1/2",
+    "0",
+    "5"
+   ],
+   "cell": [
+    [
+     12,
+     2050
+    ],
+    [
+     12,
+     2048
+    ],
+    [
+     12,
+     2560
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 25.968755695134593,
+    "U": 25.977899269951727,
+    "witness": 2.8833911029841586,
+    "r_plus": [
+     1.8658848164593407,
+     1.8660256790863257
+    ],
+    "s": [
+     3.73176963291868,
+     3.7340054340530013
+    ],
+    "bracket": [
+     2.882872333958356,
+     2.883909872009961
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      5.089818827339004
+     ],
+     [
+      "B",
+      5.089818827339004,
+      5.102979450277233
+     ],
+     [
+      "O",
+      5.102979450277233,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 5.0292850005462245e-06,
+    "microseconds_per_test": 0.7184692857923177
+   },
+   "naive": {
+    "kind": "I",
+    "reason": null,
+    "tests": 149,
+    "roots": 0,
+    "side": 1,
+    "eta": [
+     25.682049544205608,
+     26.26299398342799
+    ],
+    "mismatch": false,
+    "seconds_per_call": 1.1713994999809075e-05,
+    "microseconds_per_test": 0.07861741610610117
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0006734680000590743
+    },
+    "naive": {
+     "results": [
+      [
+       "I",
+       "read"
+      ]
+     ],
+     "seconds": 0.0005649080003422569
+    }
+   },
+   "versions_clash": false
+  },
+  "E12": {
+   "note": "beta = 0, near the right end",
+   "point": [
+    "1/2",
+    "6",
+    "0"
+   ],
+   "cell": [
+    [
+     12,
+     2050
+    ],
+    [
+     12,
+     3584
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": 1.3894606588272975,
+    "U": 1.4338684848485652,
+    "witness": 3.519303545994778,
+    "r_plus": [
+     1.8658848164593407,
+     1.8660256790863257
+    ],
+    "s": [
+     6.73176677189573,
+     6.735465986268578
+    ],
+    "bracket": [
+     3.5187847769689755,
+     3.5198223150205807
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "I",
+      0.0,
+      1.1519377842693144
+     ],
+     [
+      "B",
+      1.1519377842693144,
+      1.2232614131282673
+     ],
+     [
+      "O",
+      1.2232614131282673,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 4.421864998676028e-06,
+    "microseconds_per_test": 0.6316949998108612
+   },
+   "naive": {
+    "kind": "I",
+    "reason": null,
+    "tests": 163,
+    "roots": 0,
+    "side": 1,
+    "eta": [
+     1.3221166757228482,
+     1.5494004323642525
+    ],
+    "mismatch": false,
+    "seconds_per_call": 1.2061345000802248e-05,
+    "microseconds_per_test": 0.07399598160001379
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "I",
+       "read"
+      ],
+      [
+       "B",
+       "read"
+      ],
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 0.0007973769997988711
+    },
+    "naive": {
+     "results": [
+      [
+       "I",
+       "read"
+      ]
+     ],
+     "seconds": 0.0005249579999144771
+    }
+   },
+   "versions_clash": false
+  },
+  "E13": {
+   "note": "beta = 0, right of the right end",
+   "point": [
+    "1/2",
+    "13/2",
+    "0"
+   ],
+   "cell": [
+    [
+     12,
+     2050
+    ],
+    [
+     12,
+     3712
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "ge": {
+    "returned": true,
+    "tests": 7,
+    "L": -3.971192493928529,
+    "U": -3.9224177985852777,
+    "witness": 3.566328656242285,
+    "r_plus": [
+     1.8658848164593407,
+     1.8660256790863257
+    ],
+    "s": [
+     6.981766533477151,
+     6.98558769895321
+    ],
+    "bracket": [
+     3.5658098872164823,
+     3.5668474252680875
+    ],
+    "column_closed": true,
+    "leaves": [
+     [
+      "O",
+      0.0,
+      8.0
+     ]
+    ],
+    "seconds_per_call": 4.301940000459581e-06,
+    "microseconds_per_test": 0.6145628572085116
+   },
+   "naive": {
+    "kind": "O",
+    "reason": null,
+    "tests": 124,
+    "roots": 2,
+    "side": 2,
+    "eta": [
+     -4.050165298723665,
+     -3.790935794675126
+    ],
+    "mismatch": false,
+    "seconds_per_call": 1.052823999998509e-05,
+    "microseconds_per_test": 0.08490516129020234
+   },
+   "re_reading": {
+    "ge": {
+     "results": [
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 5.286699979478726e-05
+    },
+    "naive": {
+     "results": [
+      [
+       "O",
+       "read"
+      ]
+     ],
+     "seconds": 3.776699986701715e-05
+    }
+   },
+   "versions_clash": false
+  }
+ },
+ "started": "2026-12-10T08:45:14+0000",
+ "sha256sums_sha256": "0a6b7a0c8baf5e90127b446739875d6967443c46c65de5b09d4496a33ec94636",
+ "library_sha256": "8c720b9f798c5a62e76336a836580fd685db339bb798c11f43dee05f21d7d591"
+}
