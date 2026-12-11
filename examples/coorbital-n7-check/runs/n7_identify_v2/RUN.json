@@ -1,0 +1,47 @@
+{
+  "host": "daybreak-works",
+  "started_jst": "2026-12-12T00:23:10.279+09:00",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "identify.py",
+    "--n",
+    "7",
+    "--inputs",
+    "PLAN_INPUTS_v2.json",
+    "--solver",
+    "runs/n7_solver/result.json",
+    "--reader",
+    "runs/n7_reader/result.json",
+    "--out",
+    "runs/n7_identification.json"
+  ],
+  "approval": "cfdf8c36c112ba56a053d8b007f680c74bc62c5c",
+  "source_commit": "c5b13718db8996c19b8d4309b7ac9fc7454dbd43",
+  "amendment_commit": "2682fe9dc3faa4678e89a2cb7efa99ad80838370",
+  "astra_result_commit": "0deb914476739fb9ba47fb1985e4a6a1ce65db42",
+  "input_sha256": "b5dfa34b17937f0d8eb2bbac45467d1ef6ae0660640c53384b1485b6a187e531",
+  "source_results": {
+    "solver": {
+      "path": "runs/n7_solver/result.json",
+      "bytes": 790561408,
+      "sha256": "4d32e01b80a87cfb153c1b2d508d767c9b8ccf0ba7e34c34c5766f2799350c92"
+    },
+    "reader": {
+      "path": "runs/n7_reader/result.json",
+      "bytes": 9623,
+      "sha256": "1794bd9f24f1a41114a0be39d1cdd57b4f3e82fabd163a5786829fca26ffd30c"
+    }
+  },
+  "launcher_pid": 142943,
+  "python": "3.13.14",
+  "status": "EXITED",
+  "pid": 142944,
+  "exit_code": 0,
+  "end_jst": "2026-12-12T00:23:22.354+09:00",
+  "wall_seconds": 12.074358355021104,
+  "log_sha256": "bf308e4a208c77b4d42a0f2e17d224f58ac83e76e79eaf180858affbe393dfdc",
+  "output_sha256": "bf308e4a208c77b4d42a0f2e17d224f58ac83e76e79eaf180858affbe393dfdc"
+}
