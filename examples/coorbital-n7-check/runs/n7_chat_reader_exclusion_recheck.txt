@@ -1,0 +1,5 @@
+chat reader exclusion recheck N=7; numpy 2.3.5; python 3.13.14; THA 1.8910822898
+  records 10353213, statuses {'bisected': 5176606, 'excluded': 5176578, 'certified': 29}, excluded leaves to recheck 5176578 (52s)
+[2r] N=7 reader excluded leaves 5176578: constraint 0, natural 4193772, Krawczyk (feasible midpoint) 610292, own bisection 372290, not confirmed 224 ids e.g. [1364062, 1642387, 1650310, 1783157, 1786939, 1847002, 1850440, 1867568, 1935315, 2040911, 2057235, 2104842, 2124729, 2153383, 2202326, 2212285, 2222652, 2238879, 2247905, 2252978]
+
+problems: 224   (seconds 114)
