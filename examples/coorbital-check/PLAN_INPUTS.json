@@ -1,0 +1,126 @@
+{
+ "approval": "COORBITAL_CHECK_PREREG_APPROVAL",
+ "candidates_rad": {
+  "3_artificial": [
+   {
+    "gaps": [
+     "2.09439510239320",
+     "2.09439510239320",
+     "2.09439510239320"
+    ],
+    "label": "triangle"
+   },
+   {
+    "gaps": [
+     "1.43935624599720",
+     "2.42191453059119",
+     "2.42191453059119"
+    ],
+    "label": "type-A3"
+   },
+   {
+    "gaps": [
+     "0.826602936080376",
+     "0.826602936080376",
+     "4.62997943501883"
+    ],
+    "label": "type-B3"
+   }
+  ],
+  "4": [
+   {
+    "gaps": [
+     "1.57079632679490",
+     "1.57079632679490",
+     "1.57079632679490",
+     "1.57079632679490"
+    ],
+    "label": "square"
+   },
+   {
+    "gaps": [
+     "1.04719755119660",
+     "1.04719755119660",
+     "2.09439510239320",
+     "2.09439510239320"
+    ],
+    "label": "60-120"
+   },
+   {
+    "gaps": [
+     "0.724271859005994",
+     "0.651983591863969",
+     "0.724271859005994",
+     "4.18265799730363"
+    ],
+    "label": "kite"
+   }
+  ],
+  "6": [
+   {
+    "gaps": [
+     "1.04719755119660",
+     "1.04719755119660",
+     "1.04719755119660",
+     "1.04719755119660",
+     "1.04719755119660",
+     "1.04719755119660"
+    ],
+    "label": "hexagon"
+   },
+   {
+    "gaps": [
+     "0.829450389529055",
+     "0.707205133104290",
+     "0.707205133104290",
+     "0.829450389529055",
+     "1.60493713095645",
+     "1.60493713095645"
+    ],
+    "label": "type-A"
+   },
+   {
+    "gaps": [
+     "0.523821928308192",
+     "0.498059960435726",
+     "0.523821928308192",
+     "0.633720042884551",
+     "3.47004140435837",
+     "0.633720042884551"
+    ],
+    "label": "type-B"
+   }
+  ]
+ },
+ "caps": {
+  "depth_max": 256,
+  "note": "Caps fixed before code. Prototype estimates (float, no outward rounding, planning only): solver N=4 about 1.3e3 decisions, N=6 about 7.5e4; reader formulation N=6 about 1.2e5 decisions. If a cap is hit, undecided boxes are written out and the claim is recorded as undecided; no cap is raised after seeing production results without a new preregistration.",
+  "reader_decisions_max": 2000000,
+  "solver_decisions_max": 2000000
+ },
+ "date": "2026-12-11",
+ "entrance_check": {
+  "measure": "max |F_i| at candidate (mpmath dps=50) and |det DF|",
+  "pass": "max |F_i| < 1e-10 and |det DF| > 1e-3 for every candidate; also f'(1.854)>0>f'(1.856) by mpmath.iv",
+  "points": "candidate representatives above, once each, N=4 and N=6"
+ },
+ "evidence_grade": "DIAGNOSTIC_ONLY",
+ "gap_bound": "delta = 2*pi/(3*N)  (DERIVATION.md section 2, proved on paper; no reliance on Huangfu-Meng Prop. 4.4 or Thm. 1.1)",
+ "identification": {
+  "match_tolerance_rad": 1e-06,
+  "separation": "a certified cluster is identified with a candidate only if exactly one candidate (up to cyclic shift/reflection) matches within tolerance; unmatched clusters are reported as new-class candidates, never forced"
+ },
+ "reader": {
+  "variables": "angles alpha_2..alpha_N (alpha_1=0), equations F_i for i=1..N-1",
+  "interval_component": "numpy float64 intervals, outward rounding via nextafter plus absolute widening 1e-11 per operation (larger than solver); theta_a enclosure by mpmath.iv at startup",
+  "bisection": "component maximising sum_i width(J[i,t]) * width(X_t); boxes processed in depth batches",
+  "independence": "does not read solver ledger/boxes; different variables, equations and bisection rule; own bisection of the whole domain"
+ },
+ "solver": {
+  "bisection": "widest component; boxes processed in depth batches",
+  "certification": "Krawczyk K(X) strictly inside X and strict half-space; if only non-strict or width < 1e-9, inflate box (radius x2 + 1e-10, up to 30 tries) and retest",
+  "interval_component": "numpy float64 intervals, outward rounding via nextafter plus absolute widening 1e-13 per operation; f/f' endpoint values widened by 1e-12 absolute (libm error assumption, independently covered by reader)",
+  "theta_a_enclosure": "computed at startup by mpmath.iv bisection on f' (dps=30)",
+  "variables": "gaps g_1..g_{N-1} (g_N = 2*pi - sum), equations F_i for i=2..N"
+ }
+}
