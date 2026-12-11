@@ -1,0 +1,22 @@
+{
+  "geo/ledger.jsonl.gz": {
+    "sha256": "16278c48322c5d61fd8267aa86baee1da2f6f9274a85e837e786c20a7424eebf",
+    "bytes": 24450,
+    "lines": 6765
+  },
+  "geo_reader/reader.jsonl.gz": {
+    "sha256": "80a0fd413d5ef62cd592341e7e3eb0aef8a680db30cb4b8c0a3c9fadf63c132e",
+    "bytes": 45627,
+    "lines": 3387
+  },
+  "naive/ledger.jsonl.gz": {
+    "sha256": "46c622de6e15bf078f8580f97233919dadf09d3e4e68862d5f0e1bb055245b8e",
+    "bytes": 1743868,
+    "lines": 524288
+  },
+  "naive_reader/reader.jsonl.gz": {
+    "sha256": "f3320fa8b59c8c8cdb4376a740aa73ad118d95404aa9097ca418b06be79d93e9",
+    "bytes": 3565635,
+    "lines": 262136
+  }
+}
