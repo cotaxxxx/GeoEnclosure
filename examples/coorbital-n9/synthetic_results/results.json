@@ -1,0 +1,1115 @@
+{
+  "children": {
+    "both": {
+      "accepted": true,
+      "child_visits": 2
+    },
+    "only_left": {
+      "accepted": false,
+      "child_visits": 2
+    }
+  },
+  "failures": [],
+  "reject": {
+    "linear9_geo_1_volume": "UNCONFIRMED",
+    "linear9_geo_8192_count": "UNCONFIRMED",
+    "linear9_geo_8192_duplicate": "UNCONFIRMED",
+    "linear9_geo_8192_false_NO": "UNCONFIRMED",
+    "linear9_geo_8192_missing": "UNCONFIRMED",
+    "linear9_geo_8192_proof": "UNCONFIRMED",
+    "linear9_geo_8192_reader_limit": "BUDGET",
+    "linear9_geo_8192_seed": "UNCONFIRMED",
+    "linear9_geo_8192_wrong_class": "UNCONFIRMED",
+    "linear9_naive_1_volume": "UNCONFIRMED",
+    "linear9_naive_8192_count": "UNCONFIRMED",
+    "linear9_naive_8192_duplicate": "UNCONFIRMED",
+    "linear9_naive_8192_false_NO": "UNCONFIRMED",
+    "linear9_naive_8192_missing": "UNCONFIRMED",
+    "linear9_naive_8192_proof": "UNCONFIRMED",
+    "linear9_naive_8192_reader_limit": "BUDGET",
+    "linear9_naive_8192_seed": "UNCONFIRMED",
+    "linear9_naive_8192_wrong_class": "UNCONFIRMED",
+    "newton3_geo_2_volume": "UNCONFIRMED",
+    "newton3_geo_32768_count": "UNCONFIRMED",
+    "newton3_geo_32768_duplicate": "UNCONFIRMED",
+    "newton3_geo_32768_false_NO": "UNCONFIRMED",
+    "newton3_geo_32768_missing": "UNCONFIRMED",
+    "newton3_geo_32768_proof": "UNCONFIRMED",
+    "newton3_geo_32768_reader_limit": "BUDGET",
+    "newton3_geo_32768_seed": "UNCONFIRMED",
+    "newton3_geo_32768_wrong_class": "UNCONFIRMED",
+    "newton3_naive_2_volume": "UNCONFIRMED",
+    "newton3_naive_32768_count": "UNCONFIRMED",
+    "newton3_naive_32768_duplicate": "UNCONFIRMED",
+    "newton3_naive_32768_false_NO": "UNCONFIRMED",
+    "newton3_naive_32768_missing": "UNCONFIRMED",
+    "newton3_naive_32768_proof": "UNCONFIRMED",
+    "newton3_naive_32768_reader_limit": "BUDGET",
+    "newton3_naive_32768_seed": "UNCONFIRMED",
+    "newton3_naive_32768_wrong_class": "UNCONFIRMED",
+    "newton4_geo_2_volume": "UNCONFIRMED",
+    "newton4_geo_32768_count": "UNCONFIRMED",
+    "newton4_geo_32768_duplicate": "UNCONFIRMED",
+    "newton4_geo_32768_false_NO": "UNCONFIRMED",
+    "newton4_geo_32768_missing": "UNCONFIRMED",
+    "newton4_geo_32768_proof": "UNCONFIRMED",
+    "newton4_geo_32768_reader_limit": "BUDGET",
+    "newton4_geo_32768_seed": "UNCONFIRMED",
+    "newton4_geo_32768_wrong_class": "UNCONFIRMED",
+    "newton4_naive_2_volume": "UNCONFIRMED",
+    "newton4_naive_32768_count": "UNCONFIRMED",
+    "newton4_naive_32768_duplicate": "UNCONFIRMED",
+    "newton4_naive_32768_false_NO": "UNCONFIRMED",
+    "newton4_naive_32768_missing": "UNCONFIRMED",
+    "newton4_naive_32768_proof": "UNCONFIRMED",
+    "newton4_naive_32768_reader_limit": "BUDGET",
+    "newton4_naive_32768_seed": "UNCONFIRMED",
+    "newton4_naive_32768_wrong_class": "UNCONFIRMED"
+  },
+  "runs": {
+    "linear9_geo_1": {
+      "cpu_ns": 3653486,
+      "reader": {
+        "calls": 1,
+        "cap": 131072,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "O",
+              ""
+            ]
+          ],
+          "pending_boxes": 1
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [],
+        "scope": "synthetic only",
+        "source_rows": 1,
+        "status": "PARTIAL_VERIFIED"
+      },
+      "solver": {
+        "calls": 1,
+        "cap": 1,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "O",
+              ""
+            ]
+          ],
+          "pending_boxes": 1
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 0,
+        "mode": "geo",
+        "new": 0,
+        "newton_calls": 1,
+        "nodes": 1,
+        "representatives": [],
+        "same": 0,
+        "satellites": 9,
+        "scope": "synthetic only",
+        "status": "BUDGET",
+        "tags": {
+          "HALT": 1
+        },
+        "updates": 1,
+        "witness_trials": 0
+      }
+    },
+    "linear9_geo_8192": {
+      "cpu_ns": 10889555,
+      "reader": {
+        "calls": 3,
+        "cap": 131072,
+        "count": 1,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 1,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 3,
+        "cap": 8192,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 0,
+        "mode": "geo",
+        "new": 1,
+        "newton_calls": 1,
+        "nodes": 1,
+        "representatives": [
+          "C1"
+        ],
+        "same": 0,
+        "satellites": 9,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 1
+        },
+        "updates": 1,
+        "witness_trials": 2
+      }
+    },
+    "linear9_naive_1": {
+      "cpu_ns": 11345140,
+      "reader": {
+        "calls": 1,
+        "cap": 131072,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "A",
+              ""
+            ]
+          ],
+          "pending_boxes": 1
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [],
+        "scope": "synthetic only",
+        "source_rows": 1,
+        "status": "PARTIAL_VERIFIED"
+      },
+      "solver": {
+        "calls": 1,
+        "cap": 1,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "A",
+              ""
+            ]
+          ],
+          "pending_boxes": 1
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 0,
+        "mode": "naive",
+        "new": 0,
+        "newton_calls": 1,
+        "nodes": 1,
+        "representatives": [],
+        "same": 0,
+        "satellites": 9,
+        "scope": "synthetic only",
+        "status": "BUDGET",
+        "tags": {
+          "HALT": 1
+        },
+        "updates": 1,
+        "witness_trials": 0
+      }
+    },
+    "linear9_naive_8192": {
+      "cpu_ns": 7395409,
+      "reader": {
+        "calls": 2,
+        "cap": 131072,
+        "count": 1,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 1,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 8192,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 0,
+        "mode": "naive",
+        "new": 1,
+        "newton_calls": 1,
+        "nodes": 1,
+        "representatives": [
+          "C1"
+        ],
+        "same": 0,
+        "satellites": 9,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 1
+        },
+        "updates": 1,
+        "witness_trials": 1
+      }
+    },
+    "newton3_geo_2": {
+      "cpu_ns": 966151,
+      "reader": {
+        "calls": 2,
+        "cap": 131072,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "O",
+              "00"
+            ],
+            [
+              "O",
+              "01"
+            ],
+            [
+              "O",
+              "1"
+            ]
+          ],
+          "pending_boxes": 3
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [],
+        "scope": "synthetic only",
+        "source_rows": 2,
+        "status": "PARTIAL_VERIFIED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 2,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "O",
+              "00"
+            ],
+            [
+              "O",
+              "01"
+            ],
+            [
+              "O",
+              "1"
+            ]
+          ],
+          "pending_boxes": 3
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 1,
+        "mode": "geo",
+        "new": 0,
+        "newton_calls": 0,
+        "nodes": 2,
+        "representatives": [],
+        "same": 0,
+        "satellites": 3,
+        "scope": "synthetic only",
+        "status": "BUDGET",
+        "tags": {
+          "SPLIT": 2
+        },
+        "updates": 0,
+        "witness_trials": 0
+      }
+    },
+    "newton3_geo_32768": {
+      "cpu_ns": 62618884,
+      "reader": {
+        "calls": 49,
+        "cap": 131072,
+        "count": 3,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 35,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 49,
+        "cap": 32768,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 7,
+        "mode": "geo",
+        "new": 3,
+        "newton_calls": 7,
+        "nodes": 35,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "same": 4,
+        "satellites": 3,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1,
+          "NO": 15,
+          "SPLIT": 17
+        },
+        "updates": 19,
+        "witness_trials": 14
+      }
+    },
+    "newton3_naive_2": {
+      "cpu_ns": 3877917,
+      "reader": {
+        "calls": 2,
+        "cap": 131072,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "A",
+              "00"
+            ],
+            [
+              "A",
+              "01"
+            ],
+            [
+              "A",
+              "1"
+            ]
+          ],
+          "pending_boxes": 3
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [],
+        "scope": "synthetic only",
+        "source_rows": 2,
+        "status": "PARTIAL_VERIFIED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 2,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "A",
+              "00"
+            ],
+            [
+              "A",
+              "01"
+            ],
+            [
+              "A",
+              "1"
+            ]
+          ],
+          "pending_boxes": 3
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 1,
+        "mode": "naive",
+        "new": 0,
+        "newton_calls": 0,
+        "nodes": 2,
+        "representatives": [],
+        "same": 0,
+        "satellites": 3,
+        "scope": "synthetic only",
+        "status": "BUDGET",
+        "tags": {
+          "SPLIT": 2
+        },
+        "updates": 0,
+        "witness_trials": 0
+      }
+    },
+    "newton3_naive_32768": {
+      "cpu_ns": 527136983,
+      "reader": {
+        "calls": 395,
+        "cap": 131072,
+        "count": 3,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 359,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 395,
+        "cap": 32768,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 18,
+        "mode": "naive",
+        "new": 3,
+        "newton_calls": 41,
+        "nodes": 359,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "same": 33,
+        "satellites": 3,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 3,
+          "C2": 3,
+          "C3": 1,
+          "NO": 170,
+          "OUT": 3,
+          "SPLIT": 179
+        },
+        "updates": 126,
+        "witness_trials": 36
+      }
+    },
+    "newton4_geo_2": {
+      "cpu_ns": 3278648,
+      "reader": {
+        "calls": 2,
+        "cap": 131072,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "E": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            },
+            "V": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "V",
+              "00"
+            ],
+            [
+              "V",
+              "01"
+            ],
+            [
+              "V",
+              "1"
+            ],
+            [
+              "E",
+              ""
+            ]
+          ],
+          "pending_boxes": 4
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [],
+        "scope": "synthetic only",
+        "source_rows": 2,
+        "status": "PARTIAL_VERIFIED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 2,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "E": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            },
+            "V": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "V",
+              "00"
+            ],
+            [
+              "V",
+              "01"
+            ],
+            [
+              "V",
+              "1"
+            ],
+            [
+              "E",
+              ""
+            ]
+          ],
+          "pending_boxes": 4
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 1,
+        "mode": "geo",
+        "new": 0,
+        "newton_calls": 0,
+        "nodes": 2,
+        "representatives": [],
+        "same": 0,
+        "satellites": 4,
+        "scope": "synthetic only",
+        "status": "BUDGET",
+        "tags": {
+          "SPLIT": 2
+        },
+        "updates": 0,
+        "witness_trials": 0
+      }
+    },
+    "newton4_geo_32768": {
+      "cpu_ns": 535802762,
+      "reader": {
+        "calls": 384,
+        "cap": 131072,
+        "count": 3,
+        "frontier": {
+          "by_chart": {
+            "E": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            },
+            "V": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 296,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 384,
+        "cap": 32768,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "E": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            },
+            "V": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 16,
+        "mode": "geo",
+        "new": 3,
+        "newton_calls": 47,
+        "nodes": 296,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "same": 41,
+        "satellites": 4,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 2,
+          "C2": 6,
+          "C3": 2,
+          "NO": 136,
+          "OUT": 3,
+          "SPLIT": 147
+        },
+        "updates": 170,
+        "witness_trials": 88
+      }
+    },
+    "newton4_naive_2": {
+      "cpu_ns": 2202272,
+      "reader": {
+        "calls": 2,
+        "cap": 131072,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "A",
+              "00"
+            ],
+            [
+              "A",
+              "01"
+            ],
+            [
+              "A",
+              "1"
+            ]
+          ],
+          "pending_boxes": 3
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [],
+        "scope": "synthetic only",
+        "source_rows": 2,
+        "status": "PARTIAL_VERIFIED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 2,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 3,
+              "depth_histogram": {
+                "1": 1,
+                "2": 2
+              },
+              "max_depth": 2,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "A",
+              "00"
+            ],
+            [
+              "A",
+              "01"
+            ],
+            [
+              "A",
+              "1"
+            ]
+          ],
+          "pending_boxes": 3
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 1,
+        "mode": "naive",
+        "new": 0,
+        "newton_calls": 0,
+        "nodes": 2,
+        "representatives": [],
+        "same": 0,
+        "satellites": 4,
+        "scope": "synthetic only",
+        "status": "BUDGET",
+        "tags": {
+          "SPLIT": 2
+        },
+        "updates": 0,
+        "witness_trials": 0
+      }
+    },
+    "newton4_naive_32768": {
+      "cpu_ns": 5144631918,
+      "reader": {
+        "calls": 2769,
+        "cap": 131072,
+        "count": 3,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 2595,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 2769,
+        "cap": 32768,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "A": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 30,
+        "mode": "naive",
+        "new": 3,
+        "newton_calls": 311,
+        "nodes": 2595,
+        "representatives": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "same": 171,
+        "satellites": 4,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 4,
+          "C2": 6,
+          "C3": 8,
+          "NO": 1254,
+          "OUT": 26,
+          "SPLIT": 1297
+        },
+        "updates": 1396,
+        "witness_trials": 174
+      }
+    }
+  },
+  "status": "PASS"
+}

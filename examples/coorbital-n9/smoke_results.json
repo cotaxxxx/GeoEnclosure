@@ -1,0 +1,227 @@
+{
+  "cutoffs": [
+    {
+      "cap": 2,
+      "reader": {
+        "calls": 2,
+        "cap": 20,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "O",
+              ""
+            ]
+          ],
+          "pending_boxes": 1
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [],
+        "scope": "synthetic only",
+        "source_rows": 1,
+        "status": "PARTIAL_VERIFIED"
+      },
+      "solver": {
+        "calls": 2,
+        "cap": 2,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 1,
+              "depth_histogram": {
+                "0": 1
+              },
+              "max_depth": 0,
+              "rectangle_fraction": [
+                1,
+                1
+              ]
+            }
+          },
+          "pending": [
+            [
+              "O",
+              ""
+            ]
+          ],
+          "pending_boxes": 1
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 0,
+        "mode": "geo",
+        "new": 0,
+        "newton_calls": 1,
+        "nodes": 1,
+        "representatives": [],
+        "same": 0,
+        "satellites": 9,
+        "scope": "synthetic only",
+        "status": "BUDGET",
+        "tags": {
+          "HALT": 1
+        },
+        "updates": 1,
+        "witness_trials": 1
+      }
+    },
+    {
+      "cap": 3,
+      "reader": {
+        "calls": 3,
+        "cap": 20,
+        "count": 1,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 1,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 3,
+        "cap": 3,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 0,
+        "mode": "geo",
+        "new": 1,
+        "newton_calls": 1,
+        "nodes": 1,
+        "representatives": [
+          "C1"
+        ],
+        "same": 0,
+        "satellites": 9,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 1
+        },
+        "updates": 1,
+        "witness_trials": 2
+      }
+    },
+    {
+      "cap": 4,
+      "reader": {
+        "calls": 3,
+        "cap": 20,
+        "count": 1,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "reason": null,
+        "representatives": [
+          "C1"
+        ],
+        "scope": "synthetic only",
+        "source_rows": 1,
+        "status": "VERIFIED"
+      },
+      "solver": {
+        "calls": 3,
+        "cap": 4,
+        "count": null,
+        "frontier": {
+          "by_chart": {
+            "O": {
+              "boxes": 0,
+              "depth_histogram": {},
+              "max_depth": null,
+              "rectangle_fraction": [
+                0,
+                1
+              ]
+            }
+          },
+          "pending": [],
+          "pending_boxes": 0
+        },
+        "grade": "DIAGNOSTIC_ONLY",
+        "max_depth": 0,
+        "mode": "geo",
+        "new": 1,
+        "newton_calls": 1,
+        "nodes": 1,
+        "representatives": [
+          "C1"
+        ],
+        "same": 0,
+        "satellites": 9,
+        "scope": "synthetic only",
+        "status": "COVERED",
+        "tags": {
+          "C1": 1
+        },
+        "updates": 1,
+        "witness_trials": 2
+      }
+    }
+  ],
+  "dimensions": {
+    "A": 8,
+    "O": 4
+  },
+  "model": "linear",
+  "status": "PASS"
+}
