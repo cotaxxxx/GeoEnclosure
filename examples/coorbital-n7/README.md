@@ -1,10 +1,11 @@
 # Equal-mass 1+7 coorbital primary bundle
 
-**Current status: ENTRY STOP. This revision must not be run on the research PC.**
-The one-time fixed-radius regular-heptagon test failed in chart A at radius 2^-16.
-The predefined general witness sequence succeeded at 2^-18, but that does not replace
-the separately preregistered entry condition. No threshold change or remeasurement was made.
-The commands below document the planned procedure and are blocked by the saved entry gate.
+**Current status: v2 code preparation; the authorized one-time entry has not yet been measured.**
+AMENDMENT.md records Judge ruling 12a36b88ce6186d5441ce97ca7d305139535452b:
+the fixed regular-heptagon entry radius is 2^-18 turns in both charts A and O.
+The complete v1 code, preregistration, STOP observations and original archive are preserved
+unchanged in development/v1_entry_stop/. The artificial tests are not rerun.
+The commands below require a PASS entry, an audit and a separate Judge execution approval.
 
 DIAGNOSTIC_ONLY. This bundle tests whether there are exactly five collision-free angular classes modulo rotation, reflection and relabeling. It does not address positive satellite masses or dynamical stability.
 

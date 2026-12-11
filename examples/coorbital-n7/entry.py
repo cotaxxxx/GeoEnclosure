@@ -41,7 +41,7 @@ def observe(case,reader):
             endpoints.append(outward(iv.cos(theta)+(1+c**2)/(8*s**3)))
         return {'radians':CFG['theta_a_radians'],'derivative_endpoints':endpoints}
     if case=='regular':
-        result={}; radius=S>>16
+        result={}; radius=S>>CFG['entry_regular_radius_bits']
         for name in ('A','O'):
             ch=CHART[name]; target=[Fraction(i,7) for i in range(1,ch.n+1)]
             X=tuple((tick(t)-radius,tick(t)+radius) for t in target)
