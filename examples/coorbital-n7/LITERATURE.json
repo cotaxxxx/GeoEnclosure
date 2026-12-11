@@ -1,0 +1,126 @@
+{
+  "date_jst": "2026-12-11",
+  "approval": "COORBITAL_N7_PRIMARY_PREREG_APPROVAL",
+  "request_commit": "fde9625a5e426851cc143f0e5a8f35b1144855c6",
+  "base_primary_commit": "8ceff0232c22bbcb4abdbdee2e839b41ef14a232",
+  "question": "Equal-mass collision-free Newtonian limiting 1+7 angular configurations, modulo rotation, reflection and satellite relabeling.",
+  "decision": "CONTINUE",
+  "finding": "調べた範囲では N=7 の完全分類の証明を確認できない。数値報告は5類。不存在・優先権・引用検索の網羅性は主張しない。",
+  "sources": [
+    {
+      "id": "HM2026",
+      "url": "https://arxiv.org/html/2610.31036v1",
+      "pdf": "https://arxiv.org/pdf/2610.31036",
+      "access": "原典HTML・PDFの本文を読んだ。PDF p.2, p.10 は取得して画像でも確認した。",
+      "finding": "Theorem 1.1 は N=5,6,7,8 の衝突のない等質量Newton角方程式の解を対象に鏡映軸の存在を示す。有限質量での対称性や逆向き継続ではない。§1.1 は N=6,7,8 の分類を対象外と明記。Prop.4.4 は N=7 の全巡回隙間 xi>1/160 rad、正規化 Ri=xi/pi>1/512。",
+      "assumptions": "角は互いに異なり、正順の隙間の和が2pi、全角力Fi=0。下界には対称性の仮定は不要。Lemma 4.2 の梯子 (1/160,3/200,7/200,2/25,9/50,2/5,4/5)、係数N-2=5、合計1213/800<2pi。"
+    },
+    {
+      "id": "CLO2004",
+      "url": "https://web.mat.upc.edu/merce.olle/articles/030402olle.pdf",
+      "access": "著者掲載の原典PDF。Table 6（印刷p.9、PDF index 8）を画像で読んだ。",
+      "finding": "N=7 の非正則数値配置4列。正七角形を加えると5類。§3の数値結果であり完全性の証明ではない。",
+      "columns_degree_gaps": [
+        [
+          "49.2823954323",
+          "41.5947333658",
+          "39.5812025241",
+          "41.5947333658",
+          "49.2823954323",
+          "69.3322699397",
+          "69.3322699397"
+        ],
+        [
+          "28.5355057842",
+          "26.2776693930",
+          "26.2776693930",
+          "28.5355057842",
+          "35.4632374907",
+          "179.447174663",
+          "35.4632374907"
+        ],
+        [
+          "48.7784534573",
+          "45.3999709091",
+          "45.3999709101",
+          "48.7784534605",
+          "55.5475074031",
+          "60.5481364614",
+          "55.5475074031"
+        ],
+        [
+          "51.6428684752",
+          "45.8974643028",
+          "44.1356981194",
+          "45.8974643028",
+          "51.6428684754",
+          "60.3918181621",
+          "60.3918181621"
+        ]
+      ]
+    },
+    {
+      "id": "Llibre2017",
+      "url": "https://www.sistemesdinamics.cat/jornades_dir/2_jornada/jllibre2jsdc_04-10-2017.pdf",
+      "access": "講演原典PDF p.61 の表を画像で読んだ。Salo–Yoderの結果については二次引用。",
+      "finding": "Numerical results と明記し、7衛星5類を掲載。"
+    },
+    {
+      "id": "SaloYoder1988",
+      "url": "https://ntrs.nasa.gov/citations/19890031746",
+      "access": "NASA原論文要旨のテキスト。原論文の表は今回未読。",
+      "finding": "2〜9衛星の平衡・局所安定性を扱う。N=7 の個数は上記二次表とCLO原表を区別。"
+    },
+    {
+      "id": "N6_background",
+      "url": "https://github.com/cotaxxxx/GeoEnclosure/blob/8ceff0232c22bbcb4abdbdee2e839b41ef14a232/examples/coorbital-n6/LITERATURE.json",
+      "access": "自分の実験1の文献台帳を継承。以下は今回再度原典を全読したものではない。",
+      "inherited": [
+        [
+          "Albouy–Fu 2009",
+          "https://arxiv.org/pdf/0902.3215",
+          "4衛星3類の証明。今回abs取得失敗。HM §1.1でも確認。"
+        ],
+        [
+          "Albouy–Cabral–Santos, Problem 14",
+          "https://arxiv.org/abs/1305.3191",
+          "今回原要旨を読んだ。問題14の対称性の位置付けはHMで再確認。"
+        ],
+        [
+          "Casasayas–Llibre–Nunes 1994",
+          "https://doi.org/10.1007/BF00693325",
+          "十分大きいNの結果。N=7を数える証拠にはしない。"
+        ],
+        [
+          "Moeckel 1994",
+          "https://doi.org/10.1007/BF02219187",
+          "安定性。N=7全配置分類とは区別。"
+        ],
+        [
+          "Deng–Xu 2026",
+          "https://arxiv.org/abs/2608.19958",
+          "HM §1.1からの二次引用。5衛星の凸領域の対称性。"
+        ],
+        [
+          "Deng–Hampton–Wang",
+          "https://arxiv.org/html/2610.31036v1#S1.SS1",
+          "HM §1.1からの二次引用。5衛星の凸領域。"
+        ]
+      ]
+    }
+  ],
+  "forward_search": {
+    "period": "2026-10-22 through 2026-12-11 JST",
+    "queries": [
+      "\"2610.31036\"",
+      "\"2610.31036\" -site:arxiv-troller.com -site:scirate.com -site:arxiv.org",
+      "\"Huangfu\" \"Meng\" \"seven\" coorbital classification",
+      "\"coorbital\" \"seven\" \"classification\" 2026",
+      "arXiv full-text: \"2610.31036\"",
+      "arXiv full-text: \"Huangfu\" \"Meng\" \"coorbital\" classification"
+    ],
+    "result": "原論文・書誌転載・別模型の検索結果が得られた。N=7を完全分類する後続論文は特定できなかった。全文検索も原論文の該当箇所のみ。",
+    "limitations": "OpenAlex と Semantic Scholar の被引用APIはアクセス不能。被引用数ゼロとは断定しない。"
+  },
+  "independence": "監査 chat_checks/ および検算の束の枝は未参照。"
+}
