@@ -1,0 +1,57 @@
+{
+  "cpu_ns": 11665701,
+  "reader": {
+    "calls": 198,
+    "cap": 8192,
+    "classes": [
+      "R"
+    ],
+    "count": 1,
+    "frontier": {
+      "depth_histogram": {},
+      "initial_box_volume_fraction": [
+        0,
+        1
+      ],
+      "max_depth": null,
+      "pending_boxes": 0,
+      "volume_denominator_description": "initial chart rectangle, not the physical ordered domain"
+    },
+    "nodes": {
+      "NO": 92,
+      "OUT": 6,
+      "R": 1,
+      "SPLIT": 98
+    },
+    "pending": [],
+    "reason": null,
+    "status": "VERIFIED"
+  },
+  "solver": {
+    "calls": 198,
+    "cap": 8192,
+    "classes": [
+      "R"
+    ],
+    "count": 1,
+    "frontier": {
+      "depth_histogram": {},
+      "initial_box_volume_fraction": [
+        0,
+        1
+      ],
+      "max_depth": null,
+      "pending_boxes": 0,
+      "volume_denominator_description": "initial chart rectangle, not the physical ordered domain"
+    },
+    "nodes": {
+      "NO": 92,
+      "OUT": 6,
+      "R": 1,
+      "SPLIT": 98
+    },
+    "pending": [],
+    "reason": null,
+    "status": "COVERED"
+  }
+}
