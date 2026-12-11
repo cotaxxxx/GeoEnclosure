@@ -2,7 +2,7 @@
 """Entrance check (PLAN.md section 5): fixed points, once.
 
 Evaluates max|F_i| and |det DF| at the candidate representatives for
-N=4 and N=6 (mpmath dps=50), and f'(1.854)>0>f'(1.856) by mpmath.iv.
+N=4 and N=6 (mpmath dps=50), and f'(1.88)>0>f'(1.90) by mpmath.iv.
 Pass: every candidate max|F_i| < 1e-10 and |det DF| > 1e-3.
 """
 import json, os, sys
@@ -57,9 +57,9 @@ def main():
     def fp_iv(x):
         s = iv.sin(x / 2)
         return iv.cos(x) + 1 / (4 * s**3) - 1 / (8 * s)
-    lo_ok = fp_iv(iv.mpf("1.854")).a > 0
-    hi_ok = fp_iv(iv.mpf("1.856")).b < 0
-    print(f"theta_a bracket: f'(1.854)>0: {lo_ok}, f'(1.856)<0: {hi_ok}")
+    lo_ok = fp_iv(iv.mpf("1.88")).a > 0
+    hi_ok = fp_iv(iv.mpf("1.90")).b < 0
+    print(f"theta_a bracket: f'(1.88)>0: {lo_ok}, f'(1.90)<0: {hi_ok}")
     ok = ok and lo_ok and hi_ok
     print("ENTRANCE", "PASS" if ok else "FAIL")
     return 0 if ok else 1

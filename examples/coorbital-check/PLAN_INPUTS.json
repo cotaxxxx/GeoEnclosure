@@ -101,7 +101,7 @@
  "date": "2026-12-11",
  "entrance_check": {
   "measure": "max |F_i| at candidate (mpmath dps=50) and |det DF|",
-  "pass": "max |F_i| < 1e-10 and |det DF| > 1e-3 for every candidate; also f'(1.854)>0>f'(1.856) by mpmath.iv",
+  "pass": "max |F_i| < 1e-10 and |det DF| > 1e-3 for every candidate; also f'(1.88)>0>f'(1.90) by mpmath.iv (bracket corrected 2026-12-11, see FIX_NOTE.md)",
   "points": "candidate representatives above, once each, N=4 and N=6"
  },
  "evidence_grade": "DIAGNOSTIC_ONLY",
