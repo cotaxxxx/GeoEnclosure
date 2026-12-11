@@ -1,0 +1,25 @@
+{
+  "name": "n6_identify",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "identify.py",
+    "--n",
+    "6",
+    "--solver",
+    "runs/v3/n6_solver/result.json",
+    "--reader",
+    "runs/v3/n6_reader/result.json",
+    "--out",
+    "runs/v3/n6_identification.json"
+  ],
+  "start_jst": "2026-12-11T11:54:28+09:00",
+  "pid": 118003,
+  "end_jst": "2026-12-11T11:54:28+09:00",
+  "exit_code": 0,
+  "wall_seconds": 0.016899441019631922,
+  "log_sha256": "0678a1b940207be69cb2b66480b63aec60df9a142d8cc6d9b09bb1225b8adc7e",
+  "interrupted": false
+}

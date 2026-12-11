@@ -1,0 +1,169 @@
+{
+  "host": "daybreak-works",
+  "launcher_pid": 117946,
+  "started_jst": "2026-12-11T11:54:23+09:00",
+  "source_commit": "81d3308382aad98d2428a544c30c58ce5f8185b4",
+  "approval": "ca0e2fa15850fa46c53de2f1643c1e789438a072",
+  "archive_sha256": "f6b08b106a23f159ab092f87a138f4810c4136ad17f07e8cfaaf857bd9e6e987",
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "mpmath": "1.3.0",
+  "openblas_num_threads": 1,
+  "branch": "muse/coorbital-check-20261211",
+  "outcome": "SEQUENCE_FINISHED",
+  "steps": [
+    {
+      "name": "entrance_check",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "entrance_check.py"
+      ],
+      "start_jst": "2026-12-11T11:54:23+09:00",
+      "pid": 117995,
+      "end_jst": "2026-12-11T11:54:23+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.03918816498480737,
+      "log_sha256": "74896109d6bca799038543ec4eb4f498fe0bd5346eb11141053bb2fc810a217d",
+      "interrupted": false
+    },
+    {
+      "name": "n4_solver",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "solver.py",
+        "--n",
+        "4",
+        "--outdir",
+        "runs/v3/n4_solver"
+      ],
+      "start_jst": "2026-12-11T11:54:23+09:00",
+      "pid": 117997,
+      "end_jst": "2026-12-11T11:54:23+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.1557625480054412,
+      "log_sha256": "ca741b8816c78bdab3416d9fb810694a5b3339555288afc459b11f233bb8573e",
+      "interrupted": false
+    },
+    {
+      "name": "n4_reader",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "reader.py",
+        "--n",
+        "4",
+        "--outdir",
+        "runs/v3/n4_reader"
+      ],
+      "start_jst": "2026-12-11T11:54:23+09:00",
+      "pid": 117998,
+      "end_jst": "2026-12-11T11:54:24+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.11359283499768935,
+      "log_sha256": "5b59f99a5b6232268c094ddf9d4e7200efa0a43adfb645e5cdfe02a4d2402e6a",
+      "interrupted": false
+    },
+    {
+      "name": "n4_identify",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "identify.py",
+        "--n",
+        "4",
+        "--solver",
+        "runs/v3/n4_solver/result.json",
+        "--reader",
+        "runs/v3/n4_reader/result.json",
+        "--out",
+        "runs/v3/n4_identification.json"
+      ],
+      "start_jst": "2026-12-11T11:54:24+09:00",
+      "pid": 117999,
+      "end_jst": "2026-12-11T11:54:24+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.016095088998554274,
+      "log_sha256": "0a52bcef25260f50aae4ac2f46bc40bac3d92e75cdeec4b0a5be2bbcf5d2c67a",
+      "interrupted": false
+    },
+    {
+      "name": "n6_solver",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "solver.py",
+        "--n",
+        "6",
+        "--outdir",
+        "runs/v3/n6_solver"
+      ],
+      "start_jst": "2026-12-11T11:54:24+09:00",
+      "pid": 118000,
+      "end_jst": "2026-12-11T11:54:26+09:00",
+      "exit_code": 0,
+      "wall_seconds": 1.9293004689970985,
+      "log_sha256": "5515a697def8ccd4ce464904e09c66561d1931d84bdbd083ddcb4f8ff512e31a",
+      "interrupted": false
+    },
+    {
+      "name": "n6_reader",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "reader.py",
+        "--n",
+        "6",
+        "--outdir",
+        "runs/v3/n6_reader"
+      ],
+      "start_jst": "2026-12-11T11:54:26+09:00",
+      "pid": 118001,
+      "end_jst": "2026-12-11T11:54:28+09:00",
+      "exit_code": 0,
+      "wall_seconds": 2.6731895599805284,
+      "log_sha256": "1345acf1987b4421234559286a1f004a38923426015a7553c17c41b42d196d06",
+      "interrupted": false
+    },
+    {
+      "name": "n6_identify",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "identify.py",
+        "--n",
+        "6",
+        "--solver",
+        "runs/v3/n6_solver/result.json",
+        "--reader",
+        "runs/v3/n6_reader/result.json",
+        "--out",
+        "runs/v3/n6_identification.json"
+      ],
+      "start_jst": "2026-12-11T11:54:28+09:00",
+      "pid": 118003,
+      "end_jst": "2026-12-11T11:54:28+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.016899441019631922,
+      "log_sha256": "0678a1b940207be69cb2b66480b63aec60df9a142d8cc6d9b09bb1225b8adc7e",
+      "interrupted": false
+    }
+  ],
+  "entrance_pass": true,
+  "execution_end_jst": "2026-12-11T11:54:28+09:00"
+}

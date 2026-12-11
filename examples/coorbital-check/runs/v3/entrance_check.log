@@ -1,0 +1,8 @@
+N=4 square: max|F|=5.92e-15 |det DF|=0.252007 PASS
+N=4 60-120: max|F|=9.42e-15 |det DF|=4.28145 PASS
+N=4 kite: max|F|=2.46e-15 |det DF|=430.73 PASS
+N=6 hexagon: max|F|=2.1e-14 |det DF|=3.33768 PASS
+N=6 type-A: max|F|=5.08e-15 |det DF|=546.212 PASS
+N=6 type-B: max|F|=4.44e-14 |det DF|=630530.0 PASS
+theta_a bracket: f'(1.88)>0: True, f'(1.90)<0: True
+ENTRANCE PASS

@@ -1,0 +1,17 @@
+{
+  "name": "entrance_check",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "entrance_check.py"
+  ],
+  "start_jst": "2026-12-11T11:54:23+09:00",
+  "pid": 117995,
+  "end_jst": "2026-12-11T11:54:23+09:00",
+  "exit_code": 0,
+  "wall_seconds": 0.03918816498480737,
+  "log_sha256": "74896109d6bca799038543ec4eb4f498fe0bd5346eb11141053bb2fc810a217d",
+  "interrupted": false
+}

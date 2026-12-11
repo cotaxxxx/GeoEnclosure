@@ -1,0 +1,21 @@
+{
+  "name": "n4_reader",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "reader.py",
+    "--n",
+    "4",
+    "--outdir",
+    "runs/v3/n4_reader"
+  ],
+  "start_jst": "2026-12-11T11:54:23+09:00",
+  "pid": 117998,
+  "end_jst": "2026-12-11T11:54:24+09:00",
+  "exit_code": 0,
+  "wall_seconds": 0.11359283499768935,
+  "log_sha256": "5b59f99a5b6232268c094ddf9d4e7200efa0a43adfb645e5cdfe02a4d2402e6a",
+  "interrupted": false
+}

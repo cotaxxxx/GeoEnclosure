@@ -1,0 +1,21 @@
+{
+  "name": "n6_reader",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "reader.py",
+    "--n",
+    "6",
+    "--outdir",
+    "runs/v3/n6_reader"
+  ],
+  "start_jst": "2026-12-11T11:54:26+09:00",
+  "pid": 118001,
+  "end_jst": "2026-12-11T11:54:28+09:00",
+  "exit_code": 0,
+  "wall_seconds": 2.6731895599805284,
+  "log_sha256": "1345acf1987b4421234559286a1f004a38923426015a7553c17c41b42d196d06",
+  "interrupted": false
+}

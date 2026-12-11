@@ -1,0 +1,7 @@
+/home/daybreak/COORBITAL_MUSE_CHECK_V3_20261211_f6b08b1/checkout/examples/coorbital-check/solver.py:49: RuntimeWarning: divide by zero encountered in divide
+  return np.sin(th) - np.cos(th / 2) / (4 * np.sin(th / 2) ** 2)
+/home/daybreak/COORBITAL_MUSE_CHECK_V3_20261211_f6b08b1/checkout/examples/coorbital-check/solver.py:54: RuntimeWarning: divide by zero encountered in divide
+  return np.cos(th) + 1 / (4 * s**3) - 1 / (8 * s)
+/home/daybreak/COORBITAL_MUSE_CHECK_V3_20261211_f6b08b1/checkout/examples/coorbital-check/solver.py:54: RuntimeWarning: invalid value encountered in subtract
+  return np.cos(th) + 1 / (4 * s**3) - 1 / (8 * s)
+solver N=4 status=covered decisions=1367 certified=25 undecided=0 depth=18 seconds=0.1

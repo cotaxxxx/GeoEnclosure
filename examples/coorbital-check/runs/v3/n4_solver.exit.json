@@ -1,0 +1,21 @@
+{
+  "name": "n4_solver",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "solver.py",
+    "--n",
+    "4",
+    "--outdir",
+    "runs/v3/n4_solver"
+  ],
+  "start_jst": "2026-12-11T11:54:23+09:00",
+  "pid": 117997,
+  "end_jst": "2026-12-11T11:54:23+09:00",
+  "exit_code": 0,
+  "wall_seconds": 0.1557625480054412,
+  "log_sha256": "ca741b8816c78bdab3416d9fb810694a5b3339555288afc459b11f233bb8573e",
+  "interrupted": false
+}
