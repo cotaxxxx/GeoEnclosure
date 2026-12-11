@@ -1,0 +1,97 @@
+{
+  "checks": [
+    [
+      0,
+      "R",
+      "PASS"
+    ],
+    [
+      0,
+      "T1",
+      "PASS"
+    ],
+    [
+      0,
+      "T2",
+      "PASS"
+    ],
+    [
+      0,
+      "T3",
+      "PASS"
+    ],
+    [
+      0,
+      "T4",
+      "PASS"
+    ],
+    [
+      0,
+      "theta_a",
+      "PASS"
+    ],
+    [
+      0,
+      "regular",
+      "STOP regular root in both charts"
+    ],
+    [
+      0,
+      "probe",
+      "PASS"
+    ],
+    [
+      0,
+      "separation",
+      "PASS"
+    ],
+    [
+      1,
+      "R",
+      "PASS"
+    ],
+    [
+      1,
+      "T1",
+      "PASS"
+    ],
+    [
+      1,
+      "T2",
+      "PASS"
+    ],
+    [
+      1,
+      "T3",
+      "PASS"
+    ],
+    [
+      1,
+      "T4",
+      "PASS"
+    ],
+    [
+      1,
+      "theta_a",
+      "PASS"
+    ],
+    [
+      1,
+      "regular",
+      "STOP regular root in both charts"
+    ],
+    [
+      1,
+      "probe",
+      "PASS"
+    ],
+    [
+      1,
+      "separation",
+      "PASS"
+    ]
+  ],
+  "grade": "DIAGNOSTIC_ONLY",
+  "status": "STOP",
+  "wall_ns": 2074809671
+}
