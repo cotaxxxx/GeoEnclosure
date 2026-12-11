@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "0/probe_E": "PASS",
+    "0/probe_V": "PASS",
+    "0/regular_A": "PASS",
+    "0/regular_E": "PASS",
+    "0/regular_V": "PASS",
+    "0/theta_a": "PASS",
+    "1/probe_E": "PASS",
+    "1/probe_V": "PASS",
+    "1/regular_A": "PASS",
+    "1/regular_E": "PASS",
+    "1/regular_V": "PASS",
+    "1/theta_a": "PASS"
+  },
+  "code_commit": "37fe17414e0a1abd76148f6bef18331dee33861e",
+  "grade": "DIAGNOSTIC_ONLY",
+  "scope_geo": "Huangfu\u2013Meng \u5b9a\u74061.1 \u306b\u4f9d\u5b58",
+  "status": "PASS",
+  "wall_ns": 25228937
+}

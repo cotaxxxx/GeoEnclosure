@@ -1,0 +1,9 @@
+{
+  "code_commit": "37fe17414e0a1abd76148f6bef18331dee33861e",
+  "frozen_sha256": "ed3a11bda3260691c24dc0e849b12d9588446d58e687e32a9e17da723a6fbf27",
+  "mpmath": "1.3.0",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "satellites": 8,
+  "scale": 281474976710656
+}
