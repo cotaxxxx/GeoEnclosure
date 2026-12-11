@@ -1,0 +1,66 @@
+{
+  "amendment_commit": "7c8e8505dd540cd38c230c2c6d974436abd17ab4",
+  "artificial_tests_rerun": false,
+  "changed_executable_files": [
+    "entry.py"
+  ],
+  "code_commit": "b33e32bb077bbb4e5ff16dedd489dda4a6d33c6a",
+  "config_change": {
+    "added": {
+      "entry_regular_radius_bits": 18
+    },
+    "other_values_unchanged": true
+  },
+  "entry_change": "fixed regular-heptagon radius: S >> 16 -> S >> CFG[entry_regular_radius_bits], value 18",
+  "entry_conditions_passed": 18,
+  "plan_change": "only entry condition 3: common radius 2^-18",
+  "production_run_count": 0,
+  "status": "PASS",
+  "synthetic_sha256": {
+    "synthetic_results/linear7_geo_2.json": "e13eb0af3c6caa3c290a42106377ab90a5af77e52200b66345d902f87e7c41ed",
+    "synthetic_results/linear7_geo_2_producer.jsonl.gz": "6bb36313f4e2fafde033d34713703362a8664c032f4f06bcbc109393ae146c3e",
+    "synthetic_results/linear7_geo_2_reader.jsonl.gz": "dc04e62dbd6d78c1391645fa9fc3645025faa1c7085fdbae71f591a11fe6bbc1",
+    "synthetic_results/linear7_geo_8192.json": "7066c74a8213f3f386760f734c2bc132dba8934ce015dc8e2f5ce7da437c56b1",
+    "synthetic_results/linear7_geo_8192_producer.jsonl.gz": "8461564ee7bb0b49735edf37dfc0d07075d33403247cd5f1384adc22e956d9b4",
+    "synthetic_results/linear7_geo_8192_reader.jsonl.gz": "5c16dfffea73a48bacb738a48e38dc90e23cb6ff6a5b6a2fbe706637ea332cf9",
+    "synthetic_results/linear7_naive_2.json": "448c3b3406452e373a9f057dc92cc7bc617ee4ce17b699ef6598f6c102bf40c5",
+    "synthetic_results/linear7_naive_2_producer.jsonl.gz": "bc7586df86ee37bf1b1dc127b26f9d3f2c99b06e6b0f7fcd5ec583ac20beeead",
+    "synthetic_results/linear7_naive_2_reader.jsonl.gz": "7f2d11b0c4269aa3c1b757ce5725c29ac833e81a83e8d6eced00fcec9dc84936",
+    "synthetic_results/linear7_naive_8192.json": "492f0b806678e697695cb2259359cd63dd80ae52a7bc536109979f55f27e59a4",
+    "synthetic_results/linear7_naive_8192_producer.jsonl.gz": "57ee24e2b92793df1e1fea3c0c60b52d69cacc7b4aab31b337ba6b7d010c17b6",
+    "synthetic_results/linear7_naive_8192_reader.jsonl.gz": "20c7e74c5cadc249a9f7f25b7b5269d6599cf02171cc4eaea3cf9271daf02f09",
+    "synthetic_results/newton3_geo_16.json": "4019e40218ab127cc65b910bed51b8846262a09490684c6a6b0f0512d2119406",
+    "synthetic_results/newton3_geo_16_producer.jsonl.gz": "211618f7619dbf6681940671c7540ed391c5bebd4925ed9f1128aa0268ede33f",
+    "synthetic_results/newton3_geo_16_reader.jsonl.gz": "5d10c59a6c5c991b125d507c0657e3eb97e69cdb6d7c2e242efbbf59e98fae94",
+    "synthetic_results/newton3_geo_8192.json": "3527d959d7737359df2e60e8a6d4475bbfb89db17c4692a1facde580afcf9acf",
+    "synthetic_results/newton3_geo_8192_producer.jsonl.gz": "5e7db175cfd48260828b3603a3fb32db0b5092cbe5dc995f448877998ed4be7b",
+    "synthetic_results/newton3_geo_8192_reader.jsonl.gz": "c9dd3a4957ad5930782e0339c2847a436bec348fa4783d2029492b868b349d89",
+    "synthetic_results/newton3_naive_16.json": "f446e34614a0f19c3b526b55048333e369bc05e727c73b41f8f1355781492d22",
+    "synthetic_results/newton3_naive_16_producer.jsonl.gz": "977c09490742c82f8193d3f497546ffd92e726f34e8f7f6caa0dd41377bbc130",
+    "synthetic_results/newton3_naive_16_reader.jsonl.gz": "a50184bdc46db326cbafae80ef5340934d2873a5f6edb661ed2358b188d66007",
+    "synthetic_results/newton3_naive_8192.json": "87377740849e2da556f38916f88e411492bc8bfbf22d752ee35d904e4c6ca30f",
+    "synthetic_results/newton3_naive_8192_producer.jsonl.gz": "496de1c5e84ced80ceac5baf8383d3e4695e393f26c9db56dc6fce5c232562ed",
+    "synthetic_results/newton3_naive_8192_reader.jsonl.gz": "08a573b828908b0b0e5fc13f0d56e943b1f01ad57bc51bc5faca839778e53b79",
+    "synthetic_results/results.json": "e7eaded3c776f04ae424d23a2b786e369729fbd6e4311f8763bbad30b33c3354"
+  },
+  "unchanged_nonregular_observations_excluding_cpu": [
+    "0_R.json",
+    "0_T1.json",
+    "0_T2.json",
+    "0_T3.json",
+    "0_T4.json",
+    "0_theta_a.json",
+    "0_probe.json",
+    "1_R.json",
+    "1_T1.json",
+    "1_T2.json",
+    "1_T3.json",
+    "1_T4.json",
+    "1_theta_a.json",
+    "1_probe.json"
+  ],
+  "v1_archive_internal_manifest_verified": true,
+  "v1_archive_sha256": "917b26131b2147b8139719f46de56a108f11ab0fc9cbc4b3c3b1493b53217c7a",
+  "v1_git_subtree_sha": "901240ee698cd076c92b65f78293bdaa3ad27dac",
+  "v2_entry_measurement_count": 1
+}

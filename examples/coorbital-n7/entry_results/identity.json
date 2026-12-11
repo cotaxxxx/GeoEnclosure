@@ -1,0 +1,7 @@
+{
+  "code_commit": "b33e32bb077bbb4e5ff16dedd489dda4a6d33c6a",
+  "frozen_sha256": "c485446bd5b9b4a8b464fac7a7aa8c27910d5780a702cb588501fdf725800319",
+  "mpmath": "1.3.0",
+  "numpy": "2.3.5",
+  "python": "3.12.16"
+}

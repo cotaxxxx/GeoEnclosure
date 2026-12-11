@@ -1,11 +1,15 @@
 # Equal-mass 1+7 coorbital primary bundle
 
-**Current status: v2 code preparation; the authorized one-time entry has not yet been measured.**
+**Current status: v2 ENTRY PASS, all 18 conditions. Awaiting audit and separate research-PC execution approval.**
 AMENDMENT.md records Judge ruling 12a36b88ce6186d5441ce97ca7d305139535452b:
 the fixed regular-heptagon entry radius is 2^-18 turns in both charts A and O.
 The complete v1 code, preregistration, STOP observations and original archive are preserved
 unchanged in development/v1_entry_stop/. The artificial tests are not rerun.
-The commands below require a PASS entry, an audit and a separate Judge execution approval.
+The v2 entry was measured once under frozen code commit b33e32bb077bbb4e5ff16dedd489dda4a6d33c6a.
+Both paths certify the regular heptagon at radius 2^-18 with contraction bounds
+0.5832268917928047 (A) and 0.1717684755532609 (O), with strict inclusion.
+REPORT.md contains the 18 results; CODE_NOTES.md retains the v1 artificial-test history.
+The commands below still require an audit and a separate Judge execution approval.
 
 DIAGNOSTIC_ONLY. This bundle tests whether there are exactly five collision-free angular classes modulo rotation, reflection and relabeling. It does not address positive satellite masses or dynamical stability.
 
