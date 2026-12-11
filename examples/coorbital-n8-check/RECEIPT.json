@@ -1,0 +1,31 @@
+{
+  "archive": "coorbital-n8-check-v2.zip",
+  "sha256": "234c9192d148ed6894e29a1fcf01dee678f52aa5a176e6beeca9e59d14480388",
+  "bytes": 25978,
+  "previous_archive": "coorbital-n8-check.zip",
+  "previous_sha256": "069d3e70cb0eab675676dcba7bba4c80052c75294e824aca8a35bed6eb6952b4",
+  "previous_bytes": 20697,
+  "verified_at_jst": "2026-12-12T08:22:15.511528+09:00",
+  "approval": {
+    "repository": "cotaxxxx/experimental-mathematics-ai-collaboration",
+    "name": "COORBITAL_N8_CHECK_PREREG_APPROVAL",
+    "commit": "5b12dc8e7f99b4190a39bd6f01ce96b9b2cc81aa",
+    "path": "docs/coorbital_n8_n9_20261212/CHAT_AUDIT_MUSE_COORBITAL_N8_N9_CHECK_ZIPS_20261212.md"
+  },
+  "files": {
+    "solver.py": "aa0e65fe42110b426d363d7ea64a0de0138d13189688239d8a1efc78d116905a",
+    "reader.py": "08c8b5ce0e1ba433fc6015d00ed44110586b9de6a89f812b040c16e8340531a7",
+    "regression_center_bug.py": "6d9a98eedd3299497ced36e7982e45ddc1b37dfa78753475726e627a6cd3056b",
+    "identify.py": "c25a126e7c3a06f3cbde02cfe6469c4f4e69191181e8517cde1e397f7ba2fbf7",
+    "entrance_check.py": "ca470e231b609cb10c531473930cb534e951a390934a1506d4e1904809630b0d",
+    "artificial_tests.py": "a93602de76fed0d5f09283708d2b9cf5b3c4ca07ecf39dc999b5272d1d8e39d3",
+    "PLAN_INPUTS.json": "a0adc76026388aaada5925d6296661a33aef2a9de0c72c52477d18f305f83d83",
+    "LITERATURE.json": "d2eacdb789c4a0ad06e3b411587c8f73f115026089359e30e089df9f5d9aafd9",
+    "PLAN.md": "4b0138ff5a9db85c561a13b31542957b0462d731831c895d359149b369398ad4",
+    "DERIVATION.md": "0cb5824ed787418bd3afeeaff421c1f7fcb8c4cb1f1f72fc3d38c8f7caa4e4fc",
+    "RUN_PC.md": "8b3d3ae3baacf0d1a1d5b3cb8a59afd8509c33e8a1b20b918217dab034e2a64b",
+    "identify_v1.py": "e5e3acf9e8f6a006f6c1fae0991f386c88330b825e617fcc0ac93ec793aef139",
+    "entrance_check_v1.py": "cbe995b883bbe9f19178ad917fe012683632d843d71fda20d2549d2e4a391373",
+    "AMENDMENT_IDENTIFY.md": "c48755c9c791ff5b90dda42726ff6fa7b0c5598761ae15fda7d791bfa3030ced"
+  }
+}
