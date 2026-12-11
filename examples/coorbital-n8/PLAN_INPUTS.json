@@ -1,0 +1,142 @@
+{
+  "approval": "COORBITAL_N8_PRIMARY_PREREG_APPROVAL",
+  "request": "e966031156e77e4d2517f3b0f7a0df902ae7334a",
+  "literature": "e978088116bd92534f8af8af7e001409a091431b",
+  "previous_primary": "83221d45720ae6b2738b7f00cd681f19310a90ad",
+  "grade": "DIAGNOSTIC_ONLY",
+  "satellites": 8,
+  "scope_naive": "全域、鏡映仮定なし",
+  "scope_geo": "Huangfu–Meng 定理1.1 に依存",
+  "charts": {
+    "A": 7,
+    "V": 3,
+    "E": 4
+  },
+  "gap_turns": "1/4096",
+  "gap_justification": "Huangfu–Meng Prop.4.4, >1/640 rad",
+  "scale_bits": 48,
+  "scale_multiplier": 1,
+  "precision": [
+    45,
+    65
+  ],
+  "production_cap": 524288,
+  "reader_cap": 2097152,
+  "depth_per_full_coordinate": 21,
+  "reader_extra_depth": 12,
+  "polish_at": "1/32",
+  "polish_steps": 2,
+  "discovery_width": "1/64",
+  "newton_max": 16,
+  "newton_stop_ticks": 16,
+  "newton_margin_ticks": 256,
+  "radius_bits": [
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "chart_radius_extra": 2,
+  "entry_regular_radius_bits": 23,
+  "probes": {
+    "V": [
+      "1/16",
+      "3/16",
+      "5/16"
+    ],
+    "E": [
+      "1/32",
+      "3/16",
+      "5/16",
+      "7/16"
+    ]
+  },
+  "theta_a_radians": [
+    "1.8910822897",
+    "1.8910822900"
+  ],
+  "entry_cpu_s": 12,
+  "entry_wall_s": 180,
+  "tests": [
+    {
+      "model": "linear",
+      "satellites": 8,
+      "gap_turns": "1/4096",
+      "caps": [
+        1,
+        8192
+      ],
+      "expected": 1
+    },
+    {
+      "model": "newton",
+      "satellites": 3,
+      "gap_turns": "1/256",
+      "caps": [
+        2,
+        32768
+      ],
+      "expected": 3
+    },
+    {
+      "model": "newton",
+      "satellites": 4,
+      "gap_turns": "1/256",
+      "caps": [
+        2,
+        32768
+      ],
+      "expected": 3
+    }
+  ],
+  "test_reader_cap": 131072,
+  "estimates": {
+    "unit": "decisions, CPU seconds, decimal MB gzip per ledger",
+    "naive": {
+      "solver": [
+        524288,
+        524288
+      ],
+      "cpu": [
+        520,
+        1600
+      ],
+      "MB": [
+        5,
+        42
+      ],
+      "reader_cpu": [
+        520,
+        3200
+      ],
+      "reader_MB": [
+        5,
+        84
+      ]
+    },
+    "geo": {
+      "solver": [
+        30000,
+        300000
+      ],
+      "cpu": [
+        25,
+        760
+      ],
+      "MB": [
+        0.3,
+        24
+      ],
+      "reader_cpu": [
+        25,
+        1520
+      ],
+      "reader_MB": [
+        0.3,
+        48
+      ]
+    }
+  }
+}
