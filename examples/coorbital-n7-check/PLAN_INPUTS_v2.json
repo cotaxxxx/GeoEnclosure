@@ -1,0 +1,139 @@
+{
+ "approval": "COORBITAL_N7_CHECK_PREREG_APPROVAL",
+ "date": "2026-12-11",
+ "evidence_grade": "DIAGNOSTIC_ONLY",
+ "candidates_rad": {
+  "3_artificial": [
+   {
+    "gaps": [
+     "2.09439510239320",
+     "2.09439510239320",
+     "2.09439510239320"
+    ],
+    "label": "triangle"
+   },
+   {
+    "gaps": [
+     "1.43935624599720",
+     "2.42191453059119",
+     "2.42191453059119"
+    ],
+    "label": "type-A3"
+   },
+   {
+    "gaps": [
+     "0.826602936080376",
+     "0.826602936080376",
+     "4.62997943501883"
+    ],
+    "label": "type-B3"
+   }
+  ],
+  "4": [
+   {
+    "gaps": [
+     "1.57079632679490",
+     "1.57079632679490",
+     "1.57079632679490",
+     "1.57079632679490"
+    ],
+    "label": "square"
+   },
+   {
+    "gaps": [
+     "1.04719755119660",
+     "1.04719755119660",
+     "2.09439510239320",
+     "2.09439510239320"
+    ],
+    "label": "60-120"
+   },
+   {
+    "gaps": [
+     "0.724271859005994",
+     "0.651983591863969",
+     "0.724271859005994",
+     "4.18265799730363"
+    ],
+    "label": "kite"
+   }
+  ],
+  "7": [
+   {
+    "label": "type-E179",
+    "gaps": [
+     "0.498038529656693667",
+     "0.618950257629791977",
+     "3.13194403128675245",
+     "0.618950257629791977",
+     "0.498038529656693667",
+     "0.458631850659931368",
+     "0.458631850659931368"
+    ]
+   },
+   {
+    "label": "type-A69",
+    "gaps": [
+     "0.725965048721454056",
+     "0.860140063563781896",
+     "1.21007638833215702",
+     "1.21007638833215702",
+     "0.860140063563781896",
+     "0.725965048721454056",
+     "0.690822305944800541"
+    ]
+   },
+   {
+    "label": "type-B60.55",
+    "gaps": [
+     "0.969486895421733877",
+     "1.05676433720930946",
+     "0.969486895421733877",
+     "0.851344616886032882",
+     "0.792378972677371748",
+     "0.792378972677371748",
+     "0.851344616886032882"
+    ]
+   },
+   {
+    "label": "type-C60.39",
+    "gaps": [
+     "1.05403606817992029",
+     "1.05403606817992029",
+     "0.901338090071616204",
+     "0.801061870408522107",
+     "0.770313249859469267",
+     "0.801061870408522107",
+     "0.901338090071616204"
+    ]
+   },
+   {
+    "label": "heptagon",
+    "gaps": [
+     "0.897597901025655211",
+     "0.897597901025655211",
+     "0.897597901025655211",
+     "0.897597901025655211",
+     "0.897597901025655211",
+     "0.897597901025655211",
+     "0.897597901025655211"
+    ]
+   }
+  ]
+ },
+ "caps": {
+  "decisions_each": 20000000,
+  "depth_max": 256
+ },
+ "gap_bound": "2*pi/(3*N); N=7: 2*pi/21 rad = 120/7 deg = 17.142857 deg",
+ "entrance_check": {
+  "points": "5 candidates for N=7 (incl. regular heptagon)",
+  "pass": "max |F_i| < 1e-10 and |det DF| > 1e-3 for every candidate; also f'(1.88)>0>f'(1.90) by mpmath.iv (theta_a=1.8910822898...)"
+ },
+ "identification": {
+  "match_tolerance_rad": 1e-06,
+  "description": "certified clusters matched to candidates by full gap sequence up to cyclic shift/reflection; unmatched cluster = new-class candidate; undecided boxes reported with count and volume fraction"
+ },
+ "solver": "gap variables g1..g6, equations i=2..7, widest-component bisection (v5 centre fix carried over)",
+ "reader": "angle variables alpha2..alpha7, equations i=1..6, Jacobian-contribution bisection; does not use solver records"
+}
