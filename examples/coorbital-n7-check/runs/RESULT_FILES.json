@@ -1,0 +1,29 @@
+{
+  "solver": {
+    "path": "runs/n7_solver/result.json",
+    "sha256": "4d32e01b80a87cfb153c1b2d508d767c9b8ccf0ba7e34c34c5766f2799350c92",
+    "bytes": 790561408,
+    "encoding": "zstd",
+    "compressed_bytes": 57851362,
+    "compressed_sha256": "c2f01744574afc68c41244b9e88b32f453bc5a2058d291a05e7fa71ca827388b",
+    "registered_paths": [
+      "runs/n7_solver/result.json.zst"
+    ],
+    "parts": [
+      {
+        "path": "runs/n7_solver/result.json.zst",
+        "bytes": 57851362,
+        "sha256": "c2f01744574afc68c41244b9e88b32f453bc5a2058d291a05e7fa71ca827388b"
+      }
+    ]
+  },
+  "reader": {
+    "path": "runs/n7_reader/result.json",
+    "sha256": "1794bd9f24f1a41114a0be39d1cdd57b4f3e82fabd163a5786829fca26ffd30c",
+    "bytes": 9623,
+    "encoding": "none",
+    "registered_paths": [
+      "runs/n7_reader/result.json"
+    ]
+  }
+}

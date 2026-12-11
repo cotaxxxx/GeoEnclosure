@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/daybreak/COORBITAL_MUSE_N7_CHECK_20261211_c919297/checkout/examples/coorbital-n7-check/identify.py", line 126, in <module>
+    tol = inputs["identification"]["match_tolerance_rad"]
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'

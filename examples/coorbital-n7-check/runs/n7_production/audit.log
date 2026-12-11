@@ -1,0 +1,28 @@
+chat ledger recheck N=7; numpy 2.3.5; python 3.13.14; THA 1.8910822898
+  own root heptagon: gaps deg [51.428571, 51.428571, 51.428571, 51.428571, 51.428571, 51.428571, 51.428571] max|F| 2.0e-15
+  own root E179: gaps deg [28.535506, 35.463237, 179.447175, 35.463237, 28.535506, 26.277669, 26.277669] max|F| 2.8e-14
+  own root A69: gaps deg [41.594733, 49.282395, 69.33227, 69.33227, 49.282395, 41.594733, 39.581203] max|F| 1.4e-14
+  own root B60.55: gaps deg [55.547507, 60.548136, 55.547507, 48.778453, 45.399971, 45.399971, 48.778453] max|F| 2.3e-15
+  own root C60.39: gaps deg [60.391818, 60.391818, 51.642868, 45.897464, 44.135698, 45.897464, 51.642868] max|F| 6.8e-15
+  solver: loaded 20693849 records from runs/n7_solver/ledger.jsonl (97s)
+[1] N=7 solver: nodes 20693849, statuses {'bisected': 10346924, 'excluded': 7923880, 'certified': 7, 'undecided': 2423038}, one root True, tree complete and children are midpoint halves True, shrunk children 725284, inflated certified children 4
+[2] N=7 solver excluded leaves 7923880: natural/constraint 7259930, Krawczyk 663950, own bisection 0, not confirmed 0
+  (155s)
+[3] N=7 solver root heptagon: leaves met {'undecided': 14}
+[3] N=7 solver root E179: leaves met {'certified': 14}
+[3] N=7 solver root A69: leaves met {'undecided': 14}
+[3] N=7 solver root B60.55: leaves met {'undecided': 14}
+[3] N=7 solver root C60.39: leaves met {'undecided': 14}
+[3] N=7 solver: certified leaves 7, containing none of the auditor's roots 0
+[4] N=7 solver: undecided leaves 2423038, volume fraction of the root box 1.044e-12
+  reader: loaded 10353213 records from runs/n7_reader/ledger.jsonl (206s)
+[1] N=7 reader: nodes 10353213, statuses {'bisected': 5176606, 'excluded': 5176578, 'certified': 29}, one root True, tree complete and children are midpoint halves True, shrunk children 1061749, inflated certified children 13
+[3] N=7 reader root heptagon: leaves met {'certified': 14}
+[3] N=7 reader root E179: leaves met {'certified': 14}
+[3] N=7 reader root A69: leaves met {'certified': 14}
+[3] N=7 reader root B60.55: leaves met {'certified': 14}
+[3] N=7 reader root C60.39: leaves met {'certified': 14}
+[3] N=7 reader: certified leaves 29, containing none of the auditor's roots 0
+[4] N=7 reader: undecided leaves 0
+
+problems: 4   (seconds 220)
