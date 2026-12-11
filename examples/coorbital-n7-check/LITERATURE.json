@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-11",
+ "question": "N=7 equal-mass coorbital central configurations: is the class count already proved?",
+ "judgment": "NOT PROVED within the range checked. No citing paper to Huangfu-Meng (arXiv:2610.31036, 2026-10-22) was found in search results as of 2026-12-11, and no paper classifying N=7 was found. Numerical reports exist (Cors-Llibre-Olle 2004; Salo-Yoder 1988 via citations); their counts were not used for the claim, which rests on the maker's own numerical search.",
+ "entries": [
+  {
+   "ref": "Huangfu & Meng, arXiv:2610.31036 (2026-10-22, preprint)",
+   "read": "abstract and introduction via arXiv HTML/PDF excerpts; reflection symmetry N=5-8, classification only N=5, N=6-8 explicitly not classified",
+   "citing_papers_found": "none in search results 2026-12-11"
+  },
+  {
+   "ref": "Cors, Llibre & Olle (2004)",
+   "read": "in previous bundle (full text); numerical results for general N",
+   "note": "count for N=7 not consulted for this claim"
+  },
+  {
+   "ref": "Salo & Yoder (1988)",
+   "read": "only via citations",
+   "note": "numerical search N<=9"
+  },
+  {
+   "ref": "Deng, Hampton & Wang, arXiv:2203.00163",
+   "read": "abstract",
+   "note": "asymmetric masses N=4,6,8; not N=7 equal-mass classification"
+  },
+  {
+   "ref": "Chuang (2026-11-08), symmetric equilibria asymmetric masses even N>=4",
+   "read": "search excerpt",
+   "note": "even N, asymmetric masses; not N=7 classification"
+  },
+  {
+   "ref": "Deng & Xu, arXiv:2608.19958",
+   "read": "abstract",
+   "note": "1+5 convex case"
+  },
+  {
+   "ref": "Albouy, Cabral & Santos Problem 14 (via Huangfu-Meng intro)",
+   "read": "excerpt",
+   "note": "symmetry N<=8 / regular polygon N>=9 question"
+  }
+ ],
+ "stop_condition": "not triggered: N=7 class count is not proved in the range checked"
+}
