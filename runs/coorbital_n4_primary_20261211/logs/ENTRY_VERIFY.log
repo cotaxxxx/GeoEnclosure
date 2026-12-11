@@ -1,0 +1,5 @@
+[start] 2026-12-11T09:46:05+09:00
+[cwd] /home/daybreak/COORBITAL_N4_PRIMARY_EXECUTION_20261211_1dbb0ca/run/coorbital-n4-primary
+[command] env --default-signal=INT python3 -B entry.py verify
+{"status": "PASS", "checks": [[0, "E3", "PASS"], [0, "E1", "PASS"], [0, "E2", "PASS"], [0, "V", "PASS"], [0, "E", "PASS"], [0, "separation", "PASS"], [1, "E3", "PASS"], [1, "E1", "PASS"], [1, "E2", "PASS"], [1, "V", "PASS"], [1, "E", "PASS"], [1, "separation", "PASS"]], "wall_ns": 1705284036, "grade": "DIAGNOSTIC_ONLY"}
+[exit] 0 2026-12-11T09:46:05+09:00

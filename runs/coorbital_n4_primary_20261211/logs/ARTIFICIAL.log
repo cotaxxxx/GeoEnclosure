@@ -1,0 +1,5 @@
+[start] 2026-12-11T09:46:05+09:00
+[cwd] /home/daybreak/COORBITAL_N4_PRIMARY_EXECUTION_20261211_1dbb0ca/run/coorbital-n4-primary
+[command] env --default-signal=INT python3 -B synthetic.py ../n4_synthetic
+{'naive_2': {'solver': ('BUDGET', 2), 'reader': ('UNCONFIRMED', 2)}, 'naive_8192': {'solver': ('COVERED', 228), 'reader': ('VERIFIED', 228)}, 'naive_reader_2_full_source': {'reader': ('BUDGET', 2)}, 'geo_2': {'solver': ('BUDGET', 2), 'reader': ('UNCONFIRMED', 2)}, 'geo_8192': {'solver': ('COVERED', 59), 'reader': ('VERIFIED', 59)}, 'geo_reader_2_full_source': {'reader': ('BUDGET', 2)}}
+[exit] 0 2026-12-11T09:46:05+09:00

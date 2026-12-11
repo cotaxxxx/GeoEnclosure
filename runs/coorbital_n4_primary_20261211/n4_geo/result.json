@@ -1,0 +1,24 @@
+{
+  "calls": 253,
+  "cap": 524288,
+  "classes": [
+    "E3",
+    "E1",
+    "E2"
+  ],
+  "count": 3,
+  "cpu_ns": 79998353,
+  "grade": "DIAGNOSTIC_ONLY",
+  "ledger_sha256": "b166d5a6082b888a6f43992c11d391e7005ea44e9987827fce60f54b9c7a5792",
+  "nodes": {
+    "E1": 2,
+    "E2": 2,
+    "E3": 6,
+    "NO": 112,
+    "OUT": 3,
+    "SPLIT": 123
+  },
+  "pending": [],
+  "reason": null,
+  "status": "COVERED"
+}

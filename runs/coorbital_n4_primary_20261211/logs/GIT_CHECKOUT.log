@@ -1,0 +1,5 @@
+[start] 2026-12-11T09:46:05+09:00
+[cwd] /home/daybreak/COORBITAL_N4_PRIMARY_EXECUTION_20261211_1dbb0ca/checkout
+[command] git checkout --detach 08058d9b49f4d26089bc587ad87a6f6beb9a0570
+HEAD is now at 08058d9 Register N=4 primary archive, local entry records and comparison report
+[exit] 0 2026-12-11T09:46:05+09:00
