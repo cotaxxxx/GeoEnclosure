@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "0/probe_O": "PASS",
+    "0/regular_A": "PASS",
+    "0/regular_O": "PASS",
+    "0/theta_a": "PASS",
+    "1/probe_O": "PASS",
+    "1/regular_A": "PASS",
+    "1/regular_O": "PASS",
+    "1/theta_a": "PASS"
+  },
+  "code_commit": "2b3544811cbb2fc1f70530ae0c911d99ec9f8d3d",
+  "grade": "DIAGNOSTIC_ONLY",
+  "scope_geo": "\u3059\u3079\u3066\u306e\u89e3\u304c\u93e1\u6620\u5bfe\u79f0\u306a\u3089\uff08\u4eee\u5b9a\u3001\u975e\u5bfe\u79f0\u89e3\u306f\u63a2\u7d22\u5916\uff09",
+  "status": "PASS",
+  "wall_ns": 28198570
+}
