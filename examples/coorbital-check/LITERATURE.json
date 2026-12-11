@@ -1,0 +1,152 @@
+{
+  "survey_date": "2026-12-11",
+  "problem": "Equal-mass 1+N coorbital central configurations (angular equations sum_j f(alpha_j-alpha_i)=0, f(theta)=sin(theta)*(1-1/(8|sin(theta/2)|^3))); classes modulo rotation, reflection, relabeling. N=4 known 3 classes; N=6 in question.",
+  "references": [
+    {
+      "id": "salo-yoder-1988",
+      "authors": "H. Salo, C. F. Yoder",
+      "title": "The dynamics of coorbital satellite systems",
+      "year": 1988,
+      "venue": "Astronomy and Astrophysics 205, 309-327",
+      "arxiv_or_doi": null,
+      "access_level": "citation_only",
+      "relevant_claims": [
+        "Numerical search for stationary configurations of N<=9 identical coorbital satellites (as reported by Cors-Llibre-Olle 2004 and Dobrovolskis 2014, arXiv:1404.5377).",
+        "Reported numbers of central configurations: n=2:2, 3:3, 4:3, 5:3, 6:3, 7:5, 8:3, 9:1 (table reproduced in Llibre's survey slides; Albouy-Fu 2009 gives the same sequence 2,3,3,3,3,5,3,1,1 for n=2..10).",
+        "For N=6 the numerical count is 3 classes. This is a numerical report, not a proof."
+      ],
+      "notes": "Original paper not read directly (no open full text found); claims above are via citing papers. Cors-Llibre-Olle text once cites 'Yoder and Salo (1985)' for the same numbers, presumably a preprint year."
+    },
+    {
+      "id": "cors-llibre-olle-2004",
+      "authors": "Josep M. Cors, Jaume Llibre, Merce Olle",
+      "title": "Central configurations of the planar coorbital satellite problem",
+      "year": 2004,
+      "venue": "Celestial Mechanics and Dynamical Astronomy 89(4), 319-342",
+      "arxiv_or_doi": null,
+      "access_level": "full_text",
+      "relevant_claims": [
+        "Analytically finds all central configurations for 2<=n<=4 (n=4: exactly three classes).",
+        "Numerically checks Salo-Yoder for n=2..9 (same numbers, higher precision) and explores n up to 15; numerical evidence that for n>=9 the only configuration is the regular n-gon, and that every configuration has a symmetry axis (Conjectures 6 and 7 in the paper).",
+        "Table 5 (n=6) lists two non-trivial configurations (gaps in degrees) besides the regular hexagon: (47.5240066355, 40.5198693768, 40.5198693768, 47.5240066354, 91.9561239876, 91.9561239876) and (30.0127857084, 28.5367336774, 30.0127857084, 36.3094838501, 198.818727205, 36.3094838501). Hence the numerical count for n=6 is 3 classes total.",
+        "No proof of the n=6 count; n>=5 counts rest on numerics in this paper."
+      ],
+      "notes": "Full text read at https://web.mat.upc.edu/merce.olle/articles/030402olle.pdf (author copy)."
+    },
+    {
+      "id": "albouy-fu-2009",
+      "authors": "Alain Albouy, Yanning Fu",
+      "title": "Relative equilibria of four identical satellites",
+      "year": 2009,
+      "venue": "Proceedings of the Royal Society A 465, 2633-2645",
+      "arxiv_or_doi": "arXiv:0902.3215; DOI 10.1098/rspa.2009.0115",
+      "access_level": "full_text",
+      "relevant_claims": [
+        "Proves rigorously there are exactly 3 relative equilibria of four separate identical satellites (non-coalescent limit m/M->0), all already known from Salo-Yoder numerics.",
+        "The three classes E1,E2,E3 have consecutive angular gaps (pi/3, 2pi/3, 2pi/3, pi/3), (theta1, theta2, theta1, theta4) with 2*theta1+theta2+theta4=2pi and 0<theta2<theta1<pi<theta4, and (pi/2, pi/2, pi/2, pi/2) (regular square).",
+        "Main contribution: every equilibrium configuration possesses a symmetry, completing the proof (Cors-Llibre-Olle had proved only three symmetric equilibria).",
+        "States the numerical counts for n=2..10 as 2,3,3,3,3,5,3,1,1 (so n=6: 3, numerical)."
+      ],
+      "notes": "arXiv full text (search-extracted) and abstract read; journal reference confirmed via arXiv listing."
+    },
+    {
+      "id": "huangfu-meng-2026",
+      "authors": "Xiaoxiang Huangfu, Zijian Meng",
+      "title": "Reflection symmetry in the equal-mass 1+N coorbital problem for 5<=N<=8",
+      "year": 2026,
+      "venue": "arXiv preprint, submitted 22 Oct 2026 (not peer-reviewed as of survey date)",
+      "arxiv_or_doi": "arXiv:2610.31036v1 [math.DS]",
+      "access_level": "full_text",
+      "relevant_claims": [
+        "Theorem 1.1 (computer-assisted): for N in {5,6,7,8}, every collision-free solution of the equal-mass angular equations (2.3) is invariant under reflection about a line through the center. Corollary 1.2 extends this to non-coalescent finite-mass limits.",
+        "Separate result: complete three-class classification for N=5 up to natural equivalences (Section 10).",
+        "Proposition 4.4 (explicit gap bounds): every collision-free angular solution has all gaps x_i > 1/10 (N=5), > 1/40 rad (N=6), > 1/160 (N=7), > 1/640 (N=8); normalized R_i=x_i/pi bounds used for verification: R_i>1/128 for N=6 (R_i>1/512 for N=7, >1/2048 for N=8).",
+        "Explicit non-classification statement (Section 1.1): 'We do not attempt to classify all reflection-symmetric configurations for N=6,7,8.'",
+        "The paper does not determine the number of classes for N=6."
+      ],
+      "notes": "HTML full text read at https://arxiv.org/html/2610.31036v1 (abstract, introduction, Theorem 1.1, Proposition 4.4 verified directly). Proof correctness not audited here."
+    },
+    {
+      "id": "huangfu-meng-citations",
+      "authors": null,
+      "title": "Papers citing Huangfu-Meng arXiv:2610.31036 (Oct 2026 onward)",
+      "year": 2026,
+      "venue": null,
+      "arxiv_or_doi": null,
+      "access_level": "not_found",
+      "relevant_claims": [
+        "Web searches for the arXiv id and title returned only the paper itself and mirror/index pages (arXiv, arXiv Science, Search arXiv). No citing paper was found as of 2026-12-11."
+      ],
+      "notes": "Absence is search-level evidence only; citation databases may lag for a 7-week-old preprint."
+    },
+    {
+      "id": "xiao-2026-1plus4",
+      "authors": "Kaitai Xiao",
+      "title": "Uniqueness of convex central configurations in the planar (1+4)-body problem",
+      "year": 2026,
+      "venue": "arXiv preprint, 3 Oct 2026",
+      "arxiv_or_doi": "arXiv:2610.04563",
+      "access_level": "abstract",
+      "relevant_claims": [
+        "Existence/uniqueness of strictly convex central configurations for one dominant mass and four satellites of arbitrary positive masses under a bound on total mass ratio. Concerns N=4, not the N=6 count."
+      ],
+      "notes": "Abstract only (via search index)."
+    },
+    {
+      "id": "deng-xu-2026-1plus5",
+      "authors": "Yiyang Deng, Jiangtao Xu",
+      "title": "The Symmetry and Linear Stability of Convex 1+5 Coorbital Central Configurations with Homogeneous Potential",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "arxiv_or_doi": "arXiv:2608.19958",
+      "access_level": "abstract",
+      "relevant_claims": [
+        "Convex 1+5 configurations with symmetric masses have a symmetry axis (homogeneous potential); linear stability results. Concerns N=5 convex case, not the N=6 count."
+      ],
+      "notes": "Abstract/introduction extract only."
+    },
+    {
+      "id": "hu-wu-2026-maxwell-ring",
+      "authors": "Xijun Hu, Li Wu",
+      "title": "Mass thresholds and near-circular stability windows for elliptic Maxwell rings",
+      "year": 2026,
+      "venue": "arXiv preprint, submitted 2 Dec 2026",
+      "arxiv_or_doi": "arXiv:2612.04226",
+      "access_level": "abstract",
+      "relevant_claims": [
+        "Stability thresholds for elliptic Maxwell rings with n>=8 equal particles. Stability of the regular ring, not a count of N=6 classes."
+      ],
+      "notes": "Abstract only."
+    },
+    {
+      "id": "equilateral-1plus4-2025",
+      "authors": null,
+      "title": "On equilateral central configurations in the 1+4-body problem",
+      "year": 2025,
+      "venue": "Elsevier journal article (ScienceDirect)",
+      "arxiv_or_doi": null,
+      "access_level": "abstract",
+      "relevant_claims": [
+        "Stacked/equilateral 1+4 configurations with infinitesimal satellites; inverse and direct problems. Concerns N=4, not the N=6 count."
+      ],
+      "notes": "Abstract only; authors not captured in the search extract, not guessed."
+    },
+    {
+      "id": "wu-2026-cocircular",
+      "authors": "Chih-Yao Wu",
+      "title": "Centered Cocircular Central Configurations for Homogeneous and Logarithmic Potentials",
+      "year": 2026,
+      "venue": "Hexagon preprint server, 21 Nov 2026",
+      "arxiv_or_doi": "hexagon:2611.00760v1",
+      "access_level": "abstract",
+      "relevant_claims": [
+        "Classifies positive-mass configurations on a circle centered at their center of mass: only equal-mass regular polygons. Different problem (no dominant central mass; center of mass at circle center), so it does not bear on the 1+6 count."
+      ],
+      "notes": "Abstract only; noted to avoid confusion with the coorbital problem. States AI-assisted development and no independent human review."
+    }
+  ],
+  "judgment": {
+    "n6_count_proven": false,
+    "basis": "The N=6 count (3 classes) rests on numerical reports only: Salo-Yoder 1988 (via citations) and Cors-Llibre-Olle 2004 Table 5 (two non-trivial configurations plus the regular hexagon), with the same sequence repeated by Albouy-Fu 2009. Huangfu-Meng 2026 (arXiv:2610.31036) proves reflection symmetry for N=5..8 and classifies N=5 (three classes), but explicitly states 'We do not attempt to classify all reflection-symmetric configurations for N=6,7,8.' No citing paper and no 2025-2026 paper found in this survey proves the N=6 class count. Caveat: this is a web-search-level survey as of 2026-12-11; Salo-Yoder original not read, and very recent or unindexed work could be missed."
+  }
+}
