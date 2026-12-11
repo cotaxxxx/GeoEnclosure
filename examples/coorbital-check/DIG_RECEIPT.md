@@ -26,3 +26,11 @@ Muse の修正版は受領後に別のコミットへ登録する。修正版の
 - Judge が添付した coorbital-check-v3.zip の SHA-256 は f6b08b106a23f159ab092f87a138f4810c4136ad17f07e8cfaaf857bd9e6e987。
 - 展開して登録した15ファイルを受領 ZIP と照合した。本体4ファイルおよび ZIP 内の修正前4ファイルは修正前コミットの対応ファイルと一致した。
 - 入口再実行と本番の承認は cotaxxxx/experimental-mathematics-ai-collaboration ca0e2fa15850fa46c53de2f1643c1e789438a072。
+
+## 修正版 v5
+
+- 研究 PC での受領確認 2026-12-11T12:48:26+09:00。
+- Judge が添付した coorbital-check-v5.zip の SHA-256 は bb798014c5b505efff12a4d187fd5976c26a26de26408ab4e41d1c8f71c64835。
+- 登録した19ファイルを受領 ZIP と照合した。ZIP 内の修正前 solver と導出は既存 v3 と一致した。
+- 研究 PC での実行承認は cotaxxxx/experimental-mathematics-ai-collaboration 99436b6ea6729c12c7e92643c7eb863c1b10338b。
+- 同定に使う reader 原票は a3e0f874b2501aeb34bde5f85ae67581d361dda8 の runs/v3/ 以下に固定した。

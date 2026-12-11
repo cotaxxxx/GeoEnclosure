@@ -144,16 +144,28 @@ def point_FJ(N, X):
 
 
 def krawczyk(N, LO, HI):
-    """One Krawczyk step on a batch. Returns Klo, Khi, Fint."""
+    """One Krawczyk step on a batch. Returns Klo, Khi, Fint, feasible.
+
+    The centre X is the box midpoint, except for boxes whose midpoint
+    violates sum <= 2*pi-delta; only those boxes have their centre moved
+    toward LO along the diagonal until the sum condition holds. (Fix
+    2026-12-11: previously the move was applied to every box in the batch
+    with t=1 for boxes not needing it, putting their centres at the HI
+    corner. See FIX_NOTE_2.md.)
+    feasible[b] is True iff the centre of box b is feasible (all gaps
+    >= delta, sum <= 2*pi-delta, inside the box). Boxes whose centre is
+    not feasible must not be excluded or certified from this step."""
     delta = 2 * PI / (3 * N)
     m = N - 1
     Fint, Jint = batch_FJ(N, LO, HI)
     X = (LO + HI) / 2
     over = X.sum(1) > (2 * PI - delta)
     if over.any():
-        t = np.ones(LO.shape[0])
-        t[over] = (2 * PI - delta - LO[over].sum(1)) / (HI - LO)[over].sum(1)
-        X = LO + t[:, None] * (HI - LO)
+        t = (2 * PI - delta - LO[over].sum(1)) / (HI - LO)[over].sum(1)
+        X[over] = LO[over] + t[:, None] * (HI - LO)[over]
+    feasible = (np.all(X >= delta, axis=1)
+                & (X.sum(1) <= 2 * PI - delta + 1e-12)
+                & np.all(X >= LO, axis=1) & np.all(X <= HI, axis=1))
     Fx, Jx = point_FJ(N, X)
     Y = np.linalg.inv(Jx)
     # widen Y and Fx for rounding in point evaluation / inversion
@@ -180,7 +192,7 @@ def krawczyk(N, LO, HI):
     prods = np.stack([Alo * dlo[:, None, :], Alo * dhi[:, None, :],
                       Ahi * dlo[:, None, :], Ahi * dhi[:, None, :]])
     Klo, Khi = out(base_lo + prods.min(0).sum(2), base_hi + prods.max(0).sum(2))
-    return Klo, Khi, Fint
+    return Klo, Khi, Fint, feasible
 
 
 def try_certify_inflated(N, lo, hi):
@@ -195,10 +207,10 @@ def try_certify_inflated(N, lo, hi):
         if np.any(LO < delta * 0.5):
             pass  # enclosure formulas remain valid; gap bound used only via clamp
         try:
-            Klo, Khi, _ = krawczyk(N, LO, HI)
+            Klo, Khi, _, feasible = krawczyk(N, LO, HI)
         except np.linalg.LinAlgError:
             return None
-        if np.all(Klo[0] > LO[0]) and np.all(Khi[0] < HI[0]) and Khi[0].sum() < 2 * PI - delta:
+        if feasible[0] and np.all(Klo[0] > LO[0]) and np.all(Khi[0] < HI[0]) and Khi[0].sum() < 2 * PI - delta:
             return LO[0].copy(), HI[0].copy()
         if rad.max() > 0.05:
             return None
@@ -232,17 +244,22 @@ def run(N, outdir, cap=2_000_000, depth_max=256):
             break
         cert = np.zeros(LO.shape[0], bool)
         excl = np.zeros(LO.shape[0], bool)
+        blocked = np.zeros(LO.shape[0], bool)  # centre infeasible: bisect, no Krawczyk use
         for _ in range(10):
-            active = ~cert & ~excl
+            active = ~cert & ~excl & ~blocked
             if not active.any():
                 break
-            Klo, Khi, Fint = krawczyk(N, LO[active], HI[active])
+            Klo, Khi, Fint, feasible = krawczyk(N, LO[active], HI[active])
             act_idx = np.where(active)[0]
+            # F-interval exclusion does not depend on the centre;
+            # Krawczyk exclusion/certification/contraction require a
+            # feasible centre (FIX_NOTE_2.md).
             f_excl = np.any((Fint[:, :, 0] > 0) | (Fint[:, :, 1] < 0), axis=1)
             k_excl = np.any(Khi < LO[active], axis=1) | np.any(Klo > HI[active], axis=1)
-            new_excl = f_excl | k_excl
+            new_excl = f_excl | (k_excl & feasible)
             excl[act_idx[new_excl]] = True
-            keep = ~new_excl
+            blocked[act_idx[~feasible & ~new_excl]] = True
+            keep = ~new_excl & feasible
             if not keep.any():
                 break
             kidx = act_idx[keep]
