@@ -1,0 +1,42 @@
+{
+  "date_jst": "2026-12-12",
+  "n": 9,
+  "approval": "COORBITAL_N9_PRIMARY_PREREG_APPROVAL",
+  "ruling_and_request": "e966031156e77e4d2517f3b0f7a0df902ae7334a",
+  "governance": "cotaxxxx/experimental-mathematics-ai-collaboration",
+  "base": "2d314580f05c8bfa1f5773012914a78bf9538b42",
+  "decision": "CONTINUE",
+  "scope": "等質量、衝突のない平面1+N Newton極限角方程式。回転・鏡映・同質衛星の番号を同一視。調べた範囲で対象の類数の完全な証明を特定できず。",
+  "disclosure": "開始時に対象の数値報告の類数を既知の答えとして保持していない。問題14の問いは読んだ。数値表は転記・利用せず、検索結果も必要な書誌・定理箇所に限定した。監査 chat_checks/ と検算枝は未参照。",
+  "sources": [
+    {
+      "ref": "Huangfu & Meng, arXiv:2610.31036v1",
+      "url": "https://arxiv.org/html/2610.31036v1",
+      "read": "原典HTML Theorem 1.1, Corollary 1.2, §1.1, Proposition 4.4 とその証明",
+      "scope": "互いに異なる角位置、等質量Newton極限角方程式(2.3)の全解、5≤N≤8で中心を通る鏡映軸。正の質量への逆向きの継続は含まない。§1.1でN=8の分類は対象外。N=9は定理の外。",
+      "gap": "N=8 の全巡回隙間 x_i>1/640 rad。対称性不要。a_j=(5/2)^j/640, j=0,…,7 の梯子。π<16/5 より x_i/π>1/2048、周単位で>1/4096。N=9には適用しない。",
+      "use": "すべての解が鏡映対称なら、という条件をGeo版に課す。N=9の下界は別途導出。"
+    },
+    {
+      "ref": "Albouy, Cabral & Santos, arXiv:1305.3191, p.7 Problem 14 and comments",
+      "url": "https://arxiv.org/pdf/1305.3191#page=7",
+      "read": "原典PDF。等質量の小天体の非合流極限で N≤8 は対称性、N≥9 は正多角形性を問う。問い自体を分類定理として使わない。十分大きいNへの既知結果は今回の範囲を含まない。",
+      "numerical_report_location": "同頁のコメントが Salo & Yoder (1988) の数値報告に言及。照合は結果後の監査に委ねる。"
+    }
+  ],
+  "forward_search": {
+    "period": "2026-10-01 to 2026-12-12 JST (検索時点)",
+    "method": "WebとarXiv全文索引。日付指定の検索と日付を絞らない検索を併用。",
+    "queries": [
+      "\"2610.31036\" after:2026-10-01",
+      "\"Huangfu\" \"Meng\" coorbital symmetry classification satellites after:2026-10-01",
+      "\"2610.31036\" coorbital \"cited by\" symmetry satellites",
+      "after:2026-10-01 \"Problem 14\" \"coorbital\" Huangfu reflection symmetry 1+N",
+      "\"coorbital\" \"satellites\" \"1+9\" central configurations uniqueness limit proof \"Problem 14\"",
+      "arXiv full text: \"2610.31036\" coorbital",
+      "arXiv full text: \"Huangfu\" \"Meng\" coorbital classification 1+n satellites",
+      "arXiv full text: equal mass coorbital \"nine\" proof classification regular polygon satellites 1+N central configurations"
+    ],
+    "result": "主に原論文・その索引、別のNや別設定の研究。停止条件に当たる後続の証明は特定できなかった。OpenAlex・Semantic Scholarの被引用APIは取得不能。引用ゼロ・網羅性・優先権は主張しない。"
+  }
+}
