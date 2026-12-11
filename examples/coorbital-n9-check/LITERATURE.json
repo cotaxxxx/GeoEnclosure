@@ -1,0 +1,14 @@
+{
+ "N": 9,
+ "searched": "2026-12-12",
+ "question": "Is the number of classes of equal-mass coorbital central configurations for N=9 already proved?",
+ "judgment": "NOT PROVED in the range checked; proceed.",
+ "findings": [
+  "Cors, Llibre & Olle (2004): analytic classification for 2<=n<=4; numerical evidence for larger n (report exists; count and values not recorded here, per commission).",
+  "Salo & Yoder (1988): numerical examination for N<=9 (report exists; count and values not recorded here).",
+  "Huangfu & Meng (arXiv:2610.31036, 2026): reflection symmetry for 5<=N<=8 only; nothing for N=9.",
+  "Hall (unpublished) / Casasayas, Llibre & Nunes (1994): regular polygon unique for very large N (n>=e^73 in the latter); originals not obtained; does not cover this N."
+ ],
+ "disclosure": "While searching on 2026-12-12, a search-result snippet stated the numerical-evidence conclusion for n>=9. The maker therefore knows that reported conclusion for N=9; it is not used anywhere in the bundle, which is candidate-free by construction.",
+ "evidence_grade": "DIAGNOSTIC_ONLY"
+}
