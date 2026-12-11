@@ -1,0 +1,21 @@
+{
+  "name": "n6_solver",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "solver.py",
+    "--n",
+    "6",
+    "--outdir",
+    "runs/v5/n6_solver"
+  ],
+  "start_jst": "2026-12-11T12:50:18+09:00",
+  "pid": 120633,
+  "end_jst": "2026-12-11T12:50:25+09:00",
+  "exit_code": 0,
+  "wall_seconds": 7.565819259994896,
+  "log_sha256": "34114793c93a32830603f110727b66e32bbccdb56bd9358962cad7c640e68132",
+  "interrupted": false
+}

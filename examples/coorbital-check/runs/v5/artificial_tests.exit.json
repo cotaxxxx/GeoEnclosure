@@ -1,0 +1,17 @@
+{
+  "name": "artificial_tests",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "artificial_tests.py"
+  ],
+  "start_jst": "2026-12-11T12:50:17+09:00",
+  "pid": 120627,
+  "end_jst": "2026-12-11T12:50:17+09:00",
+  "exit_code": 0,
+  "wall_seconds": 0.11949446998187341,
+  "log_sha256": "3a8b2568252a0d7bdf387cf83ad656808ffca9112df7d14b86706f1fa0deb6a4",
+  "interrupted": false
+}

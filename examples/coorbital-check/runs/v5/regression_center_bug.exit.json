@@ -1,0 +1,17 @@
+{
+  "name": "regression_center_bug",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "regression_center_bug.py"
+  ],
+  "start_jst": "2026-12-11T12:50:17+09:00",
+  "pid": 120630,
+  "end_jst": "2026-12-11T12:50:17+09:00",
+  "exit_code": 0,
+  "wall_seconds": 0.07161224601441063,
+  "log_sha256": "1d3a14a6aa755ba3b48f5aaea0edc1b4b48461e3c4be357b08c2158d4b06ec7d",
+  "interrupted": false
+}

@@ -1,0 +1,25 @@
+{
+  "name": "n4_identify",
+  "command": [
+    "env",
+    "--default-signal=INT",
+    "python3",
+    "-B",
+    "identify.py",
+    "--n",
+    "4",
+    "--solver",
+    "runs/v5/n4_solver/result.json",
+    "--reader",
+    "runs/v3/n4_reader/result.json",
+    "--out",
+    "runs/v5/n4_identification.json"
+  ],
+  "start_jst": "2026-12-11T12:50:18+09:00",
+  "pid": 120632,
+  "end_jst": "2026-12-11T12:50:18+09:00",
+  "exit_code": 0,
+  "wall_seconds": 0.015775798994582146,
+  "log_sha256": "690c5553f7f3a40fe4f3f321933e28ebda74d154a6a6bc1a7b9c3287c0f116cd",
+  "interrupted": false
+}

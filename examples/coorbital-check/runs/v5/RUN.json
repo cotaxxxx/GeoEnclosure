@@ -1,0 +1,148 @@
+{
+  "host": "daybreak-works",
+  "launcher_pid": 120579,
+  "started_jst": "2026-12-11T12:50:17+09:00",
+  "source_commit": "596f875e698980e34757adf51ed07cdc87581357",
+  "approval": "99436b6ea6729c12c7e92643c7eb863c1b10338b",
+  "archive_sha256": "bb798014c5b505efff12a4d187fd5976c26a26de26408ab4e41d1c8f71c64835",
+  "python": "3.13.14",
+  "numpy": "2.3.5",
+  "mpmath": "1.3.0",
+  "openblas_num_threads": 1,
+  "branch": "muse/coorbital-check-20261211",
+  "reader_source_commit": "a3e0f874b2501aeb34bde5f85ae67581d361dda8",
+  "reader_result_sha256": {
+    "runs/v3/n4_reader/result.json": "c62576f91ef3e7ec212bf89bcb33a604a4edda1dc8775dca2113dd3e9f30a20e",
+    "runs/v3/n6_reader/result.json": "8175a88c026fc5208ba35599644162dfc9611bcfe06569e8bf5cf2df4c173f7b"
+  },
+  "outcome": "SEQUENCE_FINISHED",
+  "steps": [
+    {
+      "name": "artificial_tests",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "artificial_tests.py"
+      ],
+      "start_jst": "2026-12-11T12:50:17+09:00",
+      "pid": 120627,
+      "end_jst": "2026-12-11T12:50:17+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.11949446998187341,
+      "log_sha256": "3a8b2568252a0d7bdf387cf83ad656808ffca9112df7d14b86706f1fa0deb6a4",
+      "interrupted": false
+    },
+    {
+      "name": "regression_center_bug",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "regression_center_bug.py"
+      ],
+      "start_jst": "2026-12-11T12:50:17+09:00",
+      "pid": 120630,
+      "end_jst": "2026-12-11T12:50:17+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.07161224601441063,
+      "log_sha256": "1d3a14a6aa755ba3b48f5aaea0edc1b4b48461e3c4be357b08c2158d4b06ec7d",
+      "interrupted": false
+    },
+    {
+      "name": "n4_solver",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "solver.py",
+        "--n",
+        "4",
+        "--outdir",
+        "runs/v5/n4_solver"
+      ],
+      "start_jst": "2026-12-11T12:50:17+09:00",
+      "pid": 120631,
+      "end_jst": "2026-12-11T12:50:18+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.14133544900687411,
+      "log_sha256": "6782a2570809850a689284202cd61589fa7a6e5bf35d21adf678c8786130aa0c",
+      "interrupted": false
+    },
+    {
+      "name": "n4_identify",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "identify.py",
+        "--n",
+        "4",
+        "--solver",
+        "runs/v5/n4_solver/result.json",
+        "--reader",
+        "runs/v3/n4_reader/result.json",
+        "--out",
+        "runs/v5/n4_identification.json"
+      ],
+      "start_jst": "2026-12-11T12:50:18+09:00",
+      "pid": 120632,
+      "end_jst": "2026-12-11T12:50:18+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.015775798994582146,
+      "log_sha256": "690c5553f7f3a40fe4f3f321933e28ebda74d154a6a6bc1a7b9c3287c0f116cd",
+      "interrupted": false
+    },
+    {
+      "name": "n6_solver",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "solver.py",
+        "--n",
+        "6",
+        "--outdir",
+        "runs/v5/n6_solver"
+      ],
+      "start_jst": "2026-12-11T12:50:18+09:00",
+      "pid": 120633,
+      "end_jst": "2026-12-11T12:50:25+09:00",
+      "exit_code": 0,
+      "wall_seconds": 7.565819259994896,
+      "log_sha256": "34114793c93a32830603f110727b66e32bbccdb56bd9358962cad7c640e68132",
+      "interrupted": false
+    },
+    {
+      "name": "n6_identify",
+      "command": [
+        "env",
+        "--default-signal=INT",
+        "python3",
+        "-B",
+        "identify.py",
+        "--n",
+        "6",
+        "--solver",
+        "runs/v5/n6_solver/result.json",
+        "--reader",
+        "runs/v3/n6_reader/result.json",
+        "--out",
+        "runs/v5/n6_identification.json"
+      ],
+      "start_jst": "2026-12-11T12:50:25+09:00",
+      "pid": 120641,
+      "end_jst": "2026-12-11T12:50:25+09:00",
+      "exit_code": 0,
+      "wall_seconds": 0.016166646004421636,
+      "log_sha256": "ddfed85daa10502c68ba9386843f439337e81cb84c264f0fe892f75c7a1c1b8f",
+      "interrupted": false
+    }
+  ],
+  "execution_end_jst": "2026-12-11T12:50:25+09:00"
+}
