@@ -1,0 +1,6 @@
+solver N=3 status=covered decisions=211 certified=7 undecided=0 depth=10 seconds=0.0
+TEST1 known-answer N=3: PASS
+TEST2 wrong-count detection: PASS
+TEST3 dropped-leaf detection: PASS
+TEST4 label-swap detection: PASS
+ARTIFICIAL PASS
