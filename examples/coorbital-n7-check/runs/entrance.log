@@ -1,0 +1,7 @@
+N=7 type-E179: max|F|=7.32e-17 |det DF|=2.87945e+7 PASS
+N=7 type-A69: max|F|=5.03e-17 |det DF|=60.367 PASS
+N=7 type-B60.55: max|F|=1.0e-17 |det DF|=0.493123 PASS
+N=7 type-C60.39: max|F|=2.88e-17 |det DF|=0.674149 PASS
+N=7 heptagon: max|F|=2.08e-19 |det DF|=0.245497 PASS
+theta_a bracket: f'(1.88)>0: True, f'(1.90)<0: True
+ENTRANCE PASS

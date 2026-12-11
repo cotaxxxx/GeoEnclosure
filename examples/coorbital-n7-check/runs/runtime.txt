@@ -1,0 +1,9 @@
+Host daybreak-works
+CPU AMD Ryzen 9 9900X 12-Core Processor
+OS Linux 7.0.0-38-generic
+Source commit 1cfbc0f7abaad6002a594a204da373a7adef5240
+OPENBLAS_NUM_THREADS 1
+env (uutils coreutils) 0.8.0
+Python 3.13.14
+mpmath 1.3.0
+NumPy 2.3.5

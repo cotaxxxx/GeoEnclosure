@@ -1,0 +1,12 @@
+solver N=3 status=covered decisions=211 certified=7 undecided=0 depth=10 seconds=0.0
+TEST1 known-answer N=3: PASS
+TEST2 wrong-count detection: PASS
+TEST3 dropped-leaf detection: PASS
+TEST4 label-swap detection: PASS
+solver N=4 status=covered decisions=2049 certified=44 undecided=0 depth=18 seconds=0.1
+reader N=4 status=covered decisions=1059 certified=44 undecided=0 depth=17 seconds=0.0
+TEST5 known-answer N=4 solver+reader: PASS
+hexagon box: feasible centre: True F-excluded: False Krawczyk-excluded: False
+REGRESSION PASS
+TEST6 centre-bug regression: PASS
+ARTIFICIAL PASS

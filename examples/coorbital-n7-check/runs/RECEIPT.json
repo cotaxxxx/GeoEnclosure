@@ -1,0 +1,26 @@
+{
+  "archive": "coorbital-n7-check.zip",
+  "sha256": "c919297627eb2075376dc90dfcaaa608c442b2dda4d986b857f972f7332f053c",
+  "bytes": 23508,
+  "verified_at_jst": "2026-12-11T23:15:28+09:00",
+  "approval": {
+    "repository": "cotaxxxx/experimental-mathematics-ai-collaboration",
+    "name": "COORBITAL_N7_CHECK_PREREG_APPROVAL",
+    "commit": "9709d47a0add10c2dcced6dd15183ed58da4692d",
+    "path": "docs/coorbital_n7_20261211/JUDGE_RULING_MUSE_N7_CHECK_ENTRANCE_20261211.md"
+  },
+  "audit": "19e94a4ffdf64df340a24ad8a18acee6d11f08a1",
+  "files": [
+    "DERIVATION.md",
+    "LITERATURE.json",
+    "PLAN.md",
+    "PLAN_INPUTS.json",
+    "RUN_PC.md",
+    "artificial_tests.py",
+    "entrance_check.py",
+    "identify.py",
+    "reader.py",
+    "regression_center_bug.py",
+    "solver.py"
+  ]
+}
