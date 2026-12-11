@@ -1,0 +1,27 @@
+{
+ "approval": "COORBITAL_N8_CHECK_PREREG_APPROVAL",
+ "N": 8,
+ "candidate_free": true,
+ "caps": {
+  "decisions_each": 100000000,
+  "depth_max": 320
+ },
+ "gap_bound_rad": "2*pi/(3*8)",
+ "identification": {
+  "cluster_tolerance_rad": 1e-07,
+  "polish_residual_tolerance": 1e-10,
+  "description": "certified boxes polished by Newton inside the bundle; polished gap sequences clustered under cyclic shift/reflection; clusters are classes; min inter-cluster distance reported and count flagged ambiguous if within 100x tolerance"
+ },
+ "ledger": {
+  "format": "ledger.jsonl.gz",
+  "fields": [
+   "id",
+   "parent",
+   "status",
+   "lo",
+   "hi"
+  ],
+  "undecided": "undecided.jsonl.gz; result.json carries count and volume fraction only"
+ },
+ "evidence_grade": "DIAGNOSTIC_ONLY"
+}
