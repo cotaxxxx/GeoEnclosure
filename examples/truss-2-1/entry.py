@@ -22,7 +22,7 @@ def decimal_of(v):
 
 
 def rational(s):
-    v = Fraction(s)
+    v = Fraction(1, 2**14) if s == "2^-14" else Fraction(s)
     return D(v.numerator) / D(v.denominator)
 
 
