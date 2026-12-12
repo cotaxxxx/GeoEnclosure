@@ -1,0 +1,219 @@
+2026-12-12T11:31:20+09:00 daybreak-works kernel: IPC I/O Child invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=133
+2026-12-12T11:31:20+09:00 daybreak-works kernel: CPU: 0 UID: 1000 PID: 160862 Comm: IPC I/O Child Kdump: loaded Not tainted 7.0.0-38-generic #38-Ubuntu PREEMPT(lazy) 
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Hardware name: Micro-Star International Co., Ltd. MS-7E71/PRO B850M-P WIFI (MS-7E71), BIOS 1.A40 06/18/2025
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Call Trace:
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  <TASK>
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  show_stack+0x49/0x60
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  dump_stack_lvl+0x5f/0x90
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  dump_stack+0x10/0x18
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  dump_header+0x48/0x1c7
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  oom_kill_process.cold+0x8/0xac
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  out_of_memory+0xff/0x2b0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  __alloc_pages_may_oom+0x10a/0x1d0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  __alloc_pages_slowpath.constprop.0+0x3e0/0x9b0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  __alloc_frozen_pages_noprof+0x327/0x360
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  alloc_pages_mpol+0x88/0x1b0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  folio_alloc_noprof+0x62/0x100
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  filemap_alloc_folio_noprof+0x61/0x80
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  __filemap_get_folio_mpol+0x201/0x340
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  filemap_fault+0x112/0xce0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  ? filemap_map_pages+0x2f8/0x440
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  __do_fault+0x3c/0x1e0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  do_read_fault+0x12f/0x280
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  do_fault+0x16c/0x2a0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  ? pte_offset_map_rw_nolock+0x20/0xa0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  handle_pte_fault+0x141/0x1f0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  __handle_mm_fault+0x493/0x720
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  handle_mm_fault+0xee/0x2e0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  do_user_addr_fault+0x2ee/0x830
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  exc_page_fault+0x83/0x1e0
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  asm_exc_page_fault+0x27/0x30
+2026-12-12T11:31:20+09:00 daybreak-works kernel: RIP: 0033:0x78bf34c080d0
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Code: Unable to access opcode bytes at 0x78bf34c080a6.
+2026-12-12T11:31:20+09:00 daybreak-works kernel: RSP: 002b:000078bf187f3448 EFLAGS: 00010246
+2026-12-12T11:31:20+09:00 daybreak-works kernel: RAX: 0000000000000007 RBX: 000078bf34a00020 RCX: 0000000000000004
+2026-12-12T11:31:20+09:00 daybreak-works kernel: RDX: ffffffffffffffff RSI: 000078bf09b89400 RDI: 000078bf34a00038
+2026-12-12T11:31:20+09:00 daybreak-works kernel: RBP: 000078bf09b89408 R08: 0000000000000000 R09: 000078bf2c960430
+2026-12-12T11:31:20+09:00 daybreak-works kernel: R10: 000078bf34a00038 R11: 00000000000003f0 R12: 00000000000003f0
+2026-12-12T11:31:20+09:00 daybreak-works kernel: R13: 000078bf34a00038 R14: 0000000000000087 R15: 0000000000000015
+2026-12-12T11:31:20+09:00 daybreak-works kernel:  </TASK>
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Mem-Info:
+2026-12-12T11:31:20+09:00 daybreak-works kernel: active_anon:2956231 inactive_anon:4405458 isolated_anon:0
+                                                  active_file:5928 inactive_file:63487 isolated_file:0
+                                                  unevictable:96 dirty:0 writeback:0
+                                                  slab_reclaimable:65817 slab_unreclaimable:79907
+                                                  mapped:7002 shmem:5927 pagetables:32176
+                                                  sec_pagetables:1267 bounce:0
+                                                  kernel_misc_reclaimable:0
+                                                  free:64950 free_pcp:9 free_cma:0
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 active_anon:11824924kB inactive_anon:17621832kB active_file:23712kB inactive_file:253948kB unevictable:384kB isolated(anon):0kB isolated(file):0kB mapped:28008kB dirty:0kB writeback:0kB shmem:23708kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:23398400kB kernel_stack:23376kB pagetables:128704kB sec_pagetables:5068kB all_unreclaimable? yes Balloon:0kB gpu_active:1463800kB gpu_reclaim:0kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 DMA free:11264kB boost:0kB min:32kB low:44kB high:56kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15996kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: lowmem_reserve[]: 0 1546 30602 30602 30602
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 DMA32 free:119540kB boost:0kB min:3336kB low:4880kB high:6424kB reserved_highatomic:0KB free_highatomic:0KB active_anon:1452488kB inactive_anon:476kB active_file:44kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:2174200kB managed:1583952kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: lowmem_reserve[]: 0 0 29055 29055 29055
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 Normal free:128996kB boost:67584kB min:131792kB low:161532kB high:191272kB reserved_highatomic:0KB free_highatomic:0KB active_anon:10372564kB inactive_anon:17621228kB active_file:24076kB inactive_file:253576kB unevictable:384kB writepending:0kB zspages:0kB present:30373376kB managed:29753160kB mlocked:384kB bounce:0kB free_pcp:36kB local_pcp:0kB free_cma:0kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: lowmem_reserve[]: 0 0 0 0 0
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 2*4096kB (M) = 11264kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 DMA32: 6*4kB (UM) 4*8kB (UM) 41*16kB (M) 24*32kB (UM) 40*64kB (UM) 36*128kB (UM) 33*256kB (UM) 16*512kB (UM) 8*1024kB (UM) 4*2048kB (UM) 19*4096kB (M) = 119496kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 Normal: 1350*4kB (UME) 190*8kB (UME) 204*16kB (UME) 966*32kB (UME) 736*64kB (UE) 308*128kB (UME) 11*256kB (UE) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 130440kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: 26382 total pagecache pages
+2026-12-12T11:31:20+09:00 daybreak-works kernel: 15456 pages in swap cache
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Free swap  = 48kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Total swap = 8388604kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: 8140893 pages RAM
+2026-12-12T11:31:20+09:00 daybreak-works kernel: 0 pages HighMem/MovableOnly
+2026-12-12T11:31:20+09:00 daybreak-works kernel: 302775 pages reserved
+2026-12-12T11:31:20+09:00 daybreak-works kernel: 0 pages cma reserved
+2026-12-12T11:31:20+09:00 daybreak-works kernel: 0 pages hwpoisoned
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Memory cgroup min protection 0kB -- low protection 0kB
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Tasks state (memory values in pages):
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [    602]     0   602    16843      295      165      128         2   139264      303          -250 systemd-journal
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [    641]   989   641     5815      718      599      119         0    86016      234             0 systemd-resolve
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [    646]     0   646    10455     1335     1235      100         0   106496      326         -1000 systemd-udevd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [    647]   986   647     4202      316      222       94         0    77824       39          -900 systemd-oomd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1863]   103  1863     1726      247      155       92         0    53248       10             0 avahi-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1864]     0  1864     3250      329      174      155         0    73728        0             0 bluetoothd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1865]     0  1865      722      105       26       79         0    49152        3             0 chronyd-starter
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1867]   995  1867     3038     1129     1031       98         0    65536       25          -900 dbus-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1875]     0  1875    11253     2526     2324      202         0   126976     1501             0 networkd-dispat
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1877]   979  1877    96343     1330      996      334         0   114688       71             0 polkitd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1886]     0  1886   851959      758      727       31         0   466944     3997          -900 snapd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1892]     0  1892    77003      460      219      241         0    98304        0             0 accounts-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1896]     0  1896     1307      161       61      100         0    49152        0             0 cron
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1900]     0  1900    76557      395      190      205         0    98304        0             0 switcheroo-cont
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1903]     0  1903     4745      482      369      113         0    86016        0             0 systemd-logind
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1905]     0  1905   135995     1135      787      348         0   155648        0             0 udisksd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1919]   103  1919     1641      129       64       65         0    53248       11             0 avahi-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   1971]   988  1971     5951     1086      987       99         0    81920       52             0 chronyd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2000]     0  2000    83937     1224      805      419         0   159744      107             0 NetworkManager
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2003]     0  2003     4761      823      477      346         0    77824        0             0 wpa_supplicant
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2006]   988  2006     3030      239      162       77         0    69632        4             0 chronyd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2004]   100  2004    55151      423      328       95         0    81920      105             0 rsyslogd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2058]     0  2058   116335      876      566      310         0   139264        0             0 ModemManager
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2268]     0  2268    95805      575      312      263         0   126976        0             0 gdm3
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2407]   978  2407     5468      154       54      100         0    61440        0             0 rtkit-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2613]   977  2613    79039     1778     1440      338         0   131072        0             0 colord
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   2647]     0  2647    79512      938      655      283         0   131072       68             0 upowerd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   4406]  1000  4406     1449       88        0       88         0    53248       65             0 runsvc.sh
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   4409]     0  4409    76920      366      141      225         0   102400       41             0 power-profiles-
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   4413]  1000  4413   352021      110        1      109         0   565248     2334             0 MainThread
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   4427]  1000  4427 68525383     3737     2849      130       758   704512    12354             0 Runner.Listener
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   4919]     0  4919    42846      577      359      218         0   102400        0             0 gdm-session-wor
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5119]  1000  5119     5950      993      884      109         0    94208       66           100 systemd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5121]  1000  5121     5865      502      439       63         0    90112       86           100 (sd-pam)
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5141]  1000  5141     2556      545      447       98         0    61440      180           200 dbus-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5142]  1000  5142    25394      752      588      159         5    94208      319           200 pipewire
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5146]  1000  5146    45437      674      332      342         0   102400        0           200 gnome-keyring-d
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5148]  1000  5148     1890      232       66      166         0    53248        1           200 mpris-proxy
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5153]  1000  5153   121648     1345     1051      293         1   167936      422           200 wireplumber
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5158]  1000  5158    20745      217      114      103         0    69632       37           200 pipewire
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5163]  1000  5163    43970      796      551      245         0   110592      200           200 pipewire-pulse
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5317]  1000  5317   171581      599      234      365         0   159744        0           200 xdg-document-po
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5321]  1000  5321    76464      417      127      290         0   102400        9           200 xdg-permission-
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5328]     0  5328      698      119       30       89         0    49152        0           200 fusermount3
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5371]  1000  5371    41677      346      126      220         0    94208        0             0 gdm-wayland-ses
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5392]  1000  5392    43802      452      234      218         0    98304        0             0 gnome-session-i
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5599]  1000  5599    24390      369      139      230         0    90112       32           200 gcr-ssh-agent
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5600]  1000  5600    21344      244       59      185         0    73728       35           200 gnome-session-c
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5601]  1000  5601     2621      284      189       95         0    69632       59           200 ssh-agent
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5633]  1000  5633    77898      478      129      349         0   102400      104           200 gvfsd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5639]  1000  5639    80743      369      122      247         0   106496       71           200 gvfsd-fuse
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5642]  1000  5642   134546      643      307      335         1   151552       69           200 gnome-session-s
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5654]  1000  5654  2084575    25675    22069      883      2723  2502656    17323           100 gnome-shell
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5826]  1000  5826    95270      456      162      293         1   110592        6           200 at-spi-bus-laun
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5833]  1000  5833     2186      245      145      100         0    57344        1           200 dbus-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5835]  1000  5835    42172      428      155      273         0    94208       16           200 at-spi2-registr
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5854]  1000  5854   164656      316        8      307         1   208896      653           200 gnome-shell-cal
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5862]  1000  5862   321642     2188     1850      337         1   364544      273           200 evolution-sourc
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5868]  1000  5868   703732      332       63      269         0   315392     1668           200 gjs
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5894]  1000  5894    95968      594      249      345         0   122880      785           200 ibus-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5895]  1000  5895    63078      429      119      309         1   122880      163           200 gsd-a11y-settin
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5896]  1000  5896    62536      479      152      326         1   118784      118           200 gsd-color
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5899]  1000  5899    64670      584      242      341         1   126976      103           200 gsd-datetime
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5900]  1000  5900    97424      585      238      347         0   122880      191           200 gsd-housekeepin
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5902]  1000  5902    95412      490      189      300         1   114688        5           200 gsd-keyboard
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5903]  1000  5903   153955      679      360      319         0   172032      104           200 gsd-media-keys
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5904]  1000  5904    97996      643      282      360         1   131072       62           200 gsd-power
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5907]  1000  5907    81562      767      430      337         0   139264       56           200 gsd-print-notif
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5911]  1000  5911   113873      367       69      298         0   118784      138           200 gsd-rfkill
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5912]  1000  5912    42100      410      123      287         0    94208       43           200 gsd-screensaver
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5914]  1000  5914   116478      599      260      338         1   143360      183           200 gsd-sharing
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5916]  1000  5916    96056      527      223      303         1   114688       60           200 gsd-smartcard
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5918]  1000  5918    63366      590      265      324         1   118784       23           200 gsd-sound
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5930]  1000  5930   168882      569      253      315         1   159744       26           200 gsd-usb-protect
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5936]  1000  5936    97233      588      224      363         1   131072       67           200 gsd-wwan
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5947]  1000  5947    78043      649      333      316         0   110592       68           200 gsd-disk-utilit
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5957]  1000  5957   170296     2295     1890      342        63   270336       54           200 update-notifier
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   5972]  1000  5972   256616     3472     2978      446        48   450560      764           200 evolution-alarm
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6062]  1000  6062   701682      303       37      266         0   311296     1472           200 gjs
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6065]  1000  6065    60334      248        1      246         1    94208      170           200 ibus-dconf
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6066]  1000  6066   124877     1431     1047      383         1   208896     2700           200 ibus-extension-
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6074]  1000  6074    76708      402       67      335         0   102400      107           200 ibus-portal
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6121]  1000  6121   272385      985      633      351         1   409600     6242           200 localsearch-3
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6124]  1000  6124   156913     1559     1132      426         1   192512        6           200 xdg-desktop-por
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6150]  1000  6150   206655     2285     1834      451         0   323584      727           200 xdg-desktop-por
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6153]  1000  6153   153152      523      105      418         0   270336     1072           200 goa-daemon
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6156]  1000  6156   243546      185       13      172         0   491520     5144           100 Xwayland
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6185]  1000  6185    96569      333       26      307         0   122880      249           200 goa-identity-se
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6194]  1000  6194    99453      609      364      245         0   143360        8           200 gsd-printer
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6195]  1000  6195   222966     1225      829      395         1   241664       60           200 evolution-calen
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6196]  1000  6196    96353      741      367      373         1   118784       86           200 gvfs-udisks2-vo
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6211]  1000  6211    76541      371      161      210         0   102400        1           200 gvfs-goa-volume
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6218]  1000  6218    97054      502      279      223         0   122880       35           200 gvfs-afc-volume
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6224]  1000  6224   206132     1154      754      399         1   278528      256           200 evolution-addre
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6231]  1000  6231    76610      380      169      211         0   102400       54           200 gvfs-mtp-volume
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6243]  1000  6243    76852      389      179      210         0   106496       74           200 gvfs-gphoto2-vo
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6263]  1000  6263    62884      642      302      340         0   114688      571           200 ibus-engine-moz
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6357]  1000  6357    41843      405      183      222         0    81920        0           200 gvfsd-metadata
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6471]  1000  6471    41338      380      163      217         0    81920        2           200 dconf-service
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6645]  1000  6645   151694      546      263      283         0   147456      156           200 gvfsd-trash
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6672]  1000  6672    62708      819      473      345         1   114688       34           200 gsd-xsettings
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6703]  1000  6703    64594      603      414      189         0   151552     2202           200 mozc_server
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6704]  1000  6704   367936      414        1      412         1   647168     4543           100 mutter-x11-fram
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6727]  1000  6727   224514     1980     1714      266         0   446464      384           200 ibus-x11
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6732]  1000  6732   123024     1490     1101      361        28   200704      807           200 xdg-desktop-por
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   6895]  1000  6895   885595      525      101      424         0   643072     5349           100 gjs
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   7142]  1000  7142    75990      169      167        2         0    94208        0           200 user-session-he
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   7224]  1000  7224   121246     1729     1727        2         0   249856        0           200 snapd-desktop-i
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   7623]  1000  7623   556071     1911     1880       31         0   311296     1038           200 snap
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   9474]  1000  9474   772213     3227     2732      494         1  1064960     7306           200 ptyxis
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   9498]  1000  9498    59988      462       99      363         0    94208       85           200 ptyxis-agent
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   9527]  1000  9527     1804       96        0       96         0    53248      429           200 bash
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   9609]  1000  9609   351712      171        2      169         0  2637824    26129           200 npm exec @wonde
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   9646]  1000  9646      723       79        0       79         0    53248       28           200 sh
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   9647]  1000  9647  3186442     4643     4114      529         0  2387968    19302           200 node
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [   9704]  1000  9704  3195555      459      188      271         0  3162112    33731           200 node
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  10456]  1000 10456     1804      350      254       96         0    61440      175           200 bash
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  33121]  1000 33121    70738      893      891        2         0   106496        0           200 dart:firmware-n
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  61712]  1000 61712  3444388    69580    66913      102      2565  4558848    49342           100 firefox
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  61791]  1000 61791    37326       26       24        2         0    61440      101           100 crashhelper
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  61942]  1000 61942   117614      391      389        2         0   319488     1917           100 forkserver
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  61949]  1000 61949   767572     9220     8995        2       223  1306624     9054           200 Privileged Cont
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  61958]  1000 61958   266064     1287     1275        2        10  1044480    12370           100 RDD Process
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  62150]  1000 62150   711939     3558     3521        2        35  1015808     3901           133 WebExtensions
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  62518]  1000 62518   161531      357      345        2        10   536576     3242           100 Utility Process
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  62700]  1000 62700   776188     2891     2702        2       187   950272     3503           133 Isolated Web Co
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  63992]  1000 63992    96468      414      130      284         0   122880      229           200 gvfsd-recent
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  63995]  1000 63995    96453      385       90      295         0   122880      176           200 gvfsd-network
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  64010]  1000 64010    96738      386      116      270         0   122880      144           200 gvfsd-dnssd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  64016]  1000 64016    96309      469      111      358         0   118784      145           200 gvfsd-wsdd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  64021]  1000 64021    10748     1963     1830      133         0   118784     3183           200 python3
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [  64025]   101 64025     1568      128       32       96         0    57344       10             0 uuidd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 139930]     0 139930     7127      889      618      271         0   102400        0             0 cupsd
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 139932]   110 139932    92854     1844     1469      375         0   204800       23             0 cups-browsed
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 139950]     7 139950     3859      346      216      130         0    73728        0             0 dbus
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 139951]     7 139951     3859      349      219      130         0    77824        0             0 dbus
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 148678]  1000 148678  1009930    93185    92875      158       152  5951488    36268           133 Isolated Web Co
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 149243]  1000 149243  4241687   112468   111936       65       467  5849088    39418           133 Isolated Web Co
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 153845]  1000 153845     1483       91        0       91         0    57344       97           200 bash
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 153943]  1000 153943     4029       84        0       84         0    69632      312           200 tee
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 160007]  1000 160007     1483       66        0       66         0    57344      102           200 bash
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 160427]  1000 160427  9885499  6907820  6907713      107         0 69500928  1726475           200 python3
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 160844]  1000 160844   756557     5116     4919        2       195   946176     4469           133 Isolated Web Co
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 160856]  1000 160856   968876    96509    96200       56       253  4964352    29265           133 Isolated Web Co
+2026-12-12T11:31:20+09:00 daybreak-works kernel: [ 160978]  1000 160978   772985    26143    25903        2       238  1679360     5749           133 Isolated Web Co
+2026-12-12T11:31:20+09:00 daybreak-works kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/ptyxis-spawn-87d6c020-94d2-4a1f-90dd-4da9bf069870.scope,task=python3,pid=160427,uid=1000
+2026-12-12T11:31:20+09:00 daybreak-works kernel: Out of memory: Killed process 160427 (python3) total-vm:39541996kB, anon-rss:27630852kB, file-rss:428kB, shmem-rss:0kB, UID:1000 pgtables:67872kB oom_score_adj:200
