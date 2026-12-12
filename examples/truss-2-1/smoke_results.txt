@@ -1,0 +1,8 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+x86_64
+arithmetic_boxes 4096
+projection_samples 27414
+split_zero_division_rounding_closed PASS
+PASS
+polynomial stream, index, zero count, overlap, conflicts, SVG, gates PASS
