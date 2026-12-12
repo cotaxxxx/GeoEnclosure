@@ -1,0 +1,29 @@
+{
+  "experiment": "2-1",
+  "approval": "TRUSS_2_1_PRIMARY_PREREG_APPROVAL",
+  "authority": "c9cd52c8c1015b1d5db9be511b0622d15347628e",
+  "literature": "2887c845520b476566774ce3f3365780e8105426",
+  "grade": "DIAGNOSTIC_ONLY",
+  "supports": [[-1,0],[1,0]], "height": "1/5", "L": "sqrt(26/25)", "spring_k": 1,
+  "regions": [
+    {"name":"physical","max_load":["3/10","3/400"],"length_over_L":["4/5","6/5"]},
+    {"name":"global","max_load":["3/2","3/2"],"length_over_L":null}
+  ],
+  "settings": ["naive","geo"],
+  "grid": 64, "closed": true, "load_split": false,
+  "arithmetic": "IEEE754-binary64-RN-next-outward",
+  "max_nodes_per_cell": 8191, "max_depth": 32,
+  "split": "longest-absolute-xy-x-first-lower-first-DFS",
+  "discovery": {"max_width":0.25,"depth_stride":2,"newton_steps":8,
+      "base_radius_floor":"2^-38","factors":[1.125,1.5,2,3,4,6,8],
+      "expand_doublings":6},
+  "initial_certificates": [],
+  "entry": {"P":[0,0],"p":[0,"1/5"],"radius":"2^-14",
+            "formula_points":[["3/5","4/5"],["-2/5","-3/10"],["5/4","0"],["0","1/5"]]},
+  "estimates_per_solver": {
+    "physical_naive":{"nodes":[600000,4500000],"minutes":[0.5,8],"ledger_MB":[1,7]},
+    "physical_geo":{"nodes":[150000,1800000],"minutes":[0.2,4],"ledger_MB":[0.4,4]},
+    "global_naive":{"nodes":[400000,4000000],"minutes":[0.4,8],"ledger_MB":[0.6,7]},
+    "global_geo":{"nodes":[200000,2600000],"minutes":[0.3,6],"ledger_MB":[0.4,6]}
+  }
+}
