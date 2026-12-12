@@ -1,0 +1,72 @@
+{
+  "approval": "b83dfe8550bbd2044e0d3538bd61a2dab02b4598",
+  "bundle": "85f722d1f36c27e52a50893a618182bf0a86a00ea661658b11d5e18297db6a6d",
+  "count": null,
+  "cpu_ns": 39264650873,
+  "decision": {
+    "calls": 12750,
+    "cap": 524288,
+    "count": null,
+    "frontier": {
+      "by_chart": {
+        "E": {
+          "boxes": 0,
+          "depth_histogram": {},
+          "max_depth": null,
+          "rectangle_fraction": [
+            0,
+            1
+          ]
+        },
+        "V": {
+          "boxes": 0,
+          "depth_histogram": {},
+          "max_depth": null,
+          "rectangle_fraction": [
+            0,
+            1
+          ]
+        }
+      },
+      "pending": [],
+      "pending_boxes": 0
+    },
+    "grade": "DIAGNOSTIC_ONLY",
+    "max_depth": 42,
+    "mode": "geo",
+    "new": 3,
+    "newton_calls": 3912,
+    "nodes": 11658,
+    "representatives": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "same": 543,
+    "satellites": 8,
+    "scope": "Huangfu\u2013Meng \u5b9a\u74061.1 \u306b\u4f9d\u5b58",
+    "status": "COVERED",
+    "tags": {
+      "C1": 24,
+      "C2": 2,
+      "C3": 2,
+      "NO": 5738,
+      "OUT": 64,
+      "SPLIT": 5828
+    },
+    "updates": 22850,
+    "witness_trials": 1092
+  },
+  "grade": "DIAGNOSTIC_ONLY",
+  "ledger": {
+    "bytes": 72611,
+    "lines": 11658,
+    "sha256": "8cfb2f96cd2be3502410a5c4e88c71a9f0b9ed981138eadb0a6e01140ea0fc18"
+  },
+  "mode": "geo",
+  "role": "solver",
+  "satellites": 8,
+  "scope": "Huangfu\u2013Meng \u5b9a\u74061.1 \u306b\u4f9d\u5b58",
+  "status": "COVERED",
+  "wall_ns": 39267121724
+}
