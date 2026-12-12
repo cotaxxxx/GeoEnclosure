@@ -1,0 +1,8 @@
+{
+  "python": "3.13.14",
+  "executable": "/home/daybreak/COORBITAL_N6_PRIMARY_EXECUTION_20261211_252ac0d/runtime/bin/python3",
+  "numpy": "2.3.5",
+  "mpmath": "1.3.0",
+  "existing_environment": true,
+  "approval": "4484d935de905aaaefaea193ba940201a90adc3d"
+}

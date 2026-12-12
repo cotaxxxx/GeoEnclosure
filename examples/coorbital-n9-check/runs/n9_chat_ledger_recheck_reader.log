@@ -1,0 +1,9 @@
+chat streaming ledger recheck N=9 kind=reader; numpy 2.3.5; python 3.13.14; THA 1.8910822898
+  loaded 6978421 records (56s); statuses {'bisected': 3489210, 'excluded': 3489210, 'certified': 1}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 589253, inflated certified children 0 (65s)
+[2] excluded leaves 3489210: re-excluded directly 3410422, by own bisection 12 levels 78776, 16 levels 12, 20 levels 0, not confirmed 0 (105s)
+[3] auditor root #0 (max gap 40.0000 deg): leaves met {'certified': 18}
+[3] certified leaves 1, containing none of the auditor's roots 0
+[4] undecided leaves 0
+
+problems: 0   (seconds 105)   [a root inside an undecided leaf is not counted as a problem]

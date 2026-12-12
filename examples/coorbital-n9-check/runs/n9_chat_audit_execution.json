@@ -1,0 +1,50 @@
+{
+  "approval": "4484d935de905aaaefaea193ba940201a90adc3d",
+  "started_jst": "2026-12-12T13:40:14+09:00",
+  "ledger": {
+    "path": "/home/daybreak/COORBITAL_MUSE_N8_N9_CHECK_20261212_5b12dc8/n9/fresh/coorbital-n9-check/runs/n9_reader/ledger.jsonl.gz",
+    "sha256": "e0e7c8680016e418dce59cda1c408d11741c92e14072a688401d2800136b26e4",
+    "bytes": 338499037,
+    "lines": 6978421
+  },
+  "scripts": {
+    "muse_ledger_recheck_stream.py": "7ba4aff587a97707945121a2d89565d6541c16af9f442a47a250470ea35b4f9f",
+    "muse_cutaway_recheck.py": "308b1900a493307667b0a5fe20798e151550acc740b4424640556be2a64e3b3f",
+    "audit_own_roots_n8_n9.json": "656ab58019b4f161d9dd38aba7551bc4e08b72ffe8fa1875383de2610cf818d9"
+  },
+  "solver_ledger_read": false,
+  "runs": [
+    {
+      "name": "n9_chat_ledger_recheck_reader",
+      "command": "env --default-signal=INT python3 -I muse_ledger_recheck_stream.py --n 9 --kind reader --ledger /home/daybreak/COORBITAL_MUSE_N8_N9_CHECK_20261212_5b12dc8/n9/fresh/coorbital-n9-check/runs/n9_reader/ledger.jsonl.gz --roots /home/daybreak/COORBITAL_MUSE_N8_CHAT_AUDIT_20261212_6855e0e/chat_checks/audit_own_roots_n8_n9.json --workdir /home/daybreak/COORBITAL_MUSE_N9_CHAT_AUDIT_20261212_4484d93/work_ledger_recheck_reader --out /home/daybreak/COORBITAL_MUSE_N9_CHAT_AUDIT_20261212_4484d93/reports/n9_chat_ledger_recheck_reader.txt",
+      "cwd": "/home/daybreak/COORBITAL_MUSE_N8_CHAT_AUDIT_20261212_6855e0e/chat_checks",
+      "workdir": "/home/daybreak/COORBITAL_MUSE_N9_CHAT_AUDIT_20261212_4484d93/work_ledger_recheck_reader",
+      "started_jst": "2026-12-12T13:40:14+09:00",
+      "attempt": 1,
+      "pid": 168361,
+      "ended_jst": "2026-12-12T13:42:00+09:00",
+      "exitcode": 0,
+      "report_exists": true,
+      "reported_problems": 0
+    },
+    {
+      "name": "n9_chat_cutaway_reader",
+      "command": "env --default-signal=INT python3 -I muse_cutaway_recheck.py --n 9 --kind reader --ledger /home/daybreak/COORBITAL_MUSE_N8_N9_CHECK_20261212_5b12dc8/n9/fresh/coorbital-n9-check/runs/n9_reader/ledger.jsonl.gz --workdir /home/daybreak/COORBITAL_MUSE_N9_CHAT_AUDIT_20261212_4484d93/work_cutaway_reader --out /home/daybreak/COORBITAL_MUSE_N9_CHAT_AUDIT_20261212_4484d93/reports/n9_chat_cutaway_reader.txt",
+      "cwd": "/home/daybreak/COORBITAL_MUSE_N8_CHAT_AUDIT_20261212_6855e0e/chat_checks",
+      "workdir": "/home/daybreak/COORBITAL_MUSE_N9_CHAT_AUDIT_20261212_4484d93/work_cutaway_reader",
+      "started_jst": "2026-12-12T13:42:00+09:00",
+      "attempt": 1,
+      "pid": 168876,
+      "ended_jst": "2026-12-12T13:45:09+09:00",
+      "exitcode": 0,
+      "report_exists": true,
+      "reported_problems": 0,
+      "reported_C": {
+        "total": 1,
+        "confirmed": 1
+      }
+    }
+  ],
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "completed_jst": "2026-12-12T13:45:09+09:00"
+}

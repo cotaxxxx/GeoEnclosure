@@ -1,0 +1,7 @@
+chat cut-away recheck N=9 kind=reader; numpy 2.3.5; python 3.13.14; THA 1.8910822898
+  loaded 6978421 records (55s); bad ids 0
+[A] root: recorded box equals the declared domain True; cut-away slabs 0, not confirmed 0
+[B] children 6978420 (pairs without a consistent half 0); children whose box is smaller than their half 589253; cut-away slabs 980758: excluded directly 924212, own bisection 12 levels 56453, hull with the kept child, or widened hull with a nearby re-certified leaf (zero on a face or corner) 93; children with an unconfirmed slab 0 (189s)
+[C] certified leaves 1: auditor's own Krawczyk (feasible midpoint, strict inclusion, K feasible) succeeds on 1 (float with margins, then mpmath intervals; 0 of them via a certified sub-box and a zero-free remainder)
+
+problems: 0   (seconds 189)   [C failures are reported, not counted as problems]
