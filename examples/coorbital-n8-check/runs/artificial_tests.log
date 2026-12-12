@@ -1,0 +1,10 @@
+TEST pipeline N=3: solver 3 reader 3 classes: PASS
+TEST pipeline N=4: solver 3 reader 3 classes: PASS
+TEST removed-class detection: PASS
+TEST duplicate-box invariance: PASS
+TEST dropped-ledger-record detection: PASS
+TEST outside-box detection: PASS
+TEST singular-centre handling: PASS
+TEST centre-bug regression: PASS hexagon box: feasible centre: True F-excluded: False Krawczyk-excluded: False
+REGRESSION PASS
+ALL PASS
