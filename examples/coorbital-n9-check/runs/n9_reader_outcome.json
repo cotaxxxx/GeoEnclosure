@@ -1,0 +1,10 @@
+{
+  "approval": "1661ab040a6821c71763e95229965d509b52950c",
+  "reader_exitcode": 0,
+  "status": "covered",
+  "result_json_exists": true,
+  "memory_method": "systemd_scope",
+  "reader_attempts": 1,
+  "solver_retry": false,
+  "identify_run": false
+}

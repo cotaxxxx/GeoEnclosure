@@ -1,0 +1,2 @@
+2026-12-12T12:47:47+09:00 daybreak-works systemd[5119]: Started muse-n9-reader-1661ab0.scope - [systemd-run] /usr/bin/env --default-signal=INT python3 -B reader.py --n 9 --outdir runs/n9_reader --cap 100000000.
+2026-12-12T12:55:04+09:00 daybreak-works systemd[5119]: muse-n9-reader-1661ab0.scope: Consumed 7min 18.235s CPU time over 7min 16.934s wall clock time, 9.5G memory peak.
