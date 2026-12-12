@@ -1,0 +1,1 @@
+{"status": "PASS", "checks": {"0/theta_a": "PASS", "0/regular_A": "PASS", "0/regular_O": "PASS", "0/probe_O": "PASS", "1/theta_a": "PASS", "1/regular_A": "PASS", "1/regular_O": "PASS", "1/probe_O": "PASS"}, "wall_ns": 28198570, "grade": "DIAGNOSTIC_ONLY", "scope_geo": "すべての解が鏡映対称なら（仮定、非対称解は探索外）", "code_commit": "2b3544811cbb2fc1f70530ae0c911d99ec9f8d3d"}

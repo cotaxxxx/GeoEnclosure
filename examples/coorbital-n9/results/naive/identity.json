@@ -1,0 +1,9 @@
+{
+  "approval": "b83dfe8550bbd2044e0d3538bd61a2dab02b4598",
+  "bundle": "abbf5846626960aa9e338d1b289f40859ca742a6513f09121816ce3b6827f788",
+  "grade": "DIAGNOSTIC_ONLY",
+  "mode": "naive",
+  "role": "solver",
+  "satellites": 9,
+  "scope": "\u5168\u57df\u3001\u93e1\u6620\u4eee\u5b9a\u306a\u3057"
+}

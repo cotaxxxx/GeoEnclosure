@@ -1,0 +1,22 @@
+{
+  "geo": {
+    "bytes": 30284,
+    "lines": 6159,
+    "sha256": "1072a180fd815dd15423416e79f9f3202cb2205fcc27f8ba093f6702bb89c94d"
+  },
+  "geo_reader": {
+    "bytes": 24932,
+    "lines": 6159,
+    "sha256": "960568f5d5793bc838c5178e1559278056c2bb19a9ee3646aef84bed6a8597c4"
+  },
+  "naive": {
+    "bytes": 2682755,
+    "lines": 524252,
+    "sha256": "99d2bacbcdc167bbd345d72e670370160b70f8747d772af7297ef209df3caa5f"
+  },
+  "naive_reader": {
+    "bytes": 2057877,
+    "lines": 524252,
+    "sha256": "5642cb4fb2f90542a954aeed1791b14305e129eaeb9f308c29e287f4372bbc55"
+  }
+}

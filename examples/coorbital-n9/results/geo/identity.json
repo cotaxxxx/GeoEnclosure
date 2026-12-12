@@ -1,0 +1,9 @@
+{
+  "approval": "b83dfe8550bbd2044e0d3538bd61a2dab02b4598",
+  "bundle": "abbf5846626960aa9e338d1b289f40859ca742a6513f09121816ce3b6827f788",
+  "grade": "DIAGNOSTIC_ONLY",
+  "mode": "geo",
+  "role": "solver",
+  "satellites": 9,
+  "scope": "\u3059\u3079\u3066\u306e\u89e3\u304c\u93e1\u6620\u5bfe\u79f0\u306a\u3089\uff08\u4eee\u5b9a\u3001\u975e\u5bfe\u79f0\u89e3\u306f\u63a2\u7d22\u5916\uff09"
+}

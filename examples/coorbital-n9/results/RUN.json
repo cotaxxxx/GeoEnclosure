@@ -1,0 +1,13 @@
+{
+  "approval": "b83dfe8550bbd2044e0d3538bd61a2dab02b4598",
+  "source_commit": "462271a6941b4a328b46ec3930176167d2cc8597",
+  "grade": "DIAGNOSTIC_ONLY",
+  "stage_order": [
+    "naive",
+    "naive_reader",
+    "geo",
+    "geo_reader"
+  ],
+  "ledger_retention_threshold_bytes": 100000000,
+  "host": "daybreak-works"
+}
