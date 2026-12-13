@@ -1,12 +1,13 @@
 """Worked Example 1. Dimensionless planar circular restricted three-body problem."""
 
 from fractions import Fraction
+from operator import neg, sub, truediv
 
 from geoenclosure import box, cover, enclose as en, ledger
 from geoenclosure.read import Sign, sign
 
 
-# The finite brackets stay strictly inside the three components of R \\ {0, 1}.
+# The finite brackets stay strictly inside the three components of the punctured real axis.
 BRACKETS = (("-2", "-1/128"), ("1/128", "127/128"), ("129/128", "3"))
 RANGES = {
     "full": ("1/10000", "1/2"),
@@ -40,10 +41,13 @@ def _probes():
             ["sub", ["q", "1"], ["sq", ["div", ["q", "1"], ["q", "2"]]]]]
 
 
-def cases():
-    for backend in ("arb", "stdlib"):
+def cases(*, backend=None):
+    """Select just stdlib on hosts without python-flint."""
+    if backend not in (None, "arb", "stdlib"):
+        raise ValueError("unknown backend")
+    for selected in (("arb", "stdlib") if backend is None else (backend,)):
         for name, bounds in RANGES.items():
-            yield f"{backend}-{name}", ledger.Header(
+            yield f"{selected}-{name}", ledger.Header(
                 problem=ledger.Problem(
                     "Worked Example 1 / planar Lagrange equilibria / " + name,
                     ["mu"],
@@ -52,7 +56,7 @@ def cases():
                     "Probes: masses mu,1-mu, axial Fx at -2,-1/128,1/128,127/128,129/128,3 "
                     "and the squared height of the unit-circle intersections.",
                     _probes()),
-                domain=box.Box([bounds], backend=backend),
+                domain=box.Box([bounds], backend=selected),
                 claim="Count all distinct finite planar equilibria for every mass in the closed interval.",
                 excluded="なし",
                 conventions=ledger.Conventions(
@@ -61,3 +65,32 @@ def cases():
                 limits="Three axial brackets, six endpoint tests and one circle-intersection test "
                        "per mass box. No recursive inner search or depth limit (なし).",
                 budget=1, precision_bits=128)
+
+
+def classify(tile):
+    """Count roots from separated components. There is no expected-count input."""
+    mu, = en.from_box(tile)
+    one = en.point(1)
+    if sign(mu) != Sign.POS or sign(one - mu) != Sign.POS:
+        return cover.UNDECIDED("SINGULARITY")
+
+    # On each axial component Fx' = 1 + 2 U + 2 V > 0 everywhere.
+    count = 0
+    for bracket in BRACKETS:
+        left, right = (_residual(t, mu, en.point, sub, truediv, en.sq, neg) for t in bracket)
+        if sign(left) != Sign.NEG or sign(right) != Sign.POS:
+            return cover.UNDECIDED("SIGN")
+        count += 1
+
+    # With y != 0 the equations give U+V=1 and V=mu, hence r=s=1.
+    # Subtracting the two squared radii gives 2t=1.
+    t = one / en.point(2)
+    height2 = one - en.sq(t)
+    if sign(height2) != Sign.POS:
+        return cover.UNDECIDED("SIGN")
+    height = en.sqrtp(height2)
+    for y, side in ((-height, Sign.NEG), (height, Sign.POS)):
+        if sign(y) != side:
+            return cover.UNDECIDED("OVERLAP")
+        count += 1
+    return cover.DECIDED(f"roots={count}")
