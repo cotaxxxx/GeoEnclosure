@@ -1,0 +1,7 @@
+record check PASS
+physical naive
+physical domain
+physical geo
+global naive
+global domain
+global geo

@@ -1,0 +1,35 @@
+{
+  "a": {
+    "both": 3860,
+    "naive_only": 0,
+    "domain_only": 0,
+    "neither": 236,
+    "before": "naive",
+    "after": "domain",
+    "conflicts": [],
+    "nodes_saved": 303934,
+    "counted_change": 0
+  },
+  "b_given_a": {
+    "both": 3860,
+    "domain_only": 0,
+    "geo_only": 0,
+    "neither": 236,
+    "before": "domain",
+    "after": "geo",
+    "conflicts": [],
+    "nodes_saved": -265639,
+    "counted_change": 0
+  },
+  "overall": {
+    "both": 3860,
+    "naive_only": 0,
+    "geo_only": 0,
+    "neither": 236,
+    "before": "naive",
+    "after": "geo",
+    "conflicts": [],
+    "nodes_saved": 38295,
+    "counted_change": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "initial_result": "a71642d68cad768a0e8bc37264026062db03ec0b",
+  "status": "READ_BACK",
+  "pairs": {
+    "physical_naive": {
+      "both": 2820,
+      "v1_only": 0,
+      "v2_only": 1040,
+      "neither": 236,
+      "before": "v1",
+      "after": "v2",
+      "conflicts": [],
+      "nodes_saved": 34301,
+      "counted_change": 1040
+    },
+    "physical_domain": {
+      "both": 2820,
+      "v1_only": 0,
+      "v2_only": 1040,
+      "neither": 236,
+      "before": "v1",
+      "after": "v2",
+      "conflicts": [],
+      "nodes_saved": 269604,
+      "counted_change": 1040
+    },
+    "physical_geo": {
+      "both": 2820,
+      "v1_only": 0,
+      "v2_only": 1040,
+      "neither": 236,
+      "before": "v1",
+      "after": "v2",
+      "conflicts": [],
+      "nodes_saved": 816810,
+      "counted_change": 1040
+    },
+    "global_naive": {
+      "both": 1624,
+      "v1_only": 0,
+      "v2_only": 1941,
+      "neither": 531,
+      "before": "v1",
+      "after": "v2",
+      "conflicts": [],
+      "nodes_saved": 192558,
+      "counted_change": 1941
+    },
+    "global_domain": {
+      "both": 1624,
+      "v1_only": 0,
+      "v2_only": 1930,
+      "neither": 542,
+      "before": "v1",
+      "after": "v2",
+      "conflicts": [],
+      "nodes_saved": 302444,
+      "counted_change": 1930
+    },
+    "global_geo": {
+      "both": 1624,
+      "v1_only": 0,
+      "v2_only": 1930,
+      "neither": 542,
+      "before": "v1",
+      "after": "v2",
+      "conflicts": [],
+      "nodes_saved": 130162,
+      "counted_change": 1930
+    }
+  }
+}

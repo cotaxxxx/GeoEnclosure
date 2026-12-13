@@ -1,0 +1,466 @@
+{
+  "run": {
+    "grade": "DIAGNOSTIC_ONLY",
+    "judge_execution": "1082357c8900b131a0d8a2136394d0bfb1b03c9f",
+    "prereg": "TRUSS_2_1_V2_PREREG_APPROVAL",
+    "manifest": "a55e565c63f2bc419264e87c5bd53522cc128b3e846454a2ebf0bc3637020523",
+    "binary": "be0a0f0ca3b82909c24613fa53aa2849a348ea4ea8c402f8d242831206ddf95a",
+    "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "start_utc": "2026-12-13T02:11:42Z"
+  },
+  "regions": {
+    "physical": {
+      "naive": {
+        "solver": {
+          "mode": "solver",
+          "region": "physical",
+          "setting": "naive",
+          "seconds": 4.457132556,
+          "ledger_bytes": 1095035,
+          "ledger_sha256": "1dcb7fe4850600c5026b70814fda373218c16e511c3ccabc411d99de8e0c3e11",
+          "cells_sha256": "c4c2402f4ec7feb2ffeef0eee70946ac6da418d5a1414d4d03a7e2e821473fb4",
+          "newton_updates": 1097414,
+          "polar_certificates": 0,
+          "face_certificates": 8766,
+          "k_histogram": {
+            "1": 1340,
+            "3": 2520
+          },
+          "counted": 3860,
+          "undecided": 236,
+          "reasons": {
+            "depth_other": 236
+          },
+          "nodes": 778523,
+          "proposals": 138073,
+          "certificates": 9068,
+          "geometry": 64672,
+          "covered": 26118,
+          "force": 147684,
+          "krawczyk": 150949,
+          "splits": 388864
+        },
+        "reader": {
+          "mode": "reader",
+          "region": "physical",
+          "setting": "naive",
+          "seconds": 2.25726759,
+          "ledger_bytes": 1095035,
+          "ledger_sha256": "1dcb7fe4850600c5026b70814fda373218c16e511c3ccabc411d99de8e0c3e11",
+          "cells_sha256": "c4c2402f4ec7feb2ffeef0eee70946ac6da418d5a1414d4d03a7e2e821473fb4",
+          "newton_updates": null,
+          "polar_certificates": 0,
+          "face_certificates": 8766,
+          "k_histogram": {
+            "1": 1340,
+            "3": 2520
+          },
+          "counted": 3860,
+          "undecided": 236,
+          "reasons": {
+            "depth_other": 236
+          },
+          "nodes": 778523,
+          "proposals": 138073,
+          "certificates": 9068,
+          "geometry": 64672,
+          "covered": 26118,
+          "force": 147684,
+          "krawczyk": 150949,
+          "splits": 388864
+        }
+      },
+      "domain": {
+        "solver": {
+          "mode": "solver",
+          "region": "physical",
+          "setting": "domain",
+          "seconds": 3.396582748,
+          "ledger_bytes": 791475,
+          "ledger_sha256": "ab276b997fd08d1c19a5787732e1e08ed64088fcfc335f54b6bff747bbb5a9f9",
+          "cells_sha256": "f1310aaefe9687b4b1fea75f20d9e93f801ebe2936c1d04564aff3871c948f7f",
+          "newton_updates": 904338,
+          "polar_certificates": 0,
+          "face_certificates": 8784,
+          "k_histogram": {
+            "1": 1340,
+            "3": 2520
+          },
+          "counted": 3860,
+          "undecided": 236,
+          "reasons": {
+            "depth_other": 232,
+            "node_cap": 4
+          },
+          "nodes": 474589,
+          "proposals": 114154,
+          "certificates": 9079,
+          "geometry": 320,
+          "covered": 22272,
+          "force": 138702,
+          "krawczyk": 76198,
+          "splits": 236865
+        },
+        "reader": {
+          "mode": "reader",
+          "region": "physical",
+          "setting": "domain",
+          "seconds": 1.436920227,
+          "ledger_bytes": 791475,
+          "ledger_sha256": "ab276b997fd08d1c19a5787732e1e08ed64088fcfc335f54b6bff747bbb5a9f9",
+          "cells_sha256": "f1310aaefe9687b4b1fea75f20d9e93f801ebe2936c1d04564aff3871c948f7f",
+          "newton_updates": null,
+          "polar_certificates": 0,
+          "face_certificates": 8784,
+          "k_histogram": {
+            "1": 1340,
+            "3": 2520
+          },
+          "counted": 3860,
+          "undecided": 236,
+          "reasons": {
+            "depth_other": 232,
+            "node_cap": 4
+          },
+          "nodes": 474589,
+          "proposals": 114154,
+          "certificates": 9079,
+          "geometry": 320,
+          "covered": 22272,
+          "force": 138702,
+          "krawczyk": 76198,
+          "splits": 236865
+        }
+      },
+      "geo": {
+        "solver": {
+          "mode": "solver",
+          "region": "physical",
+          "setting": "geo",
+          "seconds": 5.559712421,
+          "ledger_bytes": 1057182,
+          "ledger_sha256": "63610e919fda72b93b3085eabc766ed07464ff6249dea251f53ef840a9d572c9",
+          "cells_sha256": "1aec6bdc0f91eda586a039af0c2f96f64ae86c87f2eafe7d3132851b0f8cd296",
+          "newton_updates": 1413979,
+          "polar_certificates": 0,
+          "face_certificates": 8787,
+          "k_histogram": {
+            "1": 1340,
+            "3": 2520
+          },
+          "counted": 3860,
+          "undecided": 236,
+          "reasons": {
+            "depth_other": 214,
+            "node_cap": 22
+          },
+          "nodes": 740228,
+          "proposals": 178166,
+          "certificates": 9081,
+          "geometry": 320,
+          "covered": 22132,
+          "force": 265459,
+          "krawczyk": 82394,
+          "splits": 369709
+        },
+        "reader": {
+          "mode": "reader",
+          "region": "physical",
+          "setting": "geo",
+          "seconds": 2.235437149,
+          "ledger_bytes": 1057182,
+          "ledger_sha256": "63610e919fda72b93b3085eabc766ed07464ff6249dea251f53ef840a9d572c9",
+          "cells_sha256": "1aec6bdc0f91eda586a039af0c2f96f64ae86c87f2eafe7d3132851b0f8cd296",
+          "newton_updates": null,
+          "polar_certificates": 0,
+          "face_certificates": 8787,
+          "k_histogram": {
+            "1": 1340,
+            "3": 2520
+          },
+          "counted": 3860,
+          "undecided": 236,
+          "reasons": {
+            "depth_other": 214,
+            "node_cap": 22
+          },
+          "nodes": 740228,
+          "proposals": 178166,
+          "certificates": 9081,
+          "geometry": 320,
+          "covered": 22132,
+          "force": 265459,
+          "krawczyk": 82394,
+          "splits": 369709
+        }
+      },
+      "comparison": {
+        "a": {
+          "both": 3860,
+          "naive_only": 0,
+          "domain_only": 0,
+          "neither": 236,
+          "before": "naive",
+          "after": "domain",
+          "conflicts": [],
+          "nodes_saved": 303934,
+          "counted_change": 0
+        },
+        "b_given_a": {
+          "both": 3860,
+          "domain_only": 0,
+          "geo_only": 0,
+          "neither": 236,
+          "before": "domain",
+          "after": "geo",
+          "conflicts": [],
+          "nodes_saved": -265639,
+          "counted_change": 0
+        },
+        "overall": {
+          "both": 3860,
+          "naive_only": 0,
+          "geo_only": 0,
+          "neither": 236,
+          "before": "naive",
+          "after": "geo",
+          "conflicts": [],
+          "nodes_saved": 38295,
+          "counted_change": 0
+        }
+      }
+    },
+    "global": {
+      "naive": {
+        "solver": {
+          "mode": "solver",
+          "region": "global",
+          "setting": "naive",
+          "seconds": 2.194279844,
+          "ledger_bytes": 746181,
+          "ledger_sha256": "7a370d71599c5bc020b30a48b13d5c89ea802284dd71804a060e5ee4d05c7f54",
+          "cells_sha256": "23dbd27a0c0ebe80830ae026f14258dcf76c1da83b9f881e752d3b64c7672dac",
+          "newton_updates": 480156,
+          "polar_certificates": 2167,
+          "face_certificates": 2868,
+          "k_histogram": {
+            "1": 1612,
+            "2": 1929,
+            "4": 24
+          },
+          "counted": 3565,
+          "undecided": 531,
+          "reasons": {
+            "support_clearance": 224,
+            "depth_other": 307
+          },
+          "nodes": 537653,
+          "proposals": 39984,
+          "certificates": 5892,
+          "geometry": 46204,
+          "covered": 23050,
+          "force": 135512,
+          "krawczyk": 63597,
+          "splits": 268759
+        },
+        "reader": {
+          "mode": "reader",
+          "region": "global",
+          "setting": "naive",
+          "seconds": 1.242203808,
+          "ledger_bytes": 746181,
+          "ledger_sha256": "7a370d71599c5bc020b30a48b13d5c89ea802284dd71804a060e5ee4d05c7f54",
+          "cells_sha256": "23dbd27a0c0ebe80830ae026f14258dcf76c1da83b9f881e752d3b64c7672dac",
+          "newton_updates": null,
+          "polar_certificates": 2167,
+          "face_certificates": 2868,
+          "k_histogram": {
+            "1": 1612,
+            "2": 1929,
+            "4": 24
+          },
+          "counted": 3565,
+          "undecided": 531,
+          "reasons": {
+            "support_clearance": 224,
+            "depth_other": 307
+          },
+          "nodes": 537653,
+          "proposals": 39984,
+          "certificates": 5892,
+          "geometry": 46204,
+          "covered": 23050,
+          "force": 135512,
+          "krawczyk": 63597,
+          "splits": 268759
+        }
+      },
+      "domain": {
+        "solver": {
+          "mode": "solver",
+          "region": "global",
+          "setting": "domain",
+          "seconds": 1.594935711,
+          "ledger_bytes": 520356,
+          "ledger_sha256": "6bb482294e0355047a9ce3e74d0f57ae086299166bf960553394c55e8b5cc3b2",
+          "cells_sha256": "fdb398d0c59d66af111b991d36d168e5bf6c1a75de46e285309a8d0c90073ac3",
+          "newton_updates": 318085,
+          "polar_certificates": 2183,
+          "face_certificates": 2778,
+          "k_histogram": {
+            "1": 1612,
+            "2": 1918,
+            "4": 24
+          },
+          "counted": 3554,
+          "undecided": 542,
+          "reasons": {
+            "support_clearance": 224,
+            "depth_other": 318
+          },
+          "nodes": 314752,
+          "proposals": 27132,
+          "certificates": 5806,
+          "geometry": 30586,
+          "covered": 24539,
+          "force": 55491,
+          "krawczyk": 46134,
+          "splits": 157460
+        },
+        "reader": {
+          "mode": "reader",
+          "region": "global",
+          "setting": "domain",
+          "seconds": 0.889901522,
+          "ledger_bytes": 520356,
+          "ledger_sha256": "6bb482294e0355047a9ce3e74d0f57ae086299166bf960553394c55e8b5cc3b2",
+          "cells_sha256": "fdb398d0c59d66af111b991d36d168e5bf6c1a75de46e285309a8d0c90073ac3",
+          "newton_updates": null,
+          "polar_certificates": 2183,
+          "face_certificates": 2778,
+          "k_histogram": {
+            "1": 1612,
+            "2": 1918,
+            "4": 24
+          },
+          "counted": 3554,
+          "undecided": 542,
+          "reasons": {
+            "support_clearance": 224,
+            "depth_other": 318
+          },
+          "nodes": 314752,
+          "proposals": 27132,
+          "certificates": 5806,
+          "geometry": 30586,
+          "covered": 24539,
+          "force": 55491,
+          "krawczyk": 46134,
+          "splits": 157460
+        }
+      },
+      "geo": {
+        "solver": {
+          "mode": "solver",
+          "region": "global",
+          "setting": "geo",
+          "seconds": 1.701538551,
+          "ledger_bytes": 528447,
+          "ledger_sha256": "1b454d7a5c23b58c281c5e92b9d7d6d3ed3e877d7879055d19d0c7bf0443ddd4",
+          "cells_sha256": "d85db01d8d8649eef1d41853b6fe31845605c05c42e3e547fc7937cdea3b3321",
+          "newton_updates": 314880,
+          "polar_certificates": 2167,
+          "face_certificates": 2753,
+          "k_histogram": {
+            "1": 1612,
+            "2": 1918,
+            "4": 24
+          },
+          "counted": 3554,
+          "undecided": 542,
+          "reasons": {
+            "support_clearance": 224,
+            "depth_other": 318
+          },
+          "nodes": 323727,
+          "proposals": 27599,
+          "certificates": 5780,
+          "geometry": 30587,
+          "covered": 24041,
+          "force": 61264,
+          "krawczyk": 45349,
+          "splits": 161944
+        },
+        "reader": {
+          "mode": "reader",
+          "region": "global",
+          "setting": "geo",
+          "seconds": 1.007637816,
+          "ledger_bytes": 528447,
+          "ledger_sha256": "1b454d7a5c23b58c281c5e92b9d7d6d3ed3e877d7879055d19d0c7bf0443ddd4",
+          "cells_sha256": "d85db01d8d8649eef1d41853b6fe31845605c05c42e3e547fc7937cdea3b3321",
+          "newton_updates": null,
+          "polar_certificates": 2167,
+          "face_certificates": 2753,
+          "k_histogram": {
+            "1": 1612,
+            "2": 1918,
+            "4": 24
+          },
+          "counted": 3554,
+          "undecided": 542,
+          "reasons": {
+            "support_clearance": 224,
+            "depth_other": 318
+          },
+          "nodes": 323727,
+          "proposals": 27599,
+          "certificates": 5780,
+          "geometry": 30587,
+          "covered": 24041,
+          "force": 61264,
+          "krawczyk": 45349,
+          "splits": 161944
+        }
+      },
+      "comparison": {
+        "a": {
+          "both": 3553,
+          "naive_only": 12,
+          "domain_only": 1,
+          "neither": 530,
+          "before": "naive",
+          "after": "domain",
+          "conflicts": [],
+          "nodes_saved": 222901,
+          "counted_change": -11
+        },
+        "b_given_a": {
+          "both": 3554,
+          "domain_only": 0,
+          "geo_only": 0,
+          "neither": 542,
+          "before": "domain",
+          "after": "geo",
+          "conflicts": [],
+          "nodes_saved": -8975,
+          "counted_change": 0
+        },
+        "overall": {
+          "both": 3553,
+          "naive_only": 12,
+          "geo_only": 1,
+          "neither": 530,
+          "before": "naive",
+          "after": "geo",
+          "conflicts": [],
+          "nodes_saved": 213926,
+          "counted_change": -11
+        }
+      }
+    }
+  },
+  "status": "READ_BACK"
+}

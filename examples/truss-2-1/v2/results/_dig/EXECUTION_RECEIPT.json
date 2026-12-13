@@ -1,0 +1,45 @@
+{
+  "grade": "DIAGNOSTIC_ONLY",
+  "judge_execution": "1082357c8900b131a0d8a2136394d0bfb1b03c9f",
+  "source_commit": "132c3cf8a1123a6e15f826121e43fb89062d3b99",
+  "archive_sha256": "ce6a7031f10a3f65f96cbcf1818072d13d460090f6cae94cd25545d694c196f5",
+  "first_result_commit": "a71642d68cad768a0e8bc37264026062db03ec0b",
+  "first_round_read_only": true,
+  "registration_branch": "dig/truss-2-1-v2-result-20261213",
+  "start_jst": "2026-12-13T11:11:42+09:00",
+  "end_jst": "2026-12-13T11:12:10+09:00",
+  "elapsed_seconds": 28.42755992,
+  "production_exitcode": 0,
+  "comparison_exitcode": "0",
+  "stages": [
+    {
+      "stage": "production",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-v2-production-1082357.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_V2_PRIMARY_EXECUTION_20261213_1082357/run_records/production.time.txt python3 -B pc.py results --judge-execution 1082357c8900b131a0d8a2136394d0bfb1b03c9f",
+      "start_jst": "2026-12-13T11:11:42+09:00",
+      "end_jst": "2026-12-13T11:12:10+09:00",
+      "elapsed_seconds": 28.227332149,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 39336,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    },
+    {
+      "stage": "comparison",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-v2-comparison-1082357.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_V2_PRIMARY_EXECUTION_20261213_1082357/run_records/comparison.time.txt python3 -B compare_v1.py /home/daybreak/TRUSS_2_1_V2_PRIMARY_EXECUTION_20261213_1082357/first_snapshot/examples/truss-2-1/results results results/v1_to_v2.json",
+      "start_jst": "2026-12-13T11:12:10+09:00",
+      "end_jst": "2026-12-13T11:12:10+09:00",
+      "elapsed_seconds": 0.163007372,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 28836,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    }
+  ],
+  "retried": false,
+  "entry_remeasured": false,
+  "large_ledgers_local": [],
+  "missing_expected_outputs": [],
+  "status": "COMPLETED"
+}

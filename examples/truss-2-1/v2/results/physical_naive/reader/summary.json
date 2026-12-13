@@ -1,0 +1,29 @@
+{
+  "mode": "reader",
+  "region": "physical",
+  "setting": "naive",
+  "seconds": 2.25726759,
+  "ledger_bytes": 1095035,
+  "ledger_sha256": "1dcb7fe4850600c5026b70814fda373218c16e511c3ccabc411d99de8e0c3e11",
+  "cells_sha256": "c4c2402f4ec7feb2ffeef0eee70946ac6da418d5a1414d4d03a7e2e821473fb4",
+  "newton_updates": null,
+  "polar_certificates": 0,
+  "face_certificates": 8766,
+  "k_histogram": {
+    "1": 1340,
+    "3": 2520
+  },
+  "counted": 3860,
+  "undecided": 236,
+  "reasons": {
+    "depth_other": 236
+  },
+  "nodes": 778523,
+  "proposals": 138073,
+  "certificates": 9068,
+  "geometry": 64672,
+  "covered": 26118,
+  "force": 147684,
+  "krawczyk": 150949,
+  "splits": 388864
+}

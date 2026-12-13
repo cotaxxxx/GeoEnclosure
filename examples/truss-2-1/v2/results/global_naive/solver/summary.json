@@ -1,0 +1,31 @@
+{
+  "mode": "solver",
+  "region": "global",
+  "setting": "naive",
+  "seconds": 2.194279844,
+  "ledger_bytes": 746181,
+  "ledger_sha256": "7a370d71599c5bc020b30a48b13d5c89ea802284dd71804a060e5ee4d05c7f54",
+  "cells_sha256": "23dbd27a0c0ebe80830ae026f14258dcf76c1da83b9f881e752d3b64c7672dac",
+  "newton_updates": 480156,
+  "polar_certificates": 2167,
+  "face_certificates": 2868,
+  "k_histogram": {
+    "1": 1612,
+    "2": 1929,
+    "4": 24
+  },
+  "counted": 3565,
+  "undecided": 531,
+  "reasons": {
+    "support_clearance": 224,
+    "depth_other": 307
+  },
+  "nodes": 537653,
+  "proposals": 39984,
+  "certificates": 5892,
+  "geometry": 46204,
+  "covered": 23050,
+  "force": 135512,
+  "krawczyk": 63597,
+  "splits": 268759
+}
