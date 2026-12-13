@@ -9,7 +9,14 @@
     {"name":"physical","max_load":["3/10","3/400"],"length_over_L":["4/5","6/5"]},
     {"name":"global","max_load":["3/2","3/2"],"length_over_L":null}
   ],
-  "settings": ["naive","geo"],
+  "settings": ["naive","domain","geo"],
+  "third_version": {
+    "authority":"9ed9580bed85a36930bb83f796a808cad0d290be",
+    "base":"21e5b7df534aa987be7927a07282d2d6a93d9033",
+    "domain":{"start_like":"geo","force_like":"naive","ledger_code":"d"},
+    "comparisons":{"a":["naive","domain"],"b_given_a":["domain","geo"],"overall":["naive","geo"]},
+    "entry_remeasure":false
+  },
   "grid": 64, "closed": true, "load_split": false,
   "arithmetic": "IEEE754-binary64-RN-next-outward",
   "max_nodes_per_cell": 8191, "max_depth": 32,
@@ -22,8 +29,10 @@
             "formula_points":[["3/5","4/5"],["-2/5","-3/10"],["5/4","0"],["0","1/5"]]},
   "estimates_per_solver": {
     "physical_naive":{"nodes":[600000,4500000],"minutes":[0.5,8],"ledger_MB":[1,7]},
+    "physical_domain":{"nodes":[250000,3000000],"minutes":[0.3,6],"ledger_MB":[0.5,5]},
     "physical_geo":{"nodes":[150000,1800000],"minutes":[0.2,4],"ledger_MB":[0.4,4]},
     "global_naive":{"nodes":[400000,4000000],"minutes":[0.4,8],"ledger_MB":[0.6,7]},
+    "global_domain":{"nodes":[300000,3400000],"minutes":[0.4,7],"ledger_MB":[0.5,6.5]},
     "global_geo":{"nodes":[200000,2600000],"minutes":[0.3,6],"ledger_MB":[0.4,6]}
   }
 }
