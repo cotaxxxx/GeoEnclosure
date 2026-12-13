@@ -9,8 +9,7 @@ from ._core import (decimal, integer, qstr, qtype, require, sentence, sequence,
                     typed, versions)
 from .box import Box
 
-FORMAT = "geoenclosure/0.2"
-LEGACY_FORMAT = "geoenclosure/0.1"
+FORMAT = "geoenclosure/0.3"
 GRADE = "DIAGNOSTIC_ONLY"
 REASONS = ("BOUNDARY", "SINGULARITY", "SIGN", "KRAWCZYK", "OVERLAP",
            "DEPTH", "INNER_LIMIT", "INCOMPLETE")

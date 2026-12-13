@@ -1,4 +1,4 @@
-# GeoEnclosure 0.2.0
+# GeoEnclosure 0.3.0
 
 - All output is **DIAGNOSTIC_ONLY**. The package records what interval enclosures establish under the stated assumptions. Passing self-tests or verification does not constitute a mathematical proof.
 - The AI using the package chooses what to measure. The header requires `claim`, `excluded`, `conventions` and `limits`. When there are no exclusions or no inner limits, enter the literal string `"なし"` (“none”) in the respective field.
@@ -15,18 +15,18 @@ python -m geoenclosure.selftest
 python -m geoenclosure.selftest --backend stdlib
 ```
 
-Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.2.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
+Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.3.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
 
 ```python
 import sys
-sys.path.insert(0, "geoenclosure-0.2.0.zip")
+sys.path.insert(0, "geoenclosure-0.3.0.zip")
 from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
 ```
 
 **Isolated Python.** With `python -I`, Python ignores `PYTHONPATH`. In a POSIX shell, pass the path of the trusted ZIP explicitly. Use its actual filename if the attachment was renamed. This example also works with a path containing spaces.
 
 ```sh
-python -I - "./geoenclosure-0.2.0.zip" <<'PY'
+python -I - "./geoenclosure-0.3.0.zip" <<'PY'
 from pathlib import Path
 import runpy
 import sys
@@ -38,7 +38,7 @@ runpy.run_module("geoenclosure.selftest", run_name="__main__")
 PY
 ```
 
-The 38 self-tests exercise the package using built-in examples and temporary directories. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
+The 50 self-tests exercise the package using built-in examples and temporary directories. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
 
 For Arb, run these commands from the source root.
 
@@ -54,13 +54,13 @@ python_with_pip -m pip install --target ./flintlib --only-binary=:all: --no-deps
 uv pip install --python /path/to/target/python --target ./flintlib --only-binary :all: --no-deps python-flint==0.9.0
 ```
 
-Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.2.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
+Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.3.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
 
 `python -m pip install .` has no external dependencies. `python -B build_backend.py` builds a ZIP and a wheel in `dist/` and prints their SHA-256 digests. The build uses only the standard library. The package has not been published to PyPI.
 
 `backend="auto"` prefers Arb. A wrong pinned version or unreadable FLINT version stops the run before classification. `backend="stdlib"` never imports flint. Keep the backend fixed during computation. Parallel runs that change Arb settings are outside the contract.
 
-The ledger always records `precision_bits`. On `stdlib`, changing it leaves exact rational calculations unchanged. It sets the grid spacing for irrational results of `sqrtp`, `exp` and `logp`. On `arb` it sets the working precision, which can affect even the enclosure of a rational input.
+The ledger always records `precision_bits`. On `stdlib`, changing it leaves exact rational calculations unchanged. It sets the grid spacing for irrational results of `sqrtp`, `exp`, `logp`, `sin`, `cos` and `atan`. On `arb` it sets the working precision, which can affect even the enclosure of a rational input.
 
 ## Exponential and natural logarithm
 
@@ -76,7 +76,28 @@ with en.precision(4, backend="stdlib"):
 
 The `stdlib` grid has fixed spacing 2^−p. A very small exponential may have lower bound zero. Increase p if you need a strictly positive bound for a subsequent logarithm. [API §2](API.md) explains how integer calculations certify the grid endpoints.
 
-New ledgers use `geoenclosure/0.2`. The probes `["exp",u]` and `["logp",u]` record out-of-domain inputs as `"EXP_RANGE"` and `"LOG_DOMAIN"`. These states supply no evidence. The verifier still reads original `geoenclosure/0.1` records, including published Experiment 2-2 ledgers. It rejects both new operations and both new states in 0.1. Use `logp` as the operation name. There is no `log` alias.
+The probes `["exp",u]` and `["logp",u]` record out-of-domain inputs as `"EXP_RANGE"` and `"LOG_DOMAIN"`. Use `logp` as the operation name. There is no `log` alias.
+
+## Angles in radians
+
+How many solutions does sin(θ) = 1/2 have on [0,1]? Check the signs of the residual at the endpoints and the sign of its derivative, cos(θ), over the entire interval.
+
+```python
+from geoenclosure import enclose as en
+from geoenclosure.read import Sign, sign
+
+with en.precision(32, backend="stdlib"):
+    half = en.point("1/2")
+    left = sign(en.sin(en.point(0)) - half)
+    right = sign(en.sin(en.point(1)) - half)
+    slope = sign(en.cos(en.interval(0, 1)))
+    if (left, right, slope) == (Sign.NEG, Sign.POS, Sign.POS):
+        print("Exactly one solution in [0,1].")
+```
+
+Continuity gives existence and the positive derivative gives uniqueness. On a wider interval, `en.sin` and `en.cos` include interior extrema. For example, `en.sin(en.interval(1, 2))` has upper bound 1 because the interval contains π/2. Both calls require inputs in [−1024,1024] and raise `ValueError` outside it. `en.atan` accepts any finite interval and returns the principal arctangent in radians.
+
+The writer emits `geoenclosure/0.3`. Use `["sin",u]`, `["cos",u]` and `["atan",u]` in the header for replay. Sine and cosine probes outside the allowed range yield `"TRIG_RANGE"`. A state supplies no evidence about solutions. The verifier reads 0.1 (including published Experiment 2-2 ledgers), 0.2 and 0.3 using their original rules. The angle operations and their state require 0.3. The exponential and logarithm operations and their states require at least 0.2.
 
 ## Commit the header before calculation
 
@@ -219,7 +240,11 @@ print("Total roots" if complete else "Lower bound from counted leaves", roots)
 
 **Offline use.** The ZIP includes this guide, `API.md`, `LEDGER_FORMAT.md` and the registered headers under `prereg/`. The GitHub links document the history. To check a run offline, keep its registered header and classifier, compare the planned header bytes, then use the ledger and summary together for verification. The example headers describe the package tests and acceptance runs. Create a fresh header for your own problem.
 
-The [stage E registration](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d953e03b2ce00398bef46d33e48497412928) fixes the 0.2 headers for [self-tests](prereg/v02_selftests.jsonl) and [Worked Example 1](prereg/v02_lagrange.jsonl). Each file contains three headers per backend, Arb first and stdlib second. The self-tests use the linear example, the original operations and the exponential/logarithm probes. The mass cases use `full`, `small-mass` and `near-equal` in that order. The full ranges are reserved for the research PC after authorization. Use the [0.1 snapshot](https://github.com/cotaxxxx/GeoEnclosure/tree/fc6d09435c97855c55b35a196f253d872b5e7d79/package) to reproduce the earlier registrations and builds.
+The [0.3 registration](https://github.com/cotaxxxx/GeoEnclosure/commit/7b09283d598deba58091fe943005a8cd5ba7bcac) fixes five [self-test headers](prereg/v03_selftests.jsonl) per backend, covering the linear example, arithmetic, exp/logp and the angle probes at 4 and 32 bits. The three [Worked Example 1 headers](prereg/v03_lagrange.jsonl) per backend cover `full`, `small-mass` and `near-equal`. Both files put Arb first. Full runs require separate authorization on the research PC.
+
+### Historical stage E
+
+The [stage E registration](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d953e03b2ce00398bef46d33e48497412928) fixes the 0.2 headers for [self-tests](prereg/v02_selftests.jsonl) and [Worked Example 1](prereg/v02_lagrange.jsonl). Each file contains three headers per backend, Arb first and stdlib second. The self-tests use the linear example, the original operations and the exponential/logarithm probes. The mass cases use `full`, `small-mass` and `near-equal` in that order. The full ranges are reserved for the research PC after authorization. Use the [0.2 snapshot](https://github.com/cotaxxxx/GeoEnclosure/tree/b5cd26f003ff464b86fa157fb08c15423c42ef6c/package) or the [0.1 snapshot](https://github.com/cotaxxxx/GeoEnclosure/tree/fc6d09435c97855c55b35a196f253d872b5e7d79/package) to reproduce the earlier registrations and builds.
 
 ### Historical stage 2
 

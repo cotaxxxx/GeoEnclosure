@@ -7,10 +7,11 @@ from operator import mul, truediv
 
 from ._core import bits, flint_module, precision, rational, require, select, typed, work
 from ._transcendental import exp_bounds, log_bounds
+from ._trig import atan_bounds, circular_bounds, extrema
 from .box import Box
 
 __all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box",
-           "sq", "sqrtp", "exp", "logp", "clip", "hull"]
+           "sq", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
 
 
 def _finite(x):
@@ -157,13 +158,13 @@ def _monotone(x, bounds):
     return Interval(left[0], right[1], "stdlib")
 
 
-def _exp_in_range(x):
+def _in_range(x):
     return x.lo >= -1024 and x.hi <= 1024
 
 
 def exp(x: Interval) -> Interval:
     """Enclose exp(x) on [-1024, 1024]."""
-    require(_exp_in_range(typed(x, Interval, "x")), "exp argument outside [-1024, 1024]")
+    require(_in_range(typed(x, Interval, "x")), "exp argument outside [-1024, 1024]")
     with work(x.backend):
         if x.backend == "arb":
             return _rounded(x.lo.exp(), x.hi.exp(), "arb")
@@ -177,6 +178,44 @@ def logp(x: Interval) -> Interval:
         if x.backend == "arb":
             return _rounded(x.lo.log(), x.hi.log(), "arb")
         return _monotone(x, log_bounds)
+
+
+def _circular(x, cosine):
+    require(_in_range(typed(x, Interval, "x")), "angle outside [-1024, 1024]")
+
+    def endpoint(v):
+        if x.backend == "arb":
+            value = _finite(v.cos() if cosine else v.sin())
+            return value.lower(), value.upper()
+        return circular_bounds(v, bits(), cosine)
+
+    with work(x.backend):
+        a, b = endpoint(x.lo)
+        if x.lo == x.hi:
+            return Interval(a, b, x.backend)
+        c, d = endpoint(x.hi)
+        trough, peak = extrema(*x.bounds(), cosine)
+        lo = type(a)(-1) if trough else min(a, c)
+        hi = type(b)(1) if peak else max(b, d)
+        return Interval(lo, hi, x.backend)
+
+
+def sin(x: Interval) -> Interval:
+    """Enclose sine on [-1024, 1024] radians."""
+    return _circular(x, False)
+
+
+def cos(x: Interval) -> Interval:
+    """Enclose cosine on [-1024, 1024] radians."""
+    return _circular(x, True)
+
+
+def atan(x: Interval) -> Interval:
+    """Enclose the principal arctangent in radians."""
+    with work(typed(x, Interval, "x").backend):
+        if x.backend == "arb":
+            return _rounded(x.lo.atan(), x.hi.atan(), "arb")
+        return _monotone(x, atan_bounds)
 
 
 def clip(x, y):

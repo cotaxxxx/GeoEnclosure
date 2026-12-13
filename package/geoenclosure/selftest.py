@@ -61,21 +61,50 @@ def _exp_log(backend):
                                        "Record invalid probe inputs as states."),
         budget=1, limits="なし", precision_bits=32)
 
+
+def _angles(backend, precision):
+    x, zero, large = ["axis", 0], ["q", "0"], ["q", "2048"]
+    other = ["range", "3", "4"]
+    bad_sin = ["sin", large]
+    bad_cos = ["cos", ["neg", large]]
+    log_error = ["logp", zero]
+    probes = [["sin", x], ["cos", other], ["atan", x], ["cos", x], ["sin", other],
+              ["sin", ["neg", x]], ["cos", ["range", "-1", "1"]], ["atan", large],
+              ["atan", ["sin", x]], ["sin", zero], ["cos", zero], ["atan", zero],
+              bad_sin, bad_cos, ["atan", bad_cos], ["cos", ["exp", large]],
+              ["add", bad_sin, log_error], ["add", log_error, bad_cos]]
+    return ledger.Header(
+        problem=ledger.Problem("Angles in radians", ["x"],
+                               "sin(x), cos(x), atan(x), extrema, compositions and range errors.",
+                               probes),
+        domain=box.Box([(1, 2)], backend=backend),
+        claim="Enclose the three functions and distinguish invalid inputs from intervals.",
+        excluded="なし",
+        conventions=ledger.Conventions("Both endpoints and all interior extrema included.",
+                                       "Propagate the first probe state from left to right."),
+        budget=1, limits="なし", precision_bits=precision)
+
 _REGISTERED = {
-    "arb": ("43aa912945845197b0e57e3a382a8371c98cf4cb7a203f8be224be9972d3630b",
-            "ea1d66b509f481994ea0a2ee87c4d201f3579eb22db132cac4445ae526858d28",
-            "81f6bbc216399d0f6fd5bee7a420d43e1fa835ecb244944df90c671a0501223a"),
-    "stdlib": ("fefe8248fd72b8b0ef54914ee08ffdec5f1be97e641432082c406cb80a050ab6",
-               "76429bb2cc0c33c8f05bba524491bcf197049572b9b15e166c67a99611d441ba",
-               "caa7ff196762c6b2fccc4ffdab9ad88ca5508f78f93b54cc022c801f3e1254df"),
+    "arb": ("883dd06c7d666cc8ce7777b90e79be29ab61427e76827135c173e1c64d3d6b5d",
+            "5fd6a834c64ba91ced10a70c4f3946ff8a703c014aab86fc60bb6d1e01e7f818",
+            "a4d6352235a304f5ceebc39d035fccde2c090c7dc2c70149003af3eb36c771d0",
+            "b5e5447aec6262b5ff81bfb2f5ddd305f2fe25ea2ac5ebf4f99b54f987b1d2e3",
+            "ff3d6d79b89ef4ec4c96d114511578b66e37db4f1b7b51f785e7ba0c5383ee85"),
+    "stdlib": ("1f05bca48cd80cda617bfca8ca17857d4ff794beb0a1c7fe4eb599663d1ea470",
+               "a0dff43968be4562c23954908f4dcfc61c83c488e1f310dc124b63d8911824cc",
+               "e5f6e452e39a115e71b6af5d7954a595df231f817e96b7a5e90a6be38cdd1b10",
+               "78cab02930f2aa12cad56d842504610ca899ac63fecfcf8c0c3e10e2fefde640",
+               "5ca01bb1fe3b5e1d6dc76034c9ae1ad514e663e2718707bd2aa26df4a7934274"),
 }
 
-# Complete §8 ledgers in format order (0.1, 0.2).
+# Complete §8 ledgers in format order (0.1, 0.2, 0.3).
 _EXAMPLE_SHA = {
     "arb": ("15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5",
-            "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07"),
+            "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07",
+            "93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3"),
     "stdlib": ("8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461",
-               "7cabed49037eca614688dadf5e3c53bd22e4f96075651e44276d651d10ba07f8"),
+               "7cabed49037eca614688dadf5e3c53bd22e4f96075651e44276d651d10ba07f8",
+               "c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a"),
 }
 
 
@@ -108,12 +137,13 @@ class Tests(unittest.TestCase):
         self.h = _example(self.backend)
         self.p = _probes(self.backend)
         self.e = _exp_log(self.backend)
+        self.angles = tuple(_angles(self.backend, p) for p in (4, 32))
         self.Q = qtype(self.backend)
         # Reproducible fixtures are pinned to the §8 wheel. Other FLINT builds
         # have their own version strings and cannot claim its byte-level result.
         self.reference = self.h.flint_version in (None, "3.6.0")
         if self.reference:
-            fixtures = (self.h, self.p, self.e)
+            fixtures = (self.h, self.p, self.e, *self.angles)
             for h, digest in zip(fixtures, _REGISTERED[self.backend], strict=True):
                 self.assertEqual(sha256(ledger.header_bytes(h)).hexdigest(), digest)
         context = en.precision(128, backend=self.backend)
@@ -298,8 +328,8 @@ class Tests(unittest.TestCase):
         s = cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
         if self.reference:
             digest = {
-                "arb": "5ff8a2eb1baf32a752ec11f8a858b646f32581db3461fce150cbbb948357e722",
-                "stdlib": "1b0a823fd07e7f8e8996fbe6ef6932170c733844018e674c3fb9b46b06026b80",
+                "arb": "63f7475b69204cafa93fdecf7df399505ea40e188b78b50e4bc657c94f7483af",
+                "stdlib": "cdd935e421b6442a9540bd7c8833e5748d42e5ccea73be1b1d53dad5117a4d1b",
             }
             self.assertEqual(s.ledger_sha256, digest[self.backend])
         r = check.verify(self.out, leaves=[0])
@@ -310,12 +340,15 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(check.CheckError, "probe 7 observed mismatch"):
             check.verify(self.out, leaves=[0])
 
+    def downgrade(self, minor):
+        self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.3', f'geoenclosure/0.{minor}'.encode(), 1)
+                     .replace(b'"0.3.0"', f'"0.{minor}.0"'.encode(), 1))
+        self.claims.write_bytes(self.claims.read_bytes().replace(
+            b'# GeoEnclosure 0.3', f'# GeoEnclosure 0.{minor}'.encode(), 1))
+
     def legacy_sample(self):
         self.sample()
-        self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.2', b'geoenclosure/0.1', 1)
-                     .replace(b'"0.2.0"', b'"0.1.0"', 1))
-        self.claims.write_bytes(self.claims.read_bytes().replace(
-            b'# GeoEnclosure 0.2', b'# GeoEnclosure 0.1', 1))
+        self.downgrade(1)
 
     def test_legacy_replay(self):
         self.legacy_sample()
@@ -352,6 +385,174 @@ class Tests(unittest.TestCase):
         for node in (["exp"], ["exp", x, x], ["logp"], ["logp", x, x], ["log", x]):
             with self.assertRaises(ValueError):
                 replace(self.h.problem, probes=[x, node])
+
+    def test_angle_exact(self):
+        for f, expected in ((en.sin, 0), (en.cos, 1), (en.atan, 0)):
+            self.assertEqual(f(en.point(0)).bounds(), (expected, expected))
+            with self.assertRaises(TypeError):
+                f(0)
+
+    def test_angle_monotone(self):
+        for f, a, b, increasing in ((en.sin, -1, 1, True), (en.sin, 2, 4, False),
+                                    (en.cos, -3, -1, True), (en.cos, 0, 3, False),
+                                    (en.atan, -7, 11, True), (en.atan, 1, 2**4096, True)):
+            left, right = f(en.point(a)), f(en.point(b))
+            if not increasing:
+                left, right = right, left
+            self.assertLess(left.hi, right.lo)
+            self.assertEqual(f(en.interval(a, b)), en.hull(left, right))
+
+    def test_angle_extrema(self):
+        for f, a, b, peak in ((en.sin, 1, 2, True), (en.sin, -2, -1, False),
+                              (en.sin, -5, -4, True), (en.sin, 4, 5, False),
+                              (en.cos, 3, 4, False), (en.cos, -4, -3, False),
+                              (en.cos, -7, -6, True), (en.cos, 6, 7, True),
+                              (en.cos, -1, 1, True)):
+            lo, hi = en.hull(f(en.point(a)), f(en.point(b))).bounds()
+            self.assertTrue(-1 < lo <= hi < 1)
+            self.assertEqual(f(en.interval(a, b)).bounds(), (lo, 1) if peak else (-1, hi))
+        for a, b in ((-1, 0), (0, 1)):
+            self.assertEqual(en.cos(en.interval(a, b)).hi, 1)
+        for f in (en.sin, en.cos):
+            self.assertEqual(f(en.interval(-1024, 1024)).bounds(), (-1, 1))
+
+    def test_angle_endpoint_rounding(self):
+        # At low precision the upper endpoint image can exceed one on Arb.
+        # Replace it by exactly one only when a maximum lies in the interval.
+        with en.precision(4, backend=self.backend):
+            right = en.sin(en.point("3/2"))
+            left = en.sin(en.point(1))
+            short = en.sin(en.interval(1, "3/2"))
+            self.assertEqual(short, en.hull(left, right))
+            if self.reference:
+                expected = ((self.Q(11, 16), self.Q(9, 8)) if self.backend == "arb"
+                            else (self.Q(13, 16), 1))
+                self.assertEqual(short.bounds(), expected)
+            self.assertEqual(en.sin(en.interval("3/2", "7/4")).hi, 1)
+            self.assertEqual(en.sin(en.interval("-7/4", "-3/2")).lo, -1)
+
+    def test_angle_near_critical_points(self):
+        # floor(2**256 * t), t = pi/2 or pi. At 640 bits even endpoint
+        # images just to either side are strictly separated from the extremum.
+        step = self.Q(1, 2**256)
+        with en.precision(640, backend=self.backend):
+            for f, k in (
+                (en.sin, 181885788445883162140117471388864931326696688664196214979386075558969447233092),
+                (en.cos, 363771576891766324280234942777729862653393377328392429958772151117938894466185),
+            ):
+                for direction in (1, -1):
+                    a = (k if direction == 1 else -k - 1) * step
+                    b = a + step
+                    peak = f == en.sin and direction == 1
+                    for u, v in ((a - step, a), (b, b + step)):
+                        lo, hi = f(en.interval(u, v)).bounds()
+                        self.assertTrue(-1 < lo <= hi < 1)
+                    lo, hi = f(en.interval(a, b)).bounds()
+                    self.assertEqual(hi if peak else lo, 1 if peak else -1)
+
+    def test_angle_grid(self):
+        h = self.Q(1, 2**128)
+        for q in (h, self.Q(1, 2**500)):
+            for f in (en.sin, en.atan):
+                value = f(en.point(q))
+                self.assertEqual(f(en.point(-q)), -value)
+                if self.backend == "stdlib":
+                    self.assertEqual(value.bounds(), (0, h))
+                else:
+                    self.assertTrue(0 < value.lo <= value.hi)
+            value = en.cos(en.point(q))
+            self.assertEqual(en.cos(en.point(-q)), value)
+            if self.backend == "stdlib":
+                self.assertEqual(value.bounds(), (1 - h, 1))
+            else:
+                self.assertTrue(value.lo <= 1 <= value.hi)
+
+    def test_angle_limits(self):
+        for f in (en.sin, en.cos):
+            for v in (-1024, 1024):
+                lo, hi = f(en.point(v)).bounds()
+                self.assertTrue(-1 < lo < hi < 1)
+            for x in (en.interval(-1025, 0), en.interval(0, 1025),
+                      en.point(self.Q(2049, 2)), en.point(self.Q(-2049, 2))):
+                with self.assertRaises(ValueError):
+                    f(x)
+                self.assertTrue(-2 < en.atan(x).lo <= en.atan(x).hi < 2)
+
+    def test_angle_replay(self):
+        digests = {
+            "arb": ("4fd89dec70f4ca57ac0b4e81d61ce4529870822340956a5c489ccb515cc54958",
+                    "d7a088bb5977bb661ae025e4db61dc3959fa7c3377a20334e474e8708f6df6ea"),
+            "stdlib": ("2cdfaec1364d095406b59680bb83820462997d3df96bf626f1b588a7c40be323",
+                       "57298860a3603430e517114d3b67f0f15b0f8fb8c535276987dbcc750e86f4c1"),
+        }
+        parent = self.out.parent
+        for h, digest in zip(self.angles, digests[self.backend], strict=True):
+            self.out = parent / str(h.precision_bits)
+            self.data, self.claims = self.out / "ledger.jsonl", self.out / "CLAIMS.md"
+            s = cover.run(h, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+            if self.reference:
+                self.assertEqual(s.ledger_sha256, digest)
+            r = check.verify(self.out, leaves=[0])
+            self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*12 + ("STATE_MATCH",)*6)
+            self.assertIn(b'"TRIG_RANGE","TRIG_RANGE","TRIG_RANGE","EXP_RANGE",'
+                          b'"TRIG_RANGE","LOG_DOMAIN"', self.data.read_bytes())
+            self.rewrite(lambda raw: raw.replace(b'"TRIG_RANGE"', b'"EXP_RANGE"', 1))
+            with self.assertRaisesRegex(check.CheckError, "probe 12 observed mismatch"):
+                check.verify(self.out, leaves=[0])
+
+    def test_angle_grammar(self):
+        x = ["axis", 0]
+        for op in ("sin", "cos", "atan"):
+            for node in ([op], [op, x, x], ["tan", x]):
+                with self.assertRaises(ValueError):
+                    replace(self.h.problem, probes=[x, node])
+
+    def test_angle_reject_legacy(self):
+        self.sample()
+        data, claims = self.data.read_bytes(), self.claims.read_bytes()
+        for minor in (1, 2):
+            self.data.write_bytes(data)
+            self.claims.write_bytes(claims)
+            self.downgrade(minor)
+            old_data, old_claims = self.data.read_bytes(), self.claims.read_bytes()
+            cases = [(b'["-3/8","1/8"]', b'"TRIG_RANGE"', "unknown observed state"),
+                     (f'"0.{minor}.0"'.encode(), b'"0.3.0"', "wrong package_version")]
+            for op in ("sin", "cos", "atan"):
+                # An error in the left operand must not mask illegality on the right.
+                nested = f'["add",["div",["q","1"],["q","0"]],["{op}",["axis",0]]]'
+                cases.append((b'["axis",0]', nested.encode(), op + " is invalid"))
+            for old, new, error in cases:
+                with self.subTest(minor=minor, new=new):
+                    self.data.write_bytes(old_data)
+                    self.claims.write_bytes(old_claims)
+                    self.rewrite(lambda raw: raw.replace(old, new, 1))
+                    with self.assertRaisesRegex(check.CheckError, error):
+                        check.verify(self.out)
+
+    def test_v02_replay(self):
+        self.sample()
+        self.downgrade(2)
+        r = check.verify(self.out, leaves=range(4), backend=self.backend)
+        if self.reference:
+            self.assertEqual(r.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][1])
+        self.assertEqual(r.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                    2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+        self.claims.write_bytes(self.claims.read_bytes().replace(
+            b'# GeoEnclosure 0.2', b'# GeoEnclosure 0.3', 1))
+        with self.assertRaisesRegex(check.CheckError, "CLAIMS.md"):
+            check.verify(self.out)
+
+    def test_v02_exp_log(self):
+        cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+        self.downgrade(2)
+        r = check.verify(self.out, leaves=[0])
+        self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*6 + ("STATE_MATCH",)*6)
+        if self.reference:
+            digest = {
+                "arb": "5ff8a2eb1baf32a752ec11f8a858b646f32581db3461fce150cbbb948357e722",
+                "stdlib": "1b0a823fd07e7f8e8996fbe6ef6932170c733844018e674c3fb9b46b06026b80",
+            }
+            self.assertEqual(r.summary.ledger_sha256, digest[self.backend])
 
     def test_rationals(self):
         for q in ("-0", "2/4", "1/1", "0/7", "0.5", "1e3", "02", "１", "+1", "3/0"):
@@ -428,7 +629,7 @@ class Tests(unittest.TestCase):
     def test_section_8(self):
         s = self.sample()
         if self.reference:
-            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][1])
+            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][2])
         self.assertEqual((s.calls, s.total.leaves, s.budget), (6, 4, 6))
         self.assertEqual(s.claimed.leaf_fraction, self.Q(1, 2))
         self.assertEqual(s.claimed.volume_fraction, self.Q(3, 4))

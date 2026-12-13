@@ -10,6 +10,12 @@ from ._core import PIN, integer, rational, require, sequence, typed, versions
 from .box import Box, Tile, Tiling, _Partition
 from .enclose import precision
 
+_FORMATS = {
+    "geoenclosure/0.1": ("0.1.0", 1, _probes.V01_STATES),
+    "geoenclosure/0.2": ("0.2.0", 2, _probes.V02_STATES),
+    ledger.FORMAT: (__version__, 3, _probes.STATES),
+}
+
 
 class CheckError(ValueError):
     """A malformed or inconsistent record, or an unavailable replay environment."""
@@ -33,10 +39,10 @@ def _read_header(obj, requested, replay):
     _wire.keys(obj, "type format problem domain claim excluded conventions evidence_grade "
                     "budget limits package_version backend python_flint_version "
                     "flint_version precision_bits")
-    legacy = obj["format"] == ledger.LEGACY_FORMAT
-    require(obj["type"] == "header" and (legacy or obj["format"] == ledger.FORMAT),
-            "wrong header format")
-    require(obj["package_version"] == ("0.1.0" if legacy else __version__), "wrong package_version")
+    fmt = typed(obj["format"], str, "format")
+    require(obj["type"] == "header" and fmt in _FORMATS, "wrong header format")
+    package, version, states = _FORMATS[fmt]
+    require(obj["package_version"] == package, "wrong package_version")
     backend = obj["backend"]
     require(backend in ("arb", "stdlib"), "unknown recorded backend")
     require(requested is None or requested == backend, "requested backend differs from ledger")
@@ -51,16 +57,17 @@ def _read_header(obj, requested, replay):
     # Structural verification must work even on machines without FLINT.
     domain = _box(obj["domain"], backend if replay else "stdlib")
     p = _wire.keys(obj["problem"], "name axes formula probes")
-    if legacy:
-        _probes.freeze(p["probes"], domain.dim, legacy=True)
+    if version < 3:
+        _probes.freeze(p["probes"], domain.dim, version=version)
     c = _wire.keys(obj["conventions"], "boundaries singularities")
     excluded = obj["excluded"]
     if isinstance(excluded, list):
         excluded = [ledger.Exclusion(**_wire.keys(e, "code where reason")) for e in excluded]
-    return ledger.Header(problem=ledger.Problem(**p), domain=domain, claim=obj["claim"],
-                         excluded=excluded, conventions=ledger.Conventions(**c),
-                         budget=obj["budget"], limits=obj["limits"],
-                         evidence_grade=obj["evidence_grade"], precision_bits=obj["precision_bits"])
+    h = ledger.Header(problem=ledger.Problem(**p), domain=domain, claim=obj["claim"],
+                      excluded=excluded, conventions=ledger.Conventions(**c),
+                      budget=obj["budget"], limits=obj["limits"],
+                      evidence_grade=obj["evidence_grade"], precision_bits=obj["precision_bits"])
+    return h, states
 
 
 def _read_leaf(obj, header, codes, states):
@@ -105,9 +112,7 @@ def _verify(data_path, claims_path, selected, backend):
             first = stream.readline()
             digest.update(first)
             record = _wire.load_line(first)
-            h = _read_header(record, backend, bool(selected))
-            legacy = record["format"] == ledger.LEGACY_FORMAT
-            states = _probes.LEGACY_STATES if legacy else _probes.STATES
+            h, states = _read_header(record, backend, bool(selected))
             codes = ledger._codes(h)
             partition = _Partition(h.domain)
             tally = ledger._Tally(h)

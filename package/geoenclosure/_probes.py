@@ -3,15 +3,18 @@
 from operator import add, mul, neg, sub, truediv
 
 from ._core import qstr, integer, rational, require, sequence, typed
-from .enclose import _exp_in_range, clip, exp, from_box, hull, interval, logp, point, sq, sqrtp
+from .enclose import (_in_range, atan, clip, cos, exp, from_box, hull, interval,
+                      logp, point, sin, sq, sqrtp)
 
-UNARY = {"neg": neg, "abs": abs, "sq": sq, "sqrtp": sqrtp, "exp": exp, "logp": logp}
+UNARY = {"neg": neg, "abs": abs, "sq": sq, "sqrtp": sqrtp, "exp": exp, "logp": logp,
+         "sin": sin, "cos": cos, "atan": atan}
 BINARY = {"add": add, "sub": sub, "mul": mul, "div": truediv, "clip": clip, "hull": hull}
-LEGACY_STATES = ("DIV_ZERO", "SQRT_DOMAIN", "EMPTY")
-STATES = LEGACY_STATES + ("EXP_RANGE", "LOG_DOMAIN")
+V01_STATES = ("DIV_ZERO", "SQRT_DOMAIN", "EMPTY")
+V02_STATES = V01_STATES + ("EXP_RANGE", "LOG_DOMAIN")
+STATES = V02_STATES + ("TRIG_RANGE",)
 
 
-def freeze(probes, dim, *, legacy=False):
+def freeze(probes, dim, *, version=3):
     found_axis = False
 
     def expression(node):
@@ -29,7 +32,9 @@ def freeze(probes, dim, *, legacy=False):
             values = [rational(typed(v, str, "probe Q"), "stdlib") for v in node[1:]]
             require(values[0] <= values[-1], "reversed probe range")
             return node
-        require(not legacy or op not in ("exp", "logp"), f"{op} is invalid in format 0.1")
+        require(version >= 2 or op not in ("exp", "logp"), f"{op} is invalid in format 0.1")
+        require(version >= 3 or op not in ("sin", "cos", "atan"),
+                f"{op} is invalid in format 0.{version}")
         require(op in UNARY or op in BINARY, f"unknown operation {op!r}")
         sequence(node, op, 2 if op in UNARY else 3)
         return (op, *(expression(child) for child in node[1:]))
@@ -56,10 +61,12 @@ def observe(probes, box):
         if op in UNARY:
             if op == "sqrtp" and left.lo < 0:
                 return "SQRT_DOMAIN"
-            if op == "exp" and not _exp_in_range(left):
+            if op == "exp" and not _in_range(left):
                 return "EXP_RANGE"
             if op == "logp" and left.lo <= 0:
                 return "LOG_DOMAIN"
+            if op in ("sin", "cos") and not _in_range(left):
+                return "TRIG_RANGE"
             return UNARY[op](left)
         right = evaluate(node[2])
         if isinstance(right, str):
