@@ -23,7 +23,22 @@ sys.path.insert(0, "geoenclosure-0.2.0.zip")
 from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
 ```
 
-The tests use temporary directories. Success requires a final `FAILURES 0` and exit status 0.
+**Isolated Python.** With `python -I`, Python ignores `PYTHONPATH`. In a POSIX shell, pass the path of the trusted ZIP explicitly. Use its actual filename if the attachment was renamed. This example also works with a path containing spaces.
+
+```sh
+python -I - "./geoenclosure-0.2.0.zip" <<'PY'
+from pathlib import Path
+import runpy
+import sys
+
+archive = Path(sys.argv[1]).resolve(strict=True)
+sys.path.insert(0, str(archive))
+sys.argv = ["geoenclosure.selftest", "--backend", "stdlib"]
+runpy.run_module("geoenclosure.selftest", run_name="__main__")
+PY
+```
+
+The 38 self-tests exercise the package using built-in examples and temporary directories. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
 
 For Arb, run these commands from the source root.
 
@@ -45,6 +60,8 @@ Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.2.0.zip" /path/to/target
 
 `backend="auto"` prefers Arb. A wrong pinned version or unreadable FLINT version stops the run before classification. `backend="stdlib"` never imports flint. Keep the backend fixed during computation. Parallel runs that change Arb settings are outside the contract.
 
+The ledger always records `precision_bits`. On `stdlib`, changing it leaves exact rational calculations unchanged. It sets the grid spacing for irrational results of `sqrtp`, `exp` and `logp`. On `arb` it sets the working precision, which can affect even the enclosure of a rational input.
+
 ## Exponential and natural logarithm
 
 Both backends support `enclose.exp` on [−1024,1024] and `enclose.logp` on strictly positive intervals. The interval calls raise `ValueError` outside these domains. Here is a small example using the pure Python backend.
@@ -64,6 +81,10 @@ New ledgers use `geoenclosure/0.2`. The probes `["exp",u]` and `["logp",u]` reco
 ## Commit the header before calculation
 
 A ledger hash alone cannot show when the declaration was made. For the acceptance problems, **commit one header line to Git for each problem, range and backend before computing, and retain the timestamp and digest**. We recommend this procedure for other uses as well. The caller manages Git. The package runs offline and never changes the repository automatically.
+
+**Choosing limits.** First register a small pilot range with its own provisional budget and depth limit. Include a difficult boundary if possible. Record the calls used, the depths reached and the reasons for undecided leaves. Use these measurements to choose the full run's `budget` and `limits`. Commit the full header before that run and keep the pilot output separate. If you change a limit, register a new header.
+
+**Multiple tasks.** Give each problem its own header and output directory, for example `task1/header.jsonl` and `task1/result/`, then `task2/header.jsonl` and `task2/result/`. Use separate subdirectories for different ranges or backends. We recommend committing all planned headers together with the problem definitions and classifier code, including shared helpers. In the example below, use the corresponding Git path for each task, such as `ref + ":task1/header.jsonl"`.
 
 For example, consider a scalar equation on a positive interval. Save the following as `problem.py`.
 
@@ -126,7 +147,6 @@ print(report.replay)
 **Outer classification counts are comparable only within the same problem definition.** Moving a position search or other work inside one `classify` call can make the outer count look smaller. Specify inner call and depth limits and the unit they apply to in `limits`. Enforce them in the problem code. The outer `budget` also charges one call for a split at an internal node. On exhaustion, every unvisited box remains undecided with reason `BUDGET`.
 
 - `NO_SOLUTION` is a claimed answer. Use `EXCLUDED` only if the entire box falls within a predeclared exclusion.
-- Both adjacent boxes enclose their shared face. Manage root ownership in the problem conventions and classifier. Never add counts obtained for separate parameter ranges.
 - `check.verify("result")` checks structure and accounting using only the two files and rational arithmetic. This works even if Arb is absent. Structure-only verification returns rational quantities as Fraction values.
 - `leaves=[...]` replays just the selected observations with the same backend, precision and, for Arb, both versions. It distinguishes `INTERVAL_MATCH` from `STATE_MATCH` and reports `NOT_EVALUATED` for unvisited leaves. Review the validity of the classification and the truth of exclusion conditions separately.
 
@@ -136,7 +156,9 @@ Report the fraction of the budget used as `summary.calls / summary.budget`. For 
 
 Consider all real solutions of `F1 = x² + y² − 2 = 0` and `F2 = xy − 1 = 0` in [−2, 2]². The Jacobian determinant `2(x² − y²)` vanishes at the points of tangency. There are two ways to handle these roots.
 
-**Keep unresolved leaves.** If the Krawczyk test is inconclusive, split further or leave the box undecided. Use `cover.UNDECIDED("SINGULARITY")` when a possible singularity prevents a decision, or `cover.UNDECIDED("DEPTH")` when the declared depth limit stops the search. If every other leaf is `NO_SOLUTION`, the claim is that there are no solutions outside the undecided leaves. The ledger gives no root count for those leaves.
+**Keep unresolved leaves.** If the Krawczyk test is inconclusive, split further or leave the box undecided. Record the immediate reason for stopping. We recommend `cover.UNDECIDED("DEPTH")` if the depth cap prevents another split, even when Krawczyk also returned `UNKNOWN`. Use `cover.UNDECIDED("SINGULARITY")` if a singularity check stops the search earlier. An inconclusive Krawczyk test alone cannot establish singularity. If every other leaf is `NO_SOLUTION`, the claim is that there are no solutions outside the undecided leaves. The ledger gives no root count for those leaves.
+
+**Watch the midpoints.** Bisecting [−2, 2] gives a cut at 0, then bisecting [0, 2] gives a cut at 1. Doing this on both axes puts (1, 1) at a vertex shared by four leaves. Further bisection cannot make it an interior point. You can shift the initial box if you still cover the original domain and account for any added region, or change what you measure as below. Moving the grid alone cannot cure a singular Jacobian.
 
 **Change what you measure by an exact reduction.** Since `F1 − 2F2 = (x − y)²`, every real solution has `x = y = t` and `t² = 1`. Conversely, either value `t = ±1` gives a solution `(t,t)` of both equations. On a box X × Y, the possible t values lie in the intersection I of X and Y. Split at x = 0. The two intersections are [−2, 0] and [0, 2]. On each, `t² − 1` is strictly monotone with opposite signs at the endpoints. Each box therefore has one interior root, for a total of two.
 
@@ -168,9 +190,14 @@ def depth(domain, tile):
     return level
 ```
 
-### Count distinct roots across leaves
+### When can you add root counts?
 
-For a partition of the **root search space**, use this conservative rule for shared faces. Assign `roots=k` only after establishing that the closed leaf has exactly k roots and all are strictly inside it. For example, `KStatus.UNIQUE_ROOT` requires a strictly interior Krawczyk image and a contraction bound below 1. Use `NO_SOLUTION` only when the entire closed leaf is root-free. If a root may lie on a shared face, leave the affected leaves undecided until ownership is resolved. Never sum root counts across parameter cells.
+| What the boxes partition | How to read `roots=k` |
+|---|---|
+| Position space for one fixed problem | Add the counts under the interior-root rule below. The sum is the total only when both excluded and undecided leaf counts are zero. Otherwise it is a lower bound from the counted leaves. |
+| Parameter space for a family of problems | Never add counts across cells. Each k applies separately at every parameter in that cell, including shared faces. Two adjacent cells with `roots=2` still describe two roots per parameter. |
+
+For position boxes, assign `roots=k` only after establishing that the closed leaf has exactly k roots and all are strictly inside it. For example, `KStatus.UNIQUE_ROOT` requires a strictly interior Krawczyk image and a contraction bound below 1. Use `NO_SOLUTION` only when the entire closed leaf is root-free. If a root may lie on a shared face, leave the affected leaves undecided until ownership is resolved.
 
 `CLAIMS.md` summarizes leaves and volumes. To count roots, use `summary` from `cover.run` or `check.verify("result").summary`. Each group in `summary.breakdown` can represent several leaves. Multiply its `roots=k` value by the number of leaves in that group. `NO_SOLUTION` contributes zero.
 
@@ -188,12 +215,12 @@ complete = summary.excluded.leaves == 0 and summary.undecided.leaves == 0
 print("Total roots" if complete else "Lower bound from counted leaves", roots)
 ```
 
-Under the shared-face rule above, the sum is the total only if both excluded and undecided leaf counts are zero. Otherwise it gives a lower bound from the counted leaves alone.
-
 ## Registration and scope
+
+**Offline use.** The ZIP includes this guide, `API.md`, `LEDGER_FORMAT.md` and the registered headers under `prereg/`. The GitHub links document the history. To check a run offline, keep its registered header and classifier, compare the planned header bytes, then use the ledger and summary together for verification. The example headers describe the package tests and acceptance runs. Create a fresh header for your own problem.
 
 The [stage E registration](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d953e03b2ce00398bef46d33e48497412928) fixes the 0.2 headers for [self-tests](prereg/v02_selftests.jsonl) and [Worked Example 1](prereg/v02_lagrange.jsonl). Each file contains three headers per backend, Arb first and stdlib second. The self-tests use the linear example, the original operations and the exponential/logarithm probes. The mass cases use `full`, `small-mass` and `near-equal` in that order. The full ranges are reserved for the research PC after authorization. Use the [0.1 snapshot](https://github.com/cotaxxxx/GeoEnclosure/tree/fc6d09435c97855c55b35a196f253d872b5e7d79/package) to reproduce the earlier registrations and builds.
 
 ### Historical stage 2
 
-The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) and [operation tests](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) were preregistered for both backends. Self-tests use these small examples and synthetic failure cases. They do not run the full acceptance problems. The [initial estimate for 2-1](ESTIMATE_STAGE2.md) is subject to revision after small-scale measurements.
+The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) uses `x − 3/8` on [0, 1] to exercise all three accounting categories. The [operation tests](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) check interval arithmetic, empty intersections and domain errors. Both sets of original 0.1 headers are included as `prereg/selftest_*.jsonl` and `prereg/probes_*.jsonl`. The self-tests do not run the full acceptance problems. The [initial estimate for 2-1](ESTIMATE_STAGE2.md) is subject to revision after small-scale measurements.

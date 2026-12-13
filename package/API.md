@@ -12,6 +12,8 @@
 
 This contract follows the [approved design](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/448d435b3ba34dfba82f3b0ffcbe29a75abd1dd3/docs/ge_tool_20261213/DESIGN_GE_TOOL_v0_1_20261213.md) (SHA-256 `dadebcc0c8f55cc2d1fcd85ae16aeb812a8d0870d4a0096f670148a347cd2caa`) with the additional ruling above for dependencies and backends. [LEDGER_FORMAT.md](LEDGER_FORMAT.md) governs file interpretation and verification. This specification gives types and call contracts. Implementation and test records are separate.
 
+**Offline guide to the design decisions.** The ZIP contains the full call contracts here and the record rules in `LEDGER_FORMAT.md`. The external links give their provenance. The original design separates the caller's classification from bisection, accounting and replay. It keeps excluded and undecided boxes in the denominator. The backend ruling permits an offline standard-library run and requires replay on the recorded backend. The stage E addendum adds `exp` and `logp` on both backends (§2) and their probes in format 0.2 (§6). The verifier still reads 0.1 (§7).
+
 ## Backend selection
 
 Before computation, `backend="auto"` prefers `arb` if available and selects `stdlib` if python-flint is absent. The caller can explicitly request `"arb"` or `"stdlib"`. Stop before classification with a reason if the selected Arb installation differs from the pinned version, version information is unavailable or an explicitly requested backend is unavailable. Explicit `stdlib` works independently of any Arb installation. Never switch backends during a search or replay. Record the actual backend in the ledger. Never record `"auto"`. New boxes created with `"auto"` during a computation inherit its selected backend.
@@ -41,6 +43,8 @@ Reject duplication or omission even when volume agrees. The problem's boundary c
 ## 2. `geoenclosure.enclose` — endpoint enclosures
 
 An `Interval` is a finite closed interval, possibly a point. Its `lo` and `hi` are outward-rounded radius-zero `flint.arb` values on `arb` and `Fraction` values on `stdlib`. Never mix intervals from different backends. For either backend, `precision_bits` is an integer p ≥ 2 with default 128. It means Arb working precision on `arb` and the number of fractional binary grid bits for irrational results of `sqrtp`, `exp` and `logp` on `stdlib`.
+
+The header records p even when every operation on `stdlib` is exact over the rationals. In this case changing p changes the header bytes and ledger digest but leaves the arithmetic results unchanged. On `arb`, even the conversion of a rational such as 1/3 can depend on p.
 
 | Public type or function | Contract |
 |---|---|
