@@ -1,0 +1,107 @@
+{
+  "grade": "DIAGNOSTIC_ONLY",
+  "source_commit": "522d3ced76433f6f79ce6fcb334f1b8a25f18674",
+  "environment_approval": "2e1b6f571b5ed6eb847fcaeb441a29d9672752bf",
+  "fix1_sha256": "851a0631a74e9d1017b9443f941ca7e56188f621d0b56eba3e0ee403c29f351a",
+  "old_zip_sha256": "35f7ef14470c148b32315b4a401822147ac178a5f683c957093db33a1d10a4f1",
+  "registration_base": "f9ab37fa01f419e31d4e1148b0fd988708a3f937",
+  "registration_branch": "muse/truss-2-1-check-20261213",
+  "python_environment": {
+    "python_path": "/home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python",
+    "python_version": "3.12.16 (main, Dec  1 2026, 15:53:36) [Clang 23.1.3 ]",
+    "numpy_version": "2.3.5",
+    "numpy_path": "/home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/lib/python3.12/site-packages/numpy/__init__.py",
+    "prefix": "/home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime",
+    "installed_or_modified": false
+  },
+  "prior_preflight_stop": {
+    "date_jst": "2026-12-13",
+    "reason": "system python3 had no numpy; ModuleNotFoundError",
+    "production_invocations": 0,
+    "installation_attempted": false,
+    "approval_for_existing_environment": "522d3ced76433f6f79ce6fcb334f1b8a25f18674"
+  },
+  "start_jst": "2026-12-13T10:01:18+09:00",
+  "end_jst": "2026-12-13T10:09:05+09:00",
+  "elapsed_seconds": 466.531026964,
+  "exitcode": 0,
+  "stages": [
+    {
+      "stage": "solver_case1",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-muse-solver_case1-522d3ce.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/run_records/solver_case1.time.txt /home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python -B solver.py --case 1 --out solver_case1.jsonl",
+      "start_jst": "2026-12-13T10:01:18+09:00",
+      "end_jst": "2026-12-13T10:02:29+09:00",
+      "elapsed_seconds": 70.541016475,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 35916,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    },
+    {
+      "stage": "solver_case2",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-muse-solver_case2-522d3ce.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/run_records/solver_case2.time.txt /home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python -B solver.py --case 2 --out solver_case2.jsonl",
+      "start_jst": "2026-12-13T10:02:29+09:00",
+      "end_jst": "2026-12-13T10:04:51+09:00",
+      "elapsed_seconds": 141.96458695,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 79364,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    },
+    {
+      "stage": "reader_case1",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-muse-reader_case1-522d3ce.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/run_records/reader_case1.time.txt /home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python -B reader.py --case 1 --out reader_case1.jsonl",
+      "start_jst": "2026-12-13T10:04:51+09:00",
+      "end_jst": "2026-12-13T10:06:11+09:00",
+      "elapsed_seconds": 80.251874274,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 51228,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    },
+    {
+      "stage": "reader_case2",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-muse-reader_case2-522d3ce.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/run_records/reader_case2.time.txt /home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python -B reader.py --case 2 --out reader_case2.jsonl",
+      "start_jst": "2026-12-13T10:06:11+09:00",
+      "end_jst": "2026-12-13T10:09:05+09:00",
+      "elapsed_seconds": 173.601166029,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 97552,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    },
+    {
+      "stage": "compare_case1",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-muse-compare_case1-522d3ce.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/run_records/compare_case1.time.txt /home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python -B compare.py solver_case1.jsonl reader_case1.jsonl map_case1.svg",
+      "start_jst": "2026-12-13T10:09:05+09:00",
+      "end_jst": "2026-12-13T10:09:05+09:00",
+      "elapsed_seconds": 0.075170652,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 35800,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    },
+    {
+      "stage": "compare_case2",
+      "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-muse-compare_case2-522d3ce.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/run_records/compare_case2.time.txt /home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python -B compare.py solver_case2.jsonl reader_case2.jsonl map_case2.svg",
+      "start_jst": "2026-12-13T10:09:05+09:00",
+      "end_jst": "2026-12-13T10:09:05+09:00",
+      "elapsed_seconds": 0.070978505,
+      "exitcode": 0,
+      "maximum_resident_set_size_kib": 32428,
+      "attempts": 1,
+      "memory_limit_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    }
+  ],
+  "retried": false,
+  "entrance_executed": false,
+  "modified_original_files": [],
+  "missing_expected_outputs": [],
+  "status": "COMPLETED"
+}

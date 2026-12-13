@@ -1,0 +1,1 @@
+{"implementation": "solver", "case": 2, "grid": 64, "cells": 4096, "counts_by_k": {"1": 1612, "2": 536}, "undecided": 1948, "undecided_reasons": {"support": 4, "min_width": 1944}, "total_decisions": 13864992, "seconds": 141.876, "note": "前提つきの区間演算の診断。証明ではない。"}

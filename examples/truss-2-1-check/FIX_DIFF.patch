@@ -1,0 +1,372 @@
+--- a/solver.py
++++ b/solver.py
+@@ -220,23 +220,47 @@
+     return j
+ 
+ 
++
++def g_interval_point(boxes):
++    """Interval enclosure of g(m) at box midpoints m (width-0 box [m, m]).
++
++    L0 enclosed by [L0_LO, L0_HI]; widen after every operation.
++    Returns (gxlo, gxhi, gylo, gyhi).
++    """
++    mx = (boxes[:, 0] + boxes[:, 1]) / 2.0
++    my = (boxes[:, 2] + boxes[:, 3]) / 2.0
++    point = np.stack([mx, mx, my, my], axis=1)
++    rs = r_intervals(point)
++    us = u_intervals(point, rs)
++    gxlo, gxhi = widen(2.0 * mx, 2.0 * mx)
++    gylo, gyhi = widen(2.0 * my, 2.0 * my)
++    for k in range(2):
++        uxlo, uxhi, uylo, uyhi = us[k]
++        txlo, txhi = mul_iv(np.full(len(boxes), L0_LO), np.full(len(boxes), L0_HI), uxlo, uxhi)
++        tylo, tyhi = mul_iv(np.full(len(boxes), L0_LO), np.full(len(boxes), L0_HI), uylo, uyhi)
++        gxlo, gxhi = widen(gxlo - txhi, gxhi - txlo)
++        gylo, gyhi = widen(gylo - tyhi, gyhi - tylo)
++    return gxlo, gxhi, gylo, gyhi
++
++
+ def krawczyk_batch(boxes, px, py, j_iv):
+     """Return K intervals (n,2,2) and ok mask. px, py are (lo,hi) load cell."""
+     xlo, xhi, ylo, yhi = boxes[:, 0], boxes[:, 1], boxes[:, 2], boxes[:, 3]
+     mx = (xlo + xhi) / 2.0
+     my = (ylo + yhi) / 2.0
+     with np.errstate(divide="ignore", invalid="ignore"):
+-        gmx, gmy = g_point(mx, my)
++        gmlo_x, gmhi_x, gmlo_y, gmhi_y = g_interval_point(boxes)
+         jm = jacobian_point(mx, my)
+     det = jm[:, 0, 0] * jm[:, 1, 1] - jm[:, 0, 1] * jm[:, 1, 0]
+-    ok = np.isfinite(det) & (det != 0.0) & np.isfinite(gmx) & np.isfinite(gmy)
++    ok = (np.isfinite(det) & (det != 0.0) & np.isfinite(gmlo_x) &
++          np.isfinite(gmhi_x) & np.isfinite(gmlo_y) & np.isfinite(gmhi_y))
+     y_inv = np.zeros_like(jm)
+     y_inv[ok, 0, 0] = jm[ok, 1, 1] / det[ok]
+     y_inv[ok, 0, 1] = -jm[ok, 0, 1] / det[ok]
+     y_inv[ok, 1, 0] = -jm[ok, 1, 0] / det[ok]
+     y_inv[ok, 1, 1] = jm[ok, 0, 0] / det[ok]
+-    fmlo = np.stack([gmx - px[1], gmy - py[1]], axis=1)
+-    fmhi = np.stack([gmx - px[0], gmy - py[0]], axis=1)
++    fmlo = np.stack([gmlo_x - px[1], gmlo_y - py[1]], axis=1)
++    fmhi = np.stack([gmhi_x - px[0], gmhi_y - py[0]], axis=1)
+     fmlo, fmhi = widen(fmlo, fmhi)
+     dlo = np.stack([xlo - mx, ylo - my], axis=1)
+     dhi = np.stack([xhi - mx, yhi - my], axis=1)
+@@ -248,22 +272,21 @@
+         hi = np.zeros(len(boxes))
+         for jj in range(2):
+             v = np.stack([y_inv[:, i, jj] * fmlo[:, jj], y_inv[:, i, jj] * fmhi[:, jj]])
+-            lo += np.min(v, axis=0)
+-            hi += np.max(v, axis=0)
+-        klo[:, i] = mid[:, i] - hi
+-        khi[:, i] = mid[:, i] - lo
++            vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++            lo, hi = widen(lo + vlo, hi + vhi)
++        klo[:, i], khi[:, i] = widen(mid[:, i] - hi, mid[:, i] - lo)
+         for jj in range(2):
+             mlo = np.full(len(boxes), 1.0 if i == jj else 0.0)
+             mhi = mlo.copy()
+             for kk in range(2):
+                 v = np.stack([y_inv[:, i, kk] * j_iv[:, kk, jj, 0],
+                               y_inv[:, i, kk] * j_iv[:, kk, jj, 1]])
+-                mlo -= np.max(v, axis=0)
+-                mhi -= np.min(v, axis=0)
++                vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++                mlo, mhi = widen(mlo - vhi, mhi - vlo)
+             v = np.stack([mlo * dlo[:, jj], mlo * dhi[:, jj],
+                           mhi * dlo[:, jj], mhi * dhi[:, jj]])
+-            klo[:, i] += np.min(v, axis=0)
+-            khi[:, i] += np.max(v, axis=0)
++            vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++            klo[:, i], khi[:, i] = widen(klo[:, i] + vlo, khi[:, i] + vhi)
+     klo, khi = widen(klo, khi)
+     k = np.stack([klo, khi], axis=2)
+     ok = ok & np.all(np.isfinite(k), axis=(1, 2))
+@@ -428,6 +451,33 @@
+     return gx, gy
+ 
+ 
++
++def _scalar_g_interval_point(box):
++    """Interval enclosure of g(m) at the midpoint m of box (width-0 box [m, m]).
++
++    L0 enclosed by [L0_LO, L0_HI]; widen after every operation.
++    Returns ((gxlo, gxhi), (gylo, gyhi)) or None near a support.
++    """
++    mx = (box[0] + box[1]) / 2.0
++    my = (box[2] + box[3]) / 2.0
++    point = (mx, mx, my, my)
++    rs = scalar_r_intervals(point)
++    if any(r[0] <= 0.0 for r in rs):
++        return None
++    us = _scalar_u_intervals(point, rs)
++    gx = _w1(2.0 * mx, 2.0 * mx)
++    gy = _w1(2.0 * my, 2.0 * my)
++    for k in range(2):
++        uxlo, uxhi, uylo, uyhi = us[k]
++        tx = _mul1(L0_LO, L0_HI, uxlo, uxhi)
++        ty = _mul1(L0_LO, L0_HI, uylo, uyhi)
++        gx = _w1(gx[0] - tx[1], gx[1] - tx[0])
++        gy = _w1(gy[0] - ty[1], gy[1] - ty[0])
++    if not all(math.isfinite(v) for pair in (gx, gy) for v in pair):
++        return None
++    return gx, gy
++
++
+ def scalar_krawczyk(box, px, py):
+     """box = (xlo,xhi,ylo,yhi). Return K as ((lo,hi),(lo,hi)) or None."""
+     xlo, xhi, ylo, yhi = box
+@@ -454,7 +504,7 @@
+     j_iv = [(j_iv[e][0], j_iv[e][1]) for e in range(3)]
+     mx = (xlo + xhi) / 2.0
+     my = (ylo + yhi) / 2.0
+-    g = _scalar_g_point(mx, my)
++    g = _scalar_g_interval_point(box)
+     jm = _scalar_jacobian_point(mx, my)
+     if g is None or jm is None:
+         return None
+@@ -462,7 +512,7 @@
+     if det == 0.0 or not math.isfinite(det):
+         return None
+     y_inv = ((jm[1][1] / det, -jm[0][1] / det), (-jm[1][0] / det, jm[0][0] / det))
+-    fm = [_w1(g[0] - px[1], g[0] - px[0]), _w1(g[1] - py[1], g[1] - py[0])]
++    fm = [_w1(g[0][0] - px[1], g[0][1] - px[0]), _w1(g[1][0] - py[1], g[1][1] - py[0])]
+     jmat = ((j_iv[0], j_iv[1]), (j_iv[1], j_iv[2]))
+     d = [(xlo - mx, xhi - mx), (ylo - my, yhi - my)]
+     mid = (mx, my)
+@@ -471,19 +521,18 @@
+         lo_ = hi_ = 0.0
+         for jj in range(2):
+             v = (y_inv[i][jj] * fm[jj][0], y_inv[i][jj] * fm[jj][1])
+-            lo_ += min(v)
+-            hi_ += max(v)
+-        klo = mid[i] - hi_
+-        khi = mid[i] - lo_
++            vlo, vhi = _w1(min(v), max(v))
++            lo_, hi_ = _w1(lo_ + vlo, hi_ + vhi)
++        klo, khi = _w1(mid[i] - hi_, mid[i] - lo_)
+         for jj in range(2):
+             mlo = mhi = 1.0 if i == jj else 0.0
+             for kk in range(2):
+                 v = (y_inv[i][kk] * jmat[kk][jj][0], y_inv[i][kk] * jmat[kk][jj][1])
+-                mlo -= max(v)
+-                mhi -= min(v)
++                vlo, vhi = _w1(min(v), max(v))
++                mlo, mhi = _w1(mlo - vhi, mhi - vlo)
+             v = (mlo * d[jj][0], mlo * d[jj][1], mhi * d[jj][0], mhi * d[jj][1])
+-            klo += min(v)
+-            khi += max(v)
++            vlo, vhi = _w1(min(v), max(v))
++            klo, khi = _w1(klo + vlo, khi + vhi)
+         k_out.append(_w1(klo, khi))
+     if not all(math.isfinite(v) for pair in k_out for v in pair):
+         return None
+@@ -675,17 +724,17 @@
+             mx = (xlo + xhi) / 2.0
+             my = (ylo + yhi) / 2.0
+             with np.errstate(divide="ignore", invalid="ignore"):
+-                gmx, gmy = g_point(mx, my)
++                gmlo_x, gmhi_x, gmlo_y, gmhi_y = g_interval_point(boxes)
+             dlo = np.stack([xlo - mx, ylo - my], axis=1)
+             dhi = np.stack([xhi - mx, yhi - my], axis=1)
+-            mv_lo = np.stack([gmx, gmy], axis=1).copy()
+-            mv_hi = mv_lo.copy()
++            mv_lo = np.stack([gmlo_x, gmlo_y], axis=1)
++            mv_hi = np.stack([gmhi_x, gmhi_y], axis=1)
+             for i in range(2):
+                 for jj in range(2):
+                     v = np.stack([j_iv[:, i, jj, 0] * dlo[:, jj], j_iv[:, i, jj, 0] * dhi[:, jj],
+                                   j_iv[:, i, jj, 1] * dlo[:, jj], j_iv[:, i, jj, 1] * dhi[:, jj]])
+-                    mv_lo[:, i] += np.min(v, axis=0)
+-                    mv_hi[:, i] += np.max(v, axis=0)
++                    vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++                    mv_lo[:, i], mv_hi[:, i] = widen(mv_lo[:, i] + vlo, mv_hi[:, i] + vhi)
+             mv_lo, mv_hi = widen(mv_lo, mv_hi)
+             finite_mv = np.all(np.isfinite(mv_lo), axis=1) & np.all(np.isfinite(mv_hi), axis=1)
+             excluded_mask |= finite_mv & ((mv_hi[:, 0] < px[0]) | (mv_lo[:, 0] > px[1]) |
+--- a/reader.py
++++ b/reader.py
+@@ -265,23 +265,47 @@
+     return out
+ 
+ 
++
++def g_interval_point(boxes):
++    """Interval enclosure of g(m) at box midpoints m (width-0 box [m, m]).
++
++    L0 enclosed by [L0_LO, L0_HI]; widen after every operation.
++    Returns (gxlo, gxhi, gylo, gyhi).
++    """
++    mx = (boxes[:, 0] + boxes[:, 1]) / 2.0
++    my = (boxes[:, 2] + boxes[:, 3]) / 2.0
++    point = np.stack([mx, mx, my, my], axis=1)
++    rs = r_intervals(point)
++    us = u_intervals(point, rs)
++    gxlo, gxhi = widen(mx, mx)
++    gylo, gyhi = widen(4.0 * my, 4.0 * my)
++    for k in range(2):
++        uxlo, uxhi, uylo, uyhi = us[k]
++        txlo, txhi = mul_iv(np.full(len(boxes), L0_LO), np.full(len(boxes), L0_HI), uxlo, uxhi)
++        tylo, tyhi = mul_iv(np.full(len(boxes), L0_LO), np.full(len(boxes), L0_HI), uylo, uyhi)
++        gxlo, gxhi = widen(gxlo - txhi, gxhi - txlo)
++        gylo, gyhi = widen(gylo - tyhi, gyhi - tylo)
++    return gxlo, gxhi, gylo, gyhi
++
++
+ def krawczyk_batch(boxes, px, py, j_iv):
+     """Return K intervals (n,2,2) and ok mask. px, py are (lo,hi) load cell."""
+     xlo, xhi, ylo, yhi = boxes[:, 0], boxes[:, 1], boxes[:, 2], boxes[:, 3]
+     mx = (xlo + xhi) / 2.0
+     my = (ylo + yhi) / 2.0
+     with np.errstate(divide="ignore", invalid="ignore"):
+-        gmx, gmy = g_point_uv(mx, my)
++        gmlo_x, gmhi_x, gmlo_y, gmhi_y = g_interval_point(boxes)
+         jm = jacobian_point_uv(mx, my)
+     det = jm[:, 0, 0] * jm[:, 1, 1] - jm[:, 0, 1] * jm[:, 1, 0]
+-    ok = np.isfinite(det) & (det != 0.0) & np.isfinite(gmx) & np.isfinite(gmy)
++    ok = (np.isfinite(det) & (det != 0.0) & np.isfinite(gmlo_x) &
++          np.isfinite(gmhi_x) & np.isfinite(gmlo_y) & np.isfinite(gmhi_y))
+     y_inv = np.zeros_like(jm)
+     y_inv[ok, 0, 0] = jm[ok, 1, 1] / det[ok]
+     y_inv[ok, 0, 1] = -jm[ok, 0, 1] / det[ok]
+     y_inv[ok, 1, 0] = -jm[ok, 1, 0] / det[ok]
+     y_inv[ok, 1, 1] = jm[ok, 0, 0] / det[ok]
+-    fmlo = np.stack([gmx - px[1], gmy - py[1]], axis=1)
+-    fmhi = np.stack([gmx - px[0], gmy - py[0]], axis=1)
++    fmlo = np.stack([gmlo_x - px[1], gmlo_y - py[1]], axis=1)
++    fmhi = np.stack([gmhi_x - px[0], gmhi_y - py[0]], axis=1)
+     fmlo, fmhi = widen(fmlo, fmhi)
+     dlo = np.stack([xlo - mx, ylo - my], axis=1)
+     dhi = np.stack([xhi - mx, yhi - my], axis=1)
+@@ -293,22 +317,21 @@
+         hi = np.zeros(len(boxes))
+         for jj in range(2):
+             v = np.stack([y_inv[:, i, jj] * fmlo[:, jj], y_inv[:, i, jj] * fmhi[:, jj]])
+-            lo += np.min(v, axis=0)
+-            hi += np.max(v, axis=0)
+-        klo[:, i] = mid[:, i] - hi
+-        khi[:, i] = mid[:, i] - lo
++            vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++            lo, hi = widen(lo + vlo, hi + vhi)
++        klo[:, i], khi[:, i] = widen(mid[:, i] - hi, mid[:, i] - lo)
+         for jj in range(2):
+             mlo = np.full(len(boxes), 1.0 if i == jj else 0.0)
+             mhi = mlo.copy()
+             for kk in range(2):
+                 v = np.stack([y_inv[:, i, kk] * j_iv[:, kk, jj, 0],
+                               y_inv[:, i, kk] * j_iv[:, kk, jj, 1]])
+-                mlo -= np.max(v, axis=0)
+-                mhi -= np.min(v, axis=0)
++                vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++                mlo, mhi = widen(mlo - vhi, mhi - vlo)
+             v = np.stack([mlo * dlo[:, jj], mlo * dhi[:, jj],
+                           mhi * dlo[:, jj], mhi * dhi[:, jj]])
+-            klo[:, i] += np.min(v, axis=0)
+-            khi[:, i] += np.max(v, axis=0)
++            vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++            klo[:, i], khi[:, i] = widen(klo[:, i] + vlo, khi[:, i] + vhi)
+     klo, khi = widen(klo, khi)
+     k = np.stack([klo, khi], axis=2)
+     ok = ok & np.all(np.isfinite(k), axis=(1, 2))
+@@ -505,6 +528,33 @@
+     return _scalar_g_point_xy(u / 2.0, 2.0 * v)
+ 
+ 
++
++def _scalar_g_interval_point(box):
++    """Interval enclosure of g(m) at the midpoint m of box (width-0 box [m, m]).
++
++    L0 enclosed by [L0_LO, L0_HI]; widen after every operation.
++    Returns ((gxlo, gxhi), (gylo, gyhi)) or None near a support.
++    """
++    mx = (box[0] + box[1]) / 2.0
++    my = (box[2] + box[3]) / 2.0
++    point = (mx, mx, my, my)
++    rs = scalar_r_intervals(point)
++    if any(r[0] <= 0.0 for r in rs):
++        return None
++    us = _scalar_u_intervals(point, rs)
++    gx = _w1(mx, mx)
++    gy = _w1(4.0 * my, 4.0 * my)
++    for k in range(2):
++        uxlo, uxhi, uylo, uyhi = us[k]
++        tx = _mul1(L0_LO, L0_HI, uxlo, uxhi)
++        ty = _mul1(L0_LO, L0_HI, uylo, uyhi)
++        gx = _w1(gx[0] - tx[1], gx[1] - tx[0])
++        gy = _w1(gy[0] - ty[1], gy[1] - ty[0])
++    if not all(math.isfinite(v) for pair in (gx, gy) for v in pair):
++        return None
++    return gx, gy
++
++
+ def scalar_krawczyk(box, px, py):
+     """box = (xlo,xhi,ylo,yhi). Return K as ((lo,hi),(lo,hi)) or None."""
+     xlo, xhi, ylo, yhi = box
+@@ -531,7 +581,7 @@
+     j_iv = [(j_iv[e][0], j_iv[e][1]) for e in range(4)]
+     mx = (xlo + xhi) / 2.0
+     my = (ylo + yhi) / 2.0
+-    g = _scalar_g_point_uv(mx, my)
++    g = _scalar_g_interval_point(box)
+     jm = _scalar_jacobian_point_uv(mx, my)
+     if g is None or jm is None:
+         return None
+@@ -539,7 +589,7 @@
+     if det == 0.0 or not math.isfinite(det):
+         return None
+     y_inv = ((jm[1][1] / det, -jm[0][1] / det), (-jm[1][0] / det, jm[0][0] / det))
+-    fm = [_w1(g[0] - px[1], g[0] - px[0]), _w1(g[1] - py[1], g[1] - py[0])]
++    fm = [_w1(g[0][0] - px[1], g[0][1] - px[0]), _w1(g[1][0] - py[1], g[1][1] - py[0])]
+     jmat = ((j_iv[0], j_iv[1]), (j_iv[2], j_iv[3]))
+     d = [(xlo - mx, xhi - mx), (ylo - my, yhi - my)]
+     mid = (mx, my)
+@@ -548,19 +598,18 @@
+         lo_ = hi_ = 0.0
+         for jj in range(2):
+             v = (y_inv[i][jj] * fm[jj][0], y_inv[i][jj] * fm[jj][1])
+-            lo_ += min(v)
+-            hi_ += max(v)
+-        klo = mid[i] - hi_
+-        khi = mid[i] - lo_
++            vlo, vhi = _w1(min(v), max(v))
++            lo_, hi_ = _w1(lo_ + vlo, hi_ + vhi)
++        klo, khi = _w1(mid[i] - hi_, mid[i] - lo_)
+         for jj in range(2):
+             mlo = mhi = 1.0 if i == jj else 0.0
+             for kk in range(2):
+                 v = (y_inv[i][kk] * jmat[kk][jj][0], y_inv[i][kk] * jmat[kk][jj][1])
+-                mlo -= max(v)
+-                mhi -= min(v)
++                vlo, vhi = _w1(min(v), max(v))
++                mlo, mhi = _w1(mlo - vhi, mhi - vlo)
+             v = (mlo * d[jj][0], mlo * d[jj][1], mhi * d[jj][0], mhi * d[jj][1])
+-            klo += min(v)
+-            khi += max(v)
++            vlo, vhi = _w1(min(v), max(v))
++            klo, khi = _w1(klo + vlo, khi + vhi)
+         k_out.append(_w1(klo, khi))
+     if not all(math.isfinite(v) for pair in k_out for v in pair):
+         return None
+@@ -763,17 +812,17 @@
+             mx = (xlo + xhi) / 2.0
+             my = (ylo + yhi) / 2.0
+             with np.errstate(divide="ignore", invalid="ignore"):
+-                gmx, gmy = g_point_uv(mx, my)
++                gmlo_x, gmhi_x, gmlo_y, gmhi_y = g_interval_point(boxes)
+             dlo = np.stack([xlo - mx, ylo - my], axis=1)
+             dhi = np.stack([xhi - mx, yhi - my], axis=1)
+-            mv_lo = np.stack([gmx, gmy], axis=1).copy()
+-            mv_hi = mv_lo.copy()
++            mv_lo = np.stack([gmlo_x, gmlo_y], axis=1)
++            mv_hi = np.stack([gmhi_x, gmhi_y], axis=1)
+             for i in range(2):
+                 for jj in range(2):
+                     v = np.stack([j_iv[:, i, jj, 0] * dlo[:, jj], j_iv[:, i, jj, 0] * dhi[:, jj],
+                                   j_iv[:, i, jj, 1] * dlo[:, jj], j_iv[:, i, jj, 1] * dhi[:, jj]])
+-                    mv_lo[:, i] += np.min(v, axis=0)
+-                    mv_hi[:, i] += np.max(v, axis=0)
++                    vlo, vhi = widen(np.min(v, axis=0), np.max(v, axis=0))
++                    mv_lo[:, i], mv_hi[:, i] = widen(mv_lo[:, i] + vlo, mv_hi[:, i] + vhi)
+             mv_lo, mv_hi = widen(mv_lo, mv_hi)
+             finite_mv = np.all(np.isfinite(mv_lo), axis=1) & np.all(np.isfinite(mv_hi), axis=1)
+             excluded_mask |= finite_mv & ((mv_hi[:, 0] < px[0]) | (mv_lo[:, 0] > px[1]) |

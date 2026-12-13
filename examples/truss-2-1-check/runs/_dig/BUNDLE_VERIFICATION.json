@@ -1,0 +1,19 @@
+{
+  "original_member_sha256": {
+    "PLAN.md": "be7dd907e06771320d21ad0237131879822f9c60e04972d6ff92a3857b8a9be0",
+    "PLAN_INPUTS.json": "270888dd04c0e9de1aaf2955c3d50bcd8316adf2d02a8e82cb60c822ef9c1aa8",
+    "solver.py": "884c25716f4e3e0f5d7f8aab7b3245210a61743e248cc8b6d14fed65b296e3ce",
+    "reader.py": "bc563adba8176010b3b64e67ea78855ea866e3194c3137d25927296fe0462012",
+    "artificial_tests.py": "d96b5210981e58eddb8e6a455ef922eb14e86ec3413b27f4710c083a201882d2",
+    "compare.py": "b500ca2dc3decf1571f7e7126c42ad69dbc17dbbe6b6bd7d1faa6a2807c585f7",
+    "entrance_check.py": "642ec679fe5ce74c09b15e69518877a11f400fb2f6c44d501ef4cc90cb116ab5",
+    "entrance_result.json": "1b175322ad3d1868acae82f3e04852862fa84d08510b9b8236c9da0a9d6bbac8",
+    "ARTIFICIAL_TESTS.json": "2f1100043779b9b630e973ec5c7eda0a3caf94d560a8890961019c04b735306b",
+    "ESTIMATE.md": "f8fb3c1e19a5bb32155421fff374de03623b19f1668b51c3c5a5e10d4e3c6da3",
+    "README.md": "f549ca8930856517166afc68b332b9550e743a78514d23a5cebb3e0c4a81491b",
+    "DISCLOSURE.md": "57fb28fb4d006df0992f3a6162eb88dcbf2e382d45cf6a1e20b868ac4bf71663",
+    "FIX_DIFF.patch": "49d5e49d06b1ffd04b4e0caf8f7c51222849d5c6bd6ec997e9c5d12cca4cc642",
+    "AMENDMENT_FIX_20261213.md": "188c64a53afe3a74a0bfa0dcfef72cd06810efb0d52386b343ec387ef785d2f9"
+  },
+  "modified_original_files": []
+}

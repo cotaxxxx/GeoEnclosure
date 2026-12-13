@@ -1,0 +1,198 @@
+{
+  "all_pass": true,
+  "tests": [
+    {
+      "name": "1dof_roots",
+      "pass": true,
+      "detail": "f(0)=f(0.2)=f(-0.2)=0 for f(y)=2y(1-L0/sqrt(1+y^2))"
+    },
+    {
+      "name": "point_load_zero_solver",
+      "pass": true,
+      "detail": {
+        "implementation": "solver",
+        "case": 1,
+        "grid": 1,
+        "cells": 1,
+        "counts_by_k": {
+          "3": 1
+        },
+        "undecided": 0,
+        "undecided_reasons": {},
+        "total_decisions": 269,
+        "seconds": 0.056,
+        "note": "前提つきの区間演算の診断。証明ではない。"
+      }
+    },
+    {
+      "name": "point_load_zero_reader",
+      "pass": true,
+      "detail": {
+        "implementation": "reader",
+        "case": 1,
+        "grid": 1,
+        "cells": 1,
+        "counts_by_k": {
+          "3": 1
+        },
+        "undecided": 0,
+        "undecided_reasons": {},
+        "total_decisions": 409,
+        "seconds": 0.072,
+        "note": "前提つきの区間演算の診断。証明ではない。"
+      }
+    },
+    {
+      "name": "case1_offset_grid4",
+      "pass": true,
+      "detail": {
+        "solver": {
+          "implementation": "solver",
+          "case": 1,
+          "grid": 4,
+          "cells": 16,
+          "counts_by_k": {
+            "3": 16
+          },
+          "undecided": 0,
+          "undecided_reasons": {},
+          "total_decisions": 2764,
+          "seconds": 0.778,
+          "note": "前提つきの区間演算の診断。証明ではない。"
+        },
+        "reader": {
+          "implementation": "reader",
+          "case": 1,
+          "grid": 4,
+          "cells": 16,
+          "counts_by_k": {
+            "3": 16
+          },
+          "undecided": 0,
+          "undecided_reasons": {},
+          "total_decisions": 4524,
+          "seconds": 0.955,
+          "note": "前提つきの区間演算の診断。証明ではない。"
+        },
+        "per_cell_agreement": true
+      }
+    },
+    {
+      "name": "case2_offset_grid4",
+      "pass": true,
+      "detail": {
+        "solver": {
+          "implementation": "solver",
+          "case": 2,
+          "grid": 4,
+          "cells": 16,
+          "counts_by_k": {
+            "2": 6
+          },
+          "undecided": 10,
+          "undecided_reasons": {
+            "min_width": 10
+          },
+          "total_decisions": 244056,
+          "seconds": 1.85,
+          "note": "前提つきの区間演算の診断。証明ではない。"
+        },
+        "reader": {
+          "implementation": "reader",
+          "case": 2,
+          "grid": 4,
+          "cells": 16,
+          "counts_by_k": {
+            "2": 6
+          },
+          "undecided": 10,
+          "undecided_reasons": {
+            "min_width": 10
+          },
+          "total_decisions": 257114,
+          "seconds": 4.003,
+          "note": "前提つきの区間演算の診断。証明ではない。"
+        },
+        "per_cell_agreement": true
+      }
+    },
+    {
+      "name": "per_cell_cap",
+      "pass": true,
+      "detail": {
+        "implementation": "solver",
+        "case": 2,
+        "grid": 1,
+        "cells": 1,
+        "counts_by_k": {},
+        "undecided": 1,
+        "undecided_reasons": {
+          "cap": 1
+        },
+        "total_decisions": 7,
+        "seconds": 0.012,
+        "note": "前提つきの区間演算の診断。証明ではない。"
+      }
+    },
+    {
+      "name": "total_cap",
+      "pass": true,
+      "detail": {
+        "implementation": "reader",
+        "case": 1,
+        "grid": 4,
+        "cells": 16,
+        "counts_by_k": {
+          "3": 1
+        },
+        "undecided": 15,
+        "undecided_reasons": {
+          "total_cap": 15
+        },
+        "total_decisions": 315,
+        "seconds": 0.059,
+        "note": "前提つきの区間演算の診断。証明ではない。"
+      }
+    },
+    {
+      "name": "strain_edge_solver",
+      "pass": true,
+      "detail": {
+        "status": "decided",
+        "k": 3,
+        "reason": null,
+        "decisions": 237
+      }
+    },
+    {
+      "name": "strain_edge_reader",
+      "pass": true,
+      "detail": {
+        "status": "decided",
+        "k": 3,
+        "reason": null,
+        "decisions": 257
+      }
+    },
+    {
+      "name": "support_edge_solver",
+      "pass": true,
+      "detail": {
+        "status": "decided",
+        "k": 2,
+        "reason": null,
+        "decisions": 281
+      }
+    },
+    {
+      "name": "support_edge_reader",
+      "pass": true,
+      "detail": {
+        "status": "decided",
+        "k": 2,
+        "reason": null,
+        "decisions": 683
+      }
+    }
+  ]
+}

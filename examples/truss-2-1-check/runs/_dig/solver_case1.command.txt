@@ -1,0 +1,1 @@
+systemd-run --user --scope --unit=geoenclosure-truss-2-1-muse-solver_case1-522d3ce.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/run_records/solver_case1.time.txt /home/daybreak/COORBITAL_N8_N9_PRIMARY_EXECUTION_20261212_b83dfe8/runtime/bin/python -B solver.py --case 1 --out solver_case1.jsonl 

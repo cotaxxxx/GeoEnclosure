@@ -1,0 +1,2734 @@
+{
+  "cells": 4096,
+  "solver_counts_by_k": {
+    "3": 2170,
+    "1": 1336
+  },
+  "solver_undecided": 590,
+  "reader_counts_by_k": {
+    "3": 2364,
+    "1": 1336
+  },
+  "reader_undecided": 396,
+  "solver_decisions": 1037798,
+  "reader_decisions": 3949252,
+  "disagreements": [
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        1,
+        62
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        1,
+        63
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        2,
+        61
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        2,
+        62
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        3,
+        3
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        3,
+        4
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        3,
+        5
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        3,
+        58
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        3,
+        59
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        3,
+        60
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        4,
+        4
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        4,
+        5
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        4,
+        58
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        4,
+        59
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        5,
+        6
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        5,
+        7
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        5,
+        56
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        5,
+        57
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        6,
+        7
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        6,
+        8
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        6,
+        9
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        6,
+        54
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        6,
+        55
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        6,
+        56
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        7,
+        8
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        7,
+        9
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        7,
+        54
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        7,
+        55
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        8,
+        9
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        8,
+        10
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        8,
+        52
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        8,
+        53
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        8,
+        54
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        9,
+        10
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        9,
+        11
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        9,
+        13
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        9,
+        51
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        9,
+        52
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        9,
+        53
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        10,
+        11
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        10,
+        12
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        10,
+        51
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        10,
+        52
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        11,
+        12
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        11,
+        13
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        11,
+        14
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        11,
+        49
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        11,
+        50
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        11,
+        51
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        12,
+        13
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        12,
+        50
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        13,
+        14
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        13,
+        49
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        14,
+        15
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        14,
+        16
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        14,
+        47
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        14,
+        48
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        16,
+        16
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        16,
+        17
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        16,
+        46
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        16,
+        47
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        17,
+        17
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        17,
+        46
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        18,
+        17
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        18,
+        46
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        19,
+        18
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        19,
+        19
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        19,
+        44
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        19,
+        45
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        20,
+        18
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        20,
+        45
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        21,
+        19
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        21,
+        44
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        22,
+        19
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        22,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        22,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        22,
+        44
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        24,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        25,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        25,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        26,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        26,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        27,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        27,
+        21
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        27,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        28,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        29,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        29,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        30,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        30,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        31,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        31,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        32,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        32,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        33,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        33,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        34,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        34,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        35,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        36,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        36,
+        21
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        36,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        37,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        37,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        38,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        38,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        39,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        41,
+        19
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        41,
+        20
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        41,
+        43
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        41,
+        44
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        42,
+        19
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        42,
+        44
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        43,
+        18
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        43,
+        45
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        44,
+        18
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        44,
+        19
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        44,
+        44
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        44,
+        45
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        45,
+        17
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        45,
+        46
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        46,
+        17
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        46,
+        46
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        47,
+        16
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        47,
+        17
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        47,
+        46
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        47,
+        47
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        48,
+        16
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        49,
+        15
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        49,
+        16
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        49,
+        47
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        49,
+        48
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        50,
+        14
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        50,
+        49
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        51,
+        13
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        51,
+        50
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        52,
+        12
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        52,
+        13
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        52,
+        14
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        52,
+        49
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        52,
+        50
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        52,
+        51
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        53,
+        11
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        53,
+        12
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        53,
+        51
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        53,
+        52
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        54,
+        10
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        54,
+        11
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        54,
+        13
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        54,
+        51
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        54,
+        52
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        54,
+        53
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        55,
+        9
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        55,
+        10
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        55,
+        52
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        55,
+        53
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        55,
+        54
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        56,
+        8
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        56,
+        9
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        56,
+        55
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        57,
+        7
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        57,
+        8
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        57,
+        9
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        57,
+        54
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        57,
+        55
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        57,
+        56
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        58,
+        6
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        58,
+        7
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        58,
+        56
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        58,
+        57
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        59,
+        4
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        59,
+        5
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        59,
+        58
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        59,
+        59
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        60,
+        3
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        60,
+        4
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        60,
+        5
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        60,
+        58
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        60,
+        59
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        60,
+        60
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        61,
+        1
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        61,
+        2
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        61,
+        61
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        61,
+        62
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        62,
+        0
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        62,
+        1
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        62,
+        2
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        62,
+        62
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    },
+    {
+      "cell": [
+        62,
+        63
+      ],
+      "solver": [
+        "undecided",
+        null
+      ],
+      "reader": [
+        "decided",
+        3
+      ]
+    }
+  ],
+  "note": "前提つきの区間演算の診断。証明ではない。"
+}

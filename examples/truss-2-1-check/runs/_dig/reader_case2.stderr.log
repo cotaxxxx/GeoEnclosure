@@ -1,0 +1,5 @@
+Running as unit: geoenclosure-truss-2-1-muse-reader_case2-522d3ce.scope; invocation ID: 450dcf7e1a2541058166157dc5050d85
+/home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/fresh/truss-2-1-check/reader.py:327: RuntimeWarning: invalid value encountered in multiply
+  v = np.stack([y_inv[:, i, kk] * j_iv[:, kk, jj, 0],
+/home/daybreak/TRUSS_2_1_MUSE_CHECK_EXECUTION_20261213_522d3ce/fresh/truss-2-1-check/reader.py:328: RuntimeWarning: invalid value encountered in multiply
+  y_inv[:, i, kk] * j_iv[:, kk, jj, 1]])

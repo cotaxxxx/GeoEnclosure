@@ -1,0 +1,18 @@
+{
+  "implementation": "reader",
+  "case": 2,
+  "grid": 64,
+  "cells": 4096,
+  "counts_by_k": {
+    "1": 1572,
+    "2": 262
+  },
+  "undecided": 2262,
+  "undecided_reasons": {
+    "min_width": 2238,
+    "support": 24
+  },
+  "total_decisions": 26249930,
+  "seconds": 173.51,
+  "note": "前提つきの区間演算の診断。証明ではない。"
+}
