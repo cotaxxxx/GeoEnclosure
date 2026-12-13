@@ -1,45 +1,45 @@
-# 段 2　実装と自己試験の記録
+# Stage 2 implementation and self-tests
 
-2026-12-13　Astra　`GE_PACKAGE_V0_1_DESIGN_APPROVAL`　**DIAGNOSTIC_ONLY**
+2026-12-13 · Astra · `GE_PACKAGE_V0_1_DESIGN_APPROVAL` · **DIAGNOSTIC_ONLY**
 
-正本は [GeoEnclosure 6c650c6](https://github.com/cotaxxxx/GeoEnclosure/tree/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package)。二つの仕様書は改変していない。
+This record describes [stage 2 at 67f7aaf](https://github.com/cotaxxxx/GeoEnclosure/tree/67f7aaf83bff15125273f61981a484d632bb732e/package). The two specifications at that commit were unchanged from [6c650c6](https://github.com/cotaxxxx/GeoEnclosure/tree/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package). Their digests and the ZIP digest below refer to that historical Japanese snapshot. The subsequent English translation changes documentation bytes and the ZIP containing them.
 
-| 仕様 | SHA-256 |
+| Specification | SHA-256 |
 |---|---|
 | LEDGER_FORMAT.md | `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb` |
 | API.md | `e7ddb58cb31714f3bae1b05e118ff8aec0fe8e801befb1b19cb73782d83f89a1` |
 
-## 計算前の登録
+## Registration before calculation
 
-各ファイルは頭書き一行。ハッシュは末尾 LF を含む。一次式は [5acbd9a](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2)（17:41:49 JST）、演算の試験は [9683c82](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d)（17:47:50 JST）で登録した。
+Each file contains one header line. The digest includes the final LF. Both backends were registered for the linear example in [5acbd9a](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) at 17:41:49 JST and for the operation tests in [9683c82](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) at 17:47:50 JST.
 
-| 頭書き | SHA-256 |
+| Header | SHA-256 |
 |---|---|
-| [一次式 Arb](prereg/selftest_arb.jsonl) | `a89a9fc3d47783855c775569a8207e611ba106a3b7e663c3486f8738e676df2f` |
-| [一次式 stdlib](prereg/selftest_stdlib.jsonl) | `f746777f2323aa20b89429f567b0588fbb2058074a6b72dd62e2b6191ba5dd94` |
-| [演算 Arb](prereg/probes_arb.jsonl) | `cba944e7679bbc5e8aca29751a00acf9ef8124cca0dccd4d883679cf5b2a801d` |
-| [演算 stdlib](prereg/probes_stdlib.jsonl) | `14516506fe2ad25c880f452f8f2e11793ef2e60299d83694c4ce210978fec332` |
+| [Linear Arb](prereg/selftest_arb.jsonl) | `a89a9fc3d47783855c775569a8207e611ba106a3b7e663c3486f8738e676df2f` |
+| [Linear stdlib](prereg/selftest_stdlib.jsonl) | `f746777f2323aa20b89429f567b0588fbb2058074a6b72dd62e2b6191ba5dd94` |
+| [Operations Arb](prereg/probes_arb.jsonl) | `cba944e7679bbc5e8aca29751a00acf9ef8124cca0dccd4d883679cf5b2a801d` |
+| [Operations stdlib](prereg/probes_stdlib.jsonl) | `14516506fe2ad25c880f452f8f2e11793ef2e60299d83694c4ce210978fec332` |
 
-公開 API に、登録用の一行を返す補助関数 `ledger.header_bytes(header)` を加えた。計算側が履歴を管理できるよう、[README](README.md) に登録と照合の手順を示した。合格の題の頭書きは各題の定義が決まった後、計算前に別途登録する。
+We added the public helper `ledger.header_bytes(header)` to return the line to register. The [README](README.md) explains registration and comparison so the caller can manage the history. Acceptance headers require separate registration after each problem is defined and before calculation.
 
-## 結果
+## Results
 
-Linux x86_64、python-flint 0.9.0、FLINT 3.6.0。Arb は CPython 3.10 以上向け abi3 の同一 wheel を使った。stdlib は flint のない探索パスで試した。各欄は独立に 30 試験を実行した結果。[全出力](evidence/stage2/selftest.txt) に各試験名を収録した。
+Linux x86_64, python-flint 0.9.0, FLINT 3.6.0. Arb used the same CPython 3.10+ abi3 wheel throughout. The `stdlib` search path had no flint. Each table entry represents an independent run of 30 tests. The [complete output](evidence/stage2/selftest.txt) lists their names.
 
-| CPython | ソース Arb | ソース stdlib | zip Arb | zip stdlib | zip 自動選択、flint なし |
+| CPython | Source Arb | Source stdlib | zip Arb | zip stdlib | zip auto without flint |
 |---|---|---|---|---|---|
-| 3.10.22 | FAILURES 0 | FAILURES 0 | FAILURES 0 | FAILURES 0 | stdlib、FAILURES 0 |
-| 3.11.18 | FAILURES 0 | FAILURES 0 | FAILURES 0 | FAILURES 0 | stdlib、FAILURES 0 |
-| 3.13.5 | FAILURES 0 | FAILURES 0 | FAILURES 0 | FAILURES 0 | stdlib、FAILURES 0 |
+| 3.10.22 | FAILURES 0 | FAILURES 0 | FAILURES 0 | FAILURES 0 | stdlib, FAILURES 0 |
+| 3.11.18 | FAILURES 0 | FAILURES 0 | FAILURES 0 | FAILURES 0 | stdlib, FAILURES 0 |
+| 3.13.5 | FAILURES 0 | FAILURES 0 | FAILURES 0 | FAILURES 0 | stdlib, FAILURES 0 |
 
-- `python -B -S -m geoenclosure.selftest --backend arb` と `--backend stdlib` を実行。Arb は PYTHONPATH に python-flint の展開先を加えた。zip の試験ではソースの外から zip を PYTHONPATH に置いた。自動選択は土台の指定を省略。
-- 1 変数の一意根・解なし、接触や特異行列の未決、符号、事前宣言、末尾の二分、欠落・重複、状態と端点、異なる版・土台などを確認。高精度から低精度に移った後の符号反転と絶対値の再丸めを防ぎ、回帰試験に加えた。
-- 重複キー（エスケープを含む）、`-0`、指数表記、非有限数、単独サロゲートを個別に試し、台帳の改変後に要約内の SHA-256 も更新した上で、各入力を該当する読み取りエラーで拒否した。
-- 追加確認として、Arb のない環境で Arb 台帳の構造と集計を照合でき、指定葉の再評価は停止することを確認。ローカルで外部索引を使わず、必須依存なしと追加依存 `[arb]` の両方のインストールも試した。
+- Ran `python -B -S -m geoenclosure.selftest --backend arb` and the corresponding `--backend stdlib` command. For Arb, added the extracted python-flint directory to PYTHONPATH. ZIP tests ran outside the source directory with the ZIP on PYTHONPATH. Auto selection omitted the backend argument.
+- Checked scalar uniqueness and absence of roots, inconclusive contact and singular matrices, signs, prior declarations, a split on the last call, omission and duplication, states, endpoints, backend and version mismatches. Fixed unintended rounding of negation and absolute value after switching to lower precision and added a regression test.
+- Tested duplicate keys including escapes, `-0`, exponent notation, nonfinite numbers and unpaired surrogates separately. After modifying the ledger, also updated its SHA-256 in the summary. Each input was rejected for its specific parsing error.
+- Verified Arb ledger structure and accounting without Arb and confirmed that selected numerical replay stopped in that environment. Tested local installation with no mandatory dependencies and with the `[arb]` extra without using an external index.
 
-### 正本 §8 の照合
+### Comparison with the canonical §8
 
-両土台で台帳と要約がそれぞれ §8 とバイト単位で一致。判定 6/6 回。4 葉のうち第 0〜2 葉で区間一致、第 3 葉は未訪問。構造の一致と個別の観測式の再現だけを確認した。
+On each backend the ledger and summary matched the corresponding §8 files byte for byte. Calls used were 6 of 6. Of four leaves, numbers 0–2 matched on intervals and number 3 was unvisited. These checks cover structure and reproduction of the individual observation expressions.
 
 | 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
 |---|---:|---:|---:|---:|
@@ -48,21 +48,21 @@ Linux x86_64、python-flint 0.9.0、FLINT 3.6.0。Arb は CPython 3.10 以上向
 | 未決 undecided | 1 | 1/4 | 1/8 | 1/8 |
 | 全体 total | 4 | 1 | 1 | 1 |
 
-未決 1 葉の理由は `BUDGET`。主張には解なしの 1 葉を含む。
+The one undecided leaf had reason `BUDGET`. Claimed includes one leaf with no solution.
 
-| 対象 | SHA-256 |
+| Item | SHA-256 |
 |---|---|
-| Arb 台帳 | `15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5` |
-| stdlib 台帳 | `8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461` |
-| 自己試験の全出力 | `77ea07d3edbd1c28a4fbd8764c6b1ef5431e4c6e7c9b8d65b5a5665a4b40a0db` |
+| Arb ledger | `15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5` |
+| stdlib ledger | `8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461` |
+| Complete self-test output | `77ea07d3edbd1c28a4fbd8764c6b1ef5431e4c6e7c9b8d65b5a5665a4b40a0db` |
 
-## 配布用の束
+## Stage 2 distribution
 
-`package/` で `python -B build_backend.py` を実行すると同じ zip と wheel を再生成できる。CPython 3.11 と 3.13 で両ファイルのハッシュの一致を確認した。zip は部品、自己試験、仕様、使い方、試験用頭書き、ビルド手順と人工問題の計時を含む。ビルドの依存も標準ライブラリだけである。
+At the stage 2 commit, running `python -B build_backend.py` in `package/` reproduces the ZIP and wheel below. Both digests matched across CPython 3.11 and 3.13. The ZIP contains the package, self-tests, specifications, usage instructions, test headers, build instructions and synthetic timing code. The build also uses only the standard library.
 
-| ファイル | SHA-256 |
+| File | SHA-256 |
 |---|---|
 | geoenclosure-0.1.0.zip | `af3485ca0bcc771ee7244ca90074de805c431e0aee8b4b517ea51be43084352c` |
 | geoenclosure-0.1.0-py3-none-any.whl | `28f3a9c6a92aec45b64b615cb2fc21ab8063bf51409c7dac97b98cbfbff2e4e9` |
 
-[2-1 の初期見積もり](ESTIMATE_STAGE2.md) は仮定を含む。合格の題の作成、煙の検査、研究 PC での本番はこの記録の範囲外。
+The [initial estimate for 2-1](ESTIMATE_STAGE2.md) incorporates assumptions. This record excludes acceptance problem construction, smoke tests and full runs on the research PC.

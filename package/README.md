@@ -1,21 +1,21 @@
 # GeoEnclosure 0.1.0
 
-- 出力は **DIAGNOSTIC_ONLY**。区間で包み、何が読めたかを記録する。自己試験や照合に通っても、数学的証明を主張しない。
-- 何を測るか（Measure）は使う AI が決める。頭書きの `claim`、`excluded`、`conventions`、`limits` はすべて必須。除外や内側の上限がなければ、それぞれに「なし」と書く。
-- 要約を引用するときは **主張 claimed・除外 excluded・未決 undecided** を必ずそろえる。分母は先に外した範囲も含む全体。葉数と体積の両方を示し、未決の理由も残す。
+- All output is **DIAGNOSTIC_ONLY**. The package records what interval enclosures establish under the stated assumptions. Passing self-tests or verification does not constitute a mathematical proof.
+- The AI using the package chooses what to measure. The header requires `claim`, `excluded`, `conventions` and `limits`. When there are no exclusions or no inner limits, enter the literal string `"なし"` (“none”) in the respective field.
+- **Always quote 主張 claimed, 除外 excluded and 未決 undecided together.** The denominator is the entire domain, including any prior exclusions. Report both leaf counts and volumes, and retain the reasons for undecided leaves.
 
-Python 3.10 以上。Arb は任意の追加部品 python-flint 0.9.0 で使える。入っていなければ標準ライブラリだけで動く。区間の意味、外向きの丸めと判定の前提は [API.md](API.md)、記録を読むための正本は [LEDGER_FORMAT.md](LEDGER_FORMAT.md)。
+Python 3.10 or later. Arb uses the optional python-flint 0.9.0 dependency. Without it the package runs on the standard library alone. See [API.md](API.md) for interval semantics, outward rounding and assumptions, and [LEDGER_FORMAT.md](LEDGER_FORMAT.md) for the canonical record specification.
 
-## まず自己試験
+## Start with a self-test
 
-`package/` または配布 zip を展開したディレクトリで実行する。
+From `package/` or the extracted distribution directory, run
 
 ```sh
 python -m geoenclosure.selftest
 python -m geoenclosure.selftest --backend stdlib
 ```
 
-ネットも pip も使えない環境では、zip のまま Python の探索パスに入れられる。次の例では zip のあるディレクトリで起動する。
+Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.1.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
 
 ```python
 import sys
@@ -23,35 +23,44 @@ sys.path.insert(0, "geoenclosure-0.1.0.zip")
 from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
 ```
 
-端末なら `PYTHONPATH=geoenclosure-0.1.0.zip python -S -m geoenclosure.selftest --backend stdlib` で試せる。自己試験は一時ディレクトリを使い、最後に `FAILURES 0` と表示して終了コード 0 を返せば合格。
+The tests use temporary directories. Success requires a final `FAILURES 0` and exit status 0.
 
-Arb を使うときはソースのルートで次を実行する。
+For Arb, run these commands from the source root.
 
 ```sh
 python -m pip install '.[arb]'
 python -m geoenclosure.selftest --backend arb
 ```
 
-`python -m pip install .` には追加依存がない。`python -B build_backend.py` で配布用 zip と wheel を `dist/` に作り、SHA-256 を表示できる。ビルドも標準ライブラリのみで行う。PyPI 登録は行っていない。
+If the target Python lacks pip or ensurepip, use a different compatible Python with pip, or use uv directly. Choose **one** of the following commands with a fresh local target directory. Use a wheel compatible with the target interpreter and platform.
 
-`backend="auto"` は Arb を優先する。固定版と違う場合や FLINT の版が読めない場合は開始前に止まる。`backend="stdlib"` なら flint を読み込まない。土台は計算中に切り替えない。Arb の設定を変える並列実行は対象外。
+```sh
+python_with_pip -m pip install --target ./flintlib --only-binary=:all: --no-deps python-flint==0.9.0
+uv pip install --python /path/to/target/python --target ./flintlib --only-binary :all: --no-deps python-flint==0.9.0
+```
 
-## 頭書きを計算前に commit する
+Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.1.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
 
-台帳のハッシュだけから、計算の前に宣言があったかは分からない。合格の題では、**各題・範囲・土台ごとに頭書き一行を先に Git に commit し、時刻とハッシュを残す**。ほかの利用でもこの手順を勧める。Git の操作は計算を行う側が管理する。部品はオフラインでも動き、リポジトリを自動変更しない。
+`python -m pip install .` has no external dependencies. `python -B build_backend.py` builds a ZIP and a wheel in `dist/` and prints their SHA-256 digests. The build uses only the standard library. The package has not been published to PyPI.
 
-例として、正の区間で一次元の方程式を調べる。次を `problem.py` に置く。
+`backend="auto"` prefers Arb. A wrong pinned version or unreadable FLINT version stops the run before classification. `backend="stdlib"` never imports flint. Keep the backend fixed during computation. Parallel runs that change Arb settings are outside the contract.
+
+## Commit the header before calculation
+
+A ledger hash alone cannot show when the declaration was made. For the acceptance problems, **commit one header line to Git for each problem, range and backend before computing, and retain the timestamp and digest**. We recommend this procedure for other uses as well. The caller manages Git. The package runs offline and never changes the repository automatically.
+
+For example, consider a scalar equation on a positive interval. Save the following as `problem.py`.
 
 ```python
 from geoenclosure import box, cover, enclose as en, krawczyk as k, ledger
 
 header = ledger.Header(
-    problem=ledger.Problem("正の根", ["x"], "F(x) = x² - 2",
+    problem=ledger.Problem("Positive roots", ["x"], "F(x) = x² - 2",
                            [["sub", ["sq", ["axis", 0]], ["q", "2"]]]),
     domain=box.Box([(1, 2)], backend="stdlib"),
-    claim="区間内の F の零の個数を数える。",
+    claim="Count the zeros of F in the interval.",
     excluded="なし",
-    conventions=ledger.Conventions("両端を含む。", "なし"),
+    conventions=ledger.Conventions("Include both endpoints.", "なし"),
     budget=1,
     limits="なし",
 )
@@ -66,7 +75,7 @@ def classify(tile):
     return cover.UNDECIDED("KRAWCZYK")
 ```
 
-最初に行うのは頭書きの登録まで。以下では利用者の作業リポジトリのルートに新しいファイルを置く。既存の登録を使い回さず、変更時は新しい登録を作る。
+Register the header first. These commands assume new files in the root of your working repository. Make a new registration if the declaration changes.
 
 ```sh
 python -c 'from problem import header, ledger; open("header.jsonl", "xb").write(ledger.header_bytes(header))'
@@ -76,7 +85,7 @@ git log -1 --format='%H %cI' -- header.jsonl
 git show HEAD:header.jsonl | python -c 'import sys, hashlib; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())'
 ```
 
-計算に進む時は、登録 commit の 40 桁を環境変数 `GE_REGISTRATION` に指定する。下の例は Git から取り出した行と計算に使う行を末尾 LF まで比較する。別の環境で計算する場合も、commit から取り出した行を一緒に渡し、同じ比較を先に行う。
+Set `GE_REGISTRATION` to the 40-digit commit ID recorded above. Compare the Git blob with the planned header including the terminal LF. If running on a different machine, transfer the exact registered line with the code and perform the same comparison first.
 
 ```python
 import os
@@ -87,24 +96,24 @@ from geoenclosure import check
 ref = os.environ["GE_REGISTRATION"]
 registered = subprocess.check_output(["git", "show", ref + ":header.jsonl"])
 if registered != ledger.header_bytes(header):
-    raise ValueError("登録した頭書きと計算条件が違います")
+    raise ValueError("The registered header differs from the planned run")
 summary = cover.run(header, classify, out="result")
 report = check.verify("result", leaves=[0], backend=header.backend)
 print(summary.claimed, summary.excluded, summary.undecided)
 print(report.replay)
 ```
 
-`run` は全必須欄を検査し、頭書きを出力してから最初の判定を呼ぶ。新しい出力先だけを使い、途中の例外では書きかけのファイルを残す。正常終了時は、書き出した記録を読み直し、敷き詰めと要約を確認して `ledger.jsonl` と `CLAIMS.md` を完成させる。
+`run` validates all required fields and writes the header before the first classifier call. It requires a new output directory. An exception leaves partial files. On success, it rereads the records, checks the tiling and summary, and completes `ledger.jsonl` and `CLAIMS.md`.
 
-## 数と体積を読むとき
+## Interpreting counts and volumes
 
-**外側の判定回数は、同じ問題の定義の中でしか比べられない。** 一回の `classify` の内側に位置の探索などを寄せると、外側の判定回数は小さく見える。内側の回数・深さ・適用単位は `limits` に書き、問題側で上限を守る。外側の `budget` は内部節点での二分も 1 回と数える。予算が尽きれば、未訪問の箱がすべて未決の `BUDGET` として残る。
+**Outer classification counts are comparable only within the same problem definition.** Moving a position search or other work inside one `classify` call can make the outer count look smaller. Specify inner call and depth limits and the unit they apply to in `limits`. Enforce them in the problem code. The outer `budget` also charges one call for a split at an internal node. On exhaustion, every unvisited box remains undecided with reason `BUDGET`.
 
-- `NO_SOLUTION` は「解なし」という答えを得た主張。宣言済みの対象外に箱全体が入るときだけ `EXCLUDED` を使う。
-- 共有面は両側から包む。根の所属は問題の規約と判定で管理する。パラメータごとの個数を別のパラメータ範囲の個数と足さない。
-- `check.verify("result")` はファイル二つだけから有理数で構造と集計を照合する。Arb のない環境でもここまで確認できる。構造だけの確認では有理数は Fraction で返る。
-- `leaves=[...]` を指定すると、同じ土台、精度、Arb なら同じ二つの版で、指定した観測式だけを包み直す。`INTERVAL_MATCH` と `STATE_MATCH` を分け、未訪問は `NOT_EVALUATED` と報告する。元の分類の妥当性や除外条件の真偽は別の監査で確かめる。
+- `NO_SOLUTION` is a claimed answer. Use `EXCLUDED` only if the entire box falls within a predeclared exclusion.
+- Both adjacent boxes enclose their shared face. Manage root ownership in the problem conventions and classifier. Never add counts obtained for separate parameter ranges.
+- `check.verify("result")` checks structure and accounting using only the two files and rational arithmetic. This works even if Arb is absent. Structure-only verification returns rational quantities as Fraction values.
+- `leaves=[...]` replays just the selected observations with the same backend, precision and, for Arb, both versions. It distinguishes `INTERVAL_MATCH` from `STATE_MATCH` and reports `NOT_EVALUATED` for unvisited leaves. Review the validity of the classification and the truth of exclusion conditions separately.
 
-## 段 2 の範囲
+## Scope of stage 2
 
-[一次式の頭書き](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) と [演算の頭書き](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) を両土台で事前登録した。自己試験はこの小例と人工の異常例を使う。合格の題の本番は含まない。[2-1 の暫定時間](ESTIMATE_STAGE2.md) は段 4 の小範囲の試験で見直す。
+The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) and [operation tests](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) were preregistered for both backends. Self-tests use these small examples and synthetic failure cases. They do not run the full acceptance problems. The [initial estimate for 2-1](ESTIMATE_STAGE2.md) is subject to revision after small-scale measurements.

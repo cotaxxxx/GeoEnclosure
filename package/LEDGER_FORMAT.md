@@ -1,160 +1,162 @@
-# GeoEnclosure v0.1　台帳の形式
+# GeoEnclosure v0.1 ledger format
 
-2026-12-13　Astra　`GE_PACKAGE_V0_1_DESIGN_APPROVAL`　形式 `geoenclosure/0.1`
+2026-12-13 · Astra · `GE_PACKAGE_V0_1_DESIGN_APPROVAL` · Format `geoenclosure/0.1`
 
-**この一書だけで独立の確認器を作れるように、入力、判定、集計、照合の規則を定める。** 形式の照合と、問題固有の数学的主張の検証は別の結果として扱う。証拠の等級は `DIAGNOSTIC_ONLY`。
+This is the canonical English specification. The [frozen Japanese source](https://github.com/cotaxxxx/GeoEnclosure/blob/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package/LEDGER_FORMAT.md) has SHA-256 `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb`. All literal strings in the format, including `なし` (“none”), the bilingual summary template and the complete example, are unchanged.
 
-## 1　何を数えるか
+**This document alone specifies the inputs, decisions, accounting and checks needed to build an independent verifier.** Report format verification and verification of the problem-specific mathematical claims separately. The evidence grade is `DIAGNOSTIC_ONLY`.
 
-頭書きの `domain` が分母を決める。最初から主張しない部分も分母に残す。一つの台帳は一つの問題、一つの有理数箱、一つの予算に対応する。葉は必ず次の一欄だけに入る。
+## 1. What is counted
 
-| 欄 | 入れる判定 | 意味 |
+The header's `domain` fixes the denominator. Parts excluded from the claim at the outset remain in that denominator. One ledger covers one problem, one rational box and one budget. Each leaf belongs to exactly one category.
+
+| Category | Decisions | Meaning |
 |---|---|---|
-| 主張 | `DECIDED`、`NO_SOLUTION` | 箱について答えを得た。解がないことも答えである |
-| 除外 | `EXCLUDED` | 頭書きで先に宣言した対象外の範囲に属する |
-| 未決 | `UNDECIDED` | 判定できなかった。予算切れで調べられなかった箱を含む |
+| 主張 claimed | `DECIDED`, `NO_SOLUTION` | An answer was obtained for the box. Absence of solutions is an answer. |
+| 除外 excluded | `EXCLUDED` | The box falls within an exclusion declared in the header. |
+| 未決 undecided | `UNDECIDED` | No determination was made. Includes boxes left unvisited when the budget ran out. |
 
-例えば仮に、事前に外した帯の体積比が 17/4096 で、残りをすべて判定できたとする。三欄の体積比は順に **4079/4096、17/4096、0**。百分率を小数第 2 位に丸めると 99.58%、0.42%、0% となる。帯を未決に入れたり、除外後の体積で割り直したりしない。要約を引用するときも三欄を一緒に示す。
+Suppose the volume fraction of a predeclared excluded band is 17/4096 and every other box was decided. The three volume fractions are **4079/4096, 17/4096, 0**, respectively. Rounded to two decimal places, the percentages are 99.58%, 0.42% and 0%. Never assign the band to undecided or renormalize after subtracting exclusions. Quote all three categories together.
 
-「数」は葉数。根の個数、判定を呼んだ回数、体積とは別の量である。例えばパラメータごとに根の個数を調べたとき、隣接する二葉でそれぞれ同じ個数が読めても、二葉の根の個数を足さない。
+The count is the **number of leaves**. Root counts, calls to the classifier and volume are separate quantities. For example, if two adjoining parameter boxes each yield the same root count, do not add those root counts.
 
-## 2　ファイルと値
+## 2. Files and values
 
-完成した一組は `ledger.jsonl` と `CLAIMS.md`。前者は頭書き一行と一葉一行の本体、後者はその台帳から生成する要約。両方とも UTF-8、BOM なし、改行は LF、末尾にも LF 一つ。途中停止した書きかけは完成した一組として扱わない。予算切れでは §5 に従って未決の葉まで書き切る。
+A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file contains one header line followed by one line per leaf. The second is a summary generated from that ledger. Both files use UTF-8 without a BOM and LF line endings, with exactly one final LF. Interrupted, incomplete output is never a complete pair. On budget exhaustion, finish writing all undecided leaves as specified in §5.
 
-- JSON は一行一オブジェクト。空行、コメント、重複キー、欠落キー、未知のキー、行末の別の値、非有限数、浮動小数の数値、単独サロゲートを認めない。オブジェクトのキー順と JSON の構文上の空白は自由。キーと列挙値は大文字小文字を区別する。例に示す全キーが必須。
-- 整数は JSON の非負整数。十進数字で `0` または先頭が 1〜9 の数字列。真偽値、`-0`、指数表記を使わない。個数などは桁落ちなく読む。
-- 有理数 Q は **JSON 文字列**。ASCII で `0`、または符号なしの正整数に任意で先頭の `-` と末尾の `/分母` を付ける。分母は 2 以上の正整数、分子と互いに素。どちらにも先頭ゼロなし。整数は分母を省く。例は `"0"`、`"-3"`、`"7/12"`。`"-0"`、`"2/4"`、`"1/1"`、`"0/7"`、`"0.5"`、`"2^-14"` は不正。読取時に不正表現を約分して受理しない。
-- 本文で「文」と呼ぶ値は一行の Unicode 文字列。空、空白だけ、先頭末尾の空白、制御文字、行区切りを認めない。ここで制御文字は U+0000〜001F、007F〜009F、行区切りは U+2028、2029。空白の判定は Unicode White_Space に従う。文字列の同一性は復号した符号位置列で判定し、正規化や翻訳をしない。
-- 箱は `[[lo,hi], ...]`。軸数 d ≥ 1、各端は Q、すべての軸で lo < hi。測定値の区間だけは lo = hi も許す。軸番号は 0 始まり。
+- Each JSON line contains one object. Reject blank lines, comments, duplicate keys, missing or unknown keys, trailing values, nonfinite numbers, floating-point numbers and unpaired surrogates. Object key order and syntactic JSON whitespace are immaterial. Keys and enumeration values are case-sensitive. Every key shown in the examples is required.
+- JSON integers are nonnegative. Their decimal spelling is `0` or a sequence of digits starting with 1–9. Booleans, `-0` and exponent notation are forbidden. Read counts and other integers without loss of precision.
+- A rational Q is a **JSON string** in ASCII. It is `0` or a positive integer optionally prefixed by `-` and optionally followed by `/denominator`. The denominator is a positive integer at least 2 and coprime to the numerator. Neither part has leading zeros. Omit the denominator for integers. Valid examples include `"0"`, `"-3"` and `"7/12"`. Reject `"-0"`, `"2/4"`, `"1/1"`, `"0/7"`, `"0.5"` and `"2^-14"`. Never accept an invalid spelling by reducing it during parsing.
+- A **text field** is a one-line Unicode string. Reject empty or whitespace-only strings, leading or trailing whitespace, control characters U+0000–001F and U+007F–009F, and line separators U+2028 and U+2029. Use the Unicode White_Space property. Compare decoded code point sequences without normalization or translation.
+- A box is `[[lo,hi], ...]` with dimension d ≥ 1. Each endpoint is Q and each axis has lo < hi. Only measured intervals allow lo = hi. Axis numbers start at 0.
 
-## 3　頭書き
+## 3. Header
 
-一行目の形を示す。§8 ではこの例を最後の葉まで使う。
+The following line specifies the header shape. Section 8 follows the same example through the last leaf.
 
 ```json
 {"type":"header","format":"geoenclosure/0.1","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
 ```
 
-| キー | 必須の内容 |
+| Key | Required value |
 |---|---|
-| `type`、`format` | 文字列 `header`、`geoenclosure/0.1` |
-| `problem` | `name` は問題名を記した文、`formula` は式を記した文。`axes` は重複のない d 個の軸名の文を箱と同じ順で並べた配列。`probes` は §7 で再評価する式の空でない配列 |
-| `domain` | §2 の箱。除外を引く前の範囲 |
-| `claim` | 何について何を主張するかを表す一文。予定した主張と実際に決まった範囲を区別する |
-| `excluded` | 除外がなければ文字列 `"なし"`。あれば空でない配列。各要素は `code`、`where`、`reason` の三キー。`where` は等号の扱いを含む条件の文、`reason` は外す理由の文。`code` は重複のない ASCII 文字列で `X_[A-Z][A-Z0-9_]*` に全文一致。省略、空配列、null は不可 |
-| `conventions` | `boundaries` と `singularities` の二つの文。開閉・共有面の数え方と特異点の扱いを明記する。特異点がなければ `"なし"` |
-| `evidence_grade` | この版の出力は `DIAGNOSTIC_ONLY`。確認に通っても等級は変わらない |
-| `budget` | この台帳で外側の判定を呼べる総回数の上限。正の整数 |
-| `limits` | 必須の文。判定の内側で使う判定回数と深さの上限を、適用単位とともに書く。一方だけに上限があれば他方は「なし」と明記し、どちらもなければ `"なし"`。例は `"位置探索は荷重区画ごとに最大1000判定、根を深さ0として最大深さ20。"` |
-| `package_version` | 本版では文字列 `"0.1.0"` |
-| `backend` | 実際に使った土台。主は `"arb"`、標準ライブラリだけの予備は `"stdlib"`。一つの台帳内で変更しない。`"auto"` は記録不可 |
-| `python_flint_version` | `arb` では `flint.__version__` の文字列 `"0.9.0"`。`stdlib` では JSON の null |
-| `flint_version` | `arb` では `flint.__FLINT_VERSION__` の値をそのまま記録する空でない文字列。§8 の `"3.6.0"` は記入例。`stdlib` では JSON の null |
-| `precision_bits` | 2 以上の整数 p、既定 128。`arb` では Arb の作業精度、`stdlib` では有理数で表せない平方根を囲う二進格子の小数部のビット数。§7 参照 |
+| `type`, `format` | The strings `header` and `geoenclosure/0.1`, respectively |
+| `problem` | `name` and `formula` are text fields giving the name and formula. `axes` is an array of d distinct axis names, each a text field, in box order. `probes` is a nonempty array of expressions for replay under §7. |
+| `domain` | The box in §2 before any exclusions |
+| `claim` | A text field stating the intended claim and its subject. Distinguish intent from the region actually decided. |
+| `excluded` | The string `"なし"` if there are no exclusions. Otherwise a nonempty array of objects with the three keys `code`, `where` and `reason`. The text field `where` specifies the condition including equality at boundaries. The text field `reason` explains the exclusion. Each `code` is a distinct ASCII string matching `X_[A-Z][A-Z0-9_]*` in full. Omission, an empty array and null are invalid. |
+| `conventions` | The text fields `boundaries` and `singularities` state open/closed and shared-face conventions and the treatment of singularities. Write `"なし"` for no singularities. |
+| `evidence_grade` | `DIAGNOSTIC_ONLY` in this version. Successful verification does not raise the grade. |
+| `budget` | A positive integer limiting the total number of outer classifier calls for this ledger |
+| `limits` | Required text field stating the inner call and depth limits and the unit to which they apply. If only one has a limit, explicitly mark the other as `なし`. If neither has a limit, write `"なし"`. An example is `"At most 1000 position tests per load cell and a maximum depth of 20 with the root at depth 0."` |
+| `package_version` | The string `"0.1.0"` for this version |
+| `backend` | Actual backend, either the primary `"arb"` or the standard-library fallback `"stdlib"`. It stays fixed throughout the ledger. `"auto"` is invalid here. |
+| `python_flint_version` | For `arb`, the string `"0.9.0"` from `flint.__version__`. For `stdlib`, JSON null. |
+| `flint_version` | For `arb`, the nonempty string returned unchanged by `flint.__FLINT_VERSION__`. Section 8 uses `"3.6.0"` as an example. For `stdlib`, JSON null. |
+| `precision_bits` | Integer p ≥ 2, default 128. For `arb`, the Arb working precision. For `stdlib`, the number of binary fractional bits on the grid used to enclose irrational square roots. See §7. |
 
-版の二つのキーは `stdlib` でも省略不可。文字列 `"null"` は認めない。`arb` でいずれかの版が取得できないときや、土台と版の組合せが矛盾するときは開始しない。計算前にすべての欄を検査し、頭書きを書いて固定する。特に `claim`、`excluded`、`conventions`、`limits` に暗黙の補完はない。欠落・型違い・版違い・不正な式があれば最初の判定を呼ばない。途中で除外を追加しない。文章の数学的妥当性は別途監査する。
+Both version keys are mandatory even for `stdlib`. The string `"null"` is invalid. Do not start if an Arb version cannot be obtained or the backend and version fields are inconsistent. Validate every field and write the fixed header before calculation. In particular, never implicitly fill in `claim`, `excluded`, `conventions` or `limits`. Missing fields, wrong types, version mismatches and invalid expressions must stop execution before the first classifier call. Do not add exclusions during calculation. The mathematical adequacy of the text requires separate review.
 
-## 4　葉と理由の符号
+## 4. Leaves and reason codes
 
-一行の例を示す。`path` は二分木の根からの経路を表す配列、`box` は復元結果と照合する箱、`calls` はその末端の箱での判定回数、`observed` は §7 の区間記録である。
+Here `path` is the path from the root of the binary tree, `box` is checked against the reconstructed box, `calls` counts classifications at this terminal box and `observed` stores the interval records of §7.
 
 ```json
 {"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"]]}
 ```
 
-`type` は必ず `leaf`。許す組み合わせを次に限る。`null` は JSON の null。
+The `type` must be `leaf`. Allow only the combinations below. Here null means JSON null.
 
 | `decision` | `label` | `reason_code` | `calls` |
 |---|---|---|---:|
-| `DECIDED` | 答えを表す文 | `ANSWER` | 1 |
+| `DECIDED` | A text field giving the answer | `ANSWER` | 1 |
 | `NO_SOLUTION` | null | `NO_SOLUTION` | 1 |
-| `EXCLUDED` | null | 宣言済みの `X_` で始まる符号一つ | 1 |
-| `UNDECIDED` | null | 下表のうち `BUDGET` 以外の一つ | 1 |
+| `EXCLUDED` | null | One declared code beginning with `X_` | 1 |
+| `UNDECIDED` | null | One code below other than `BUDGET` | 1 |
 | `UNDECIDED` | null | `BUDGET` | 0 |
 
-`SPLIT` は内部節点だけに許し、葉として書かない。`label` は不透明な文字列とし、数え上げでは正の個数 k を `roots=k`（先頭ゼロなしの十進表記）、零個を `NO_SOLUTION` で表す。ラベルの文面から欄を移し替えない。
+`SPLIT` is allowed only at internal nodes and never written as a leaf. Treat `label` as an opaque string. When reporting a count, use `roots=k` for positive k in decimal without leading zeros and `NO_SOLUTION` for zero. Do not move a leaf between categories based on label contents.
 
-| 未決の符号 | 意味 |
+| Undecided code | Meaning |
 |---|---|
-| `BOUNDARY` | 除外の縁、所属の境、個数が変わり得る境を分け切れない |
-| `SINGULARITY` | 特異点への接触を排除できない、または正の距離下界が得られない |
-| `SIGN` | 必要な厳密符号・等号を確定できない |
-| `KRAWCZYK` | 根の一意性または不存在の十分条件が得られない |
-| `OVERLAP` | 候補どうしの分離や重複の解消ができない |
-| `DEPTH` | 問題側が定めた深さの上限に達した |
-| `INNER_LIMIT` | 別に管理した部分問題の判定上限に達した |
-| `INCOMPLETE` | その他、必要な被覆や証明書の一部が得られない |
-| `BUDGET` | この台帳の判定上限で、まだ判定を呼んでいない。探索側だけが付ける |
+| `BOUNDARY` | Could not separate an exclusion edge, membership boundary or possible change in count |
+| `SINGULARITY` | Could not rule out contact with a singularity or bound the distance strictly away from zero |
+| `SIGN` | Required strict sign or equality could not be established |
+| `KRAWCZYK` | Sufficient conditions for a unique root or absence of roots were inconclusive |
+| `OVERLAP` | Could not separate candidates or remove duplication |
+| `DEPTH` | Reached the depth limit set by the problem |
+| `INNER_LIMIT` | Reached the separately managed call limit for a subproblem |
+| `INCOMPLETE` | Other required coverage or certificates are incomplete |
+| `BUDGET` | The ledger's call limit prevented a visit. Only the search driver assigns this code. |
 
-直接の停止理由を一つだけ記録する。例外、壊れた入力、未登録の除外、未知の符号はエラーとして停止し、未決に読み替えない。
+Record one immediate cause of stopping. Exceptions, corrupt inputs, unregistered exclusions and unknown codes are errors. Stop without converting them to undecided.
 
-対象外と結論できるのは、境界規約を適用した箱全体が事前の条件を満たすときに限る。複数に当たるときは箱全体を含む最初の宣言を使う。対象と対象外が混じるなら二分し、分け切れなければ未決とする。条件が文章であるため、確認器が機械的に確かめるのは符号の登録と記録の整合までである。
+Apply an exclusion only if the whole box, under the boundary conventions, satisfies the declared condition. If several apply, choose the first declaration containing the whole box. Split a mixed box and mark it undecided if it cannot be separated. Because conditions are text, the verifier checks only registration and record consistency.
 
-## 5　二分、敷き詰め、予算の独立照合
+## 5. Independent verification of bisection, tiling and budget
 
-1. 根の経路は `[]`。各段 `[axis,side]` は 0 ≤ axis < d、side は下側 0、上側 1。親箱のその軸の中点 `m = (lo + hi)/2` を有理数で正確に作る。下側は上端を m、上側は下端を m に替え、他の軸を変えない。すべての葉で経路から復元した両端と `box` の全端点が一致すること。
-2. 経路を共通の先頭部分でまとめ、根から一つの二分木を復元する。各節点は葉がちょうど一つある末端か、一つの分割軸に対して下・上の両子を持つ内部節点である。空の本体、同じ経路の重複、葉の下の子、同じ親での異なる軸、片方の子だけ、根の余分な出現は不正。下の子から深さ優先で読んだ葉の順がファイルの行順に一致すること。
-3. 上記を満たせば、各親を内部の重なりなく両子が埋める。区間演算では安全側に両子とも共有面を含めて包む。体積では共有面は零。点や根の所属は頭書きの `conventions` に従う。両側を閉じた荷重区画では、同じ境界荷重も各区画の主張を満たす必要がある。
-4. 判定は根から下側優先の深さ優先順。内部節点はそれ自体で 1 回、葉では `calls` 回。葉数 L に対して内部節点は L−1 個。総判定回数は `T = (L−1) + Σ calls`。共通の祖先の回数を各葉に足さない。区間演算の個数と事後の照合は判定回数に含めない。
-5. 検算では同じ順に節点へ入るたび、使用済み回数を確認する。まだ上限未満なら 1 回消費し、内部節点か `calls=1` の葉だけを許す。すでに上限なら `UNDECIDED / BUDGET / calls=0` の末端だけを許す。最後の 1 回で二分した場合は両子をこの形で残し、ほかの未訪問の箱もそれぞれ現在の大きさで残す。未訪問の親をさらに分けない。最後の 1 回で全作業が済んだ場合は予算切れの葉を加えない。
-6. `T ≤ budget` と §6 の体積の等式を両方検査する。体積の和だけでは、同じ体積の抜けと重複が相殺される。例えば一葉を抜き、同じ大きさの別の葉を二重に書いた台帳は、和が合っても 2 で拒否する。
+1. The root path is `[]`. Each step `[axis,side]` has 0 ≤ axis < d, with side 0 for the lower child and 1 for the upper child. Form the midpoint `m = (lo + hi)/2` exactly over Q. Replace the upper endpoint by m in the lower child and the lower endpoint by m in the upper child. Leave every other axis unchanged. Every reconstructed endpoint must agree with `box` at every leaf.
+2. Group paths by common prefixes to reconstruct one tree from the root. Each node is either a terminal node with exactly one leaf record or an internal node with both children on one split axis. Reject an empty body, duplicate paths, descendants of a leaf, different split axes at the same parent, missing siblings and extra root occurrences. The file order must equal depth-first leaf order with the lower child first.
+3. The children then fill their parent with disjoint interiors. Include shared faces on both sides for safe interval enclosure. Shared faces have zero volume. Assign points and roots according to `conventions`. For closed load cells on both sides, each cell's claim must hold at the same shared boundary loads.
+4. Visit nodes from the root in lower-first depth-first order. Each internal node consumes one call. A leaf consumes `calls` calls. With L leaves there are L−1 internal nodes. The total is `T = (L−1) + Σ calls`. Count common ancestors only once. Interval operations and subsequent verification consume no classification calls.
+5. During verification, check the used count on entry to every node in the same order. Below the limit, consume one call and allow only an internal node or a leaf with `calls=1`. At the limit, allow only an `UNDECIDED / BUDGET / calls=0` terminal node. If the final call splits a node, retain both children in this form and retain every other unvisited box at its current size. Never subdivide an unvisited parent. If the final call completes all work, add no budget leaves.
+6. Check both `T ≤ budget` and the volume identities in §6. Volume alone can hide a missing leaf offset by a duplicate of equal volume. Step 2 rejects such a ledger even if the sum is correct.
 
-## 6　要約 `CLAIMS.md`
+## 6. Summary in `CLAIMS.md`
 
-体積 `V(B) = ∏(hi − lo)`。全体を D、三欄をそれぞれ C、E、U とする。各欄 G で葉数 `N_G`、葉数比 `N_G/L`、体積 `V_G = Σ V(B)`、全体に対する体積比 `V_G/V(D)` を出す。空の欄も四つの 0 を書く。次を浮動小数や許容差を使わず検査する。
+The volume is `V(B) = ∏(hi − lo)`. Let D denote the domain and C, E and U the three categories. For each G, report leaf count `N_G`, leaf fraction `N_G/L`, volume `V_G = Σ V(B)` and volume fraction `V_G/V(D)`. Write four zeros for an empty category. Check the following identities exactly, with no floating point or tolerance.
 
 - `N_C + N_E + N_U = L`
 - `V_C + V_E + V_U = V(D)`
-- `Σ N_G/L = 1` および `Σ V_G/V(D) = 1`
-- 各欄の内訳の葉数・体積の和も、その欄の計と一致する。
+- `Σ N_G/L = 1` and `Σ V_G/V(D) = 1`
+- The counts and volumes in each category's breakdown sum to the corresponding category totals.
 
-§8 の要約を、この版の固定テンプレートとする。題名、見出し、表の順、区切り、空行、字下げ、空白、最終 LF も例に合わせる。各データ行は次の規則で置き換える。
+The summary in §8 is the fixed template for this version. Match its title, headings, table order, delimiters, blank lines, indentation, spaces and final LF exactly. Substitute data as follows.
 
-- 題名の次の字下げ部分は各行 ASCII 空白 4 個から始める。`problem` と `formula` は問題名と式の文。続けて軸ごとに一行、番号順に `axis i = NAME [lo,hi]` と書く。i は十進の軸番号、NAME は軸名、lo と hi は頭書きの有理数端点を引用符なしで書く。開閉は規約の行で示す。
-- `claim` と二つの規約は頭書きの文をそのまま使う。`excluded` は除外なしなら `excluded = なし` 一行、宣言があれば宣言順に一件一行で `excluded CODE = WHERE ・ REASON`。`evidence_grade` は頭書きの値。`calls` は `T / budget`。その直後に `limits = 文`、`backend = 土台名` の順で各一行を置く。文と土台名は頭書きの値を引用符なしでそのまま使う。`ledger_sha256` は末尾 LF を含む `ledger.jsonl` 全バイトの SHA-256 を小文字十六進 64 桁で書く。再直列化してからハッシュを取らない。
-- 表の四行の区分名は順に `主張 claimed`、`除外 excluded`、`未決 undecided`、`全体 total`。日本語と英語の間は ASCII 空白 1 個。葉数は十進整数、それ以外は §2 の Q の中身を引用符なしで書く。全体は `L, 1, V(D), 1`。丸めた百分率で代用しない。
-- 内訳は実際に現れた組だけを一行ずつ書く。欄名は表と同じ日英二語で一組とする。各行は空白 4 個に続き、欄名、判定、理由の符号、葉数、体積、体積比、ラベルの順に ASCII 空白 1 個で区切る。ラベルは行末までの文、null のときは `-`。体積比の分母は D の体積。`DECIDED` はラベル別、`NO_SOLUTION` は一組、`EXCLUDED` は符号別、`UNDECIDED` は理由別に集計する。
-- 内訳の順は `DECIDED`（ラベルの Unicode 符号位置列の昇順）、`NO_SOLUTION`、`EXCLUDED`（宣言順）、`UNDECIDED`（符号の ASCII 昇順）。未出現の組は省く。宣言しただけの条件を実測した除外に足さない。
-- 確認器は頭書きと葉だけから要約を組み直し、配布された要約とバイト単位で照合する。ハッシュは取り違えの検出に用いる。作成者の署名や数学的正しさの保証にはならない。
+- Each indented line after the title starts with four ASCII spaces. `problem` and `formula` give the problem name and formula. Next write one line per axis in numerical order as `axis i = NAME [lo,hi]`. Use the decimal axis number i, the axis name NAME and unquoted rational endpoints from the header. State open/closed conventions on the conventions line.
+- Copy `claim` and both conventions verbatim. Write one `excluded = なし` line if none are declared. Otherwise write `excluded CODE = WHERE ・ REASON` once per declaration in declaration order. Use the header's `evidence_grade`. Write `calls` as `T / budget`, immediately followed by `limits = TEXT` and `backend = NAME` on separate lines in that order, using unquoted header values. For `ledger_sha256`, use the 64 lowercase hexadecimal digits of SHA-256 over the original bytes of `ledger.jsonl`, including the final LF. Never hash a reserialization.
+- The four table rows are `主張 claimed`, `除外 excluded`, `未決 undecided` and `全体 total`, in order, each with a single ASCII space between the two names. Print the leaf count in decimal and the other values as unquoted Q from §2. The total row contains `L, 1, V(D), 1`. Rounded percentages cannot replace these values.
+- Include one breakdown line per combination that occurred. Use the same bilingual category name as in the table. After four ASCII spaces, print the category name, decision, reason code, leaf count, volume, volume fraction and label separated by single ASCII spaces. The label occupies the rest of the line. Use `-` for null. The denominator of the volume fraction is the volume of D. Group `DECIDED` by label, `NO_SOLUTION` as one group, `EXCLUDED` by code and `UNDECIDED` by reason.
+- Order the groups as `DECIDED` (ascending Unicode code point sequence of label), `NO_SOLUTION`, `EXCLUDED` (declaration order), `UNDECIDED` (ascending ASCII code order). Omit combinations that did not occur. Merely declaring an exclusion does not add to the measured excluded volume.
+- Rebuild the summary from only the header and leaves and compare it byte for byte with the distributed summary. The hash detects mismatched files. It provides neither a signature nor a guarantee of mathematical correctness.
 
-## 7　指定した葉を台帳だけで包み直す
+## 7. Replaying selected leaves from the ledger alone
 
-台帳だけで指定した葉を包み直せるよう、`problem.probes` に再評価する量を式の配列で記録する。式の順が `observed` の順である。少なくとも一つの式が箱の軸を参照する。問題の定義で式と量の対応を説明する。式は次の有限の入れ子配列に限り、文字列の実行や台帳が指定するモジュールの読込みを行わない。
+Record quantities for replay as an array of expressions in `problem.probes`. Their order is the order in `observed`. At least one expression must reference a box axis. In the problem definition, explain how the expressions relate to the measured quantities. Allow only finite nested arrays of the following forms. Never execute strings or import a module named by the ledger.
 
-| 配列 | 包む量 |
+| Array | Enclosed quantity |
 |---|---|
-| `["axis",i]` | 復元した箱の第 i 軸。i は 0 始まりの整数 |
-| `["q",q]`、`["range",a,b]` | Q の点、または Q の閉区間（a ≤ b） |
-| `["neg",u]`、`["abs",u]`、`["sq",u]`、`["sqrtp",u]` | 符号反転、絶対値、二乗、非負区間の平方根 |
-| `["add",u,v]`、`["sub",u,v]`、`["mul",u,v]`、`["div",u,v]` | 和、差、積、商 |
-| `["clip",u,v]`、`["hull",u,v]` | 共通部分、両方を含む最小区間 |
+| `["axis",i]` | Axis i of the reconstructed box, with zero-based integer i |
+| `["q",q]`, `["range",a,b]` | A rational point or closed rational interval with a ≤ b |
+| `["neg",u]`, `["abs",u]`, `["sq",u]`, `["sqrtp",u]` | Negation, absolute value, square, square root on a nonnegative interval |
+| `["add",u,v]`, `["sub",u,v]`, `["mul",u,v]`, `["div",u,v]` | Sum, difference, product, quotient |
+| `["clip",u,v]`, `["hull",u,v]` | Intersection, smallest enclosing interval |
 
-u、v は式。演算名、引数の個数、型、軸、端点、順序を頭書きで検査する。`calls=1` の葉の `observed` は式と同数の結果の配列。各結果は Q の対 `[lo,hi]` または下記の状態文字列。`calls=0` の葉だけは `observed:null` とする。予算切れの未訪問箱を数値判定済みにしない。
+Here u and v are expressions. Validate operation names, arity, types, axes, endpoints and endpoint order in the header. For `calls=1`, `observed` is an array of as many results as there are expressions. Each result is a pair of Q values `[lo,hi]` or a state string as defined below. Require `observed:null` exactly when `calls=0`. Never credit unvisited budget leaves with numerical evaluation.
 
-### 再現する演算
+### Reproducing the operations
 
-指定葉の包み直しは、頭書きの `backend` と同じ土台、同じ `precision_bits` でだけ行う。`arb` ではさらに `flint.__version__` と `flint.__FLINT_VERSION__` が頭書きの二つの版にそれぞれ文字列として完全一致することを求める。`stdlib` では両欄が null であることを確認し、FLINT を使わない。土台・版・精度の不一致や再現不能は理由を報告し、数値照合を合格にしない。別の土台で同じ端点が得られても代用しない。敷き詰め・予算・集計だけの照合は独立に行える。
+Replay a selected leaf only at the recorded `backend` and `precision_bits`. For `arb`, `flint.__version__` and `flint.__FLINT_VERSION__` must also match the respective recorded version strings exactly. For `stdlib`, both version fields must be null and FLINT must not be used. Report any backend, version or precision mismatch or inability to reproduce the calculation. In these cases numerical verification cannot pass. Identical endpoints from another backend do not qualify. Tiling, budget and accounting can be checked independently.
 
-**端点の作り方。** 両土台とも途中で文字列や binary64 を経由しない。以下の「下」「上」は土台ごとに次の意味を持つ。
+**Endpoint construction.** Neither backend may pass through strings or binary64 during arithmetic. The terms “down” and “up” have the following meanings.
 
-- `arb` は作業精度 p で各端の Arb 値を求め、下は `lower()`、上は `upper()` を各一回取る。二つの半径零の Arb 数を保持する。入力の Q は `arb(fmpq)` に変換し、左端の下と右端の上を取る。
-- `stdlib` は Q をそのまま端点とする。平方根以外の下と上には、各端の厳密な有理数演算の結果を使う。分母の大きさを理由に近似しない。
-- `stdlib` の平方根は非負の既約分数 a/b ごとに求める。a、b がともに平方数なら下も上も正確な `isqrt(a)/isqrt(b)`。ほかは `s = 2^p`、`k = isqrt(⌊a s² / b⌋)` とし、下を `k/s`、上を `(k+1)/s` とする。`isqrt` は非負整数の平方根の床。2^p は 2 の p 乗。除算の床は整数除算で取り、それ以外の分数はすべて厳密な有理数とする。`k² b ≤ a s² < (k+1)² b` が成り立ち、真の平方根を含む。例として p=4 なら √2 は [11/8,23/16]、√(1/9) は [1/3,1/3]。
+- With `arb`, compute endpoint values at working precision p and apply `lower()` for down or `upper()` for up exactly once. Retain two radius-zero Arb numbers. Convert an input Q by `arb(fmpq)`, taking the lower bound on the left and the upper bound on the right.
+- With `stdlib`, keep Q endpoints. For all operations except square root, down and up use exact rational arithmetic. Never approximate because a denominator is large.
+- For a nonnegative reduced fraction a/b with both a and b perfect squares, both square-root endpoints in `stdlib` are exactly `isqrt(a)/isqrt(b)`. Otherwise set `s = 2^p` and `k = isqrt(⌊a s² / b⌋)`. Use `k/s` for down and `(k+1)/s` for up. Use integer division for the floor and exact fractions elsewhere. The inequality `k² b ≤ a s² < (k+1)² b` guarantees containment. At p = 4, √2 gives [11/8,23/16] and √(1/9) gives [1/3,1/3].
 
-**共通の演算順**
+**Common order of operations**
 
-- 加算は左端どうしの和の下、右端どうしの和の上。減算は左端から相手の右端を引いた下、右端から相手の左端を引いた上。積と商では端同士の四組を個別に演算し、下の最小と上の最大を取る。除数に 0 が入れば `"DIV_ZERO"`。
-- 符号反転は両端を正確に反転して順を替える。絶対値は両端の絶対値の最小と最大を使い、0 を含めば下端を正確な 0 にする。二乗はこの絶対値区間の両端をそれぞれ自分と掛けて下と上を取り、下端は 0 以上に切る。平方根は下端が負なら `"SQRT_DOMAIN"`。そうでなければ左端の平方根の下と右端の平方根の上を使い、下端は 0 以上に切る。
-- `clip` は左端の最大と右端の最小、逆転したときだけ `"EMPTY"`。接点は残す。`hull` は左端の最小と右端の最大。比較と端の選択に再丸めを加えない。
-- 子の結果が状態文字列のとき、左から最初の状態を伝える。その他の非有限値や演算異常はエラー。各式の最終端点を厳密な Q に直す。状態文字列を零や不存在の根拠にしない。
-- 指定は本体の先頭を 0 とする葉番号。記録と同じ演算順で再計算し、すべての端点または状態の完全一致を求める。状態の一致と有限区間の一致は別記する。未訪問なら `NOT_EVALUATED` と報告する。版や精度が再現できない場合は再評価を合格扱いにしない。
+- For addition, round the sum of left endpoints down and the sum of right endpoints up. For subtraction, round left minus the other right down and right minus the other left up. For products and quotients, evaluate all four endpoint combinations individually. Use the minimum of the lower bounds and the maximum of the upper bounds. Division by an interval containing zero gives `"DIV_ZERO"`.
+- Negate both endpoints exactly and exchange them. Absolute value uses the minimum and maximum of the endpoint magnitudes with an exact lower bound of 0 when the input contains 0. Square this absolute-value interval by multiplying each endpoint by itself, rounding down on the left and up on the right and clamping the lower bound to at least 0. For square root, a negative lower endpoint gives `"SQRT_DOMAIN"`. Otherwise use the lower bound of the left square root and upper bound of the right square root, clamping the lower bound to at least 0.
+- For `clip`, take the greater left endpoint and lesser right endpoint. Only reversed endpoints give `"EMPTY"`. Keep a single point of contact. For `hull`, take the lesser left endpoint and greater right endpoint. Comparisons and endpoint selection add no rounding.
+- If any child returns a state string, propagate the first state from left to right. Other nonfinite values or arithmetic failures are errors. Convert final endpoints of each expression exactly to Q. State strings provide no evidence of a zero or of absence of solutions.
+- Number the first leaf of the body 0. Recompute in the same order and require exact agreement of every endpoint or state. Report state matches separately from finite interval matches. Report `NOT_EVALUATED` for unvisited leaves. If the versions or precision cannot be reproduced, replay cannot pass.
 
-**照合の限界。** 敷き詰め・予算・集計は有理数だけで確認できる。指定葉の再評価は、宣言した式の包みの照合である。任意の判定手続き、個数の導出、除外条件の真偽を再証明したことにはならない。検算者は数の照合と再評価の対象・結果を分けて報告する。
+**Scope of verification.** Tiling, budget and totals can be checked with rational arithmetic alone. Replay checks the enclosures of the declared expressions. It does not re-establish an arbitrary classification procedure, the derivation of a count or the truth of an exclusion. Report checks of totals separately from the replay selection and its results.
 
-## 8　完全な小例
+## 8. Complete example
 
-一次式の零を調べる。計 6 回のうち内部の二分が 3 回、判定を呼んだ葉が 3 枚。最後の右端の箱は未訪問である。第 0、1 葉を合わせると、葉数比 1/2、体積比 3/4 になる。
+Consider the zero of a linear function. Of six calls, three split internal nodes and three visit terminal leaves. The rightmost box remains unvisited. Together leaves 0 and 1 have leaf fraction 1/2 and volume fraction 3/4.
 
 **ledger.jsonl**
 
@@ -199,17 +201,17 @@ u、v は式。演算名、引数の個数、型、軸、端点、順序を頭�
     未決 undecided UNDECIDED BUDGET 1 1/8 1/8 -
 ```
 
-**標準ライブラリで作る別の小例。** 上の JSONL の頭書きの `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` だけを `"backend":"stdlib","python_flint_version":null,"flint_version":null` に置き換えた別の台帳を考える。この例の演算は二進有理数の減算だけなので、四葉の行は変わらない。要約の該当二行は `backend = stdlib`、`ledger_sha256 = 8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461` となる。それぞれの台帳を同じ土台で照合する。
+**Separate standard-library example.** Replace only `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` in the JSONL header above by `"backend":"stdlib","python_flint_version":null,"flint_version":null`. Since this example uses only subtraction of dyadic rationals, the four leaf lines are unchanged. The two affected summary lines contain `backend = stdlib` and `ledger_sha256 = 8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461`. Verify each ledger on its own backend.
 
-独立確認で区別すべき反例は次のとおり。改変後にハッシュを作り直しても不正である。
+An independent verifier must distinguish the following counterexamples. They remain invalid after recomputing the hash.
 
-| 改変 | 拒否する理由 |
+| Modification | Reason to reject |
 |---|---|
-| `excluded` を消す、空配列にする | 計算前の宣言が成立しない |
-| `limits` を消す、空文字にする | 内側の上限がない場合にも `"なし"` が必要 |
-| `backend` を `"stdlib"` にして FLINT の版を文字列のまま残す | 両方の版欄に null が必要 |
-| `X_BAND` を葉だけで未登録の `X_OTHER` に替える | 除外が事前の宣言にない |
-| 第 3 葉を第 2 葉の複製にする | 体積の和は同じでも、経路の重複と欠落がある |
-| 第 3 葉の `calls` を 1 にする | 予算と理由の対応が崩れる |
-| 主張から `NO_SOLUTION` を引き、除外へ足す | 三欄の合計だけ合っても、判定からの再集計と異なる |
-| 第 1 葉の観測値の上端だけを `"1/2"` に替える | 敷き詰めだけでは検出できない。第 1 葉の再評価で不一致となる |
+| Delete `excluded` or set it to an empty array | No valid prior declaration |
+| Delete `limits` or set it to an empty string | Even an absence of inner limits requires `"なし"` |
+| Change `backend` to `"stdlib"` while retaining FLINT version strings | Both versions must be null |
+| Replace `X_BAND` by undeclared `X_OTHER` only in a leaf | No prior declaration of that exclusion |
+| Replace leaf 3 with a copy of leaf 2 | The volume sum agrees but one path is duplicated and another is missing |
+| Change `calls` on leaf 3 to 1 | The budget and reason no longer agree |
+| Subtract `NO_SOLUTION` from claimed and add it to excluded | The three categories still sum correctly but disagree with recomputation from decisions |
+| Change only the upper endpoint of the observation on leaf 1 to `"1/2"` | Tiling alone cannot detect this. Replaying leaf 1 detects the mismatch. |
