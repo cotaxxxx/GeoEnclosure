@@ -130,6 +130,66 @@ print(report.replay)
 - `check.verify("result")` checks structure and accounting using only the two files and rational arithmetic. This works even if Arb is absent. Structure-only verification returns rational quantities as Fraction values.
 - `leaves=[...]` replays just the selected observations with the same backend, precision and, for Arb, both versions. It distinguishes `INTERVAL_MATCH` from `STATE_MATCH` and reports `NOT_EVALUATED` for unvisited leaves. Review the validity of the classification and the truth of exclusion conditions separately.
 
+Report the fraction of the budget used as `summary.calls / summary.budget`. For example, 47 / 5,000 means 0.94% used and 99.06% unused.
+
+## Singular roots and tangencies
+
+Consider all real solutions of `F1 = x² + y² − 2 = 0` and `F2 = xy − 1 = 0` in [−2, 2]². The Jacobian determinant `2(x² − y²)` vanishes at the points of tangency. There are two ways to handle these roots.
+
+**Keep unresolved leaves.** If the Krawczyk test is inconclusive, split further or leave the box undecided. Use `cover.UNDECIDED("SINGULARITY")` when a possible singularity prevents a decision, or `cover.UNDECIDED("DEPTH")` when the declared depth limit stops the search. If every other leaf is `NO_SOLUTION`, the claim is that there are no solutions outside the undecided leaves. The ledger gives no root count for those leaves.
+
+**Change what you measure by an exact reduction.** Since `F1 − 2F2 = (x − y)²`, every real solution has `x = y = t` and `t² = 1`. Conversely, either value `t = ±1` gives a solution `(t,t)` of both equations. On a box X × Y, the possible t values lie in the intersection I of X and Y. Split at x = 0. The two intersections are [−2, 0] and [0, 2]. On each, `t² − 1` is strictly monotone with opposite signs at the endpoints. Each box therefore has one interior root, for a total of two.
+
+When constructing the header, put the identity and reduced equation in `problem.formula`. State in `conventions` that each diagonal root maps to one solution, both halves include x = 0 and neither root lies on that face. Include the reduced quantities in `problem.probes` for replay.
+
+```python
+x, y = ["axis", 0], ["axis", 1]
+diagonal = ["clip", x, y]
+probes = [["sub", x, y], diagonal, ["sub", ["sq", diagonal], ["q", "1"]]]
+```
+
+**The caller must justify the reduction in both directions.** Numerical replay by `check.verify` reproduces the recorded observations. It cannot establish the equivalence of the equations or the classifier's reasoning.
+
+## Common patterns
+
+### Recover the bisection depth
+
+`classify(tile)` receives only a `Box`. Each split halves one side, so the ratio of the original width to the current width on each axis is an exact power of two. Sum the exponents to get the depth, starting at zero. Use `depth(header.domain, tile)` inside the classifier.
+
+```python
+def depth(domain, tile):
+    level = 0
+    for (a, b), (lo, hi) in zip(domain.bounds, tile.bounds, strict=True):
+        ratio = (b - a) / (hi - lo)
+        n = int(ratio)
+        if n < 1 or ratio != n or n & (n - 1):
+            raise ValueError("Expected a power-of-two width ratio")
+        level += n.bit_length() - 1
+    return level
+```
+
+### Count distinct roots across leaves
+
+For a partition of the **root search space**, use this conservative rule for shared faces. Assign `roots=k` only after establishing that the closed leaf has exactly k roots and all are strictly inside it. For example, `KStatus.UNIQUE_ROOT` requires a strictly interior Krawczyk image and a contraction bound below 1. Use `NO_SOLUTION` only when the entire closed leaf is root-free. If a root may lie on a shared face, leave the affected leaves undecided until ownership is resolved. Never sum root counts across parameter cells.
+
+`CLAIMS.md` summarizes leaves and volumes. To count roots, use `summary` from `cover.run` or `check.verify("result").summary`. Each group in `summary.breakdown` can represent several leaves. Multiply its `roots=k` value by the number of leaves in that group. `NO_SOLUTION` contributes zero.
+
+```python
+import re
+
+roots = 0
+for (decision, reason, label), group in summary.breakdown.items():
+    if decision == "DECIDED":
+        match = re.fullmatch(r"roots=([1-9][0-9]*)", label)
+        if match is None:
+            raise ValueError("Expected a positive root count")
+        roots += int(match[1]) * group.leaves
+complete = summary.excluded.leaves == 0 and summary.undecided.leaves == 0
+print("Total roots" if complete else "Lower bound from counted leaves", roots)
+```
+
+Under the shared-face rule above, the sum is the total only if both excluded and undecided leaf counts are zero. Otherwise it gives a lower bound from the counted leaves alone.
+
 ## Registration and scope
 
 The [stage E registration](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d953e03b2ce00398bef46d33e48497412928) fixes the 0.2 headers for [self-tests](prereg/v02_selftests.jsonl) and [Worked Example 1](prereg/v02_lagrange.jsonl). Each file contains three headers per backend, Arb first and stdlib second. The self-tests use the linear example, the original operations and the exponential/logarithm probes. The mass cases use `full`, `small-mass` and `near-equal` in that order. The full ranges are reserved for the research PC after authorization. Use the [0.1 snapshot](https://github.com/cotaxxxx/GeoEnclosure/tree/fc6d09435c97855c55b35a196f253d872b5e7d79/package) to reproduce the earlier registrations and builds.

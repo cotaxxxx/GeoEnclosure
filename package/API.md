@@ -49,6 +49,7 @@ An `Interval` is a finite closed interval, possibly a point. Its `lo` and `hi` a
 | `point(q: QInput) -> Interval` | Enclose a rational point. The Arb enclosure may have width if the input cannot be represented exactly in binary. |
 | `from_arb(value: arb) -> Interval` | Arb only. Take the outer endpoints of a finite ball. Calling on `stdlib` is an error. |
 | `from_box(box: Box) -> tuple[Interval, ...]` | Convert in header axis order. |
+| `Interval.bounds() -> tuple[Q, Q]` | Return the stored lower and upper endpoints as exact rationals in that order. Each is a `flint.fmpq` on `arb` or a `fractions.Fraction` on `stdlib`. Any outward rounding already present in the interval is preserved. |
 | `Interval` operations `+`, `-`, `*`, `/`, unary `-`, `abs` | Use intervals for operands. Pass constants via `point`. Raise `ZeroDivisionError` if the divisor contains zero. |
 | `sq(x: Interval) -> Interval` | Square using both endpoints and zero. For example, [−2,3] gives [0,9]. |
 | `sqrtp(x: Interval) -> Interval` | Enclose the square root by monotonicity for nonnegative lower bounds. Raise `ValueError` on any negative portion. Callers may explicitly clip first only when nonnegativity is independently established. |
@@ -136,6 +137,8 @@ Interval operations and auxiliary work inside `classify` consume no extra outer 
 | `Conventions(boundaries, singularities)` | Text fields for boundary counting and treatment of singularities |
 | `Header(*, problem, domain, claim, excluded, conventions, budget, limits, evidence_grade="DIAGNOSTIC_ONLY", precision_bits=128)` | Require a `Problem`, `Box`, claim text, explicit `"なし"` or a nonempty `Exclusion` sequence, `Conventions`, positive integer and inner limits text. The package supplies format and package version and records `domain.backend`. For Arb, obtain `python_flint_version` and `flint_version` from `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields are JSON null. |
 | `validate(header: Header) -> None` | Check ledger §§2–3, expression structure, axis indices, duplicate exclusions and consistency of backend, versions and precision. Applied on construction and before search. |
+| `Header.backend: str` | Read-only attribute set from `header.domain.backend`. Its value is `"arb"` or `"stdlib"`, even when the box was created with `backend="auto"`. Use `header.backend` when requesting replay of this run. |
+| `ledger.header_bytes(header: Header) -> bytes` | Validate the header and return the exact UTF-8 JSON line that `cover.run` will write, including one final LF. Commit these bytes before calculation and compare them directly with the planned header. |
 | `Leaf` | `path`, `box`, `decision`, `label`, `reason_code`, `calls`, `observed`. Types and combinations follow ledger §§4 and 7. |
 | `Totals` | `leaves: int`, `leaf_fraction: Q`, `volume: Q`, `volume_fraction: Q` |
 | `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
