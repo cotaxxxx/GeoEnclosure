@@ -33,7 +33,7 @@
 一行目の形を示す。§8 ではこの例を最後の葉まで使う。
 
 ```json
-{"type":"header","format":"geoenclosure/0.1","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"package_version":"0.1.0","python_flint_version":"0.9.0","precision_bits":128}
+{"type":"header","format":"geoenclosure/0.1","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
 ```
 
 | キー | 必須の内容 |
@@ -45,11 +45,15 @@
 | `excluded` | 除外がなければ文字列 `"なし"`。あれば空でない配列。各要素は `code`、`where`、`reason` の三キー。`where` は等号の扱いを含む条件の文、`reason` は外す理由の文。`code` は重複のない ASCII 文字列で `X_[A-Z][A-Z0-9_]*` に全文一致。省略、空配列、null は不可 |
 | `conventions` | `boundaries` と `singularities` の二つの文。開閉・共有面の数え方と特異点の扱いを明記する。特異点がなければ `"なし"` |
 | `evidence_grade` | この版の出力は `DIAGNOSTIC_ONLY`。確認に通っても等級は変わらない |
-| `budget` | この台帳で箱に対して判定を呼べる総回数の上限。正の整数 |
-| `package_version`、`python_flint_version` | 本版で書き出す文字列はそれぞれ `0.1.0`、`0.9.0` |
-| `precision_bits` | Arb の作業精度。2 以上の整数、既定 128。実際に設定した値を記録 |
+| `budget` | この台帳で外側の判定を呼べる総回数の上限。正の整数 |
+| `limits` | 必須の文。判定の内側で使う判定回数と深さの上限を、適用単位とともに書く。一方だけに上限があれば他方は「なし」と明記し、どちらもなければ `"なし"`。例は `"位置探索は荷重区画ごとに最大1000判定、根を深さ0として最大深さ20。"` |
+| `package_version` | 本版では文字列 `"0.1.0"` |
+| `backend` | 実際に使った土台。主は `"arb"`、標準ライブラリだけの予備は `"stdlib"`。一つの台帳内で変更しない。`"auto"` は記録不可 |
+| `python_flint_version` | `arb` では `flint.__version__` の文字列 `"0.9.0"`。`stdlib` では JSON の null |
+| `flint_version` | `arb` では `flint.__FLINT_VERSION__` の値をそのまま記録する空でない文字列。§8 の `"3.6.0"` は記入例。`stdlib` では JSON の null |
+| `precision_bits` | 2 以上の整数 p、既定 128。`arb` では Arb の作業精度、`stdlib` では有理数で表せない平方根を囲う二進格子の小数部のビット数。§7 参照 |
 
-計算前にすべての欄を検査し、頭書きを書いて固定する。特に `claim`、`excluded`、`conventions` に暗黙の補完はない。欠落・型違い・版違い・不正な式があれば最初の判定を呼ばない。途中で除外を追加しない。文章の数学的妥当性は別途監査する。
+版の二つのキーは `stdlib` でも省略不可。文字列 `"null"` は認めない。`arb` でいずれかの版が取得できないときや、土台と版の組合せが矛盾するときは開始しない。計算前にすべての欄を検査し、頭書きを書いて固定する。特に `claim`、`excluded`、`conventions`、`limits` に暗黙の補完はない。欠落・型違い・版違い・不正な式があれば最初の判定を呼ばない。途中で除外を追加しない。文章の数学的妥当性は別途監査する。
 
 ## 4　葉と理由の符号
 
@@ -108,9 +112,9 @@
 §8 の要約を、この版の固定テンプレートとする。題名、見出し、表の順、区切り、空行、字下げ、空白、最終 LF も例に合わせる。各データ行は次の規則で置き換える。
 
 - 題名の次の字下げ部分は各行 ASCII 空白 4 個から始める。`problem` と `formula` は問題名と式の文。続けて軸ごとに一行、番号順に `axis i = NAME [lo,hi]` と書く。i は十進の軸番号、NAME は軸名、lo と hi は頭書きの有理数端点を引用符なしで書く。開閉は規約の行で示す。
-- `claim` と二つの規約は頭書きの文をそのまま使う。`excluded` は除外なしなら `excluded = なし` 一行、宣言があれば宣言順に一件一行で `excluded CODE = WHERE ・ REASON`。`evidence_grade` は頭書きの値。`calls` は `T / budget`。`ledger_sha256` は末尾 LF を含む `ledger.jsonl` 全バイトの SHA-256 を小文字十六進 64 桁で書く。再直列化してからハッシュを取らない。
-- 表の四行は主張・除外・未決・全体の順。葉数は十進整数、それ以外は §2 の Q の中身を引用符なしで書く。全体は `L, 1, V(D), 1`。丸めた百分率で代用しない。
-- 内訳は実際に現れた組だけを一行ずつ書く。各行は空白 4 個に続き、欄名、判定、理由の符号、葉数、体積、体積比、ラベルの順に ASCII 空白 1 個で区切る。ラベルは行末までの文、null のときは `-`。体積比の分母は D の体積。`DECIDED` はラベル別、`NO_SOLUTION` は一組、`EXCLUDED` は符号別、`UNDECIDED` は理由別に集計する。
+- `claim` と二つの規約は頭書きの文をそのまま使う。`excluded` は除外なしなら `excluded = なし` 一行、宣言があれば宣言順に一件一行で `excluded CODE = WHERE ・ REASON`。`evidence_grade` は頭書きの値。`calls` は `T / budget`。その直後に `limits = 文`、`backend = 土台名` の順で各一行を置く。文と土台名は頭書きの値を引用符なしでそのまま使う。`ledger_sha256` は末尾 LF を含む `ledger.jsonl` 全バイトの SHA-256 を小文字十六進 64 桁で書く。再直列化してからハッシュを取らない。
+- 表の四行の区分名は順に `主張 claimed`、`除外 excluded`、`未決 undecided`、`全体 total`。日本語と英語の間は ASCII 空白 1 個。葉数は十進整数、それ以外は §2 の Q の中身を引用符なしで書く。全体は `L, 1, V(D), 1`。丸めた百分率で代用しない。
+- 内訳は実際に現れた組だけを一行ずつ書く。欄名は表と同じ日英二語で一組とする。各行は空白 4 個に続き、欄名、判定、理由の符号、葉数、体積、体積比、ラベルの順に ASCII 空白 1 個で区切る。ラベルは行末までの文、null のときは `-`。体積比の分母は D の体積。`DECIDED` はラベル別、`NO_SOLUTION` は一組、`EXCLUDED` は符号別、`UNDECIDED` は理由別に集計する。
 - 内訳の順は `DECIDED`（ラベルの Unicode 符号位置列の昇順）、`NO_SOLUTION`、`EXCLUDED`（宣言順）、`UNDECIDED`（符号の ASCII 昇順）。未出現の組は省く。宣言しただけの条件を実測した除外に足さない。
 - 確認器は頭書きと葉だけから要約を組み直し、配布された要約とバイト単位で照合する。ハッシュは取り違えの検出に用いる。作成者の署名や数学的正しさの保証にはならない。
 
@@ -130,10 +134,18 @@ u、v は式。演算名、引数の個数、型、軸、端点、順序を頭�
 
 ### 再現する演算
 
-頭書きの python-flint とビット精度の下で、端点を二つの半径零の Arb 数として保持する。以下で「下」「上」は、指定の精度で得た Arb 値の `lower()`、`upper()` を各一回取ることをいう。Q は `arb(fmpq)` に変換して左端の下と右端の上を取る。演算結果を文字列や binary64 経由で渡さない。
+指定葉の包み直しは、頭書きの `backend` と同じ土台、同じ `precision_bits` でだけ行う。`arb` ではさらに `flint.__version__` と `flint.__FLINT_VERSION__` が頭書きの二つの版にそれぞれ文字列として完全一致することを求める。`stdlib` では両欄が null であることを確認し、FLINT を使わない。土台・版・精度の不一致や再現不能は理由を報告し、数値照合を合格にしない。別の土台で同じ端点が得られても代用しない。敷き詰め・予算・集計だけの照合は独立に行える。
+
+**端点の作り方。** 両土台とも途中で文字列や binary64 を経由しない。以下の「下」「上」は土台ごとに次の意味を持つ。
+
+- `arb` は作業精度 p で各端の Arb 値を求め、下は `lower()`、上は `upper()` を各一回取る。二つの半径零の Arb 数を保持する。入力の Q は `arb(fmpq)` に変換し、左端の下と右端の上を取る。
+- `stdlib` は Q をそのまま端点とする。平方根以外の下と上には、各端の厳密な有理数演算の結果を使う。分母の大きさを理由に近似しない。
+- `stdlib` の平方根は非負の既約分数 a/b ごとに求める。a、b がともに平方数なら下も上も正確な `isqrt(a)/isqrt(b)`。ほかは `s = 2^p`、`k = isqrt(⌊a s² / b⌋)` とし、下を `k/s`、上を `(k+1)/s` とする。`isqrt` は非負整数の平方根の床。2^p は 2 の p 乗。除算の床は整数除算で取り、それ以外の分数はすべて厳密な有理数とする。`k² b ≤ a s² < (k+1)² b` が成り立ち、真の平方根を含む。例として p=4 なら √2 は [11/8,23/16]、√(1/9) は [1/3,1/3]。
+
+**共通の演算順**
 
 - 加算は左端どうしの和の下、右端どうしの和の上。減算は左端から相手の右端を引いた下、右端から相手の左端を引いた上。積と商では端同士の四組を個別に演算し、下の最小と上の最大を取る。除数に 0 が入れば `"DIV_ZERO"`。
-- 符号反転は両端を正確に反転して順を替える。絶対値は両端の絶対値の最小と最大を使い、0 を含めば下端を正確な 0 にする。二乗はこの絶対値区間の両端をそれぞれ自分と掛けて下と上を取り、下端は 0 以上に切る。平方根は下端が負なら `"SQRT_DOMAIN"`。そうでなければ各端の Arb 平方根の下と上を使い、下端は 0 以上に切る。
+- 符号反転は両端を正確に反転して順を替える。絶対値は両端の絶対値の最小と最大を使い、0 を含めば下端を正確な 0 にする。二乗はこの絶対値区間の両端をそれぞれ自分と掛けて下と上を取り、下端は 0 以上に切る。平方根は下端が負なら `"SQRT_DOMAIN"`。そうでなければ左端の平方根の下と右端の平方根の上を使い、下端は 0 以上に切る。
 - `clip` は左端の最大と右端の最小、逆転したときだけ `"EMPTY"`。接点は残す。`hull` は左端の最小と右端の最大。比較と端の選択に再丸めを加えない。
 - 子の結果が状態文字列のとき、左から最初の状態を伝える。その他の非有限値や演算異常はエラー。各式の最終端点を厳密な Q に直す。状態文字列を零や不存在の根拠にしない。
 - 指定は本体の先頭を 0 とする葉番号。記録と同じ演算順で再計算し、すべての端点または状態の完全一致を求める。状態の一致と有限区間の一致は別記する。未訪問なら `NOT_EVALUATED` と報告する。版や精度が再現できない場合は再評価を合格扱いにしない。
@@ -147,7 +159,7 @@ u、v は式。演算名、引数の個数、型、軸、端点、順序を頭�
 **ledger.jsonl**
 
 ```jsonl
-{"type":"header","format":"geoenclosure/0.1","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"package_version":"0.1.0","python_flint_version":"0.9.0","precision_bits":128}
+{"type":"header","format":"geoenclosure/0.1","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
 {"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"]]}
 {"type":"leaf","path":[[0,1],[0,0]],"box":[["1/2","3/4"]],"decision":"NO_SOLUTION","label":null,"reason_code":"NO_SOLUTION","calls":1,"observed":[["1/8","3/8"]]}
 {"type":"leaf","path":[[0,1],[0,1],[0,0]],"box":[["3/4","7/8"]],"decision":"EXCLUDED","label":null,"reason_code":"X_BAND","calls":1,"observed":[["3/8","1/2"]]}
@@ -168,28 +180,34 @@ u、v は式。演算名、引数の個数、型、軸、端点、順序を頭�
     excluded X_BAND = 3/4 <= x < 7/8 ・ 比較の対象から帯を外す。
     evidence_grade = DIAGNOSTIC_ONLY
     calls = 6 / 6
-    ledger_sha256 = 277f34ceaf351307d8e01ea169819943106095d5172b783d289b0b2d09192aaf
+    limits = なし
+    backend = arb
+    ledger_sha256 = 15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5
 
 | 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
 |---|---:|---:|---:|---:|
-| 主張 | 2 | 1/2 | 3/4 | 3/4 |
-| 除外 | 1 | 1/4 | 1/8 | 1/8 |
-| 未決 | 1 | 1/4 | 1/8 | 1/8 |
-| 全体 | 4 | 1 | 1 | 1 |
+| 主張 claimed | 2 | 1/2 | 3/4 | 3/4 |
+| 除外 excluded | 1 | 1/4 | 1/8 | 1/8 |
+| 未決 undecided | 1 | 1/4 | 1/8 | 1/8 |
+| 全体 total | 4 | 1 | 1 | 1 |
 
 ## 内訳
 
-    主張 DECIDED ANSWER 1 1/2 1/2 roots=1
-    主張 NO_SOLUTION NO_SOLUTION 1 1/4 1/4 -
-    除外 EXCLUDED X_BAND 1 1/8 1/8 -
-    未決 UNDECIDED BUDGET 1 1/8 1/8 -
+    主張 claimed DECIDED ANSWER 1 1/2 1/2 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 1 1/4 1/4 -
+    除外 excluded EXCLUDED X_BAND 1 1/8 1/8 -
+    未決 undecided UNDECIDED BUDGET 1 1/8 1/8 -
 ```
+
+**標準ライブラリで作る別の小例。** 上の JSONL の頭書きの `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` だけを `"backend":"stdlib","python_flint_version":null,"flint_version":null` に置き換えた別の台帳を考える。この例の演算は二進有理数の減算だけなので、四葉の行は変わらない。要約の該当二行は `backend = stdlib`、`ledger_sha256 = 8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461` となる。それぞれの台帳を同じ土台で照合する。
 
 独立確認で区別すべき反例は次のとおり。改変後にハッシュを作り直しても不正である。
 
 | 改変 | 拒否する理由 |
 |---|---|
 | `excluded` を消す、空配列にする | 計算前の宣言が成立しない |
+| `limits` を消す、空文字にする | 内側の上限がない場合にも `"なし"` が必要 |
+| `backend` を `"stdlib"` にして FLINT の版を文字列のまま残す | 両方の版欄に null が必要 |
 | `X_BAND` を葉だけで未登録の `X_OTHER` に替える | 除外が事前の宣言にない |
 | 第 3 葉を第 2 葉の複製にする | 体積の和は同じでも、経路の重複と欠落がある |
 | 第 3 葉の `calls` を 1 にする | 予算と理由の対応が崩れる |
