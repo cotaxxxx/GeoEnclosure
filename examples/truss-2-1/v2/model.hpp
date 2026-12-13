@@ -31,9 +31,14 @@ inline I mixed(I u,I w){
     I h=hull(hull(at(u.l,w.l),at(u.l,w.h)),hull(at(u.h,w.l),at(u.h,w.h)));
     auto edge=[&](double d,I t){
         if(d==0){h=hull(h,0);return;}
-        I k=I(std::abs(d))/root(2), v=2/(3*root(3)*d);
-        if(!t.misses(k))h=hull(h,v);
-        if(!t.misses(-k))h=hull(h,-v);
+        I k=I(std::abs(d))/root(2);
+        bool positive=!t.misses(k),negative=!t.misses(-k);
+        // A subnormal fixed component can occur on a rounded axis.
+        // Its critical values are irrelevant if neither point is on the edge.
+        if(!positive&&!negative)return;
+        I v=2/(3*root(3)*d);
+        if(positive)h=hull(h,v);
+        if(negative)h=hull(h,-v);
     };
     edge(u.l,w);edge(u.h,w);edge(w.l,u);edge(w.h,u);
     return h;
