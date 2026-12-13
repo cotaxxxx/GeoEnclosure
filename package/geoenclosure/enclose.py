@@ -1,0 +1,161 @@
+"""Closed intervals. Arb arithmetic rounds individual endpoint operations outwards."""
+
+from dataclasses import dataclass
+from fractions import Fraction
+from math import isqrt
+from operator import mul, truediv
+
+from ._core import bits, flint_module, precision, rational, require, select, typed, work
+from .box import Box
+
+__all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box",
+           "sq", "sqrtp", "clip", "hull"]
+
+
+def _finite(x):
+    if not x.is_finite():
+        raise ArithmeticError("nonfinite Arb value")
+    return x
+
+
+def _rounded(a, b, backend):
+    if backend == "arb":
+        a, b = _finite(a).lower(), _finite(b).upper()
+    return Interval(a, b, backend)
+
+
+def _negate(x):
+    # Python's unary - on an arb can round at the *current* context precision.
+    return -x if isinstance(x, Fraction) else x.neg(exact=True)
+
+
+@dataclass(frozen=True)
+class Interval:
+    lo: object
+    hi: object
+    backend: str
+
+    def __post_init__(self):
+        if self.backend == "stdlib":
+            for x in (self.lo, self.hi):
+                typed(x, Fraction, "endpoint")
+        else:
+            require(self.backend == "arb", "unknown backend")
+            arb = flint_module().arb
+            for x in (self.lo, self.hi):
+                require(_finite(typed(x, arb, "endpoint")).is_exact(), "inexact endpoint")
+        require(self.lo <= self.hi, "reversed interval")
+
+    def bounds(self):
+        if self.backend == "arb":
+            return self.lo.fmpq(), self.hi.fmpq()
+        return self.lo, self.hi
+
+    def _same(self, y):
+        require(self.backend == typed(y, Interval, "operand").backend, "mixed backends")
+
+    def __add__(self, y):
+        self._same(y)
+        with work(self.backend):
+            return _rounded(self.lo + y.lo, self.hi + y.hi, self.backend)
+
+    def __sub__(self, y):
+        self._same(y)
+        with work(self.backend):
+            return _rounded(self.lo - y.hi, self.hi - y.lo, self.backend)
+
+    def _corners(self, y, operation):
+        with work(self.backend):
+            values = [operation(a, b) for a in (self.lo, self.hi) for b in (y.lo, y.hi)]
+            if self.backend == "arb":
+                low = min(_finite(v).lower() for v in values)
+                high = max(v.upper() for v in values)
+            else:
+                low, high = min(values), max(values)
+            return Interval(low, high, self.backend)
+
+    def __mul__(self, y):
+        self._same(y)
+        return self._corners(y, mul)
+
+    def __truediv__(self, y):
+        self._same(y)
+        if y.lo <= 0 <= y.hi:
+            raise ZeroDivisionError("interval divisor contains zero")
+        return self._corners(y, truediv)
+
+    def __neg__(self):
+        return Interval(_negate(self.hi), _negate(self.lo), self.backend)
+
+    def __abs__(self):
+        a = _negate(self.lo) if self.lo < 0 else self.lo
+        b = _negate(self.hi) if self.hi < 0 else self.hi
+        low = type(a)(0) if self.lo <= 0 <= self.hi else min(a, b)
+        return Interval(low, max(a, b), self.backend)
+
+
+def interval(lo, hi):
+    backend = select()
+    a, b = rational(lo, backend), rational(hi, backend)
+    require(a <= b, "reversed interval")
+    if backend == "stdlib":
+        return Interval(a, b, backend)
+    with work(backend):
+        arb = flint_module().arb
+        return _rounded(arb(a), arb(b), backend)
+
+
+def point(q):
+    return interval(q, q)
+
+
+def from_arb(value):
+    require(select() == "arb", "from_arb needs the arb backend")
+    typed(value, flint_module().arb, "value")
+    with work("arb"):
+        return _rounded(value, value, "arb")
+
+
+def from_box(box):
+    with work(typed(box, Box, "box").backend):
+        return tuple(interval(a, b) for a, b in box.bounds)
+
+
+def sq(x):
+    a = abs(typed(x, Interval, "x"))
+    with work(a.backend):
+        result = _rounded(a.lo * a.lo, a.hi * a.hi, a.backend)
+        return _nonnegative(result)
+
+
+def _nonnegative(x):
+    return x if x.lo >= 0 else Interval(type(x.lo)(0), x.hi, x.backend)
+
+
+def _root(q, upper):
+    u, v = q.numerator, q.denominator
+    a, b = isqrt(u), isqrt(v)
+    if a*a == u and b*b == v:
+        return Fraction(a, b)
+    scale = 1 << bits()
+    k = isqrt((u * scale * scale) // v)
+    return Fraction(k + int(upper), scale)
+
+
+def sqrtp(x):
+    require(typed(x, Interval, "x").lo >= 0, "negative sqrt argument")
+    with work(x.backend):
+        if x.backend == "arb":
+            return _nonnegative(_rounded(x.lo.sqrt(), x.hi.sqrt(), "arb"))
+        return Interval(_root(x.lo, False), _root(x.hi, True), "stdlib")
+
+
+def clip(x, y):
+    typed(x, Interval, "x")._same(y)
+    a, b = max(x.lo, y.lo), min(x.hi, y.hi)
+    return None if b < a else Interval(a, b, x.backend)
+
+
+def hull(x, y):
+    typed(x, Interval, "x")._same(y)
+    return Interval(min(x.lo, y.lo), max(x.hi, y.hi), x.backend)
