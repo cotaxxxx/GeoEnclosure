@@ -1,8 +1,8 @@
-# GeoEnclosure v0.1 public API
+# GeoEnclosure v0.2 public API
 
-2026-12-13 · Astra · `GE_PACKAGE_V0_1_DESIGN_APPROVAL` · Stage 1 contract, defined before implementation
+2026-12-13 · Astra · Stage E · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
 
-**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.1.0`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
+**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.2.0`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
 
 - The primary backend `arb` uses the optional extra `geoenclosure[arb]`. Only this extra in `pyproject.toml` specifies `python-flint==0.9.0`. See [distribution information](https://pypi.org/project/python-flint/0.9.0/).
 - The fallback `stdlib` is pure Python using only the standard library. The ZIP contains `geoenclosure/` at its root. Add the ZIP or its extracted directory to the Python search path to use it without a network connection, pip or additional C extensions. Importing the package never requires `flint`. Explicit `stdlib` selection does not import `flint`.
@@ -40,7 +40,7 @@ Reject duplication or omission even when volume agrees. The problem's boundary c
 
 ## 2. `geoenclosure.enclose` — endpoint enclosures
 
-An `Interval` is a finite closed interval, possibly a point. Its `lo` and `hi` are outward-rounded radius-zero `flint.arb` values on `arb` and `Fraction` values on `stdlib`. Never mix intervals from different backends. For either backend, `precision_bits` is an integer p ≥ 2 with default 128. It means Arb working precision on `arb` and the number of fractional binary grid bits for irrational square roots on `stdlib`.
+An `Interval` is a finite closed interval, possibly a point. Its `lo` and `hi` are outward-rounded radius-zero `flint.arb` values on `arb` and `Fraction` values on `stdlib`. Never mix intervals from different backends. For either backend, `precision_bits` is an integer p ≥ 2 with default 128. It means Arb working precision on `arb` and the number of fractional binary grid bits for irrational results of `sqrtp`, `exp` and `logp` on `stdlib`.
 
 | Public type or function | Contract |
 |---|---|
@@ -52,12 +52,14 @@ An `Interval` is a finite closed interval, possibly a point. Its `lo` and `hi` a
 | `Interval` operations `+`, `-`, `*`, `/`, unary `-`, `abs` | Use intervals for operands. Pass constants via `point`. Raise `ZeroDivisionError` if the divisor contains zero. |
 | `sq(x: Interval) -> Interval` | Square using both endpoints and zero. For example, [−2,3] gives [0,9]. |
 | `sqrtp(x: Interval) -> Interval` | Enclose the square root by monotonicity for nonnegative lower bounds. Raise `ValueError` on any negative portion. Callers may explicitly clip first only when nonnegativity is independently established. |
+| `exp(x: Interval) -> Interval` | Enclose the exponential on [−1024,1024]. Raise `ValueError` if either endpoint is outside this closed range. |
+| `logp(x: Interval) -> Interval` | Enclose the natural logarithm. Raise `ValueError` if the lower endpoint is zero or negative. |
 | `clip(x: Interval, y: Interval) -> Interval or None` | Intersection. Return `None` only for an empty intersection. Preserve point contact. |
 | `hull(x: Interval, y: Interval) -> Interval` | Smallest closed interval containing both |
 
 ### Outward rounding
 
-Both backends follow the order in ledger §7. On `arb`, convert Q by `arb(fmpq)` and take `lower()` on the left and `upper()` on the right. For arithmetic on individual endpoints, use `lower()` once for down and `upper()` once for up. Comparisons, sign reversal and endpoint selection add no rounding. Nonfinite results raise `ArithmeticError`.
+Both backends follow the order in ledger §7. On `arb`, convert Q by `arb(fmpq)` and take `lower()` on the left and `upper()` on the right. For arithmetic on individual endpoints, use `lower()` once for down and `upper()` once for up. For `exp` and `logp`, evaluate `v.exp()` and `v.log()`, respectively, on each radius-zero Arb endpoint v at p bits. Take the lower bound of the left result and the upper bound of the right result exactly once, without clamping. Comparisons, sign reversal and endpoint selection add no rounding. Nonfinite results raise `ArithmeticError`.
 
 On `stdlib`, input, bisection, volume, comparisons and the four arithmetic operations use exact rationals. Never pass through floating point, approximate denominators or truncate digits. For X = [a,b] and Y = [c,d], use these endpoints.
 
@@ -68,8 +70,22 @@ On `stdlib`, input, bisection, volume, comparisons and the four arithmetic opera
 | Absolute value and square | Use the minimum and maximum of the endpoint magnitudes. If 0 ∈ X set the lower bound to 0. For the square, square both endpoints of this nonnegative interval exactly. |
 | `clip` and `hull` | Intersection [max(a,c),min(b,d)], empty if reversed. Hull [min(a,c),max(b,d)]. Both exact. |
 | `sqrtp` | Check a ≥ 0. Use the lower bound for √a and the upper bound for √b as below. |
+| `exp` | Check a ≥ −1024 and b ≤ 1024. Use [down(exp(a)), up(exp(b))]. |
+| `logp` | Check a > 0. Use [down(ln(a)), up(ln(b))]. |
 
 For a nonnegative reduced fraction u/v, if both u and v are squares, use `Fraction(math.isqrt(u), math.isqrt(v))` for both directions. Otherwise use only integer operations to compute `s = 1 << p` (2 to the power p) and `k = math.isqrt((u*s*s)//v)`. Use `Fraction(k,s)` for down and `Fraction(k+1,s)` for up. Since `k²v ≤ us² < (k+1)²v`, the bounds enclose the true value with rounding width at most 2^−p per endpoint. Matrix operations and Krawczyk tests use the same interval arithmetic.
+
+### Computing the exact grid floor on `stdlib`
+
+The grid spacing is absolute. For a rational endpoint q, return exp(0) = 1 and ln(1) = 0 exactly. In every other admissible case let s = 2^p and k = ⌊s f(q)⌋. Return k/s for down and (k+1)/s for up. In particular, `exp(point(-1024))` at p = 128 gives [0,2^−128]. **Relative precision can be lost** for very small positive exponentials. A following `logp` then raises `ValueError`. Use more fractional bits when a strictly positive lower bound is needed.
+
+The implementation uses only integers and fractions. At a trial precision w ≥ p let S = 2^w. Integer lower and upper bounds L and H enclose S f(q). Every inexact intermediate division rounds down for the lower bound and up for the upper bound. For positive denominators b the integer formulas are `a // b` and `-((-a) // b)`.
+
+1. **Exponential.** Halve the magnitude of q exactly r times until z = abs(q)/2^r ≤ 1/2. Start the sum and term at S. Use the recurrence tⱼ = tⱼ₋₁ z/j to enclose the scaled Taylor terms. When the next term has upper bound U ≤ 1, omit it from the lower sum and add 2U to the upper sum. This covers that term and all later terms since the ratios are at most 1/2. Undo r halvings by squaring positive bounds and dividing by S, rounding out each time. For negative q take the reciprocal, using ⌊S²/H⌋ and ⌈S²/L⌉ in that order.
+2. **Logarithm.** If q < 1 use 1/q and negate and exchange the final bounds. For the argument ≥ 1 find the unique integer e ≥ 0 with 2^e ≤ argument < 2^(e+1) by bit lengths and exact comparison. Write the argument as 2^e m, with 1 ≤ m < 2. Enclose e ln(2) + ln(m). For either v = m or v = 2, put z = (v−1)/(v+1), so 0 ≤ z ≤ 1/3. Sum 2 z^j/j for odd j starting at 1. Bound the scaled power S z^j by multiplying the previous bounds by z² with outward rounding. If the first omitted power has upper bound U ≤ 1, add ⌈9U/(4j)⌉ only to the upper sum. Successive term ratios are at most 1/9, so the tail is bounded by (2U/j)/(1−1/9).
+3. **Unique floor.** For nonexceptional rational q the result is irrational by Lindemann's theorem. For ln(q), a nonzero algebraic logarithm would have a transcendental exponential. Hence L < S f(q) < H. With D = 2^(w−p), compare `L // D` with `(H - 1) // D`. The subtraction is valid because the upper endpoint is strict and D is an integer. Equality certifies k even for negative logarithms. Otherwise double w and recompute from the input. No trial returns an uncertified approximation.
+
+Start with w = p + 32 plus ⌈3 max(q,0)/2⌉ bits for exp or the bit length of e for ln. These extra bits affect cost only. Each series contracts geometrically, so at most O(w) terms are needed. The accumulated rounding error and the bounded remainder tend to zero after division by S. For each fixed input the finite reconstruction steps preserve convergence. The nonzero distance from the target to the nearest grid boundary then ensures termination in exact integer arithmetic.
 
 `cover.run` calls `classify` under the header's backend and precision. Interval operations inherit those settings. Replay also uses the recorded settings. Callers must leave them unchanged during computation. Concurrent runs changing settings are outside this version's contract.
 
@@ -125,6 +141,8 @@ Interval operations and auxiliary work inside `classify` consume no extra outer 
 | `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
 | `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
 
+The writer emits only `geoenclosure/0.2` with `package_version="0.2.0"`. Use `["exp",u]` and `["logp",u]` for the two unary probes. Outside their domains the probe evaluator records `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively, propagating the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
+
 `cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
 
 **Selecting quantities for replay.** For a linear zero, the `probes` value `[["sub",["axis",0],["q","3/8"]]]` records the interval for axis 0 minus 3/8 on every classified leaf. The caller specifies the formula and quantities to check. The package generates these records, so the five decisions need no additional arguments. Expression evaluation uses the state strings of ledger §7. Exceptions from `classify` propagate to the caller.
@@ -133,7 +151,7 @@ Interval operations and auxiliary work inside `classify` consume no extra outer 
 
 `verify(out: PathLike, *, leaves: Sequence[int] = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Duplicate or out-of-range indices are input errors. Omitting indices requests structure and accounting checks only.
 
-1. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
+1. Accept the 0.2 pair above or `geoenclosure/0.1` with `package_version="0.1.0"`. Preserve each version’s summary title. Reject the new operations at any depth and both new states in 0.1 even without replay. Reject the operation `log` in both versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
 2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.
 3. `backend=None` selects the header backend. Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
 4. Only when conditions match, re-evaluate expressions on the selected leaves. Never call the original `classify`, external files or search routine for replay. Report exact endpoint and state matches separately. Structure and accounting alone can be checked over Q and never count as successful numerical replay.
@@ -151,4 +169,4 @@ On each of Python 3.11 and 3.13, run `python -m geoenclosure.selftest --backend 
 | Worked Example 1 | Use the rational box μ ∈ [1/10000,1/2]. Define equations, singularity treatment and global counting conditions. Split or mark undecided if a count cannot be read across the whole interval. | Report ranges of constant count, exclusions and undecided ranges separately. Use the target count only for comparison. |
 | Experiment 2-1 | Separate load boxes and ledgers for ① and ②. Bisect each axis six times to form 64×64 closed cells. Classify all loads in each cell. An incomplete position search leaves the cell undecided. | Volume in each ledger is load area. Never add position-box volumes. All cells require 4,095 internal and 4,096 terminal calls, hence 8,191 outer calls per ledger. Compare cells counted by both implementations afterwards. |
 
-The package has no branches by problem name. Published counts, maps and candidate lists are never classification inputs. Stage 1 defined this contract. Implementation, self-tests and problem construction follow format review and confirmation by the Judge.
+The package has no branches by problem name. Published counts, maps and candidate lists are never classification inputs. The 0.1 acceptance records stay fixed. Stage E uses separate headers for the 0.2 rerun of Worked Example 1.

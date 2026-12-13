@@ -3,14 +3,15 @@
 from operator import add, mul, neg, sub, truediv
 
 from ._core import qstr, integer, rational, require, sequence, typed
-from .enclose import clip, from_box, hull, interval, point, sq, sqrtp
+from .enclose import _exp_in_range, clip, exp, from_box, hull, interval, logp, point, sq, sqrtp
 
-UNARY = {"neg": neg, "abs": abs, "sq": sq, "sqrtp": sqrtp}
+UNARY = {"neg": neg, "abs": abs, "sq": sq, "sqrtp": sqrtp, "exp": exp, "logp": logp}
 BINARY = {"add": add, "sub": sub, "mul": mul, "div": truediv, "clip": clip, "hull": hull}
-STATES = ("DIV_ZERO", "SQRT_DOMAIN", "EMPTY")
+LEGACY_STATES = ("DIV_ZERO", "SQRT_DOMAIN", "EMPTY")
+STATES = LEGACY_STATES + ("EXP_RANGE", "LOG_DOMAIN")
 
 
-def freeze(probes, dim):
+def freeze(probes, dim, *, legacy=False):
     found_axis = False
 
     def expression(node):
@@ -28,6 +29,7 @@ def freeze(probes, dim):
             values = [rational(typed(v, str, "probe Q"), "stdlib") for v in node[1:]]
             require(values[0] <= values[-1], "reversed probe range")
             return node
+        require(not legacy or op not in ("exp", "logp"), f"{op} is invalid in format 0.1")
         require(op in UNARY or op in BINARY, f"unknown operation {op!r}")
         sequence(node, op, 2 if op in UNARY else 3)
         return (op, *(expression(child) for child in node[1:]))
@@ -54,6 +56,10 @@ def observe(probes, box):
         if op in UNARY:
             if op == "sqrtp" and left.lo < 0:
                 return "SQRT_DOMAIN"
+            if op == "exp" and not _exp_in_range(left):
+                return "EXP_RANGE"
+            if op == "logp" and left.lo <= 0:
+                return "LOG_DOMAIN"
             return UNARY[op](left)
         right = evaluate(node[2])
         if isinstance(right, str):

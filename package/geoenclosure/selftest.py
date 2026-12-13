@@ -42,13 +42,40 @@ def _probes(backend):
         budget=2, precision_bits=32, limits="なし")
 
 
+def _exp_log(backend):
+    x, zero, one = ["axis", 0], ["q", "0"], ["q", "1"]
+    overflow = ["exp", ["q", "1025"]]
+    domain = ["logp", ["range", "0", "1"]]
+    probes = [["exp", x], ["logp", x], ["logp", ["exp", x]], ["exp", ["logp", x]],
+              ["exp", zero], ["logp", one], overflow, domain,
+              ["logp", ["exp", ["q", "-1025"]]], ["exp", domain],
+              ["add", overflow, domain], ["add", domain, overflow]]
+    return ledger.Header(
+        problem=ledger.Problem("Exponential and logarithm", ["x"],
+                               "exp(x), ln(x), compositions, exact points and invalid inputs.",
+                               probes),
+        domain=box.Box([("1/2", 2)], backend=backend),
+        claim="Enclose exp(x) and ln(x) and distinguish range and domain failures.",
+        excluded="なし",
+        conventions=ledger.Conventions("Both endpoints included.",
+                                       "Record invalid probe inputs as states."),
+        budget=1, limits="なし", precision_bits=32)
+
 _REGISTERED = {
-    "arb": ("a89a9fc3d47783855c775569a8207e611ba106a3b7e663c3486f8738e676df2f",
-            "cba944e7679bbc5e8aca29751a00acf9ef8124cca0dccd4d883679cf5b2a801d",
-            "15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5"),
-    "stdlib": ("f746777f2323aa20b89429f567b0588fbb2058074a6b72dd62e2b6191ba5dd94",
-               "14516506fe2ad25c880f452f8f2e11793ef2e60299d83694c4ce210978fec332",
-               "8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461"),
+    "arb": ("43aa912945845197b0e57e3a382a8371c98cf4cb7a203f8be224be9972d3630b",
+            "ea1d66b509f481994ea0a2ee87c4d201f3579eb22db132cac4445ae526858d28",
+            "81f6bbc216399d0f6fd5bee7a420d43e1fa835ecb244944df90c671a0501223a"),
+    "stdlib": ("fefe8248fd72b8b0ef54914ee08ffdec5f1be97e641432082c406cb80a050ab6",
+               "76429bb2cc0c33c8f05bba524491bcf197049572b9b15e166c67a99611d441ba",
+               "caa7ff196762c6b2fccc4ffdab9ad88ca5508f78f93b54cc022c801f3e1254df"),
+}
+
+# Complete §8 ledgers in format order (0.1, 0.2).
+_EXAMPLE_SHA = {
+    "arb": ("15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5",
+            "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07"),
+    "stdlib": ("8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461",
+               "7cabed49037eca614688dadf5e3c53bd22e4f96075651e44276d651d10ba07f8"),
 }
 
 
@@ -80,12 +107,14 @@ class Tests(unittest.TestCase):
         self.claims = self.out / "CLAIMS.md"
         self.h = _example(self.backend)
         self.p = _probes(self.backend)
+        self.e = _exp_log(self.backend)
         self.Q = qtype(self.backend)
         # Reproducible fixtures are pinned to the §8 wheel. Other FLINT builds
         # have their own version strings and cannot claim its byte-level result.
         self.reference = self.h.flint_version in (None, "3.6.0")
         if self.reference:
-            for h, digest in zip((self.h, self.p), _REGISTERED[self.backend]):
+            fixtures = (self.h, self.p, self.e)
+            for h, digest in zip(fixtures, _REGISTERED[self.backend], strict=True):
                 self.assertEqual(sha256(ledger.header_bytes(h)).hexdigest(), digest)
         context = en.precision(128, backend=self.backend)
         context.__enter__()
@@ -195,6 +224,135 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 en.from_arb(None)
 
+    def test_exp_log_exact(self):
+        self.assertEqual(en.exp(en.point(0)).bounds(), (1, 1))
+        self.assertEqual(en.logp(en.point(1)).bounds(), (0, 0))
+        for f in en.exp, en.logp:
+            with self.assertRaises(TypeError):
+                f(1)
+
+    def test_exp_log_monotone(self):
+        for f, a, b, lo, hi in ((en.exp, -1, 1, 5, 44), (en.logp, "1/2", 2, -12, 12)):
+            with en.precision(4):
+                y = f(en.interval(a, b))
+                self.assertEqual(y.bounds(), (f(en.point(a)).bounds()[0], f(en.point(b)).bounds()[1]))
+                if self.backend == "stdlib":
+                    self.assertEqual(y.bounds(), (self.Q(lo, 16), self.Q(hi, 16)))
+                    self.assertEqual(f(en.point(a)).bounds()[1], self.Q(lo + 1, 16))
+                    self.assertEqual(f(en.point(b)).bounds()[0], self.Q(hi - 1, 16))
+            with en.precision(37):
+                x = en.interval("1/3", "7/5")
+                if self.backend == "arb":
+                    raw = type(x.lo).exp if f is en.exp else type(x.lo).log
+                    self.assertEqual(f(x).bounds(), (raw(x.lo).lower().fmpq(),
+                                                     raw(x.hi).upper().fmpq()))
+                else:
+                    self.assertEqual(f(x).bounds(), (f(en.point("1/3")).lo, f(en.point("7/5")).hi))
+
+    def test_exp_log_limits(self):
+        for x in (en.interval(-1025, 0), en.interval(0, 1025), en.point("2049/2")):
+            with self.assertRaises(ValueError):
+                en.exp(x)
+        for x in (en.point(0), en.interval(-2, -1), en.interval(0, 1), en.interval(-1, 2)):
+            with self.assertRaises(ValueError):
+                en.logp(x)
+        a, b = en.exp(en.point(1024)).bounds()
+        self.assertTrue(2**1477 < a < b < 2**1478)
+        c, d = en.exp(en.point(-1024)).bounds()
+        self.assertTrue(0 <= c < d < self.Q(1, 2**127))
+        self.assertEqual(en.exp(en.interval(-1024, 1024)).bounds(), (c, b))
+        if self.backend == "stdlib":
+            step = self.Q(1, 2**128)
+            self.assertEqual((b - a, c, d), (step, 0, step))
+            with self.assertRaises(ValueError):
+                en.logp(en.exp(en.point(-1024)))
+        x = en.interval(self.Q(1, 2**4096), 2**4096)
+        lo, hi = en.logp(x).bounds()
+        self.assertTrue(-2840 < lo < -2839 and 2839 < hi < 2840)
+
+    def test_exp_log_close_to_grid(self):
+        # These integers bracket ln(2) and e after scaling by 2**256.
+        ln2 = 80260960185991308862233904206310070533990667611589946606122867505419956976171
+        e = 314755532053104800366792994148650327680839049479391720089470383831132767571951
+        h = self.Q(1, 2**128)
+        for f, k, target in ((en.exp, ln2, 2), (en.logp, e, 1)):
+            # At 128 absolute fractional bits the stdlib floor must change by one.
+            # Arb uses enough significant bits here to separate the two inputs.
+            p = 128 if self.backend == "stdlib" else 300
+            with en.precision(p):
+                left = f(en.point(self.Q(k, 2**256))).bounds()
+                right = f(en.point(self.Q(k + 1, 2**256))).bounds()
+                if self.backend == "stdlib":
+                    self.assertEqual(left, (target - h, target))
+                    self.assertEqual(right, (target, target + h))
+                else:
+                    self.assertLess(left[1], target)
+                    self.assertGreater(right[0], target)
+        if self.backend == "stdlib":
+            for f, x, y in ((en.exp, 0, 1), (en.logp, 1, 0)):
+                tiny = self.Q(1, 2**500)
+                self.assertEqual(f(en.point(x - tiny)).bounds(), (y - h, y))
+                self.assertEqual(f(en.point(x + tiny)).bounds(), (y, y + h))
+
+    def test_exp_log_replay(self):
+        s = cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+        if self.reference:
+            digest = {
+                "arb": "5ff8a2eb1baf32a752ec11f8a858b646f32581db3461fce150cbbb948357e722",
+                "stdlib": "1b0a823fd07e7f8e8996fbe6ef6932170c733844018e674c3fb9b46b06026b80",
+            }
+            self.assertEqual(s.ledger_sha256, digest[self.backend])
+        r = check.verify(self.out, leaves=[0])
+        self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*6 + ("STATE_MATCH",)*6)
+        self.assertIn(b'["1","1"],["0","0"],"EXP_RANGE","LOG_DOMAIN","EXP_RANGE",'
+                      b'"LOG_DOMAIN","EXP_RANGE","LOG_DOMAIN"', self.data.read_bytes())
+        self.rewrite(lambda raw: raw.replace(b'"LOG_DOMAIN"', b'"EXP_RANGE"', 1))
+        with self.assertRaisesRegex(check.CheckError, "probe 7 observed mismatch"):
+            check.verify(self.out, leaves=[0])
+
+    def legacy_sample(self):
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.2', b'geoenclosure/0.1', 1)
+                     .replace(b'"0.2.0"', b'"0.1.0"', 1))
+        self.claims.write_bytes(self.claims.read_bytes().replace(
+            b'# GeoEnclosure 0.2', b'# GeoEnclosure 0.1', 1))
+
+    def test_legacy_replay(self):
+        self.legacy_sample()
+        r = check.verify(self.out, leaves=range(4), backend=self.backend)
+        if self.reference:
+            self.assertEqual(r.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][0])
+        self.assertEqual(r.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                    2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+
+    def test_legacy_reject_new_syntax_and_states(self):
+        self.legacy_sample()
+        original, claims = self.data.read_bytes(), self.claims.read_bytes()
+        self.claims.write_bytes(claims.replace(b'# GeoEnclosure 0.1', b'# GeoEnclosure 0.2'))
+        with self.assertRaisesRegex(check.CheckError, "CLAIMS.md"):
+            check.verify(self.out)
+        for old, new, error in (
+            (b'["axis",0]', b'["exp",["axis",0]]', "exp is invalid"),
+            (b'["axis",0]', b'["logp",["axis",0]]', "logp is invalid"),
+            (b'["axis",0]', b'["log",["axis",0]]', "unknown operation"),
+            (b'["-3/8","1/8"]', b'"EXP_RANGE"', "unknown observed state"),
+            (b'["-3/8","1/8"]', b'"LOG_DOMAIN"', "unknown observed state"),
+            (b'"0.1.0"', b'"0.2.0"', "wrong package_version"),
+            (b'geoenclosure/0.1', b'geoenclosure/0.2', "wrong package_version"),
+        ):
+            with self.subTest(new=new):
+                self.data.write_bytes(original)
+                self.claims.write_bytes(claims)
+                self.rewrite(lambda raw: raw.replace(old, new, 1))
+                with self.assertRaisesRegex(check.CheckError, error):
+                    check.verify(self.out)
+
+    def test_exp_log_grammar(self):
+        x = ["axis", 0]
+        for node in (["exp"], ["exp", x, x], ["logp"], ["logp", x, x], ["log", x]):
+            with self.assertRaises(ValueError):
+                replace(self.h.problem, probes=[x, node])
+
     def test_rationals(self):
         for q in ("-0", "2/4", "1/1", "0/7", "0.5", "1e3", "02", "１", "+1", "3/0"):
             with self.subTest(q=q), self.assertRaises(ValueError):
@@ -270,7 +428,7 @@ class Tests(unittest.TestCase):
     def test_section_8(self):
         s = self.sample()
         if self.reference:
-            self.assertEqual(s.ledger_sha256, _REGISTERED[self.backend][2])
+            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][1])
         self.assertEqual((s.calls, s.total.leaves, s.budget), (6, 4, 6))
         self.assertEqual(s.claimed.leaf_fraction, self.Q(1, 2))
         self.assertEqual(s.claimed.volume_fraction, self.Q(3, 4))

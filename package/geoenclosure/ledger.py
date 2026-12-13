@@ -9,7 +9,8 @@ from ._core import (decimal, integer, qstr, qtype, require, sentence, sequence,
                     typed, versions)
 from .box import Box
 
-FORMAT = "geoenclosure/0.1"
+FORMAT = "geoenclosure/0.2"
+LEGACY_FORMAT = "geoenclosure/0.1"
 GRADE = "DIAGNOSTIC_ONLY"
 REASONS = ("BOUNDARY", "SINGULARITY", "SIGN", "KRAWCZYK", "OVERLAP",
            "DEPTH", "INNER_LIMIT", "INCOMPLETE")
@@ -249,7 +250,7 @@ def render_claims(header, summary):
     return _render_claims(header, summary, header.backend)
 
 
-def _render_claims(h, s, backend):
+def _render_claims(h, s, backend, format_id=FORMAT):
     p, c = h.problem, h.conventions
     intro = [f"problem = {p.name}", f"formula = {p.formula}"]
     for i, (name, (a, b)) in enumerate(zip(p.axes, h.domain.bounds)):
@@ -262,7 +263,8 @@ def _render_claims(h, s, backend):
         intro.extend(f"excluded {e.code} = {e.where} ・ {e.reason}" for e in h.excluded)
     intro += [f"evidence_grade = {h.evidence_grade}", f"calls = {s.calls} / {decimal(h.budget)}",
               f"limits = {h.limits}", f"backend = {backend}", f"ledger_sha256 = {s.ledger_sha256}"]
-    lines = ["# GeoEnclosure 0.1", "", *("    " + item for item in intro), "",
+    title = "# GeoEnclosure " + format_id.split("/")[1]
+    lines = [title, "", *("    " + item for item in intro), "",
              "| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |", "|---|---:|---:|---:|---:|"]
     for name, t in zip(_NAMES, (s.claimed, s.excluded, s.undecided, s.total)):
         lines.append(f"| {name} | {t.leaves} | {qstr(t.leaf_fraction)} | "

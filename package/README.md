@@ -1,4 +1,4 @@
-# GeoEnclosure 0.1.0
+# GeoEnclosure 0.2.0
 
 - All output is **DIAGNOSTIC_ONLY**. The package records what interval enclosures establish under the stated assumptions. Passing self-tests or verification does not constitute a mathematical proof.
 - The AI using the package chooses what to measure. The header requires `claim`, `excluded`, `conventions` and `limits`. When there are no exclusions or no inner limits, enter the literal string `"なし"` (“none”) in the respective field.
@@ -15,11 +15,11 @@ python -m geoenclosure.selftest
 python -m geoenclosure.selftest --backend stdlib
 ```
 
-Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.1.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
+Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.2.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
 
 ```python
 import sys
-sys.path.insert(0, "geoenclosure-0.1.0.zip")
+sys.path.insert(0, "geoenclosure-0.2.0.zip")
 from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
 ```
 
@@ -39,11 +39,27 @@ python_with_pip -m pip install --target ./flintlib --only-binary=:all: --no-deps
 uv pip install --python /path/to/target/python --target ./flintlib --only-binary :all: --no-deps python-flint==0.9.0
 ```
 
-Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.1.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
+Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.2.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
 
 `python -m pip install .` has no external dependencies. `python -B build_backend.py` builds a ZIP and a wheel in `dist/` and prints their SHA-256 digests. The build uses only the standard library. The package has not been published to PyPI.
 
 `backend="auto"` prefers Arb. A wrong pinned version or unreadable FLINT version stops the run before classification. `backend="stdlib"` never imports flint. Keep the backend fixed during computation. Parallel runs that change Arb settings are outside the contract.
+
+## Exponential and natural logarithm
+
+Both backends support `enclose.exp` on [−1024,1024] and `enclose.logp` on strictly positive intervals. The interval calls raise `ValueError` outside these domains. Here is a small example using the pure Python backend.
+
+```python
+from geoenclosure import enclose as en
+
+with en.precision(4, backend="stdlib"):
+    print(en.exp(en.interval(-1, 1)).bounds())       # [5/16, 11/4]
+    print(en.logp(en.interval("1/2", 2)).bounds())   # [-3/4, 3/4]
+```
+
+The `stdlib` grid has fixed spacing 2^−p. A very small exponential may have lower bound zero. Increase p if you need a strictly positive bound for a subsequent logarithm. [API §2](API.md) explains how integer calculations certify the grid endpoints.
+
+New ledgers use `geoenclosure/0.2`. The probes `["exp",u]` and `["logp",u]` record out-of-domain inputs as `"EXP_RANGE"` and `"LOG_DOMAIN"`. These states supply no evidence. The verifier still reads original `geoenclosure/0.1` records, including published Experiment 2-2 ledgers. It rejects both new operations and both new states in 0.1. Use `logp` as the operation name. There is no `log` alias.
 
 ## Commit the header before calculation
 
@@ -114,6 +130,10 @@ print(report.replay)
 - `check.verify("result")` checks structure and accounting using only the two files and rational arithmetic. This works even if Arb is absent. Structure-only verification returns rational quantities as Fraction values.
 - `leaves=[...]` replays just the selected observations with the same backend, precision and, for Arb, both versions. It distinguishes `INTERVAL_MATCH` from `STATE_MATCH` and reports `NOT_EVALUATED` for unvisited leaves. Review the validity of the classification and the truth of exclusion conditions separately.
 
-## Scope of stage 2
+## Registration and scope
+
+The [stage E registration](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d953e03b2ce00398bef46d33e48497412928) fixes the 0.2 headers for [self-tests](prereg/v02_selftests.jsonl) and [Worked Example 1](prereg/v02_lagrange.jsonl). Each file contains three headers per backend, Arb first and stdlib second. The self-tests use the linear example, the original operations and the exponential/logarithm probes. The mass cases use `full`, `small-mass` and `near-equal` in that order. The full ranges are reserved for the research PC after authorization. Use the [0.1 snapshot](https://github.com/cotaxxxx/GeoEnclosure/tree/fc6d09435c97855c55b35a196f253d872b5e7d79/package) to reproduce the earlier registrations and builds.
+
+### Historical stage 2
 
 The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) and [operation tests](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) were preregistered for both backends. Self-tests use these small examples and synthetic failure cases. They do not run the full acceptance problems. The [initial estimate for 2-1](ESTIMATE_STAGE2.md) is subject to revision after small-scale measurements.

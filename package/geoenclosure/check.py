@@ -33,8 +33,10 @@ def _read_header(obj, requested, replay):
     _wire.keys(obj, "type format problem domain claim excluded conventions evidence_grade "
                     "budget limits package_version backend python_flint_version "
                     "flint_version precision_bits")
-    require(obj["type"] == "header" and obj["format"] == ledger.FORMAT, "wrong header format")
-    require(obj["package_version"] == __version__, "wrong package_version")
+    legacy = obj["format"] == ledger.LEGACY_FORMAT
+    require(obj["type"] == "header" and (legacy or obj["format"] == ledger.FORMAT),
+            "wrong header format")
+    require(obj["package_version"] == ("0.1.0" if legacy else __version__), "wrong package_version")
     backend = obj["backend"]
     require(backend in ("arb", "stdlib"), "unknown recorded backend")
     require(requested is None or requested == backend, "requested backend differs from ledger")
@@ -49,6 +51,8 @@ def _read_header(obj, requested, replay):
     # Structural verification must work even on machines without FLINT.
     domain = _box(obj["domain"], backend if replay else "stdlib")
     p = _wire.keys(obj["problem"], "name axes formula probes")
+    if legacy:
+        _probes.freeze(p["probes"], domain.dim, legacy=True)
     c = _wire.keys(obj["conventions"], "boundaries singularities")
     excluded = obj["excluded"]
     if isinstance(excluded, list):
@@ -59,7 +63,7 @@ def _read_header(obj, requested, replay):
                          evidence_grade=obj["evidence_grade"], precision_bits=obj["precision_bits"])
 
 
-def _read_leaf(obj, header, codes):
+def _read_leaf(obj, header, codes, states):
     _wire.keys(obj, "type path box decision label reason_code calls observed")
     require(obj["type"] == "leaf", "expected leaf")
     tile = Tile(obj["path"], _box(obj["box"], header.domain.backend))
@@ -71,7 +75,7 @@ def _read_leaf(obj, header, codes):
     else:
         for result in sequence(observed, "observed", len(header.problem.probes)):
             if isinstance(result, str):
-                require(result in _probes.STATES, "unknown observed state")
+                require(result in states, "unknown observed state")
             else:
                 a, b = sequence(result, "observed endpoints", 2)
                 lo = rational(typed(a, str, "observed Q"), "stdlib")
@@ -102,6 +106,8 @@ def _verify(data_path, claims_path, selected, backend):
             digest.update(first)
             record = _wire.load_line(first)
             h = _read_header(record, backend, bool(selected))
+            legacy = record["format"] == ledger.LEGACY_FORMAT
+            states = _probes.LEGACY_STATES if legacy else _probes.STATES
             codes = ledger._codes(h)
             partition = _Partition(h.domain)
             tally = ledger._Tally(h)
@@ -109,7 +115,7 @@ def _verify(data_path, claims_path, selected, backend):
             for index, raw in enumerate(stream):
                 location = f"ledger.jsonl line {index + 2} (leaf {index})"
                 digest.update(raw)
-                tile, leaf = _read_leaf(_wire.load_line(raw), h, codes)
+                tile, leaf = _read_leaf(_wire.load_line(raw), h, codes, states)
                 # Newly entered ancestors are internal calls before this leaf.
                 calls += partition.add(tile)
                 require(calls <= h.budget, "split after budget exhaustion")
@@ -123,7 +129,8 @@ def _verify(data_path, claims_path, selected, backend):
         require(selected == replay.keys(), "requested leaf index out of range")
         summary = tally.finish(calls, digest.hexdigest())
         location = "CLAIMS.md"
-        expected = ledger._render_claims(h, summary, record["backend"]).encode("utf-8")
+        rendered = ledger._render_claims(h, summary, record["backend"], record["format"])
+        expected = rendered.encode("utf-8")
         require(expected == claims_path.read_bytes(), "summary or ledger SHA-256 mismatch")
     except (ValueError, TypeError, ArithmeticError, RecursionError, ImportError) as exc:
         raise CheckError(f"{location}: {exc}") from exc

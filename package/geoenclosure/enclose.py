@@ -6,10 +6,11 @@ from math import isqrt
 from operator import mul, truediv
 
 from ._core import bits, flint_module, precision, rational, require, select, typed, work
+from ._transcendental import exp_bounds, log_bounds
 from .box import Box
 
 __all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box",
-           "sq", "sqrtp", "clip", "hull"]
+           "sq", "sqrtp", "exp", "logp", "clip", "hull"]
 
 
 def _finite(x):
@@ -148,6 +149,34 @@ def sqrtp(x):
         if x.backend == "arb":
             return _nonnegative(_rounded(x.lo.sqrt(), x.hi.sqrt(), "arb"))
         return Interval(_root(x.lo, False), _root(x.hi, True), "stdlib")
+
+
+def _monotone(x, bounds):
+    left = bounds(x.lo, bits())
+    right = left if x.lo == x.hi else bounds(x.hi, bits())
+    return Interval(left[0], right[1], "stdlib")
+
+
+def _exp_in_range(x):
+    return x.lo >= -1024 and x.hi <= 1024
+
+
+def exp(x: Interval) -> Interval:
+    """Enclose exp(x) on [-1024, 1024]."""
+    require(_exp_in_range(typed(x, Interval, "x")), "exp argument outside [-1024, 1024]")
+    with work(x.backend):
+        if x.backend == "arb":
+            return _rounded(x.lo.exp(), x.hi.exp(), "arb")
+        return _monotone(x, exp_bounds)
+
+
+def logp(x: Interval) -> Interval:
+    """Enclose the natural logarithm on a strictly positive interval."""
+    require(typed(x, Interval, "x").lo > 0, "nonpositive log argument")
+    with work(x.backend):
+        if x.backend == "arb":
+            return _rounded(x.lo.log(), x.hi.log(), "arb")
+        return _monotone(x, log_bounds)
 
 
 def clip(x, y):
