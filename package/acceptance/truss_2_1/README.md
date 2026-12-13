@@ -43,7 +43,19 @@ $$
 $$
 Indeed, using the formula for $T^2$, $dG=(c-bd)-cT(T+Ld^2)$. For $d=0$ the equilibrium condition gives $b=0$ directly.
 
-**Inverse and exceptional cases.** For either sign of nonzero T, take $m=T+Ld^2,\ n=a/T$. At a zero of G the identity for dG restores $cmT=c-bd$, hence $m^2c^2+n^2d^2=1$. Require $m>|n|$. With $D=m^2-n^2$ the latter identity gives $m^2-1=d^2D$ and $1-n^2=c^2D$. Consequently $p=(mn,-cdD)$ has distances $m+n,m-n$ and recovers the original load. In particular $bd=c(1-mT)=cd^2(Lm-D)$, with $b=0$ supplied by G if $d=0$. This proves both directions and prevents double counting. A possible $T=0$ is never divided out silently. Its necessary conditions are $a=0,\ c=bd,\ m=Ld^2$. If $m<1$ it cannot represent a solution. Otherwise a sector that cannot rule it out is undecided.
+**Inverse and exceptional cases.** Fix the load and a branch (the sign of $T$). At a root of $G$ with $T\ne0$, set $m=T+Ld^2$ and $n=a/T$. Require $m>|n|$.
+
+- If $d\ne0$, the identity for $dG$ gives $c-bd=cmT$.
+- If $d=0$, then $G=b$, so $b=0$. Now $T^2=c^2=1$ and $m=T=\pm1$. The condition $m>|n|$ selects $m=1$, giving $c-bd=c=cmT$.
+
+In both cases, substituting $c-bd=cmT$ and $a=nT$ into the equation for $T^2$ gives $m^2c^2+n^2d^2=1$. With $D=m^2-n^2$, this implies $m^2-1=d^2D$ and $1-n^2=c^2D$. Thus $p=(mn,-cdD)$ has distances $m+n,m-n$ and recovers the original load. In particular, $bd=c(1-mT)=cd^2(Lm-D)$, and the case $d=0$ already gives $b=0$. After applying the position conditions for the chosen range, the correspondence is one-to-one between admissible roots with $T\ne0$ on the fixed branch and equilibria on that branch.
+
+**Why the branch matters.** In range ② a single projective point can represent two distinct equilibria.
+
+- At zero load, the positions $(L,0)$ and $(-L,0)$ both give $m=L$, $[c:d]=[0:1]$ and $T=0$, with $n=1$ and $n=-1$, respectively. Division by $T$ cannot recover $n$ here.
+- For $b=0$ and $0<a<L-1$, the same point $[0:1]$ gives $T=\pm a$. The positive branch gives $m=L+a$, $n=1$ and $p=(a+L,0)$. The negative branch gives $m=L-a$, $n=-1$ and $p=(a-L,0)$. Both satisfy $m>1$.
+
+The classifier tests the two signs of $T$ separately on the reciprocal chart. A solution with $T=0$ requires $a=0$, $c=bd$ and $m=Ld^2$. If $m<1$, no such solution is possible. If a sector cannot rule out an admissible solution with $T=0$, the classifier leaves the load cell undecided with reason `SINGULARITY`.
 
 ## Charts and admissibility
 
