@@ -12,7 +12,8 @@ import time
 from collections import Counter
 
 REGIONS = ("physical", "global")
-SETTINGS = ("naive", "geo")
+SETTINGS = ("naive", "domain", "geo")
+PAIRS = {"a": ("naive", "domain"), "b_given_a": ("domain", "geo"), "overall": ("naive", "geo")}
 REASONS = {"H":"support_clearance","S":"depth_support","L":"depth_strain",
            "D":"depth_other","N":"node_cap","Z":"unsplittable"}
 PLAN = json.loads(Path("PLAN_INPUTS.json").read_text())
@@ -63,7 +64,8 @@ def totals(rows):
                 counted=counts.total(),undecided=reasons.total(),reasons=dict(reasons),**sums)
 
 
-def compare(a, b):
+def compare(a, b, before, after):
+    left, right = before+"_only", after+"_only"
     tally = Counter()
     clashes = []
     for x,y in zip(a,b,strict=True):
@@ -73,34 +75,48 @@ def compare(a, b):
             if x["k"] != y["k"]:
                 clashes.append([x["i"],x["j"],x["k"],y["k"]])
         elif x["k"]:
-            tally["naive_only"] += 1
+            tally[left] += 1
         elif y["k"]:
-            tally["geo_only"] += 1
+            tally[right] += 1
         else:
             tally["neither"] += 1
-    return {k:tally[k] for k in ["both","naive_only","geo_only","neither"]} | {"conflicts":clashes}
+    return {k:tally[k] for k in ["both",left,right,"neither"]} | dict(
+        before=before, after=after, conflicts=clashes,
+        nodes_saved=sum(int(r["nodes"]) for r in a)-sum(int(r["nodes"]) for r in b),
+        counted_change=tally[right]-tally[left])
+
+
+def comparisons(panels):
+    check(tuple(panels)==SETTINGS, "missing or reordered setting")
+    return {key:compare(panels[x],panels[y],x,y) for key,(x,y) in PAIRS.items()}
+
+
+def check_counts(comps):
+    for key, pair in comps.items():
+        check(not pair["conflicts"],"inconsistent counts, withhold "+key)
 
 
 def draw(path, region, panels, n=64):
     # Each rectangle is exactly one closed cell at the registered resolution.
-    keys = sorted({r["k"] for p in panels for r in p if r["k"]},key=int)
+    check(tuple(panels)==SETTINGS, "map settings")
+    keys = sorted({r["k"] for p in panels.values() for r in p if r["k"]},key=int)
     colors = ["#1d567d","#df8e2f","#279784","#a54e76","#76a3cb","#9b6828","#725baa","#9ca43c"]
     palette = {k:colors[i] if i<len(colors) else f"hsl({(137*i)%360},55%,45%)"
                for i,k in enumerate(keys)}
     palette[""] = "#dce1e6"
     maxima = PLAN["regions"][REGIONS.index(region)]["max_load"]
     height = 750 + 30*((len(keys))//6)
-    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 {height}" font-family="sans-serif">',
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {632*len(panels)+16} {height}" font-family="sans-serif">',
            '<rect width="100%" height="100%" fill="white"/>']
     def label(x,y,s,size=16,align="middle"):
         svg.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" fill="#192838">{s}</text>')
     label(46,37,f"2-1   /   {region}   ·   {n} × {n} load cells   ·   DIAGNOSTIC_ONLY",23,"start")
-    for panel, rows in enumerate(panels):
+    for panel, (setting, rows) in enumerate(panels.items()):
         left = 86+632*panel
         top, length = 105, 512
         step = length/n
         done = sum(bool(r["k"]) for r in rows)
-        name = ("Cartesian","GeoEnclosure")[panel]
+        name = {"naive":"Naive", "domain":"Domain only", "geo":"GeoEnclosure"}[setting]
         label(left+length/2,80,f"{name}   ·   {done} of {n*n} counted",19)
         svg.append('<g shape-rendering="crispEdges">')
         for r in rows:
@@ -141,8 +157,11 @@ def run_stage(mode,base,region,setting,approval):
 
 def run(out,approval):
     check(re.fullmatch("[0-9a-f]{40}",approval) and approval not in
-          {PLAN["authority"],PLAN["literature"],"0"*40}, "separate execution ruling required")
+          {PLAN["authority"],PLAN["literature"],PLAN["third_version"]["authority"],"0"*40}, "separate execution ruling required")
+    check(tuple(PLAN["settings"])==SETTINGS and
+          PLAN["third_version"]["comparisons"]=={k:list(v) for k,v in PAIRS.items()}, "plan settings")
     subprocess.run(["sha256sum","--quiet","-c","SHA256SUMS.txt"],check=True)
+    subprocess.run(["sha256sum","--quiet","-c","FROZEN.sha256"],check=True)
     subprocess.run(["python3","-B","entry.py","verify"],check=True)
     out.mkdir(exist_ok=False)
     info = dict(grade="DIAGNOSTIC_ONLY",judge_execution=approval,
@@ -155,7 +174,7 @@ def run(out,approval):
         result = {}
         for region in REGIONS:
             result[region] = {}
-            panels = []
+            panels = {}
             for setting in SETTINGS:
                 print(region,setting,flush=True)
                 base = out/(region+"_"+setting)
@@ -164,11 +183,11 @@ def run(out,approval):
                 r,rows = run_stage("reader",base,region,setting,approval)
                 for k in ("ledger_bytes","ledger_sha256","cells_sha256"):
                     check(s[k] == r[k], "replay disagreement "+k)
-                panels.append(rows)
+                panels[setting] = rows
                 result[region][setting] = {"solver":s,"reader":r}
-            comp = compare(*panels)
+            comp = comparisons(panels)
             save(out/(region+"_comparison.json"),comp)
-            check(not comp["conflicts"],"inconsistent counts, withhold")
+            check_counts(comp)
             result[region]["comparison"] = comp
             draw(out/(region+"_map.svg"),region,panels)
         save(out/"RESULT.json",{"run":info,"regions":result,"status":"READ_BACK"})

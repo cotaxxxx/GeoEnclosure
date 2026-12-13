@@ -1,5 +1,6 @@
 #pragma once
 #include "interval.hpp"
+#include <string_view>
 namespace truss {
 inline I natural(){return root(rat(26,25));}
 struct Rod { I u,w,r; };
@@ -42,6 +43,19 @@ inline Mat projection(Rod a){
     return {diagonal(a.w,a.u),h,h,diagonal(a.u,a.w)};
 }
 enum class Side { inside, outside, crossing };
+// The only three registered combinations. The enum value is the ledger byte.
+enum class Setting : char { naive='n', domain='d', geo='g' };
+inline Setting parse_setting(std::string_view name){
+    if(name=="naive")return Setting::naive;
+    if(name=="domain")return Setting::domain;
+    if(name=="geo")return Setting::geo;
+    throw std::runtime_error("unknown setting");
+}
+constexpr bool local_start(Setting s){return s!=Setting::naive;}
+constexpr bool geo_force(Setting s){return s==Setting::geo;}
+inline std::string ledger_header(bool physical,Setting s){
+    return std::string("TR21v1")+(physical?'P':'G')+static_cast<char>(s);
+}
 struct Truss {
     bool physical,geo;
     Box Q,start;
@@ -54,15 +68,19 @@ struct Truss {
         I distance=norm(Q.x-(2-L)*sign,Q.y);
         return std::max(physical?a.l:0.,(absI(distance-L)/2).l);
     }
-    static Truss cell(bool phys,bool setting,int i,int j){
+    static Truss cell(bool phys,Setting setting,int i,int j){
         require(0<=i&&i<64&&0<=j&&j<64,"cell");
         I mx=phys?rat(3,10):rat(3,2),my=phys?rat(3,400):rat(3,2);
         auto load=[](I m,int k){return hull(m*(2*k-64)/64,m*(2*k+2-64)/64);};
-        Truss f(phys,setting,{load(mx,i),load(my,j)});
+        return from_load(phys,setting,{load(mx,i),load(my,j)},mx,my,i<32);
+    }
+    // Also exercised with artificial, off-grid load rectangles (no solve).
+    static Truss from_load(bool phys,Setting setting,Box q,I mx,I my,bool negative){
+        Truss f(phys,geo_force(setting),q);
         f.la=f.bound(-1);f.lb=f.bound(1);f.hole=(f.la<=0||f.lb<=0);
         f.start={sym((mx/2+f.L).h),sym((my/2+f.L).h)};
-        if(!setting)return f;
-        I px=pos(i<32?-f.Q.x:f.Q.x);
+        if(!local_start(setting))return f;
+        I px=pos(negative?-f.Q.x:f.Q.x);
         double lower=std::max(0.,(px/2).l);
         if(phys){
             I X=f.b-1,c=f.L*(sq(f.b)-1)/(sq(f.b)-sq(X));
@@ -72,7 +90,7 @@ struct Truss {
             f.start={px/2+sym(f.L.h), f.Q.y/2+sym(f.L.h)};
             if(px.l>(2*(f.L-1)).h)f.start.x.l=lower;
         }
-        if(i<32)f.start.x=-f.start.x;
+        if(negative)f.start.x=-f.start.x;
         return f;
     }
     bool smooth(Box p) const {return rod(p,-1).r.l>0 && rod(p,1).r.l>0;}

@@ -42,7 +42,9 @@ void entry(){
 }
 bool approval(std::string_view v){
     return v.size()==40&&v.find_first_not_of("0123456789abcdef")==std::string_view::npos &&
-           v!="c9cd52c8c1015b1d5db9be511b0622d15347628e"&&v!=string(40,'0');
+           v!="c9cd52c8c1015b1d5db9be511b0622d15347628e"&&
+           v!="9ed9580bed85a36930bb83f796a808cad0d290be"&&
+           v!="2887c845520b476566774ce3f3365780e8105426"&&v!=string(40,'0');
 }
 }
 int main(int argc,char** argv)try{
@@ -52,14 +54,13 @@ int main(int argc,char** argv)try{
     }
     require(argc==8 && string(argv[6])=="--judge-execution" && approval(argv[7]),
             "requires a separate Judge execution ruling; use pc.py");
-    string cmd=argv[1],region=argv[2],setting=argv[3];
-    require((cmd=="solver"||cmd=="reader")&&(region=="physical"||region=="global")
-            &&(setting=="naive"||setting=="geo"),"mode");
-    bool physical=region=="physical", geo=setting=="geo";
+    string cmd=argv[1],region=argv[2];
+    require((cmd=="solver"||cmd=="reader")&&(region=="physical"||region=="global"),"mode");
+    const bool physical=region=="physical";
+    const Setting setting=parse_setting(argv[3]);
     lock(string(argv[5])+"/stage.once");
-    string header=string("TR21v1")+(physical?'P':'G')+(geo?'g':'n');
-    campaign(cmd=="reader",header,64,[&](int i,int j){
-        return Truss::cell(physical,geo,i,j);
+    campaign(cmd=="reader",ledger_header(physical,setting),64,[&](int i,int j){
+        return Truss::cell(physical,setting,i,j);
     },argv[4],argv[5]);
     return 0;
 }catch(const std::exception& e){std::cerr<<"STOP "<<e.what()<<"\n";return 1;}

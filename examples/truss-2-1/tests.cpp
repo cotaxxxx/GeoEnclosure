@@ -5,7 +5,40 @@
 using namespace truss;
 namespace {
 bool holds(I a,long double x){return a.l<=x && x<=a.h;}
+void setting_smoke(){
+    const Setting n=parse_setting("naive"),d=parse_setting("domain"),g=parse_setting("geo");
+    require(!local_start(n)&&local_start(d)&&local_start(g),"start switch");
+    require(!geo_force(n)&&!geo_force(d)&&geo_force(g),"force switch");
+    for(bool phys:{true,false}){
+        auto prefix=std::string(phys?"TR21v1P":"TR21v1G");
+        require(ledger_header(phys,n)==prefix+"n" && ledger_header(phys,d)==prefix+"d"
+                && ledger_header(phys,g)==prefix+"g","ledger code");
+    }
+    bool rejected=false;
+    try{(void)parse_setting("other");}catch(const std::runtime_error&){rejected=true;}
+    require(rejected,"unregistered setting");
+    // Artificial rectangles, never make a campaign cell or evaluate a truss force.
+    auto same=[](Box a,Box b){return a.in(b)&&b.in(a);};
+    unsigned cases=0;
+    for(bool phys:{true,false})for(bool neg:{true,false})for(bool near:{true,false}){
+        I px=near?I(0,.007):I(.09,.11);
+        Box q{neg?-px:px,I(-.003,.004)};
+        auto make=[&](Setting s){return Truss::from_load(phys,s,q,.25,.125,neg);};
+        auto a=make(n),b=make(d),c=make(g);
+        require(same(b.start,c.start)&&b.start.strict(a.start),"domain endpoints");
+        require(!a.geo&&!b.geo&&c.geo,"force dispatch");
+        for(auto f:{a,b,c}){
+            require(same(q,f.Q)&&f.la==a.la&&f.lb==a.lb&&f.hole==a.hole,"shared load and bounds");
+        }
+        I x=neg?-b.start.x:b.start.x;
+        require((near?(phys?x.l==0:x.l<0):x.l>0),"oriented lower bound");
+        ++cases;
+    }
+    std::cout<<"three_settings headers=6/6 unknown_rejected off_grid_start_and_force_flags="
+             <<cases<<"/8 PASS\n";
+}
 void smoke(){
+    setting_smoke();
     unsigned arith=0,partials=0;
     std::mt19937 rng(12132026);
     for(int j=0;j<4096;++j){
@@ -99,9 +132,23 @@ template<class T>void trial(std::string name,const T& f,int k,char state,Limit l
     copy=data;copy.at(off+33)^=1;reject(copy);
     std::cout<<"tamper_rejected 6/6\n";
 }
-void synthetic(){
-    trial("one_spring",OneSpring{},1,'C');
+// All the synthetic quadratic loads obey |x| <= sqrt(.31), |y| <= .02
+// at every root. Use the registered start switch, without any truss data.
+Poly polynomial(Setting s){
     Poly f{{{.29,.31},{-.02,.02}}};
+    if(local_start(s))f.start={sym(.75),sym(.25)};
+    return f;
+}
+OneSpring spring(Setting s){
+    OneSpring f;
+    // P = p - p/|p| implies p lies in Q + [-1,1]^2.
+    if(local_start(s))f.start=f.Q+Box{sym(1),sym(1)};
+    return f;
+}
+void synthetic(Setting setting){
+    std::cout<<"setting "<<static_cast<char>(setting)<<"\n";
+    trial("one_spring",spring(setting),1,'C');
+    Poly f=polynomial(setting);
     trial("quadratic",f,2,'C',{},true);
     trial("cap",f,-1,'N',{1,32});
     trial("depth",f,-1,'D',{8191,0});
@@ -113,18 +160,24 @@ void synthetic(){
 }
 int main(int argc,char** argv)try{
     environment();
-    if(argc==5&&std::string(argv[1])=="fixture"){
-        auto make=[](int i,int j){
-            Poly f{{{.29,.31},{-.02,.02}}};
+    if(argc==6&&std::string(argv[1])=="fixture"){
+        auto setting=parse_setting(argv[5]);
+        auto make=[setting](int i,int j){
+            Poly f=polynomial(setting);
             if(i==1)f.filter=1;
             if(j==1)f.Q.x=i==0?I(-.31,-.29):sym(.01);
             return f;
         };
-        campaign(std::string(argv[2])=="reader","TOY_ONLY",2,make,argv[3],argv[4]);
+        require(std::string(argv[2])=="reader"||std::string(argv[2])=="solver","fixture mode");
+        campaign(std::string(argv[2])=="reader",std::string("TOY21v1")+static_cast<char>(setting),
+                 2,make,argv[3],argv[4]);
         return 0;
     }
     require(argc==2,"tests smoke|synthetic");
     std::string cmd=argv[1];
-    if(cmd=="smoke")smoke();else if(cmd=="synthetic")synthetic();else require(false,"test mode");
+    if(cmd=="smoke")smoke();
+    else if(cmd=="synthetic"){
+        for(auto name:{"naive","domain","geo"})synthetic(parse_setting(name));
+    }else require(false,"test mode");
     std::cout<<"PASS\n";return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}
