@@ -1,0 +1,11 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+x86_64
+three_settings headers=6/6 unknown_rejected off_grid_start_and_force_flags=8/8 PASS
+arithmetic_boxes 4096
+projection_samples 27414
+split_zero_division_rounding_closed PASS
+chart orientation, identity, derivative, smooth extension 24/24 PASS
+PASS
+entry input parsing, plan, polynomial streams and indexes 3/3, wrong header rejected PASS
+zero count, pending, overlaps, deltas, isolated conflict holds 3/3, SVG 2/2, gates PASS

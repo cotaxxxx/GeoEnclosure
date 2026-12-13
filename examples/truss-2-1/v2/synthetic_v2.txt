@@ -1,0 +1,49 @@
+setting n
+soft_all state=C count=1 nodes=1 attempts=1 updates=1 certificates=1
+edge depth=32 width=2^-16 root_span_y/leaf=16384 old_guard_reject=1 readback=1 duplicate_rejected=1
+positive_wide_square state=C count=1 nodes=411 attempts=64 updates=376 certificates=2
+face_only=1 d_x=0.332031 d_y=0.010625
+short support=-1 count=1 nodes=1 local=1 frame=3 readback=1 tamper_rejected=1 extension_checks=2 radial_checks=2
+short support=1 count=1 nodes=1 local=1 frame=5 readback=1 tamper_rejected=1 extension_checks=2 radial_checks=2
+one_spring state=C count=1 nodes=73 attempts=1 updates=6 certificates=1
+quadratic state=C count=2 nodes=35 attempts=2 updates=10 certificates=2
+tamper_rejected 6/6
+cap state=N count=-1 nodes=1 attempts=0 updates=0 certificates=0
+depth state=D count=-1 nodes=1 attempts=0 updates=0 certificates=0
+half_plane state=C count=1 nodes=25 attempts=1 updates=5 certificates=1
+empty state=C count=0 nodes=1 attempts=0 updates=0 certificates=0
+fold state=D count=-1 nodes=51 attempts=14 updates=112 certificates=0
+no_clearance state=H count=-1 nodes=1 attempts=0 updates=0 certificates=0
+setting d
+soft_all state=C count=1 nodes=1 attempts=1 updates=1 certificates=1
+edge depth=32 width=2^-16 root_span_y/leaf=16384 old_guard_reject=1 readback=1 duplicate_rejected=1
+positive_wide_square state=C count=1 nodes=411 attempts=64 updates=376 certificates=2
+face_only=1 d_x=0.332031 d_y=0.010625
+short support=-1 count=1 nodes=1 local=1 frame=3 readback=1 tamper_rejected=1 extension_checks=2 radial_checks=2
+short support=1 count=1 nodes=1 local=1 frame=5 readback=1 tamper_rejected=1 extension_checks=2 radial_checks=2
+one_spring state=C count=1 nodes=19 attempts=1 updates=4 certificates=1
+quadratic state=C count=2 nodes=15 attempts=2 updates=10 certificates=2
+tamper_rejected 6/6
+cap state=N count=-1 nodes=1 attempts=0 updates=0 certificates=0
+depth state=D count=-1 nodes=1 attempts=0 updates=0 certificates=0
+half_plane state=C count=1 nodes=11 attempts=1 updates=5 certificates=1
+empty state=C count=0 nodes=1 attempts=0 updates=0 certificates=0
+fold state=D count=-1 nodes=53 attempts=15 updates=120 certificates=0
+no_clearance state=H count=-1 nodes=1 attempts=0 updates=0 certificates=0
+setting g
+soft_all state=C count=1 nodes=1 attempts=1 updates=1 certificates=1
+edge depth=32 width=2^-16 root_span_y/leaf=16384 old_guard_reject=1 readback=1 duplicate_rejected=1
+positive_wide_square state=C count=1 nodes=411 attempts=64 updates=376 certificates=2
+face_only=1 d_x=0.332031 d_y=0.010625
+short support=-1 count=1 nodes=1 local=1 frame=3 readback=1 tamper_rejected=1 extension_checks=2 radial_checks=2
+short support=1 count=1 nodes=1 local=1 frame=5 readback=1 tamper_rejected=1 extension_checks=2 radial_checks=2
+one_spring state=C count=1 nodes=19 attempts=1 updates=4 certificates=1
+quadratic state=C count=2 nodes=15 attempts=2 updates=10 certificates=2
+tamper_rejected 6/6
+cap state=N count=-1 nodes=1 attempts=0 updates=0 certificates=0
+depth state=D count=-1 nodes=1 attempts=0 updates=0 certificates=0
+half_plane state=C count=1 nodes=11 attempts=1 updates=5 certificates=1
+empty state=C count=0 nodes=1 attempts=0 updates=0 certificates=0
+fold state=D count=-1 nodes=53 attempts=15 updates=120 certificates=0
+no_clearance state=H count=-1 nodes=1 attempts=0 updates=0 certificates=0
+PASS
