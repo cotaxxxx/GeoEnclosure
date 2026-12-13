@@ -1,0 +1,28 @@
+{
+  "mode": "solver",
+  "region": "global",
+  "setting": "domain",
+  "seconds": 2.090175512,
+  "ledger_bytes": 714952,
+  "ledger_sha256": "bdc922a00d70d01de49efc399aab89b972ddd2a2f3476369ce2cd305b4226780",
+  "cells_sha256": "176d268983d28d3e69bf3a10b0c7dffdaefec2fa47a005029e883a2686e41028",
+  "newton_updates": 217145,
+  "k_histogram": {
+    "1": 1612,
+    "2": 12
+  },
+  "counted": 1624,
+  "undecided": 2472,
+  "reasons": {
+    "support_clearance": 224,
+    "depth_other": 2248
+  },
+  "nodes": 617196,
+  "proposals": 121714,
+  "certificates": 2634,
+  "geometry": 9026,
+  "covered": 8597,
+  "force": 207703,
+  "krawczyk": 68558,
+  "splits": 320840
+}

@@ -1,0 +1,8 @@
+Running as unit: geoenclosure-truss-2-1-892d440.scope; invocation ID: d23f39628303441a952f14c4d74d5368
+record check PASS
+physical naive
+physical domain
+physical geo
+global naive
+global domain
+global geo

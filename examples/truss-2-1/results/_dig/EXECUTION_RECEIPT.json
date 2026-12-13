@@ -1,0 +1,22 @@
+{
+  "grade": "DIAGNOSTIC_ONLY",
+  "judge_execution": "892d4406640adbbf3108ffb06ee97094ca88b955",
+  "source_commit": "95a664ceec0067f681579716567653e68bd7a839",
+  "archive_sha256": "52b177dbbac7614cb7c5f3420e62324c1e968e1beb2145ee53368afa09982208",
+  "result_branch": "dig/truss-2-1-primary-result-20261213",
+  "command": "systemd-run --user --scope --unit=geoenclosure-truss-2-1-892d440.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_PRIMARY_EXECUTION_20261213_892d440/time.txt python3 -B pc.py results --judge-execution 892d4406640adbbf3108ffb06ee97094ca88b955",
+  "memory_control": "systemd-run --user --scope; MemoryMax=8G; MemorySwapMax=0",
+  "scope": "geoenclosure-truss-2-1-892d440.scope",
+  "start_jst": "2026-12-13T09:25:08+09:00",
+  "end_jst": "2026-12-13T09:25:41+09:00",
+  "elapsed_seconds": 32.439174114,
+  "exitcode": 0,
+  "maximum_resident_set_size_kib": 39348,
+  "attempts": 1,
+  "retried": false,
+  "results_directory_present": true,
+  "result_json_present": true,
+  "stop_json_present": false,
+  "ledger_threshold_bytes": 100000000,
+  "large_ledgers_kept_on_research_pc": []
+}

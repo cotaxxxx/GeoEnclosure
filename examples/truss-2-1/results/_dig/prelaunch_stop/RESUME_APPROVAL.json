@@ -1,0 +1,14 @@
+{
+  "approval": "f06c03f66f3247f58140d6d53e78bea80642ca65",
+  "judge_execution_unchanged": "892d4406640adbbf3108ffb06ee97094ca88b955",
+  "prior_production_invocations": 0,
+  "build_reused": true,
+  "build_primary_sha256": "0ba6ea5084ba166bc285162304e85e5fd0f60919d0ed3beed602046794f634db",
+  "execution_change": {
+    "before": "systemd --version | head -1",
+    "after": "systemd-run --version | head -1"
+  },
+  "registration_change": "include preserved prelaunch stop records under results/_dig/prelaunch_stop",
+  "prior_marker_preserved": "prelaunch_stop_092036/execution.once",
+  "rebuild": false
+}

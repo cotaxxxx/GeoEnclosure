@@ -1,0 +1,1 @@
+systemd-run --user --scope --unit=geoenclosure-truss-2-1-892d440.scope -p MemoryMax=8G -p MemorySwapMax=0 /usr/bin/time -v -o /home/daybreak/TRUSS_2_1_PRIMARY_EXECUTION_20261213_892d440/time.txt python3 -B pc.py results --judge-execution 892d4406640adbbf3108ffb06ee97094ca88b955 

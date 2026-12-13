@@ -1,0 +1,25 @@
+{
+  "status": "OPERATOR_PRELAUNCH_STOP",
+  "judge_execution": "892d4406640adbbf3108ffb06ee97094ca88b955",
+  "source_commit": "95a664ceec0067f681579716567653e68bd7a839",
+  "archive_sha256": "52b177dbbac7614cb7c5f3420e62324c1e968e1beb2145ee53368afa09982208",
+  "preflight_exitcode": 0,
+  "operator_exit": "2026-12-13T09:20:36+09:00 exit=127",
+  "reason": "run_once.sh line 25: systemd --version command not found during machine metadata collection, before production command definition",
+  "production_invocations": 0,
+  "results_exists": false,
+  "retried": false,
+  "registration_attempted": false,
+  "preserved": [
+    "preflight.log",
+    "preflight.exitcode",
+    "operator.log",
+    "operator.exit",
+    "operator.pid",
+    "execution.once",
+    "machine.txt",
+    "run_once.sh",
+    "fresh-truss-2-1",
+    "repo"
+  ]
+}

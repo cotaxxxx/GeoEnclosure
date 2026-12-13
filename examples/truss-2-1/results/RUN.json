@@ -1,0 +1,11 @@
+{
+  "grade": "DIAGNOSTIC_ONLY",
+  "judge_execution": "892d4406640adbbf3108ffb06ee97094ca88b955",
+  "prereg": "TRUSS_2_1_PRIMARY_PREREG_APPROVAL",
+  "manifest": "110a74826d221ec8b362f211bf8765bd0b347b5d1c79c19a7da3f27c8154ddac",
+  "binary": "0ba6ea5084ba166bc285162304e85e5fd0f60919d0ed3beed602046794f634db",
+  "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "start_utc": "2026-12-13T00:25:08Z"
+}

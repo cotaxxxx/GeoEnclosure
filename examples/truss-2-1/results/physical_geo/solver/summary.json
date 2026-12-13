@@ -1,0 +1,28 @@
+{
+  "mode": "solver",
+  "region": "physical",
+  "setting": "geo",
+  "seconds": 5.895924889,
+  "ledger_bytes": 1790930,
+  "ledger_sha256": "129631a6463cea20b7011567ef911666bc477ffcbff00d83bb0d1ab94823bf17",
+  "cells_sha256": "521a193510a729d18f91b80af0cd6fba94570634673be3539947eb6b7fd9b0eb",
+  "newton_updates": 746652,
+  "k_histogram": {
+    "1": 1340,
+    "3": 1480
+  },
+  "counted": 2820,
+  "undecided": 1276,
+  "reasons": {
+    "depth_other": 1250,
+    "node_cap": 26
+  },
+  "nodes": 1557038,
+  "proposals": 381703,
+  "certificates": 6638,
+  "geometry": 308,
+  "covered": 12016,
+  "force": 666257,
+  "krawczyk": 91427,
+  "splits": 785780
+}
