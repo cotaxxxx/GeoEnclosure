@@ -162,7 +162,8 @@ Replay a selected leaf only at the recorded `backend` and `precision_bits`. For 
 - `logp` gives `"LOG_DOMAIN"` if a ≤ 0. Otherwise use [down(ln(a)), up(ln(b))]. Never clip a nonpositive input.
 - On `arb`, evaluate `v.exp()` or `v.log()` at working precision p on each radius-zero endpoint v. Apply `lower()` to the left result and `upper()` to the right result exactly once. Do not take a second bound or clamp.
 - On `stdlib`, exp(0) is exactly 1 and ln(1) exactly 0 in both directions. For each other admissible rational endpoint q let f be exp or ln, s = 2^p and k = ⌊s f(q)⌋. Use k/s for down and (k+1)/s for up. This is a mathematical floor, also for negative values. The scaled value is irrational by Lindemann's theorem. A verifier may refine rigorous bounds until this floor is unique. The resulting rational endpoints must agree exactly. A very small positive exponential can have lower bound 0.
-- For example, at p = 4 on `stdlib`, `["exp",["range","-1","1"]]` gives `["5/16","11/4"]` and `["logp",["range","1/2","2"]]` gives `["-3/4","3/4"]`. The expression `["logp",["exp",["q","-1024"]]]` gives `"LOG_DOMAIN"` because the inner interval starts at 0. Replacing −1024 by −1025 gives `"EXP_RANGE"` by propagation.
+- For example, at p = 4 on `stdlib`, `["exp",["range","-1","1"]]` gives `["5/16","11/4"]` and `["logp",["range","1/2","2"]]` gives `["-3/4","3/4"]`.
+- At p = 4, `["logp",["exp",["q","-1024"]]]` gives `"LOG_DOMAIN"` only on `stdlib`, where the inner interval starts at 0. On `arb` the inner interval stays positive and the result is a finite interval (`["-1280","-832"]` with FLINT 3.6.0). Replacing −1024 by −1025 propagates `"EXP_RANGE"` on both backends.
 
 **Angles in radians (0.3 only).** Propagate a child state unchanged. Use the child's actual interval [a,b] after all previous rounding. For `sin` and `cos`, a < −1024 or b > 1024 gives `"TRIG_RANGE"`. The two limits are inclusive. The principal `atan` accepts all finite inputs and has values between −π/2 and π/2.
 
@@ -302,3 +303,5 @@ An independent verifier must distinguish the following counterexamples. They rem
 | Change `calls` on leaf 3 to 1 | The budget and reason no longer agree |
 | Subtract `NO_SOLUTION` from claimed and add it to excluded | The three categories still sum correctly but disagree with recomputation from decisions |
 | Change only the upper endpoint of the observation on leaf 1 to `"1/2"` | Tiling alone cannot detect this. Replaying leaf 1 detects the mismatch. |
+
+If only the `CLAIMS.md` title disagrees with the ledger format, `check.verify` rejects the pair with the general message `CLAIMS.md: summary or ledger SHA-256 mismatch`.

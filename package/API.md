@@ -178,7 +178,9 @@ The writer emits only `geoenclosure/0.3` with `package_version="0.3.0"`. For `["
 
 ## 7. `geoenclosure.check` — independent verification from records
 
-`verify(out: PathLike, *, leaves: Sequence[int] = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Duplicate or out-of-range indices are input errors. Omitting indices requests structure and accounting checks only.
+`verify(out: PathLike, *, leaves: Sequence[int] = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Omitting indices requests structure and accounting checks only.
+
+Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `ValueError` before the files are read. A nonnegative index past the last leaf raises `CheckError`, a subclass of `ValueError`, at the end of the ledger. Catch `ValueError` to handle both cases.
 
 1. Accept the 0.3 pair above, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
 2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.

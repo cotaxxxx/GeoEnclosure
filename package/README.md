@@ -1,12 +1,48 @@
 # GeoEnclosure 0.3.0
 
 - All output is **DIAGNOSTIC_ONLY**. The package records what interval enclosures establish under the stated assumptions. Passing self-tests or verification does not constitute a mathematical proof.
+- **No liability.** The package and documents come as is, without warranty. You are responsible for checking any output you use. See [Licenses](#licenses).
 - The AI using the package chooses what to measure. The header requires `claim`, `excluded`, `conventions` and `limits`. When there are no exclusions or no inner limits, enter the literal string `"なし"` (“none”) in the respective field.
 - **Always quote 主張 claimed, 除外 excluded and 未決 undecided together.** The denominator is the entire domain, including any prior exclusions. Report both leaf counts and volumes, and retain the reasons for undecided leaves.
 
-Python 3.10 or later. Arb uses the optional python-flint 0.9.0 dependency. Without it the package runs on the standard library alone. See [API.md](API.md) for interval semantics, outward rounding and assumptions, and [LEDGER_FORMAT.md](LEDGER_FORMAT.md) for the canonical record specification.
+## Warnings and cautions
+
+### Warning
+
+1. **Every result is `DIAGNOSTIC_ONLY`.** Passing self-tests or `check.verify` does not prove a mathematical claim.
+2. **Justify the classifier's decisions, each exclusion and both directions of any reduction.** `check.verify` checks structure and accounting and, on request, replays selected observations.
+3. **Report claimed, excluded and undecided together** by leaf count and volume, keeping exclusions in both denominators. An excluded band records a choice made in advance.
+4. **Leave inconclusive results open.** Neither `KStatus.UNKNOWN` nor any probe state (including `DIV_ZERO`, `EXP_RANGE` and `TRIG_RANGE`) establishes the absence of roots.
+5. **Never [add root counts](#when-can-you-add-root-counts) across parameter cells.** For a cover of one position search space under the strict-interior rule, the sum of `roots=k` is the total if no leaf is excluded or undecided, and a lower bound otherwise.
+6. **[Commit the header and classifier](#commit-the-header-before-calculation) before computing.** A ledger hash cannot establish when you made the declaration.
+7. **Replay only under the recorded version rules, backend and precision**, matching both library versions for Arb. Identical endpoints from another backend do not qualify.
+8. **Verify the ledger yourself** because anyone can produce one and nobody is authorized to issue a “GeoEnclosure-certified” result. A ledger, its hash and a passing check confer no certification, signature or endorsement.
+9. **Read the header before the totals**, including the quantities, domain, exclusions, conventions and limits. A narrow domain or a broad exclusion can make a partial answer look complete.
+10. **Inspect other people's classifiers and scripts first and run them only in isolation.** `check.verify` reads strict JSON Lines as data, never executes ledger contents and accepts no probes that name Python functions or modules.
+11. **[Get releases](#obtaining-and-checking-a-copy) from the Zenodo record identified by its DOI or the GitHub repository linked there.** Compare the ZIP or wheel SHA-256 with the value in **the Zenodo record**, since a file and a nearby hash can be replaced together.
+12. **The official `geoenclosure/` modules use only the standard library and optional `python-flint==0.9.0`.** They never open network connections, start other programs or evaluate strings as code, and write files only in the new `cover.run` output directory or the self-test's temporary directory.
+13. **Cite and pin version `0.3.0` and its version-specific Zenodo DOI** when published. For a prerelease, retain the full Git commit and the archive's SHA-256.
+14. **No liability.** **You are responsible for checking the output of this package, provided with its documents “as is” and without warranty under the [MIT License and CC BY 4.0](#licenses). To the extent permitted by law, the author and contributors accept no responsibility or liability for any use, result, ledger, claim, decision or damage, including use of modified or unofficial copies.**
+
+### Caution
+
+1. **[Singular roots and tangencies](#singular-roots-and-tangencies)** require separate reasoning. Leave the affected boxes undecided with a reason or use an exact reduction.
+2. **A root on a shared face or vertex cannot count as strictly interior.** If you shift the grid to avoid a dyadic cut, preserve the original domain and account for any added region.
+3. **[Available operations](API.md)** include `+ − × ÷`, `abs`, `sq`, `sqrtp`, `exp`, `logp`, `sin`, `cos` and `atan`, with no `tan`, general power or further special functions. Use radians for angles, inputs in [−1024, 1024] for `exp`, `sin` and `cos`, and strictly positive intervals for `logp`.
+4. **On `stdlib`, a small [exponential](#exponential-and-natural-logarithm) can have lower bound zero.** Increase `precision_bits` if you need a positive lower bound.
+5. **Cost can grow rapidly with dimension and depth.** Register and try a small pilot before choosing the full budget and depth limits.
+6. **[Compare classifier calls](#interpreting-counts-and-volumes) only within the same problem definition.** Include the work done inside each call when interpreting the comparison.
+7. **Choose what to measure.** The package records your observations, and your choices of coordinates, reductions, domain and exclusions largely determine what the search can resolve.
+
+## Intended use and out-of-scope use
+
+**Intended use.** Enclose quantities over cells or boxes with interval arithmetic, determine signs and record claimed, excluded and undecided regions. The resulting `DIAGNOSTIC_ONLY` ledger lets another person or AI check the accounting and replay observations.
+
+**Out-of-scope use.** Do not present a ledger as proof or certification, use it to lend authority to an AI answer, or quote totals without the header. Never use it as the sole basis for decisions affecting safety, human life or finances.
 
 ## Start with a self-test
+
+Python 3.10 or later. Arb uses the optional python-flint 0.9.0 dependency. Without it the package runs on the standard library alone. See [API.md](API.md) for interval semantics, outward rounding and assumptions, and [LEDGER_FORMAT.md](LEDGER_FORMAT.md) for the canonical record specification.
 
 From `package/` or the extracted distribution directory, run
 
@@ -101,7 +137,7 @@ The writer emits `geoenclosure/0.3`. Use `["sin",u]`, `["cos",u]` and `["atan",u
 
 ## Commit the header before calculation
 
-A ledger hash alone cannot show when the declaration was made. For the acceptance problems, **commit one header line to Git for each problem, range and backend before computing, and retain the timestamp and digest**. We recommend this procedure for other uses as well. The caller manages Git. The package runs offline and never changes the repository automatically.
+A ledger hash alone cannot show when the declaration was made. **Commit the classifier and one header line to Git for each problem, range and backend before computing, and retain the timestamp and digest**. The caller manages Git. The package runs offline and never changes the repository automatically.
 
 **Choosing limits.** First register a small pilot range with its own provisional budget and depth limit. Include a difficult boundary if possible. Record the calls used, the depths reached and the reasons for undecided leaves. Use these measurements to choose the full run's `budget` and `limits`. Commit the full header before that run and keep the pilot output separate. If you change a limit, register a new header.
 
@@ -249,3 +285,21 @@ The [stage E registration](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d
 ### Historical stage 2
 
 The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) uses `x − 3/8` on [0, 1] to exercise all three accounting categories. The [operation tests](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) check interval arithmetic, empty intersections and domain errors. Both sets of original 0.1 headers are included as `prereg/selftest_*.jsonl` and `prereg/probes_*.jsonl`. The self-tests do not run the full acceptance problems. The [initial estimate for 2-1](ESTIMATE_STAGE2.md) is subject to revision after small-scale measurements.
+
+## Obtaining and checking a copy
+
+The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. The package has no separate release DOI at the beta stage. For this beta, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `0.3.0` alone cannot distinguish builds.
+
+For a published release, use the DOI of the specific version and keep a copy of the SHA-256 from its Zenodo record. [Zenodo permits limited corrections](https://help.zenodo.org/docs/deposit/manage-files/#modify-files-after-publication). If the digests differ, stop and check the source. A match indicates the same bytes as the reference file. It cannot establish authorship or correctness.
+
+Prefer a verified ZIP or wheel because building from source runs `build_backend.py`. Treat a copy whose modules behave differently from warning 12 as unofficial. The optional Arb dependency and your own Python code run with your privileges. Python's `-I` option alone does not sandbox a script.
+
+## Reporting problems
+
+Report errors and security problems through [GitHub Issues](https://github.com/cotaxxxx/GeoEnclosure/issues). Describe the affected component and potential impact without posting exploit instructions. Reports are welcome, but the author has no obligation to respond or provide a fix.
+
+## Licenses
+
+The code is licensed under the [MIT License](https://github.com/cotaxxxx/GeoEnclosure/blob/8a27cbe3e90973eb0656c4352add47a89f36680b/LICENSE). The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in `LICENSE` at the ZIP root and in `geoenclosure-0.3.0.dist-info/licenses/LICENSE` in the wheel. The documents under `package/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
+
+Modified versions are welcome. Please use a different name or version label, identify your changes and avoid presenting the output as coming from the official package. This naming request is voluntary.

@@ -20,6 +20,14 @@ def _files():
             for src in sorted((ROOT / "geoenclosure").glob("*.py"))}
 
 
+def _license_bytes():
+    # The offline ZIP places the repository's LICENSE beside this builder.
+    path = ROOT / "LICENSE"
+    if not path.is_file():
+        path = ROOT.parent / "LICENSE"
+    return path.read_bytes()
+
+
 def _archive(path, files):
     # Stored entries with fixed timestamps work even in interpreters without zlib.
     with ZipFile(path, "w") as archive:
@@ -34,9 +42,10 @@ def _archive(path, files):
 def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     files = _files()
     files[INFO + "/METADATA"] = (
-        "Metadata-Version: 2.1\nName: geoenclosure\n"
+        "Metadata-Version: 2.4\nName: geoenclosure\n"
         f"Version: {__version__}\n"
         "Summary: Diagnostic interval covers with exact rational ledgers\n"
+        "License-Expression: MIT\nLicense-File: LICENSE\n"
         "Requires-Python: >=3.10\nProvides-Extra: arb\n"
         f'Requires-Dist: python-flint=={PIN}; extra == "arb"\n\n'
     ).encode("ascii")
@@ -44,6 +53,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
         b"Wheel-Version: 1.0\nGenerator: geoenclosure\n"
         b"Root-Is-Purelib: true\nTag: py3-none-any\n"
     )
+    files[INFO + "/licenses/LICENSE"] = _license_bytes()
     record = io.StringIO(newline="")
     rows = csv.writer(record, lineterminator="\n")
     for name, data in files.items():
@@ -56,6 +66,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
 
 def build_zip(directory):
     files = _files()
+    files["LICENSE"] = _license_bytes()
     for name in ("README.md", "API.md", "LEDGER_FORMAT.md", "pyproject.toml",
                  "build_backend.py", "timing.py", "ESTIMATE_STAGE2.md"):
         files[name] = (ROOT / name).read_bytes()
