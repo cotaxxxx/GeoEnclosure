@@ -5,7 +5,8 @@ from fractions import Fraction
 from math import isqrt
 from operator import mul, truediv
 
-from ._core import bits, flint_module, precision, rational, require, select, typed, work
+from ._core import (bits, flint_module, normalize_fraction_fields, precision,
+                    rational, require, select, typed, work)
 from ._transcendental import exp_bounds, log_bounds
 from ._trig import atan_bounds, circular_bounds, extrema
 from .box import Box
@@ -39,8 +40,10 @@ class Interval:
 
     def __post_init__(self):
         if self.backend == "stdlib":
+            # Direct construction (including callback results) bypasses interval().
             for x in (self.lo, self.hi):
                 typed(x, Fraction, "endpoint")
+            normalize_fraction_fields(self, "lo", "hi")
         else:
             require(self.backend == "arb", "unknown backend")
             arb = flint_module().arb

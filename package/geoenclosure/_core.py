@@ -7,6 +7,8 @@ from contextvars import ContextVar
 from decimal import Decimal
 from fractions import Fraction
 from math import gcd
+from numbers import Integral
+from operator import index
 
 PIN = "0.9.0"
 _active = ContextVar("geoenclosure_precision", default=None)
@@ -122,8 +124,28 @@ def digits(s):
     return int(s) if len(s) <= 600 else int(Decimal(s))
 
 
+def exact_fraction(q):
+    """Keep fixed-width integer arithmetic out of Fraction operations."""
+    a, b = q.numerator, q.denominator
+    if type(q) is Fraction and type(a) is int and type(b) is int:
+        return q
+    return Fraction(index(typed(a, Integral, "numerator")),
+                    index(typed(b, Integral, "denominator")))
+
+
+def normalize_fraction_fields(record, *names):
+    """Normalize Fraction fields during construction of frozen records."""
+    for name in names:
+        value = getattr(record, name)
+        if isinstance(value, Fraction):
+            safe = exact_fraction(value)
+            if safe is not value:
+                object.__setattr__(record, name, safe)
+
+
 def qstr(q):
     if isinstance(q, Fraction):
+        q = exact_fraction(q)
         a, b = q.numerator, q.denominator
         return decimal(a) if b == 1 else decimal(a) + "/" + decimal(b)
     return str(q)
@@ -136,7 +158,7 @@ def qtype(backend):
 def rational(value, backend):
     Q = qtype(backend)
     if isinstance(value, Q):
-        return value
+        return exact_fraction(value) if Q is Fraction else value
     if type(value) is int:
         return Q(value)
     typed(value, str, "rational")

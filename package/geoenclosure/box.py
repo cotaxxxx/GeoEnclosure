@@ -3,7 +3,8 @@
 from dataclasses import dataclass
 from math import prod
 
-from ._core import integer, qtype, rational, require, select, sequence, typed
+from ._core import (integer, normalize_fraction_fields, qtype, rational, require,
+                    select, sequence, typed)
 
 
 @dataclass(frozen=True, init=False)
@@ -63,6 +64,9 @@ class Tiling:
     leaves: int
     splits: int
     volume: object
+
+    def __post_init__(self):
+        normalize_fraction_fields(self, "volume")
 
 
 class _Partition:

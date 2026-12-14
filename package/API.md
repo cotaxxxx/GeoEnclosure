@@ -1,8 +1,8 @@
 # GeoEnclosure v0.3 public API
 
-2026-12-13 · Astra · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
+2026-12-15 · Astra · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
 
-**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.3.0`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
+**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.3.1`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
 
 - The primary backend `arb` uses the optional extra `geoenclosure[arb]`. Only this extra in `pyproject.toml` specifies `python-flint==0.9.0`. See [distribution information](https://pypi.org/project/python-flint/0.9.0/).
 - The fallback `stdlib` is pure Python using only the standard library. The ZIP contains `geoenclosure/` at its root. Add the ZIP or its extracted directory to the Python search path to use it without a network connection, pip or additional C extensions. Importing the package never requires `flint`. Explicit `stdlib` selection does not import `flint`.
@@ -25,6 +25,8 @@ Before computation, `backend="auto"` prefers `arb` if available and selects `std
 3. Check the completed ledger with `check.verify(out, leaves=...)`. No reload of the problem module or `classify` is required.
 
 Here Q means `flint.fmpq` for `arb` and `fractions.Fraction` for `stdlib`. A `QInput` is a Q, a Python integer or a rational string under ledger §2. Reject `bool`, `float`, decimal strings and exponent notation. `PathLike` means a string or `os.PathLike[str]`. Axes and leaves are zero-based. Result attributes are read-only. Input sequences are frozen on ingestion. Use `TypeError` for wrong types, `ValueError` for invalid values, shapes or undeclared reasons, and `OSError` or a subclass for I/O failures. Never silently convert errors to excluded or undecided.
+
+**Exact integer components on `stdlib`.** A `Fraction` can retain a fixed-width numerator or denominator. Before comparison or arithmetic, the package converts such components to built-in `int` with `operator.index` and rebuilds a plain `Fraction`. Components must be instances of `numbers.Integral` that support exact indexing. Otherwise the call raises `TypeError`. This applies to `Box`, `interval`, `point`, direct `Interval` endpoints, Krawczyk `center` and `C`, and the intervals returned by `F` and `jacobian`. Directly constructed `Tiling`, `KResult` and `Totals` also normalize their rational fields. Bare integer inputs still require a built-in `int`. The Arb backend continues to use `flint.fmpq`.
 
 ## 1. `geoenclosure.box` — rational boxes
 
@@ -140,7 +142,7 @@ Both [0,1] and [−1,0] give `CONTAINS_ZERO`. Empty sets and nonfinite values re
 
 ## 5. `geoenclosure.cover` — box search
 
-`run(header: Header, classify: Callable[[Box], Decision], *, out: PathLike) -> Summary`. `Header` and `Summary` are ledger types. `out` must be a new output directory. Existing output is never overwritten. Only the following five decisions are allowed.
+`run(header: Header, classify: Callable[[Box], Decision], *, out: PathLike) -> Summary`. `Header` and `Summary` are ledger types. `out` must be a new output directory. The run fixes its absolute path before calling the classifier, even if the classifier changes the working directory. Existing output is never overwritten. Only the following five decisions are allowed.
 
 | Return from `classify(box)` | Action |
 |---|---|
@@ -170,7 +172,7 @@ Interval operations and auxiliary work inside `classify` consume no extra outer 
 | `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
 | `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
 
-The writer emits only `geoenclosure/0.3` with `package_version="0.3.0"`. For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
+The writer emits only `geoenclosure/0.3` with `package_version="0.3.1"`. For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
 
 `cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
 
@@ -182,14 +184,14 @@ The writer emits only `geoenclosure/0.3` with `package_version="0.3.0"`. For `["
 
 Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `ValueError` before the files are read. A nonnegative index past the last leaf raises `CheckError`, a subclass of `ValueError`, at the end of the ledger. Catch `ValueError` to handle both cases.
 
-1. Accept the 0.3 pair above, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
+1. Accept `geoenclosure/0.3` with `package_version="0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
 2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.
-3. `backend=None` selects the header backend. Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
+3. `backend=None` selects the header backend. Any other value must be a string (`TypeError` for a wrong type, `ValueError` for an unknown name). Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
 4. Only when conditions match, re-evaluate expressions on the selected leaves. Never call the original `classify`, external files or search routine for replay. Report exact endpoint and state matches separately. Structure and accounting alone can be checked over Q and never count as successful numerical replay.
 
 `CheckReport` has `summary: Summary`, `tiling: Tiling` and `replay`. The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
 
-These checks establish record consistency and reproduction of the selected quantities. Classification reasoning and problem-specific mathematics remain subject to independent verification and review.
+`INTERVAL_MATCH` means the recomputed interval for a registered expression matches the recorded interval. Replay does not rerun the classifier. If two leaves exchange decisions without changing the totals or breakdown, updating the ledger hash in `CLAIMS.md` can make the edited pair pass replay of every leaf. To detect such edits, compare the SHA-256 of `ledger.jsonl` with the digest published independently for that run, for example on Zenodo. Classification reasoning and problem-specific mathematics remain subject to independent verification and review.
 
 ## Self-tests and acceptance scope
 
@@ -200,4 +202,4 @@ On each of Python 3.11 and 3.13, run `python -m geoenclosure.selftest --backend 
 | Worked Example 1 | Use the rational box μ ∈ [1/10000,1/2]. Define equations, singularity treatment and global counting conditions. Split or mark undecided if a count cannot be read across the whole interval. | Report ranges of constant count, exclusions and undecided ranges separately. Use the target count only for comparison. |
 | Experiment 2-1 | Separate load boxes and ledgers for ① and ②. Bisect each axis six times to form 64×64 closed cells. Classify all loads in each cell. An incomplete position search leaves the cell undecided. | Volume in each ledger is load area. Never add position-box volumes. All cells require 4,095 internal and 4,096 terminal calls, hence 8,191 outer calls per ledger. Compare cells counted by both implementations afterwards. |
 
-The package has no branches by problem name. Published counts, maps and candidate lists are never classification inputs. The 0.1 and 0.2 acceptance records stay fixed. The 0.3 rerun of Worked Example 1 uses separate headers in `prereg/v03_lagrange.jsonl`.
+The package has no branches by problem name. Published counts, maps and candidate lists are never classification inputs. The 0.1 and 0.2 acceptance records stay fixed. The 0.3.0 rerun of Worked Example 1 used `prereg/v03_lagrange.jsonl`. Register new headers before running that problem with another package version.

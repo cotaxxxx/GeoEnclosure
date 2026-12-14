@@ -5,8 +5,8 @@ import re
 from types import MappingProxyType
 
 from . import __version__, _probes, _wire
-from ._core import (decimal, integer, qstr, qtype, require, sentence, sequence,
-                    typed, versions)
+from ._core import (decimal, integer, normalize_fraction_fields, qstr, qtype,
+                    require, sentence, sequence, typed, versions)
 from .box import Box
 
 FORMAT = "geoenclosure/0.3"
@@ -188,6 +188,9 @@ class Totals:
     leaf_fraction: object
     volume: object
     volume_fraction: object
+
+    def __post_init__(self):
+        normalize_fraction_fields(self, "leaf_fraction", "volume", "volume_fraction")
 
 
 @dataclass(frozen=True)

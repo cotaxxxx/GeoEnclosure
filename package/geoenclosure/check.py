@@ -11,9 +11,9 @@ from .box import Box, Tile, Tiling, _Partition
 from .enclose import precision
 
 _FORMATS = {
-    "geoenclosure/0.1": ("0.1.0", 1, _probes.V01_STATES),
-    "geoenclosure/0.2": ("0.2.0", 2, _probes.V02_STATES),
-    ledger.FORMAT: (__version__, 3, _probes.STATES),
+    "geoenclosure/0.1": (("0.1.0",), 1, _probes.V01_STATES),
+    "geoenclosure/0.2": (("0.2.0",), 2, _probes.V02_STATES),
+    ledger.FORMAT: (("0.3.0", __version__), 3, _probes.STATES),
 }
 
 
@@ -41,8 +41,8 @@ def _read_header(obj, requested, replay):
                     "flint_version precision_bits")
     fmt = typed(obj["format"], str, "format")
     require(obj["type"] == "header" and fmt in _FORMATS, "wrong header format")
-    package, version, states = _FORMATS[fmt]
-    require(obj["package_version"] == package, "wrong package_version")
+    packages, version, states = _FORMATS[fmt]
+    require(obj["package_version"] in packages, "wrong package_version")
     backend = obj["backend"]
     require(backend in ("arb", "stdlib"), "unknown recorded backend")
     require(requested is None or requested == backend, "requested backend differs from ledger")
@@ -146,6 +146,8 @@ def verify(out, *, leaves=(), backend=None):
     indices = sequence(leaves, "leaves")
     selected = {integer(i, "leaf index") for i in indices}
     require(len(selected) == len(indices), "duplicate leaf index")
-    require(backend in (None, "arb", "stdlib"), "invalid replay backend")
+    if backend is not None:
+        typed(backend, str, "backend")
+        require(backend in ("arb", "stdlib"), "invalid replay backend")
     directory = Path(out)
     return _verify(directory / "ledger.jsonl", directory / "CLAIMS.md", selected, backend)

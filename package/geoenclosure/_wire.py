@@ -6,6 +6,7 @@ import re
 from ._core import decimal, digits, integer, require, typed
 
 _surrogate = re.compile(r"[\ud800-\udfff]")
+_json_integer = re.compile(r"0|[1-9][0-9]*")
 
 
 def _pairs(items):
@@ -18,6 +19,7 @@ def _pairs(items):
 
 def _integer(s):
     require(not s.startswith("-"), "negative integer (including -0)")
+    require(_json_integer.fullmatch(s), "expected ASCII decimal integer")
     return digits(s)
 
 

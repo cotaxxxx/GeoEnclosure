@@ -2,13 +2,19 @@
 
 import argparse
 from dataclasses import replace
+from fractions import Fraction
 from hashlib import sha256
+import json.scanner
+from numbers import Integral
+from operator import index
+import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from . import box, check, cover, enclose as en, krawczyk as k, ledger
+from . import _wire, box, check, cover, enclose as en, krawczyk as k, ledger
 from ._core import qtype, select
 from .read import Sign, sign
 
@@ -85,26 +91,28 @@ def _angles(backend, precision):
         budget=1, limits="なし", precision_bits=precision)
 
 _REGISTERED = {
-    "arb": ("883dd06c7d666cc8ce7777b90e79be29ab61427e76827135c173e1c64d3d6b5d",
-            "5fd6a834c64ba91ced10a70c4f3946ff8a703c014aab86fc60bb6d1e01e7f818",
-            "a4d6352235a304f5ceebc39d035fccde2c090c7dc2c70149003af3eb36c771d0",
-            "b5e5447aec6262b5ff81bfb2f5ddd305f2fe25ea2ac5ebf4f99b54f987b1d2e3",
-            "ff3d6d79b89ef4ec4c96d114511578b66e37db4f1b7b51f785e7ba0c5383ee85"),
-    "stdlib": ("1f05bca48cd80cda617bfca8ca17857d4ff794beb0a1c7fe4eb599663d1ea470",
-               "a0dff43968be4562c23954908f4dcfc61c83c488e1f310dc124b63d8911824cc",
-               "e5f6e452e39a115e71b6af5d7954a595df231f817e96b7a5e90a6be38cdd1b10",
-               "78cab02930f2aa12cad56d842504610ca899ac63fecfcf8c0c3e10e2fefde640",
-               "5ca01bb1fe3b5e1d6dc76034c9ae1ad514e663e2718707bd2aa26df4a7934274"),
+    "arb": ("cffa1dc104c2712bc11ec42ea8e9d2a270879259864db70be41a3622e2e4fade",
+            "0e308be4f0d96d99f2d4028aac56b5624e87dcdb872f1d76e6dd90d0505a6738",
+            "f20714a401f7369772871807648ce411937405c6c197a5855f2ddc30f624ce0e",
+            "e37c444880f89e15f7a5ac776f6b0d2d7dc65d7e775747634a8b0ed9e6a6d155",
+            "9b1b31ed58fc9e97bce1e8ba3162afcf72221c0f282cf3ad836da378f7e35dfd"),
+    "stdlib": ("dc36779e757d49cebd4530800c3c11ed5711f506c02da2ede6c82780d98fa926",
+               "13b46bad2a0361256b9257b0dca7841da4473c5f8aa6eeb6a3bc9daa05b6787c",
+               "2d4c24f8fc251acb682c5ab96df6ff0bdb44fb817f9982e2c49808b711c1d39b",
+               "66d168363c4693a73daf43596e5645f3c1f4206ed7a5bd028436008e2cef790c",
+               "43599f5a56691c6ab36ebc555d1715e87cc331fda602a7092fff4a8249418cf6"),
 }
 
-# Complete §8 ledgers in format order (0.1, 0.2, 0.3).
+# Complete §8 ledgers in package order (0.1.0, 0.2.0, 0.3.0, 0.3.1).
 _EXAMPLE_SHA = {
     "arb": ("15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5",
             "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07",
-            "93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3"),
+            "93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3",
+            "1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41"),
     "stdlib": ("8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461",
                "7cabed49037eca614688dadf5e3c53bd22e4f96075651e44276d651d10ba07f8",
-               "c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a"),
+               "c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a",
+               "f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9"),
 }
 
 
@@ -199,6 +207,83 @@ class Tests(unittest.TestCase):
         self.assertEqual(result.q_upper, 0)
         with self.assertRaises(ValueError):
             k.test(b, identity, derivative)
+
+    def test_fixed_width_fraction(self):
+        # A virtual Integral whose products wrap, without a numerical dependency.
+        @Integral.register
+        class Int64:
+            denominator = 1
+
+            def __init__(self, value):
+                self.value = (value + 2**63) % 2**64 - 2**63
+
+            @property
+            def numerator(self):
+                return self
+
+            def __index__(self):
+                return self.value
+
+            def __mul__(self, other):
+                return Int64(self.value * index(other))
+
+            __rmul__ = __mul__
+
+            def __floordiv__(self, other):
+                return Int64(self.value // index(other))
+
+            def __lt__(self, other):
+                return self.value < index(other)
+
+        n = 2**32
+        q = Fraction(Int64(n), 1)
+        small = Fraction(1, Int64(n))
+        self.assertEqual(index(q.numerator * q.numerator), 0)
+        with en.precision(backend="stdlib"):
+            expected = (Fraction(2**64),) * 2
+            self.assertEqual(en.sq(en.point(q)).bounds(), expected)
+            direct = en.Interval(q, q, "stdlib")
+            self.assertEqual(en.sq(direct).bounds(), expected)
+            J = en.Interval(small, small, "stdlib")
+            big = box.Box([(small, q)])
+            totals = ledger.Totals(1, small, q, small)
+            tiling = box.Tiling(1, 0, q)
+            result = k.KResult(k.KStatus.UNKNOWN, (direct,), small)
+            for value in (*direct.bounds(), *J.bounds(), *big.bounds[0], tiling.volume,
+                          totals.leaf_fraction, totals.volume, totals.volume_fraction,
+                          result.q_upper):
+                self.assertIs(type(value.numerator), int)
+                self.assertIs(type(value.denominator), int)
+            self.assertEqual(big.volume(), Fraction(n*n - 1, n))
+            domain = box.Box([(-1, 1)])
+
+            def F(z):
+                return (z[0] / en.point(n) + en.point(n),)
+
+            for C, center in (([[q]], None), (None, [Fraction(Int64(0))])):
+                result = k.test(domain, F, lambda x: ((J,),), C=C, center=center)
+                self.assertEqual(result.status, k.KStatus.NO_ROOT)
+                self.assertEqual(result.image[0].bounds(), (-n*n, -n*n))
+                self.assertEqual(result.q_upper, 0)
+
+    def test_non_integral_fraction(self):
+        class BadNumerator(Fraction):
+            numerator = 1.0
+
+        class BadDenominator(Fraction):
+            denominator = 1.0
+
+        with en.precision(backend="stdlib"):
+            for q in (BadNumerator(1), BadDenominator(1)):
+                with self.assertRaises(TypeError):
+                    en.point(q)
+                with self.assertRaises(TypeError):
+                    en.Interval(Fraction(0), q, "stdlib")
+                with self.assertRaises(TypeError):
+                    box.Box([(0, q)])
+                for option in (dict(C=[[q]]), dict(center=[q])):
+                    with self.assertRaises(TypeError):
+                        k.test(box.Box([(0, 2)]), self.fail, self.fail, **option)
 
     def test_exact_zero(self):
         for a, b, expected in [(0, 0, Sign.EXACT_ZERO), (0, 1, Sign.CONTAINS_ZERO),
@@ -328,8 +413,8 @@ class Tests(unittest.TestCase):
         s = cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
         if self.reference:
             digest = {
-                "arb": "63f7475b69204cafa93fdecf7df399505ea40e188b78b50e4bc657c94f7483af",
-                "stdlib": "cdd935e421b6442a9540bd7c8833e5748d42e5ccea73be1b1d53dad5117a4d1b",
+                "arb": "21389c16525361fdfc31bdab3a8647d5bf1a6c76e0fac9a7b7f5ffe1626d51b2",
+                "stdlib": "09361b03da1131a90bdb34d2d2e6695be8990923749aa7bd66c7b5abd4f6bfe2",
             }
             self.assertEqual(s.ledger_sha256, digest[self.backend])
         r = check.verify(self.out, leaves=[0])
@@ -342,7 +427,7 @@ class Tests(unittest.TestCase):
 
     def downgrade(self, minor):
         self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.3', f'geoenclosure/0.{minor}'.encode(), 1)
-                     .replace(b'"0.3.0"', f'"0.{minor}.0"'.encode(), 1))
+                     .replace(b'"0.3.1"', f'"0.{minor}.0"'.encode(), 1))
         self.claims.write_bytes(self.claims.read_bytes().replace(
             b'# GeoEnclosure 0.3', f'# GeoEnclosure 0.{minor}'.encode(), 1))
 
@@ -480,10 +565,10 @@ class Tests(unittest.TestCase):
 
     def test_angle_replay(self):
         digests = {
-            "arb": ("4fd89dec70f4ca57ac0b4e81d61ce4529870822340956a5c489ccb515cc54958",
-                    "d7a088bb5977bb661ae025e4db61dc3959fa7c3377a20334e474e8708f6df6ea"),
-            "stdlib": ("2cdfaec1364d095406b59680bb83820462997d3df96bf626f1b588a7c40be323",
-                       "57298860a3603430e517114d3b67f0f15b0f8fb8c535276987dbcc750e86f4c1"),
+            "arb": ("41f8cef2f200e7ac2cbd1e8614ae0c87f94a9e62c583e8630b62f6340c0b3998",
+                    "188074d875f5fffdd884653caec5a681cc934f6b1879610e8eff4c3bb311f009"),
+            "stdlib": ("64e369f7dac14abfc48c4f6f458e2a11871e0ad61a61b170f818478e95a0e1f2",
+                       "d342dd5c6e80124d482abfc3ef10930f15907689c7b9b763f53c3d7e705491c5"),
         }
         parent = self.out.parent
         for h, digest in zip(self.angles, digests[self.backend], strict=True):
@@ -540,6 +625,17 @@ class Tests(unittest.TestCase):
         self.claims.write_bytes(self.claims.read_bytes().replace(
             b'# GeoEnclosure 0.2', b'# GeoEnclosure 0.3', 1))
         with self.assertRaisesRegex(check.CheckError, "CLAIMS.md"):
+            check.verify(self.out)
+
+    def test_v030_replay(self):
+        self.sample()
+        self.downgrade(3)
+        report = check.verify(self.out, leaves=range(4))
+        self.assertEqual(report.replay[0], ("INTERVAL_MATCH",))
+        if self.reference:
+            self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][2])
+        self.rewrite(lambda raw: raw.replace(b'"0.3.0"', b'"0.3.2"', 1))
+        with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
             check.verify(self.out)
 
     def test_v02_exp_log(self):
@@ -626,10 +722,29 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cover.UNDECIDED("OTHER")
 
+    def test_classifier_chdir(self):
+        start = Path.cwd()
+        root = self.out.parent.resolve()
+        other = root / "other"
+        (other / "result").mkdir(parents=True)
+
+        def classify(tile):
+            os.chdir(other)
+            return _classify(tile)
+
+        try:
+            os.chdir(root)
+            summary = cover.run(self.h, classify, out="result")
+        finally:
+            os.chdir(start)
+        self.assertEqual(check.verify(self.out, leaves=range(4)).summary, summary)
+        self.assertEqual(set(self.out.iterdir()), {self.data, self.claims})
+        self.assertEqual(list((other / "result").iterdir()), [])
+
     def test_section_8(self):
         s = self.sample()
         if self.reference:
-            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][2])
+            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][3])
         self.assertEqual((s.calls, s.total.leaves, s.budget), (6, 4, 6))
         self.assertEqual(s.claimed.leaf_fraction, self.Q(1, 2))
         self.assertEqual(s.claimed.volume_fraction, self.Q(3, 4))
@@ -671,6 +786,23 @@ class Tests(unittest.TestCase):
 
     def test_json_negative_zero(self):
         self.corrupt(b'[0,0]', b'[0,-0]', "negative integer")
+
+    def test_json_ascii_integer(self):
+        # Newer scanners may reject this before calling parse_int.
+        for lexeme in ("12８", "1٢", "01", "1" * 601 + "８"):
+            with self.assertRaises(ValueError):
+                _wire._integer(lexeme)
+        self.assertEqual(_wire._integer("1" + "0" * 5000), 10**5000)
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(b'"precision_bits":128',
+                                             '"precision_bits":12８'.encode(), 1))
+        with patch.object(json.scanner, "make_scanner", json.scanner.py_make_scanner):
+            self.assertEqual(_wire.load_line(b'{"n":128}\n'), {"n": 128})
+            with self.assertRaises(ValueError):
+                _wire.load_line('{"n":12８}\n'.encode())
+            for leaves in ((), range(4)):
+                with self.assertRaisesRegex(check.CheckError, "ledger.jsonl line 1"):
+                    check.verify(self.out, leaves=leaves)
 
     def test_json_exponent(self):
         self.corrupt(b'"calls":1', b'"calls":1e0', "exponent")
@@ -739,6 +871,13 @@ class Tests(unittest.TestCase):
         for leaves in ([], [0]):
             with self.assertRaisesRegex(check.CheckError, "backend differs"):
                 check.verify(self.out, leaves=leaves, backend=other)
+
+    def test_verify_backend_type(self):
+        for bad in (1, True, b"arb", []):
+            with self.assertRaises(TypeError):
+                check.verify(self.out, backend=bad)
+        with self.assertRaises(ValueError):
+            check.verify(self.out, backend="auto")
 
     def test_version_mismatch(self):
         self.sample()

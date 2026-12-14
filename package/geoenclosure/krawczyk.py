@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from ._core import qtype, rational, require, sequence, typed, work
+from ._core import normalize_fraction_fields, qtype, rational, require, sequence, typed, work
 from .box import Box
 from .enclose import Interval, from_box, point
 
@@ -22,6 +22,9 @@ class KResult:
     status: KStatus
     image: Vector | None
     q_upper: object
+
+    def __post_init__(self):
+        normalize_fraction_fields(self, "q_upper")
 
 
 def _inverse(matrix, Q):

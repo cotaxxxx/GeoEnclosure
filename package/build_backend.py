@@ -5,6 +5,7 @@ import csv
 from hashlib import sha256
 import io
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo
 
 from geoenclosure import __version__
@@ -29,13 +30,19 @@ def _license_bytes():
 
 
 def _archive(path, files):
-    # Stored entries with fixed timestamps work even in interpreters without zlib.
-    with ZipFile(path, "w") as archive:
-        for name, data in files.items():
-            info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info, data)
+    if path.parent.is_symlink() or path.is_symlink():
+        raise FileExistsError(f"refusing symbolic link in build output: {path}")
+    # Never open the destination for writing. Replace its directory entry only
+    # after closing the new archive, even on a repeat build.
+    with TemporaryDirectory(dir=path.parent) as staging:
+        new = Path(staging) / path.name
+        with ZipFile(new, "x") as archive:
+            for name, data in files.items():
+                info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, data)
+        new.replace(path)
     return path.name
 
 

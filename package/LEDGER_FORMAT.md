@@ -1,8 +1,8 @@
 # GeoEnclosure v0.3 ledger format
 
-2026-12-13 · Astra · Format `geoenclosure/0.3` · Reads `geoenclosure/0.1` and `geoenclosure/0.2`
+2026-12-15 · Astra · Format `geoenclosure/0.3` · Reads `geoenclosure/0.1` and `geoenclosure/0.2`
 
-This is the canonical English specification. The [frozen Japanese source](https://github.com/cotaxxxx/GeoEnclosure/blob/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package/LEDGER_FORMAT.md) has SHA-256 `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb`. The [English 0.1 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/fc6d09435c97855c55b35a196f253d872b5e7d79/package/LEDGER_FORMAT.md) remains fixed at SHA-256 `57493b5929dd76e52e3c0c863ab57bc74a35a8084df88b7b291f20faadb1e4f2`. The [0.2 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/b5cd26f003ff464b86fa157fb08c15423c42ef6c/package/LEDGER_FORMAT.md) has SHA-256 `ed5360b15d7054eee53184f3c6ddf9c4ddcdbd7897f3afc5d3eb1e05ccb7d00f`. Format 0.2 added `exp` and `logp` and their failure states. Format 0.3 adds only `sin`, `cos`, `atan` and the state `TRIG_RANGE` (§7). The version identifiers advance together. No field, decision, reason code or accounting rule changes.
+This is the canonical English specification. The [frozen Japanese source](https://github.com/cotaxxxx/GeoEnclosure/blob/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package/LEDGER_FORMAT.md) has SHA-256 `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb`. The [English 0.1 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/fc6d09435c97855c55b35a196f253d872b5e7d79/package/LEDGER_FORMAT.md) remains fixed at SHA-256 `57493b5929dd76e52e3c0c863ab57bc74a35a8084df88b7b291f20faadb1e4f2`. The [0.2 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/b5cd26f003ff464b86fa157fb08c15423c42ef6c/package/LEDGER_FORMAT.md) has SHA-256 `ed5360b15d7054eee53184f3c6ddf9c4ddcdbd7897f3afc5d3eb1e05ccb7d00f`. Format 0.2 added `exp` and `logp` and their failure states. Format 0.3 adds only `sin`, `cos`, `atan` and the state `TRIG_RANGE` (§7). The 0.3.1 package retains format 0.3 and enforces the existing ASCII integer rule across JSON decoders. No field, decision, reason code or accounting rule changes.
 
 **This document alone specifies the inputs, decisions, accounting and checks needed to build an independent verifier.** Report format verification and verification of the problem-specific mathematical claims separately. The evidence grade is `DIAGNOSTIC_ONLY`.
 
@@ -25,17 +25,18 @@ The count is the **number of leaves**. Root counts, calls to the classifier and 
 A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file contains one header line followed by one line per leaf. The second is a summary generated from that ledger. Both files use UTF-8 without a BOM and LF line endings, with exactly one final LF. Interrupted, incomplete output is never a complete pair. On budget exhaustion, finish writing all undecided leaves as specified in §5.
 
 - Each JSON line contains one object. Reject blank lines, comments, duplicate keys, missing or unknown keys, trailing values, nonfinite numbers, floating-point numbers and unpaired surrogates. Object key order and syntactic JSON whitespace are immaterial. Keys and enumeration values are case-sensitive. Every key shown in the examples is required.
-- JSON integers are nonnegative. Their decimal spelling is `0` or a sequence of digits starting with 1–9. Booleans, `-0` and exponent notation are forbidden. Read counts and other integers without loss of precision.
+- JSON integers are nonnegative. Match the full token against `0|[1-9][0-9]*` using ASCII digits only before conversion. A mixed token such as `12８` is invalid. Booleans, `-0` and exponent notation are forbidden. Read counts and other integers without loss of precision.
 - A rational Q is a **JSON string** in ASCII. It is `0` or a positive integer optionally prefixed by `-` and optionally followed by `/denominator`. The denominator is a positive integer at least 2 and coprime to the numerator. Neither part has leading zeros. Omit the denominator for integers. Valid examples include `"0"`, `"-3"` and `"7/12"`. Reject `"-0"`, `"2/4"`, `"1/1"`, `"0/7"`, `"0.5"` and `"2^-14"`. Never accept an invalid spelling by reducing it during parsing.
 - A **text field** is a one-line Unicode string. Reject empty or whitespace-only strings, leading or trailing whitespace, control characters U+0000–001F and U+007F–009F, and line separators U+2028 and U+2029. Use the Unicode White_Space property. Compare decoded code point sequences without normalization or translation.
 - A box is `[[lo,hi], ...]` with dimension d ≥ 1. Each endpoint is Q and each axis has lo < hi. Only measured intervals allow lo = hi. Axis numbers start at 0.
 
 ## 3. Header
 
-Package 0.3.0 writes only format 0.3. A reader must accept all three pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
+Package 0.3.1 writes only format 0.3 with its own package version. A reader must accept all four pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
 
 | `format` | `package_version` | First line of `CLAIMS.md` |
 |---|---|---|
+| `geoenclosure/0.3` | `0.3.1` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.2` | `0.2.0` | `# GeoEnclosure 0.2` |
 | `geoenclosure/0.1` | `0.1.0` | `# GeoEnclosure 0.1` |
@@ -43,7 +44,7 @@ Package 0.3.0 writes only format 0.3. A reader must accept all three pairs below
 The following line specifies the 0.3 header shape. Section 8 follows the same example through the last leaf.
 
 ```json
-{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.1","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
 ```
 
 | Key | Required value |
@@ -222,7 +223,7 @@ At p = 4 the Arb result of `["sin",["range","1","3/2"]]` is `["11/16","9/8"]`. N
 
 At both precisions and on both backends, `["sin",["q","2048"]]` and `["atan",["cos",["q","-2048"]]]` give `"TRIG_RANGE"`. In contrast, `["cos",["exp",["q","2048"]]]` gives `"EXP_RANGE"`. For `add` with `sin(2048)` on the left and `logp(0)` on the right, the result is `"TRIG_RANGE"`. Reversing the children gives `"LOG_DOMAIN"`.
 
-**Scope of verification.** Tiling, budget and totals can be checked with rational arithmetic alone. Replay checks the enclosures of the declared expressions. It does not re-establish an arbitrary classification procedure, the derivation of a count or the truth of an exclusion. Report checks of totals separately from the replay selection and its results.
+**Scope of verification.** Tiling, budget and totals can be checked with rational arithmetic alone. `INTERVAL_MATCH` means the recomputed interval for a registered expression matches the recorded interval. Replay does not rerun the classifier. If two leaves exchange decisions without changing the totals or breakdown, updating the ledger hash in `CLAIMS.md` can make the edited pair pass replay of every leaf. To detect such edits, compare the SHA-256 of `ledger.jsonl` with the digest published independently for that run, for example on Zenodo. Check the derivation of a count and the truth of exclusions separately. Report checks of totals separately from the replay selection and its results.
 
 ## 8. Complete example
 
@@ -231,7 +232,7 @@ Consider the zero of a linear function. Of six calls, three split internal nodes
 **ledger.jsonl**
 
 ```jsonl
-{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.1","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
 {"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"]]}
 {"type":"leaf","path":[[0,1],[0,0]],"box":[["1/2","3/4"]],"decision":"NO_SOLUTION","label":null,"reason_code":"NO_SOLUTION","calls":1,"observed":[["1/8","3/8"]]}
 {"type":"leaf","path":[[0,1],[0,1],[0,0]],"box":[["3/4","7/8"]],"decision":"EXCLUDED","label":null,"reason_code":"X_BAND","calls":1,"observed":[["3/8","1/2"]]}
@@ -254,7 +255,7 @@ Consider the zero of a linear function. Of six calls, three split internal nodes
     calls = 6 / 6
     limits = なし
     backend = arb
-    ledger_sha256 = 93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3
+    ledger_sha256 = 1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41
 
 | 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
 |---|---:|---:|---:|---:|
@@ -271,9 +272,14 @@ Consider the zero of a linear function. Of six calls, three split internal nodes
     未決 undecided UNDECIDED BUDGET 1 1/8 1/8 -
 ```
 
-**Separate standard-library example.** Replace only `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` in the JSONL header above by `"backend":"stdlib","python_flint_version":null,"flint_version":null`. Since this example uses only subtraction of dyadic rationals, the four leaf lines are unchanged. The two affected summary lines contain `backend = stdlib` and `ledger_sha256 = c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a`. Verify each ledger on its own backend.
+**Separate standard-library example.** Replace only `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` in the JSONL header above by `"backend":"stdlib","python_flint_version":null,"flint_version":null`. Since this example uses only subtraction of dyadic rationals, the four leaf lines are unchanged. The two affected summary lines contain `backend = stdlib` and `ledger_sha256 = f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9`. Verify each ledger on its own backend.
 
-**Legacy test vectors.** For either backend replace only the format and package version in the header by the matching pair in §3. Keep the four leaf lines identical. In the summary change the title and ledger hash to those of the selected version.
+**Legacy test vectors.** For either backend set the format and package version to the matching pair in §3. With package 0.3.0 the format and title remain unchanged. Keep the four leaf lines identical. In the summary change the title and ledger hash to those of the selected version.
+
+| Backend | SHA-256 of 0.3 with package 0.3.0 |
+|---|---|
+| `arb` | `93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3` |
+| `stdlib` | `c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a` |
 
 | Backend | SHA-256 of 0.2 `ledger.jsonl` |
 |---|---|
@@ -295,6 +301,7 @@ An independent verifier must distinguish the following counterexamples. They rem
 | Nest `sin`, `cos` or `atan` in any 0.1 or 0.2 probe, even after a failing left child | Reject the header before replay |
 | Put `"TRIG_RANGE"` in a 0.1 or 0.2 leaf | This state first appears in 0.3 |
 | Use a 0.3 title or package version in 0.2 | The identifiers in §3 must agree |
+| Replace the final digit of `"precision_bits":128` with fullwidth ８ | JSON integer digits must all be ASCII |
 | Delete `excluded` or set it to an empty array | No valid prior declaration |
 | Delete `limits` or set it to an empty string | Even an absence of inner limits requires `"なし"` |
 | Change `backend` to `"stdlib"` while retaining FLINT version strings | Both versions must be null |

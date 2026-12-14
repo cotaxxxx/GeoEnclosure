@@ -81,7 +81,8 @@ def run(header, classify, *, out):
     first = ledger.header_bytes(header)
     if not callable(classify):
         raise TypeError("classify must be callable")
-    directory = Path(out)
+    # The classifier can change the process working directory between writes.
+    directory = Path(out).absolute()
     directory.mkdir(parents=True, exist_ok=False)
     data = directory / "ledger.jsonl.partial"
     claims = directory / "CLAIMS.md.partial"
