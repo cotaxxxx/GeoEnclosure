@@ -51,6 +51,10 @@ class Interval:
                 require(_finite(typed(x, arb, "endpoint")).is_exact(), "inexact endpoint")
         require(self.lo <= self.hi, "reversed interval")
 
+    def __setstate__(self, state):
+        # Validate and normalize before any operation can use restored endpoints.
+        self.__init__(**state)
+
     def bounds(self):
         if self.backend == "arb":
             return self.lo.fmpq(), self.hi.fmpq()

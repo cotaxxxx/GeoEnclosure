@@ -32,9 +32,12 @@ def _license_bytes():
 def _archive(path, files):
     if path.parent.is_symlink() or path.is_symlink():
         raise FileExistsError(f"refusing symbolic link in build output: {path}")
+    # Resolve symlink/.. on the filesystem before tempfile can collapse it lexically.
+    directory = path.parent.resolve(strict=True)
+    path = directory / path.name
     # Never open the destination for writing. Replace its directory entry only
     # after closing the new archive, even on a repeat build.
-    with TemporaryDirectory(dir=path.parent) as staging:
+    with TemporaryDirectory(dir=directory) as staging:
         new = Path(staging) / path.name
         with ZipFile(new, "x") as archive:
             for name, data in files.items():

@@ -32,10 +32,11 @@ A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file conta
 
 ## 3. Header
 
-Package 0.3.1 writes only format 0.3 with its own package version. A reader must accept all four pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
+Package 0.3.2 writes only format 0.3 with its own package version. A reader must accept all five pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
 
 | `format` | `package_version` | First line of `CLAIMS.md` |
 |---|---|---|
+| `geoenclosure/0.3` | `0.3.2` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.1` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.2` | `0.2.0` | `# GeoEnclosure 0.2` |
@@ -44,7 +45,7 @@ Package 0.3.1 writes only format 0.3 with its own package version. A reader must
 The following line specifies the 0.3 header shape. Section 8 follows the same example through the last leaf.
 
 ```json
-{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.1","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.2","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
 ```
 
 | Key | Required value |
@@ -232,7 +233,7 @@ Consider the zero of a linear function. Of six calls, three split internal nodes
 **ledger.jsonl**
 
 ```jsonl
-{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.1","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.2","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
 {"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"]]}
 {"type":"leaf","path":[[0,1],[0,0]],"box":[["1/2","3/4"]],"decision":"NO_SOLUTION","label":null,"reason_code":"NO_SOLUTION","calls":1,"observed":[["1/8","3/8"]]}
 {"type":"leaf","path":[[0,1],[0,1],[0,0]],"box":[["3/4","7/8"]],"decision":"EXCLUDED","label":null,"reason_code":"X_BAND","calls":1,"observed":[["3/8","1/2"]]}
@@ -255,7 +256,7 @@ Consider the zero of a linear function. Of six calls, three split internal nodes
     calls = 6 / 6
     limits = なし
     backend = arb
-    ledger_sha256 = 1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41
+    ledger_sha256 = cf68da97b1bd4d32691b5064940ab5ce2420604f2d8dda3d41e54981f9f2c52c
 
 | 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
 |---|---:|---:|---:|---:|
@@ -272,9 +273,14 @@ Consider the zero of a linear function. Of six calls, three split internal nodes
     未決 undecided UNDECIDED BUDGET 1 1/8 1/8 -
 ```
 
-**Separate standard-library example.** Replace only `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` in the JSONL header above by `"backend":"stdlib","python_flint_version":null,"flint_version":null`. Since this example uses only subtraction of dyadic rationals, the four leaf lines are unchanged. The two affected summary lines contain `backend = stdlib` and `ledger_sha256 = f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9`. Verify each ledger on its own backend.
+**Separate standard-library example.** Replace only `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` in the JSONL header above by `"backend":"stdlib","python_flint_version":null,"flint_version":null`. Since this example uses only subtraction of dyadic rationals, the four leaf lines are unchanged. The two affected summary lines contain `backend = stdlib` and `ledger_sha256 = 09613510797ce01a1c8b723866fc0a2abce118f140cbc0602eb68c89863ad488`. Verify each ledger on its own backend.
 
-**Legacy test vectors.** For either backend set the format and package version to the matching pair in §3. With package 0.3.0 the format and title remain unchanged. Keep the four leaf lines identical. In the summary change the title and ledger hash to those of the selected version.
+**Legacy test vectors.** For either backend set the format and package version to the matching pair in §3. With package 0.3.0 or 0.3.1 the format and title remain unchanged. Keep the four leaf lines identical. In the summary change the title and ledger hash to those of the selected version.
+
+| Backend | SHA-256 of 0.3 with package 0.3.1 |
+|---|---|
+| `arb` | `1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41` |
+| `stdlib` | `f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9` |
 
 | Backend | SHA-256 of 0.3 with package 0.3.0 |
 |---|---|

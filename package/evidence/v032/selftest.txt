@@ -1,0 +1,52 @@
+GeoEnclosure 0.3.2    2026-12-15 JST    Linux x86-64    DIAGNOSTIC_ONLY
+Base 6bc8748f040c2d4838974eeb52e4f28ad2f33aef
+Preregistration 82662399db44751945f63fd79cf53a26aace5752
+42bb2a213f64c722dd2534c585ddc8f7bb6628d9ffe2e11c9d2a77f24691aebc  prereg/v032_selftests.jsonl
+
+All five interpreters built identical archives. The extracted ZIP reproduced
+both files. The ZIP contents, MIT licenses and wheel RECORD were checked.
+028f41c24e821bb63cb9d12a86346f0ed0a15692dce60451a103cb45ed6f74e1  geoenclosure-0.3.2-py3-none-any.whl
+055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596  geoenclosure-0.3.2.zip
+
+All 40 invocations exited with status 0. Each ran 60 tests with FAILURES 0.
+Source, ZIP and wheel runs used -B -S with the selected import path.
+Installed runs used -B -I in separate virtual environments with the local wheel.
+The stdlib runs had no python-flint. Arb used python-flint 0.9.0 and FLINT 3.6.0.
+The import location, version and five registered headers were checked for each.
+Elapsed seconds below come from unittest.
+
+CPython   Backend   Source   ZIP      Wheel    Installed
+3.10.22   stdlib    0.336    0.340    0.367    0.349
+3.10.22   arb       0.337    0.350    0.333    0.332
+3.11.18   stdlib    0.286    0.280    0.282    0.303
+3.11.18   arb       0.272    0.277    0.292    0.271
+3.12.16   stdlib    0.252    0.278    0.269    0.246
+3.12.16   arb       0.276    0.274    0.260    0.255
+3.13.5    stdlib    0.264    0.278    0.289    0.270
+3.13.5    arb       0.272    0.280    0.264    0.263
+3.14.11   stdlib    0.256    0.242    0.253    0.250
+3.14.11   arb       0.258    0.243    0.245    0.245
+
+From package/ run python -B -S -m unittest discover -s tests -v.
+Three source-only builder tests passed on each interpreter with no skips.
+Both builders rejected symlinks at the directory and archive name, resolved
+link/../dist to real/dist, and cleaned up staging after injected write and
+replace failures. The existing file survived the failed replacement.
+
+Additional checks outside the matrix
+
+* On CPython 3.12.16, trusted local test data saved by 0.3.0 with
+  NumPy 2.3.5 int8 (16) and int64 (2^32) reproduced zero products, zero
+  volumes and UNIQUE_ROOT on 0.3.1. The 0.3.2 wheel returned the exact
+  squares and volumes (256 and 2^64 respectively) and NO_ROOT.
+  The packaged regression tests require no NumPy.
+* Synthetic signed 8-bit and 64-bit integral components were saved with
+  0.3.0 on CPython 3.11.18 under pickle protocols 0 through 5. All five
+  interpreters restored the five record types correctly with the 0.3.2 ZIP.
+  This is a regression check, with no general pickle compatibility guarantee.
+* The isolated ZIP example passed all 60 tests on CPython 3.12.16.
+* All 54 historical smoke-test pairs (66 leaves) replayed on CPython 3.12.16
+  with 456 interval and 36 state matches. All ten ledger section 8 vectors
+  passed (five package versions on both backends). The writer uses 0.3.2
+  with format geoenclosure/0.3. The reader accepts 0.3.0, 0.3.1 and 0.3.2
+  under that format.

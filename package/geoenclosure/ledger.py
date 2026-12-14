@@ -192,6 +192,9 @@ class Totals:
     def __post_init__(self):
         normalize_fraction_fields(self, "leaf_fraction", "volume", "volume_fraction")
 
+    def __setstate__(self, state):
+        self.__init__(**state)
+
 
 @dataclass(frozen=True)
 class Summary:

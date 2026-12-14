@@ -26,6 +26,9 @@ class KResult:
     def __post_init__(self):
         normalize_fraction_fields(self, "q_upper")
 
+    def __setstate__(self, state):
+        self.__init__(**state)
+
 
 def _inverse(matrix, Q):
     """Gauss-Jordan on exact rationals, including the test for a zero pivot."""

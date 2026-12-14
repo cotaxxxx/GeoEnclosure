@@ -24,6 +24,10 @@ class Box:
         object.__setattr__(self, "bounds", tuple(pairs))
         object.__setattr__(self, "backend", backend)
 
+    def __setstate__(self, state):
+        # Older pickles contain the instance dictionary, including raw bounds.
+        self.__init__(**state)
+
     @property
     def dim(self):
         return len(self.bounds)
@@ -67,6 +71,9 @@ class Tiling:
 
     def __post_init__(self):
         normalize_fraction_fields(self, "volume")
+
+    def __setstate__(self, state):
+        self.__init__(**state)
 
 
 class _Partition:

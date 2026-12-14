@@ -13,7 +13,7 @@ from .enclose import precision
 _FORMATS = {
     "geoenclosure/0.1": (("0.1.0",), 1, _probes.V01_STATES),
     "geoenclosure/0.2": (("0.2.0",), 2, _probes.V02_STATES),
-    ledger.FORMAT: (("0.3.0", __version__), 3, _probes.STATES),
+    ledger.FORMAT: (("0.3.0", "0.3.1", __version__), 3, _probes.STATES),
 }
 
 

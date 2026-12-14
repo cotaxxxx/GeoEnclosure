@@ -9,6 +9,7 @@ from numbers import Integral
 from operator import index
 import os
 from pathlib import Path
+import pickle
 import sys
 import tempfile
 import unittest
@@ -17,6 +18,62 @@ from unittest.mock import patch
 from . import _wire, box, check, cover, enclose as en, krawczyk as k, ledger
 from ._core import qtype, select
 from .read import Sign, sign
+
+
+# A virtual Integral whose products wrap, without a numerical dependency.
+@Integral.register
+class _Int64:
+    bits = 64
+    denominator = 1
+
+    def __init__(self, value):
+        half = 1 << (self.bits - 1)
+        self.value = (value + half) % (2 * half) - half
+
+    @property
+    def numerator(self):
+        return self
+
+    def __index__(self):
+        return self.value
+
+    def __mul__(self, other):
+        return type(self)(self.value * index(other))
+
+    __rmul__ = __mul__
+
+    def __floordiv__(self, other):
+        return type(self)(self.value // index(other))
+
+    def __lt__(self, other):
+        return self.value < index(other)
+
+
+class _Int8(_Int64):
+    bits = 8
+
+
+if sys.version_info < (3, 11):
+    # 3.10 pickles Fraction as text. Exercise the component-based state that
+    # a 3.11+ writer can send to a 3.10 reader, without losing the test type.
+    class _SavedFraction(Fraction):
+        def __reduce__(self):
+            return Fraction, (self.numerator, self.denominator)
+else:
+    _SavedFraction = Fraction
+
+
+def _legacy(cls, **state):
+    """Simulate old objects whose fields bypassed current construction checks."""
+    obj = object.__new__(cls)
+    for name, value in state.items():
+        object.__setattr__(obj, name, value)
+    return obj
+
+
+def _round_trip(value):
+    # Only trusted, in-memory fixtures generated here. Never read a pickle file.
+    return pickle.loads(pickle.dumps(value))
 
 
 def _example(backend):
@@ -91,28 +148,30 @@ def _angles(backend, precision):
         budget=1, limits="なし", precision_bits=precision)
 
 _REGISTERED = {
-    "arb": ("cffa1dc104c2712bc11ec42ea8e9d2a270879259864db70be41a3622e2e4fade",
-            "0e308be4f0d96d99f2d4028aac56b5624e87dcdb872f1d76e6dd90d0505a6738",
-            "f20714a401f7369772871807648ce411937405c6c197a5855f2ddc30f624ce0e",
-            "e37c444880f89e15f7a5ac776f6b0d2d7dc65d7e775747634a8b0ed9e6a6d155",
-            "9b1b31ed58fc9e97bce1e8ba3162afcf72221c0f282cf3ad836da378f7e35dfd"),
-    "stdlib": ("dc36779e757d49cebd4530800c3c11ed5711f506c02da2ede6c82780d98fa926",
-               "13b46bad2a0361256b9257b0dca7841da4473c5f8aa6eeb6a3bc9daa05b6787c",
-               "2d4c24f8fc251acb682c5ab96df6ff0bdb44fb817f9982e2c49808b711c1d39b",
-               "66d168363c4693a73daf43596e5645f3c1f4206ed7a5bd028436008e2cef790c",
-               "43599f5a56691c6ab36ebc555d1715e87cc331fda602a7092fff4a8249418cf6"),
+    "arb": ("7f2c06c631ac45c5f18217b848c99f61b06213c48f59d7ef6e5dee89f86c8b9c",
+            "405452914775acedd7ca908719fc294281957bbf7aa7c28f1cd2a95fda921136",
+            "1a46c23ca7e8c1b700416f7f8c369385015df9da2a74206fa8733755caaded2f",
+            "9984c0d5e291cf2f89e9788abbea15991ceefaba34f305935a4f12f5e77b76b0",
+            "31686eaa49a3bf76f4ce9370645a9cdd220066ea59ea208ed2b68c3f3d778528"),
+    "stdlib": ("ddac69dc99af82a8dc2f07c951862057f70c683a769da563da0ad337d374c444",
+               "541232094790508a2f2cb38af0d3656c3c92d48765af42c328a67e46970cdc20",
+               "2cee72afcfc224e7d20551e8050079438f2ef78b9c121fac6cee967a561bff3c",
+               "62822e0d3d5b6f67f23275c82adc56c5d8c2469329c5c830e831ad1387e18ce0",
+               "6ac41ac2c5650ada531ed80bd43c6dc19c0426eb10e447d72a6dde437378894e"),
 }
 
-# Complete §8 ledgers in package order (0.1.0, 0.2.0, 0.3.0, 0.3.1).
+# Complete §8 ledgers in package order (0.1.0, 0.2.0, 0.3.0, 0.3.1, 0.3.2).
 _EXAMPLE_SHA = {
     "arb": ("15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5",
             "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07",
             "93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3",
-            "1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41"),
+            "1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41",
+            "cf68da97b1bd4d32691b5064940ab5ce2420604f2d8dda3d41e54981f9f2c52c"),
     "stdlib": ("8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461",
                "7cabed49037eca614688dadf5e3c53bd22e4f96075651e44276d651d10ba07f8",
                "c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a",
-               "f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9"),
+               "f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9",
+               "09613510797ce01a1c8b723866fc0a2abce118f140cbc0602eb68c89863ad488"),
 }
 
 
@@ -209,35 +268,9 @@ class Tests(unittest.TestCase):
             k.test(b, identity, derivative)
 
     def test_fixed_width_fraction(self):
-        # A virtual Integral whose products wrap, without a numerical dependency.
-        @Integral.register
-        class Int64:
-            denominator = 1
-
-            def __init__(self, value):
-                self.value = (value + 2**63) % 2**64 - 2**63
-
-            @property
-            def numerator(self):
-                return self
-
-            def __index__(self):
-                return self.value
-
-            def __mul__(self, other):
-                return Int64(self.value * index(other))
-
-            __rmul__ = __mul__
-
-            def __floordiv__(self, other):
-                return Int64(self.value // index(other))
-
-            def __lt__(self, other):
-                return self.value < index(other)
-
         n = 2**32
-        q = Fraction(Int64(n), 1)
-        small = Fraction(1, Int64(n))
+        q = Fraction(_Int64(n), 1)
+        small = Fraction(1, _Int64(n))
         self.assertEqual(index(q.numerator * q.numerator), 0)
         with en.precision(backend="stdlib"):
             expected = (Fraction(2**64),) * 2
@@ -260,11 +293,68 @@ class Tests(unittest.TestCase):
             def F(z):
                 return (z[0] / en.point(n) + en.point(n),)
 
-            for C, center in (([[q]], None), (None, [Fraction(Int64(0))])):
+            for C, center in (([[q]], None), (None, [Fraction(_Int64(0))])):
                 result = k.test(domain, F, lambda x: ((J,),), C=C, center=center)
                 self.assertEqual(result.status, k.KStatus.NO_ROOT)
                 self.assertEqual(result.image[0].bounds(), (-n*n, -n*n))
                 self.assertEqual(result.q_upper, 0)
+
+    def test_pickle_interval_and_box(self):
+        # Use importable class names even when runpy runs this file as __main__.
+        from .selftest import _Int8, _Int64
+
+        with en.precision(backend="stdlib"):
+            for integer, n in ((_Int64, 16), (_Int8, 16), (_Int64, 2**32)):
+                with self.subTest(bits=integer.bits, n=n):
+                    q = _SavedFraction(integer(n), 1)
+                    self.assertIs(type(_round_trip(q).numerator), integer)
+                    x = _legacy(en.Interval, lo=q, hi=q, backend="stdlib")
+                    sides = ((Fraction(0), q),) * 2
+                    b = _legacy(box.Box, bounds=sides, backend="stdlib")
+                    x, b = _round_trip((x, b))
+                    for value in (*x.bounds(), b.bounds[0][1], b.bounds[1][1]):
+                        self.assertIs(type(value.numerator), int)
+                        self.assertIs(type(value.denominator), int)
+                    self.assertEqual((x*x).bounds(), (n*n, n*n))
+                    self.assertEqual(b.volume(), n*n)
+                    # F(t) = t/n + n. The default center is zero, hence F(0) = x.
+                    def at_center(z):
+                        self.assertEqual(z[0].bounds(), (0, 0))
+                        return (x,)
+
+                    domain = box.Box([(-1, 1)])
+                    result = k.test(domain, at_center, lambda z: ((en.point(Fraction(1, n)),),),
+                                    C=[[n]])
+                    self.assertEqual(result.status, k.KStatus.NO_ROOT)
+                    self.assertEqual(result.image[0].bounds(), (-n*n, -n*n))
+
+    def test_pickle_result_records(self):
+        from .selftest import _Int64
+
+        q = _SavedFraction(_Int64(2**32), 1)
+        small = _SavedFraction(1, _Int64(2**32))
+        image = (_legacy(en.Interval, lo=small, hi=q, backend="stdlib"),)
+        result = _legacy(k.KResult, status=k.KStatus.UNKNOWN, image=image, q_upper=small)
+        tiling = _legacy(box.Tiling, leaves=1, splits=0, volume=q)
+        totals = _legacy(ledger.Totals, leaves=1, leaf_fraction=small, volume=q,
+                         volume_fraction=small)
+        result, tiling, totals = _round_trip((result, tiling, totals))
+        for value in (*result.image[0].bounds(), result.q_upper, tiling.volume,
+                      totals.leaf_fraction, totals.volume, totals.volume_fraction):
+            self.assertIs(type(value.numerator), int)
+            self.assertIs(type(value.denominator), int)
+        self.assertEqual(tiling.volume * totals.volume, 2**64)
+        self.assertEqual(result.q_upper * totals.volume_fraction, Fraction(1, 2**64))
+        unknown = k.KResult(k.KStatus.UNKNOWN, None, None)
+        self.assertEqual(_round_trip(unknown), unknown)
+
+    def test_pickle_revalidates_bounds(self):
+        with self.assertRaisesRegex(ValueError, "reversed interval"):
+            _round_trip(_legacy(en.Interval, lo=Fraction(1), hi=Fraction(0), backend="stdlib"))
+        with self.assertRaisesRegex(ValueError, "positive widths"):
+            _round_trip(_legacy(box.Box, bounds=((1, 1),), backend="stdlib"))
+        with self.assertRaises(TypeError):
+            _round_trip(_legacy(en.Interval, lo=0.5, hi=Fraction(1), backend="stdlib"))
 
     def test_non_integral_fraction(self):
         class BadNumerator(Fraction):
@@ -413,8 +503,8 @@ class Tests(unittest.TestCase):
         s = cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
         if self.reference:
             digest = {
-                "arb": "21389c16525361fdfc31bdab3a8647d5bf1a6c76e0fac9a7b7f5ffe1626d51b2",
-                "stdlib": "09361b03da1131a90bdb34d2d2e6695be8990923749aa7bd66c7b5abd4f6bfe2",
+                "arb": "f1f4f91c909e11dc830affc54ac1d5c827924b6f253403c0e9f02906c65df084",
+                "stdlib": "ef73beb278a38756a35344a964f1518270083b76f83fd07e1a41012c3c520928",
             }
             self.assertEqual(s.ledger_sha256, digest[self.backend])
         r = check.verify(self.out, leaves=[0])
@@ -427,7 +517,7 @@ class Tests(unittest.TestCase):
 
     def downgrade(self, minor):
         self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.3', f'geoenclosure/0.{minor}'.encode(), 1)
-                     .replace(b'"0.3.1"', f'"0.{minor}.0"'.encode(), 1))
+                     .replace(b'"0.3.2"', f'"0.{minor}.0"'.encode(), 1))
         self.claims.write_bytes(self.claims.read_bytes().replace(
             b'# GeoEnclosure 0.3', f'# GeoEnclosure 0.{minor}'.encode(), 1))
 
@@ -565,10 +655,10 @@ class Tests(unittest.TestCase):
 
     def test_angle_replay(self):
         digests = {
-            "arb": ("41f8cef2f200e7ac2cbd1e8614ae0c87f94a9e62c583e8630b62f6340c0b3998",
-                    "188074d875f5fffdd884653caec5a681cc934f6b1879610e8eff4c3bb311f009"),
-            "stdlib": ("64e369f7dac14abfc48c4f6f458e2a11871e0ad61a61b170f818478e95a0e1f2",
-                       "d342dd5c6e80124d482abfc3ef10930f15907689c7b9b763f53c3d7e705491c5"),
+            "arb": ("69275bf9176de62991dfab81c91ad29902c085bf9198cef4d8e61d1d96ca3e4f",
+                    "4e17c0a30464d0c048dfb2857c90d4b70fcc8b376b70fa325237391aada7a8c4"),
+            "stdlib": ("2c16ca8db5fbcddcd01bc80fad7798dcec80c32955cb3009d9765c6e5f36ff57",
+                       "f0766b92a9d608c21573ed17e68909cd1b58b2ee81ea54fc6c9bc8c18557ff1b"),
         }
         parent = self.out.parent
         for h, digest in zip(self.angles, digests[self.backend], strict=True):
@@ -634,9 +724,18 @@ class Tests(unittest.TestCase):
         self.assertEqual(report.replay[0], ("INTERVAL_MATCH",))
         if self.reference:
             self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][2])
-        self.rewrite(lambda raw: raw.replace(b'"0.3.0"', b'"0.3.2"', 1))
+        self.rewrite(lambda raw: raw.replace(b'"0.3.0"', b'"0.3.3"', 1))
         with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
             check.verify(self.out)
+
+    def test_v031_replay(self):
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(b'"0.3.2"', b'"0.3.1"', 1))
+        report = check.verify(self.out, leaves=range(4))
+        self.assertEqual(report.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                         2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+        if self.reference:
+            self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][3])
 
     def test_v02_exp_log(self):
         cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
@@ -744,7 +843,7 @@ class Tests(unittest.TestCase):
     def test_section_8(self):
         s = self.sample()
         if self.reference:
-            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][3])
+            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][4])
         self.assertEqual((s.calls, s.total.leaves, s.budget), (6, 4, 6))
         self.assertEqual(s.claimed.leaf_fraction, self.Q(1, 2))
         self.assertEqual(s.claimed.volume_fraction, self.Q(3, 4))
