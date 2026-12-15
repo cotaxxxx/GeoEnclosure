@@ -1,0 +1,11 @@
+test_backend_difference_is_reported (test_primary.PrimaryTests.test_backend_difference_is_reported) ... ok
+test_grid_path_to_one_registered_cell (test_primary.PrimaryTests.test_grid_path_to_one_registered_cell) ... ok
+test_inner_tree_and_limits (test_primary.PrimaryTests.test_inner_tree_and_limits) ... ok
+test_projectors (test_primary.PrimaryTests.test_projectors) ... ok
+test_registration (test_primary.PrimaryTests.test_registration) ... ok
+test_strictness_and_stop (test_primary.PrimaryTests.test_strictness_and_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.879s
+
+OK

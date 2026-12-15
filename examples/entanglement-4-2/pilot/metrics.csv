@@ -1,0 +1,5 @@
+model,backend,cells,SEP,ENT,BELL,excluded,undecided,DEPTH,INNER_LIMIT,BOUNDARY,inner_calls,max_depth,cover_seconds,replay_seconds
+plus0,stdlib,24,3,11,6,0,4,4,0,0,152,14,0.184377,0.070324
+plus0,arb,24,3,11,6,0,4,4,0,0,152,14,0.196249,0.082933
+zero1,stdlib,24,6,8,4,0,6,6,0,0,143,14,0.194892,0.075181
+zero1,arb,24,6,8,4,0,6,6,0,0,143,14,0.186774,0.070876

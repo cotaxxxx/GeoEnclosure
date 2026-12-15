@@ -54,3 +54,13 @@ python3 -B run.py full --judge-approved --out /path/to/new-4-2-output
   8式の観測、区画ごとの判定、理由、探索経路をそれぞれ比較する。
   途中停止を成功扱いしない。矛盾時は該当箱の情報を記し、例外を伝える。
   完了には終了値0、4組の集計および比較結果を要する。
+
+## 小試験の記録
+
+[結果と所見](SOFTWARE_FINDINGS.md)、[4組の計時と集計](pilot/metrics.csv)、
+[全見出しのハッシュ](headers/lines.csv) を参照。小試験の保存物は次の2行で照合できる。
+
+```sh
+(cd headers && sha256sum -c SHA256SUMS)
+(cd pilot && sha256sum -c SHA256SUMS)
+```
