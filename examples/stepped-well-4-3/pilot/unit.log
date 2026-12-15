@@ -1,0 +1,11 @@
+test_grid_route (test_primary.Tests.test_grid_route) ... ok
+test_headers (test_primary.Tests.test_headers) ... ok
+test_monotonicity_with_skipped_cells (test_primary.Tests.test_monotonicity_with_skipped_cells) ... ok
+test_near_zero (test_primary.Tests.test_near_zero) ... ok
+test_periods_and_upper_cut (test_primary.Tests.test_periods_and_upper_cut) ... ok
+test_registered_corners (test_primary.Tests.test_registered_corners) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.043s
+
+OK

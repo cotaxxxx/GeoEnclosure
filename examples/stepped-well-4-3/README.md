@@ -56,3 +56,13 @@ python3 -B run.py full --judge-approved --out /path/to/new-stepped-well-output
 - 出力直下の `SOFTWARE_FINDINGS.md` に検査結果を残す。単調性は探索中と
   CSV の読み直し時に検査し、違反は例外で止める。背面同士では決定と角の記録を
   照合し、対応する観測区間が交わるか調べる。途中停止した出力は採用しない。
+
+## 保存した小試験
+
+[部品の所見と結果](SOFTWARE_FINDINGS.md)・[集計](pilot/metrics.csv)・
+[段ありの角](pilot/step/arb/corners.jsonl)・[段なしの角](pilot/flat/arb/corners.jsonl)。
+
+```sh
+(cd headers && sha256sum -c SHA256SUMS)
+(cd pilot && sha256sum -c SHA256SUMS)
+```
