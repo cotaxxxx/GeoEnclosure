@@ -1,5 +1,10 @@
 # Billiard 5-1 — primary bundle
 
+The four preregistered small trials and all-record replays are complete.
+See [TRIAL_REPORT.md](TRIAL_REPORT.md) for results, hashes and the handoff.
+The [full small-trial output](evidence/smoke_e5fbb83_full_output.zip) includes
+all native and companion ledgers. No full-grid execution has been performed.
+
 GeoEnclosure **0.3.2**, parent `10bfc1eb4b60d84594215f904a4f7efd394906e5`.
 Evidence grade: **DIAGNOSTIC_ONLY**.
 

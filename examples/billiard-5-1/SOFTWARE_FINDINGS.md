@@ -57,8 +57,50 @@ bundle uses public `Interval.bounds()` for exact outward endpoints rather
 than private storage or binary64 conversion. Trial timing and availability
 are to be appended only after the preregistered runs.
 
-## Numerical trial findings
+## Numerical trial findings — 2026-12-16
 
-No numerical trials have been performed at the time of this initial file.
-Record the commit containing the frozen declarations, the exact tested
-cells, each backend's outcome and elapsed time, and any actual failures here.
+The trial source and all four headers were frozen in
+`e5fbb8311ec403e3458096c4c41e6ae48ba61e1a`, before evaluating any cell.
+The same registered 24 cells were evaluated on both models and both backends,
+sequentially on research PC `daybreak-works`, CPython 3.13.14; Arb used the
+already installed python-flint 0.9.0 / FLINT 3.6.0. No dependency was installed.
+
+| Model | Backend | Counted | Undecided | Compute wall seconds | Replay wall seconds |
+|---|---|---:|---:|---:|---:|
+| c=1/50 | stdlib | 18 | 6 | 79.183299 | 66.562657 |
+| c=0 | stdlib | 6 | 18 | 32.477931 | 24.863874 |
+| c=1/50 | arb | 18 | 6 | 47.451259 | 40.874028 |
+| c=0 | arb | 6 | 18 | 19.607044 | 15.242131 |
+
+All four computations and their full self replays passed on the first run.
+There were no convexity failures, count-identity failures, exceptions or
+retries, and no calculation-source modifications after preregistration.
+Both models' CSVs are byte-for-byte identical across backends, including
+status, counts and undecided reason. This does not mean that interval
+endpoints or ledger bytes from different backends must coincide.
+
+The trial exercises inverse-hyperbolic classification: main cell (0,0)
+has the uniform tuple (1,2,1) in both backends. It is one of the 24 selected
+cells, not an extra exploratory computation. The other counted main tuples
+were (1,1,0), (2,2,0) and (3,3,0). Check-model counted tuples were (1,1,0)
+and (2,2,0), with no inverse-hyperbolic orbit.
+
+Native replay checked 548 leaves and 2,740 finite observations in total.
+The problem-specific self replay additionally checked 424 convexity leaves,
+11,666 angular leaves and 38,012 support inputs. This is not the independent
+Muse check. No claim about the sealed full-grid answer is made.
+
+No numerical correctness defect in the public API was exposed by this
+limited test. The fixed-probe reporting limitation in finding 1 remains;
+the full count evidence requires the companion ledger and its replay.
+The removable-singularity sinc issue in finding 2 was not tested. The
+registered production backend remains stdlib; the measured Arb times do
+not trigger an unregistered backend change.
+
+Full output is in `evidence/smoke_e5fbb83_full_output.zip` (9,349,839 bytes,
+SHA-256 `62c071c0cb97f3a8a218e01c0ac86ae2452e11d6655d884d4520ae3e45cba3ab`).
+The archive preserves all 37 original output/log files byte-for-byte and
+adds manifests. Exact metrics and hashes are in
+`evidence/smoke_e5fbb83/SMOKE_SUMMARY.json` and `evidence/SHA256SUMS.txt`.
+No full-grid run was performed. See `TRIAL_REPORT.md` for the handoff and
+the aggregate-information exposure already disclosed in the registration.
