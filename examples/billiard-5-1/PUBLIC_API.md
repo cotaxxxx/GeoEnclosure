@@ -15,7 +15,7 @@ an underscore, private attribute, or private expression evaluator is used.
 | `ledger.Conventions` | Closed-cell and normal-angle boundary conventions |
 | `ledger.Header` | Budget, precision, backend and complete claim declaration |
 | `enclose.point`, `enclose.interval` | Exact rational inputs and interval literals |
-| `Interval` arithmetic and unary `-`, `abs` | Public interval operations |
+| `Interval` arithmetic and unary `-` | Public interval operations |
 | `enclose.sq`, `sqrtp` | Square and nonnegative square root |
 | `enclose.sin`, `cos`, `atan` | Angle enclosures in radians |
 | `enclose.clip`, `hull` | Intersection and enclosing union |
@@ -28,15 +28,14 @@ probes or geometry.
 
 ## Search, records, and verification
 
-The bundle's final code inventory must identify the actual uses of the
-following documented entry points before release:
+The source inventory uses these documented entry points:
 
-| Public entry point | Intended purpose |
+| Public entry point | Purpose |
 |---|---|
 | `enclose.precision` | Fixed precision and backend contexts |
-| `enclose.from_box`, `Interval.bounds` | Parameter intervals and exact outward endpoints |
+| `Interval.bounds` | Exact outward endpoints, with canonical rational interchange |
 | `read.sign`, `read.Sign` | Strict signs with no numerical tolerance |
-| `Box.bounds`, `Box.midpoint`, `Box.split` | Rational cell/subcell bookkeeping |
+| `Box.bounds`, `Box.dim` | Rational outer-cell bookkeeping; inner midpoint splits use Fraction |
 | `cover.run`, `cover.DECIDED`, `cover.SPLIT`, `cover.UNDECIDED` | Complete outer grid and native output |
 | `ledger.header_bytes` | Exact preregistered header bytes including final LF |
 | `check.verify` | Native tiling, accounting and selected-expression replay |
