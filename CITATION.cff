@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. GeoEnclosure software 1.0 (package version 0.3.2) is published with the GeoEnclosure 1.0 compendium on Zenodo; until that record's DOI is added here, cite the GeoEnclosure main record by its DOI."
+title: "GeoEnclosure software 1.0"
+abstract: "A Python package (version number 0.3.2, published as GeoEnclosure software 1.0) for diagnostic interval covers with exact rational ledgers. All output is DIAGNOSTIC_ONLY. SHA-256 of GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip: 055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596."
+type: software
+authors:
+  - family-names: "Furuta"
+    given-names: "Katsushi"
+    orcid: "https://orcid.org/0009-0005-3129-8043"
+    affiliation: "DAYBREAK"
+version: "0.3.2"
+license: MIT
+repository-code: "https://github.com/cotaxxxx/GeoEnclosure"
+references:
+  - type: report
+    title: "GeoEnclosure: A Methodology of Interval Enclosure and Sign Determination Based on Problem Structure"
+    version: "1.0"
+    doi: "10.5281/zenodo.24421364"
+    authors:
+      - family-names: "Furuta"
+        given-names: "Katsushi"
+    notes: "Related record (GeoEnclosure main record). The documents in this repository are licensed CC BY 4.0 (see LICENSE-docs)."

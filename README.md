@@ -47,6 +47,7 @@ GeoEnclosure は区間演算、適応的細分化、平均値形式、区間 New
 | [`standard/`](standard/) | GeoEnclosure 基準 v1.1（日本語が正本）、英訳、やさしい解説、採用の判定書、v1.0 | 2026-11-20 採用。原本とバイト単位で同じ（[`PROVENANCE.md`](standard/PROVENANCE.md)） |
 | [`reader/`](reader/) | GeoEncloseReader 0.6.0（監査の道具）。区間の核、自己試験、参照の数値実装 | 研究用ソフトウェア。出力は DIAGNOSTIC_ONLY |
 | [`reader/GER2/examples/`](reader/GER2/examples/) | **学生向けの例題集**。標準ライブラリだけで動く | 自己試験 `FAILURES 0`（Python 3.11、3.13） |
+| [`package/`](package/) | **GeoEnclosure software 1.0**（ソフト部品、版番号 0.3.2）：区間と箱、値の包み、符号の読み、Krawczyk、被覆、台帳、読み直しの 7 部品。Python 3.10 以上、標準ライブラリだけ、または Arb。[README](package/README.md)（警告 14 項・注意 7 項）、[API](package/API.md)、[台帳の形式](package/LEDGER_FORMAT.md)、[変更履歴](package/CHANGELOG.md) | 研究用ソフトウェア。出力は DIAGNOSTIC_ONLY。自己試験 60 件。GeoEnclosure 1.0 の総覧とともに Zenodo に登録（タグ `software-1.0`、ZIP の SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`）。上の研究ノートの登録には含まれない |
 | [`origin/`](origin/) | **着想の原本**：コラム A025「閉じた夜」（DAYBREAK、2026-11-19）。方法が生まれた経緯 | 公開版の本文の写し（原本：[note](https://note.com/open_cobra5758/n/n1208d294e040)） |
 
 ### まず動かす（例題）
@@ -59,10 +60,41 @@ python ex3_root_by_bisection.py     # 根の存在・一意性・位置を分け
 python selftest_examples.py         # FAILURES 0
 ```
 
+### 自分の問題で試す（GeoEnclosure software 1.0）
+
+**コードを書ける人.** ZIP を展開し、`python -m geoenclosure.selftest --backend stdlib` で自己試験（60 件）を通してから、同梱の README（警告 14 項と注意 7 項）と API.md を読んで、自分の台本を書く。動かすのに AI は要らない。
+
+**AI と一緒に（コードを書かない人も）.**
+
+
+1. AI に GeoEnclosure software 1.0 の ZIP（`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`）を添付する。添付できない AI には、同梱の README と API.md を貼る。
+2. 調べたいこと（どの式を、どの範囲で）を伝える。
+3. 何を測るかを AI と相談して決め、計算の前に台本と頭書きを書いてもらって固定する。
+4. 自分のパソコンで動かす（Python 3.10 以上。動かすのに AI は要らない）。他人が書いた台本は先に読み、隔離して動かす。
+5. 主張・除外・未決をそろえて読む。未決を「根がない」と読まない。できれば別の AI に、部品も台本も見せずに検算の束を書かせて突き合わせる。
+
+手元の ZIP は SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596` と照らす。
+
+### Try your own problem (GeoEnclosure software 1.0)
+
+**If you write code.** Extract the ZIP, pass the self-test (`python -m geoenclosure.selftest --backend stdlib`, 60 tests), read the bundled README (14 warnings and 7 cautions) and API.md, and write your own script. No AI is needed.
+
+**With an AI (also if you do not write code).**
+
+
+1. Give an AI the ZIP of GeoEnclosure software 1.0 (`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`); if it cannot take attachments, paste the bundled README and API.md.
+2. Tell it what you want to examine (which equation, over which range).
+3. Decide with it what to measure, and have it write the script and header before any computation, then fix them.
+4. Run it on your own computer (Python 3.10 or later; no AI is needed to run it). Read scripts written by others first and run them only in isolation.
+5. Read claimed, excluded and undecided together, and never read undecided as "no root". If you can, have a second AI write a check bundle without seeing the package or the script, and compare.
+
+Check your copy of the ZIP against SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`.
+
 ### ライセンス
 
-- **文書**（`standard/`、`note/`、`origin/` の Markdown）：CC BY 4.0（[`LICENSE-docs`](LICENSE-docs)）
-- **コード**（`reader/`、`note/*.py`）：MIT（[`LICENSE`](LICENSE)）
+- **文書**（`standard/`、`note/`、`origin/` の Markdown と、`package/` の README・API・LEDGER_FORMAT・CHANGELOG）：CC BY 4.0（[`LICENSE-docs`](LICENSE-docs)）
+- **コード**（`reader/`、`note/*.py`、`package/`）：MIT（[`LICENSE`](LICENSE)）
+- 安全の方針は [`SECURITY.md`](SECURITY.md)、引用の書き方は [`CITATION.cff`](CITATION.cff)。
 - Zenodo の登録と同じ（著者の判断、2026-11-22）。`origin/` のコラムは公開版の写しで、原本は note にある。
 
 ## 関連研究
@@ -75,4 +107,4 @@ python selftest_examples.py         # FAILURES 0
 
 ## AI の利用
 
-方法の着想は、著者と Claude との対話から生まれた。基準の本文と GeoEncloseReader のコードは、著者の指示のもとで AI（Claude、Anthropic）が起草した。v1.0 は Claude Code が査読した。方法の命名、採用の判断、内容の責任は著者（古田 勝士、DAYBREAK）にある。
+方法の着想は、著者と Claude との対話から生まれた。基準の本文と GeoEncloseReader のコードは、著者の指示のもとで AI（Claude、Anthropic）が起草した。v1.0 は Claude Code が査読した。ソフト部品（`package/`、GeoEnclosure software 1.0）は、著者の指示のもとで ChatGPT（OpenAI）が作り、Codex（OpenAI）が外部のソフト査読を行い、Claude が監査した。安全の方針・引用・変更履歴・Issue の型は Claude Code が起草した。方法の命名、採用の判断、内容の責任は著者（古田 勝士、DAYBREAK）にある。

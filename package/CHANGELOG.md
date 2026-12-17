@@ -1,0 +1,47 @@
+# Changelog
+
+Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
+
+## 0.3.2 (2026-12-15) — published as GeoEnclosure software 1.0
+
+- Commit: [`10bfc1e`](https://github.com/cotaxxxx/GeoEnclosure/commit/10bfc1e) "Fix restoration of rational fields and archive staging paths in GeoEnclosure 0.3.2". Preregistration of ten self-test headers: [`8266239`](https://github.com/cotaxxxx/GeoEnclosure/commit/8266239).
+- Unpickling `Interval`, `Box`, `KResult`, `Tiling` and `Totals` now goes through the same checks and normalization as construction (`__setstate__`).
+- `build_backend`: after refusing symbolic links, the output directory is resolved once and used for both the temporary staging folder and the replacement.
+- Self-test: 60 tests. ZIP `geoenclosure-0.3.2.zip` SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596` (275,411 bytes; published under the name `GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`); wheel SHA-256 `028f41c24e821bb63cb9d12a86346f0ed0a15692dce60451a103cb45ed6f74e1`.
+- Ledger format: writes `geoenclosure/0.3`; reads `/0.1`, `/0.2` and `/0.3` under their original rules, accepting `package_version` 0.3.0, 0.3.1 and 0.3.2 for `/0.3`.
+
+## 0.3.1 (2026-12-15)
+
+- Commit: [`6bc8748`](https://github.com/cotaxxxx/GeoEnclosure/commit/6bc8748) "Fix fixed-width Fraction overflow and harden verification and output in GeoEnclosure 0.3.1". Preregistration: [`92eb889`](https://github.com/cotaxxxx/GeoEnclosure/commit/92eb889). Fixes from an external software review (2026-12-15) of 0.3.0:
+- Rationals are rebuilt from built-in integers when a `Fraction` (or subclass) holds non-built-in integers, so fixed-width integer numerators and denominators can no longer overflow an enclosure (the only defect found that could make an enclosure miss the true value).
+- Ledger integers must match `0|[1-9][0-9]*` exactly before conversion.
+- `cover.run` uses the absolute output path; `build_backend` refuses symbolic links at the output directory or archive name and writes through a temporary file; `check.verify` checks that `backend` is a string.
+- Documents: `INTERVAL_MATCH` checks observations only; swapped decisions can survive replay if the summary hash is rewritten, so compare a ledger with its published SHA-256.
+- Self-test: 56 tests.
+
+## 0.3.0 beta (2026-12-14)
+
+- Commit: [`b744520`](https://github.com/cotaxxxx/GeoEnclosure/commit/b744520) "Prepare the GeoEnclosure 0.3.0 beta with warnings and licensed archives": the README's warnings and cautions, `LICENSE` in the ZIP and wheel, and document clarifications. Code unchanged from 0.3.0.
+
+## 0.3.0 (2026-12-13)
+
+- Commit: [`8a27cbe`](https://github.com/cotaxxxx/GeoEnclosure/commit/8a27cbe) "Add certified radian sin, cos and atan in GeoEnclosure 0.3.0".
+- Added the radian operations `sin`, `cos` and `atan` (probe grammar `["sin",u]`, `["cos",u]`, `["atan",u]`) and the observed state `TRIG_RANGE` (sine or cosine probe outside the allowed range; the state supplies no evidence about solutions).
+- Ledger format: writes `geoenclosure/0.3`; reads `geoenclosure/0.1`, `/0.2` and `/0.3`, each under its original rules. The angle operations and `TRIG_RANGE` require 0.3.
+- Preregistration for this version: [`7b09283`](https://github.com/cotaxxxx/GeoEnclosure/commit/7b09283) (headers in `package/prereg/v03_*.jsonl`, committed before calculation; its code was still 0.2.0).
+
+## 0.2.0 (2026-12-13)
+
+- Commit: [`b245c56`](https://github.com/cotaxxxx/GeoEnclosure/commit/b245c56) "Add certified exp and logp for GeoEnclosure 0.2.0 and verify both ledger formats".
+- Added `exp` and `logp` (probe grammar `["exp",u]`, `["logp",u]`) and the observed states `EXP_RANGE` and `LOG_DOMAIN`.
+- Ledger format: writes `geoenclosure/0.2`; reads `geoenclosure/0.1` and `/0.2`. `exp`, `logp` and their states require at least 0.2.
+- Documentation after the first 0.2.0 trial (code unchanged): [`04420b3`](https://github.com/cotaxxxx/GeoEnclosure/commit/04420b3) (singular roots, bisection depth, root totals) and [`b5cd26f`](https://github.com/cotaxxxx/GeoEnclosure/commit/b5cd26f) (isolated ZIP use, root counting; the README's "0.2 snapshot").
+- Stage E preregistration (0.2 headers, before calculation): [`5398d95`](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d95). Its code was still 0.1.0 at that commit; the headers are `package/prereg/v02_*.jsonl`.
+
+## 0.1.0 (2026-12-13)
+
+- Commit: [`67f7aaf`](https://github.com/cotaxxxx/GeoEnclosure/commit/67f7aaf) "Implement GeoEnclosure v0.1 stage 2 with Arb and stdlib, strict ledger verification and self-tests" (first commit with package code).
+- Specification before implementation (no package code): [`ff28998`](https://github.com/cotaxxxx/GeoEnclosure/commit/ff28998) and the revision [`6c650c6`](https://github.com/cotaxxxx/GeoEnclosure/commit/6c650c6).
+- First release: seven modules (`box`, `enclose`, `read`, `krawczyk`, `cover`, `ledger`, `check`), backends `arb` (optional `python-flint==0.9.0`) and `stdlib`, the three-way accounting (claimed, excluded, undecided), and the ledger/`CLAIMS.md` pair.
+- Ledger format: writes and reads `geoenclosure/0.1` only.
+- README snapshot: [`fc6d094`](https://github.com/cotaxxxx/GeoEnclosure/commit/fc6d094). The acceptance run for Experiment 2-2 used [`e59e5f1`](https://github.com/cotaxxxx/GeoEnclosure/commit/e59e5f1).
