@@ -1,0 +1,1017 @@
+"""Run with python -m geoenclosure.selftest [--backend arb|stdlib|auto]."""
+
+import argparse
+from dataclasses import replace
+from fractions import Fraction
+from hashlib import sha256
+import json.scanner
+from numbers import Integral
+from operator import index
+import os
+from pathlib import Path
+import pickle
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from . import _wire, box, check, cover, enclose as en, krawczyk as k, ledger
+from ._core import qtype, select
+from .read import Sign, sign
+
+
+# A virtual Integral whose products wrap, without a numerical dependency.
+@Integral.register
+class _Int64:
+    bits = 64
+    denominator = 1
+
+    def __init__(self, value):
+        half = 1 << (self.bits - 1)
+        self.value = (value + half) % (2 * half) - half
+
+    @property
+    def numerator(self):
+        return self
+
+    def __index__(self):
+        return self.value
+
+    def __mul__(self, other):
+        return type(self)(self.value * index(other))
+
+    __rmul__ = __mul__
+
+    def __floordiv__(self, other):
+        return type(self)(self.value // index(other))
+
+    def __lt__(self, other):
+        return self.value < index(other)
+
+
+class _Int8(_Int64):
+    bits = 8
+
+
+if sys.version_info < (3, 11):
+    # 3.10 pickles Fraction as text. Exercise the component-based state that
+    # a 3.11+ writer can send to a 3.10 reader, without losing the test type.
+    class _SavedFraction(Fraction):
+        def __reduce__(self):
+            return Fraction, (self.numerator, self.denominator)
+else:
+    _SavedFraction = Fraction
+
+
+def _legacy(cls, **state):
+    """Simulate old objects whose fields bypassed current construction checks."""
+    obj = object.__new__(cls)
+    for name, value in state.items():
+        object.__setattr__(obj, name, value)
+    return obj
+
+
+def _round_trip(value):
+    # Only trusted, in-memory fixtures generated here. Never read a pickle file.
+    return pickle.loads(pickle.dumps(value))
+
+
+def _example(backend):
+    return ledger.Header(
+        problem=ledger.Problem("一次式の零", ["x"], "F(x) = x - 3/8",
+                               [["sub", ["axis", 0], ["q", "3/8"]]]),
+        domain=box.Box([(0, 1)], backend=backend),
+        claim="対象とする各区間で F の零の個数を数える。",
+        excluded=[ledger.Exclusion("X_BAND", "3/4 <= x < 7/8", "比較の対象から帯を外す。")],
+        conventions=ledger.Conventions("左閉右開、全体の右端だけ含む。", "なし"),
+        budget=6, limits="なし")
+
+
+def _probes(backend):
+    x, y = ["axis", 0], ["axis", 1]
+    zero, two = ["q", "0"], ["q", "2"]
+    empty = ["clip", x, ["range", "4", "5"]]
+    bad = ["sqrtp", ["neg", two]]
+    div = ["div", y, zero]
+    expressions = [x, ["abs", y], ["sq", y], ["sqrtp", two], ["sqrtp", ["q", "1/9"]],
+                   ["mul", ["q", "1/3"], x], ["div", ["add", y, x], two],
+                   ["hull", y, x], ["clip", x, y], empty, div, bad,
+                   ["sub", empty, div], ["add", two, bad]]
+    return ledger.Header(
+        problem=ledger.Problem("演算の試験", ["x", "y"], "x, y と四則・平方根の包み", expressions),
+        domain=box.Box([(0, 2), (-1, 1)], backend=backend),
+        claim="区間と定義域外などの状態を区別して記録する。", excluded="なし",
+        conventions=ledger.Conventions("共有面を両方に含む。", "零除算は状態として残す。"),
+        budget=2, precision_bits=32, limits="なし")
+
+
+def _exp_log(backend):
+    x, zero, one = ["axis", 0], ["q", "0"], ["q", "1"]
+    overflow = ["exp", ["q", "1025"]]
+    domain = ["logp", ["range", "0", "1"]]
+    probes = [["exp", x], ["logp", x], ["logp", ["exp", x]], ["exp", ["logp", x]],
+              ["exp", zero], ["logp", one], overflow, domain,
+              ["logp", ["exp", ["q", "-1025"]]], ["exp", domain],
+              ["add", overflow, domain], ["add", domain, overflow]]
+    return ledger.Header(
+        problem=ledger.Problem("Exponential and logarithm", ["x"],
+                               "exp(x), ln(x), compositions, exact points and invalid inputs.",
+                               probes),
+        domain=box.Box([("1/2", 2)], backend=backend),
+        claim="Enclose exp(x) and ln(x) and distinguish range and domain failures.",
+        excluded="なし",
+        conventions=ledger.Conventions("Both endpoints included.",
+                                       "Record invalid probe inputs as states."),
+        budget=1, limits="なし", precision_bits=32)
+
+
+def _angles(backend, precision):
+    x, zero, large = ["axis", 0], ["q", "0"], ["q", "2048"]
+    other = ["range", "3", "4"]
+    bad_sin = ["sin", large]
+    bad_cos = ["cos", ["neg", large]]
+    log_error = ["logp", zero]
+    probes = [["sin", x], ["cos", other], ["atan", x], ["cos", x], ["sin", other],
+              ["sin", ["neg", x]], ["cos", ["range", "-1", "1"]], ["atan", large],
+              ["atan", ["sin", x]], ["sin", zero], ["cos", zero], ["atan", zero],
+              bad_sin, bad_cos, ["atan", bad_cos], ["cos", ["exp", large]],
+              ["add", bad_sin, log_error], ["add", log_error, bad_cos]]
+    return ledger.Header(
+        problem=ledger.Problem("Angles in radians", ["x"],
+                               "sin(x), cos(x), atan(x), extrema, compositions and range errors.",
+                               probes),
+        domain=box.Box([(1, 2)], backend=backend),
+        claim="Enclose the three functions and distinguish invalid inputs from intervals.",
+        excluded="なし",
+        conventions=ledger.Conventions("Both endpoints and all interior extrema included.",
+                                       "Propagate the first probe state from left to right."),
+        budget=1, limits="なし", precision_bits=precision)
+
+_REGISTERED = {
+    "arb": ("7f2c06c631ac45c5f18217b848c99f61b06213c48f59d7ef6e5dee89f86c8b9c",
+            "405452914775acedd7ca908719fc294281957bbf7aa7c28f1cd2a95fda921136",
+            "1a46c23ca7e8c1b700416f7f8c369385015df9da2a74206fa8733755caaded2f",
+            "9984c0d5e291cf2f89e9788abbea15991ceefaba34f305935a4f12f5e77b76b0",
+            "31686eaa49a3bf76f4ce9370645a9cdd220066ea59ea208ed2b68c3f3d778528"),
+    "stdlib": ("ddac69dc99af82a8dc2f07c951862057f70c683a769da563da0ad337d374c444",
+               "541232094790508a2f2cb38af0d3656c3c92d48765af42c328a67e46970cdc20",
+               "2cee72afcfc224e7d20551e8050079438f2ef78b9c121fac6cee967a561bff3c",
+               "62822e0d3d5b6f67f23275c82adc56c5d8c2469329c5c830e831ad1387e18ce0",
+               "6ac41ac2c5650ada531ed80bd43c6dc19c0426eb10e447d72a6dde437378894e"),
+}
+
+# Complete §8 ledgers in package order (0.1.0, 0.2.0, 0.3.0, 0.3.1, 0.3.2).
+_EXAMPLE_SHA = {
+    "arb": ("15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5",
+            "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07",
+            "93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3",
+            "1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41",
+            "cf68da97b1bd4d32691b5064940ab5ce2420604f2d8dda3d41e54981f9f2c52c"),
+    "stdlib": ("8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461",
+               "7cabed49037eca614688dadf5e3c53bd22e4f96075651e44276d651d10ba07f8",
+               "c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a",
+               "f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9",
+               "09613510797ce01a1c8b723866fc0a2abce118f140cbc0602eb68c89863ad488"),
+}
+
+
+def _classify(tile):
+    (a, b), = tile.bounds
+    Q = qtype(tile.backend)
+    left, right = Q(3, 4), Q(7, 8)
+    if left <= a and b <= right:
+        return cover.EXCLUDED("X_BAND")
+    if a < right and left < b:
+        return cover.SPLIT(0)
+    result = k.test(tile, lambda z: (z[0] - en.point("3/8"),),
+                    lambda z: ((en.point(1),),))
+    if result.status == k.KStatus.UNIQUE_ROOT:
+        return cover.DECIDED("roots=1")
+    if result.status == k.KStatus.NO_ROOT:
+        return cover.NO_SOLUTION
+    return cover.UNDECIDED("KRAWCZYK")
+
+
+class Tests(unittest.TestCase):
+    backend = "auto"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.out = Path(tmp.name) / "result"
+        self.data = self.out / "ledger.jsonl"
+        self.claims = self.out / "CLAIMS.md"
+        self.h = _example(self.backend)
+        self.p = _probes(self.backend)
+        self.e = _exp_log(self.backend)
+        self.angles = tuple(_angles(self.backend, p) for p in (4, 32))
+        self.Q = qtype(self.backend)
+        # Reproducible fixtures are pinned to the §8 wheel. Other FLINT builds
+        # have their own version strings and cannot claim its byte-level result.
+        self.reference = self.h.flint_version in (None, "3.6.0")
+        if self.reference:
+            fixtures = (self.h, self.p, self.e, *self.angles)
+            for h, digest in zip(fixtures, _REGISTERED[self.backend], strict=True):
+                self.assertEqual(sha256(ledger.header_bytes(h)).hexdigest(), digest)
+        context = en.precision(128, backend=self.backend)
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+
+    def sample(self):
+        return cover.run(self.h, _classify, out=self.out)
+
+    def rewrite(self, transform):
+        """Update the real hash too, so a stale digest cannot make a negative test pass."""
+        original = self.data.read_bytes()
+        modified = transform(original)
+        self.assertNotEqual(original, modified)
+        self.data.write_bytes(modified)
+        self.claims.write_bytes(self.claims.read_bytes().replace(
+            sha256(original).hexdigest().encode(), sha256(modified).hexdigest().encode()))
+
+    def corrupt(self, old, new, error, leaves=()):
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(old, new, 1))
+        with self.assertRaisesRegex(check.CheckError, error):
+            check.verify(self.out, leaves=leaves)
+
+    def test_unique_and_no_root(self):
+        def f(z):
+            return (en.sq(z[0]) - en.point(2),)
+
+        def j(z):
+            return ((en.point(2) * z[0],),)
+
+        result = k.test(box.Box([(1, 2)]), f, j)
+        self.assertEqual(result.status, k.KStatus.UNIQUE_ROOT)
+        self.assertLess(result.q_upper, 1)
+        self.assertEqual(k.test(box.Box([(2, 3)]), f, j).status, k.KStatus.NO_ROOT)
+        self.assertIsNone(k.test(box.Box([(-1, 1)]), f, j).image)
+        self.assertEqual(k.test(box.Box([(1, 2)]), f, j, C=[[0]]).status, k.KStatus.UNKNOWN)
+        with self.assertRaises(ValueError):
+            k.test(self.h.domain, f, j, center=[0])
+
+    def test_contact_and_pivot(self):
+        def identity(z):
+            return z
+
+        def derivative(z):
+            return ((en.point(1),),)
+
+        self.assertEqual(k.test(self.h.domain, identity, derivative).status, k.KStatus.UNKNOWN)
+        z, one = en.point(0), en.point(1)
+        b = box.Box([(-1, 1), (-1, 1)])
+        result = k.test(b, lambda v: v[::-1], lambda v: ((z, one), (one, z)))
+        self.assertEqual(result.status, k.KStatus.UNIQUE_ROOT)
+        self.assertEqual(result.q_upper, 0)
+        with self.assertRaises(ValueError):
+            k.test(b, identity, derivative)
+
+    def test_fixed_width_fraction(self):
+        n = 2**32
+        q = Fraction(_Int64(n), 1)
+        small = Fraction(1, _Int64(n))
+        self.assertEqual(index(q.numerator * q.numerator), 0)
+        with en.precision(backend="stdlib"):
+            expected = (Fraction(2**64),) * 2
+            self.assertEqual(en.sq(en.point(q)).bounds(), expected)
+            direct = en.Interval(q, q, "stdlib")
+            self.assertEqual(en.sq(direct).bounds(), expected)
+            J = en.Interval(small, small, "stdlib")
+            big = box.Box([(small, q)])
+            totals = ledger.Totals(1, small, q, small)
+            tiling = box.Tiling(1, 0, q)
+            result = k.KResult(k.KStatus.UNKNOWN, (direct,), small)
+            for value in (*direct.bounds(), *J.bounds(), *big.bounds[0], tiling.volume,
+                          totals.leaf_fraction, totals.volume, totals.volume_fraction,
+                          result.q_upper):
+                self.assertIs(type(value.numerator), int)
+                self.assertIs(type(value.denominator), int)
+            self.assertEqual(big.volume(), Fraction(n*n - 1, n))
+            domain = box.Box([(-1, 1)])
+
+            def F(z):
+                return (z[0] / en.point(n) + en.point(n),)
+
+            for C, center in (([[q]], None), (None, [Fraction(_Int64(0))])):
+                result = k.test(domain, F, lambda x: ((J,),), C=C, center=center)
+                self.assertEqual(result.status, k.KStatus.NO_ROOT)
+                self.assertEqual(result.image[0].bounds(), (-n*n, -n*n))
+                self.assertEqual(result.q_upper, 0)
+
+    def test_pickle_interval_and_box(self):
+        # Use importable class names even when runpy runs this file as __main__.
+        from .selftest import _Int8, _Int64
+
+        with en.precision(backend="stdlib"):
+            for integer, n in ((_Int64, 16), (_Int8, 16), (_Int64, 2**32)):
+                with self.subTest(bits=integer.bits, n=n):
+                    q = _SavedFraction(integer(n), 1)
+                    self.assertIs(type(_round_trip(q).numerator), integer)
+                    x = _legacy(en.Interval, lo=q, hi=q, backend="stdlib")
+                    sides = ((Fraction(0), q),) * 2
+                    b = _legacy(box.Box, bounds=sides, backend="stdlib")
+                    x, b = _round_trip((x, b))
+                    for value in (*x.bounds(), b.bounds[0][1], b.bounds[1][1]):
+                        self.assertIs(type(value.numerator), int)
+                        self.assertIs(type(value.denominator), int)
+                    self.assertEqual((x*x).bounds(), (n*n, n*n))
+                    self.assertEqual(b.volume(), n*n)
+                    # F(t) = t/n + n. The default center is zero, hence F(0) = x.
+                    def at_center(z):
+                        self.assertEqual(z[0].bounds(), (0, 0))
+                        return (x,)
+
+                    domain = box.Box([(-1, 1)])
+                    result = k.test(domain, at_center, lambda z: ((en.point(Fraction(1, n)),),),
+                                    C=[[n]])
+                    self.assertEqual(result.status, k.KStatus.NO_ROOT)
+                    self.assertEqual(result.image[0].bounds(), (-n*n, -n*n))
+
+    def test_pickle_result_records(self):
+        from .selftest import _Int64
+
+        q = _SavedFraction(_Int64(2**32), 1)
+        small = _SavedFraction(1, _Int64(2**32))
+        image = (_legacy(en.Interval, lo=small, hi=q, backend="stdlib"),)
+        result = _legacy(k.KResult, status=k.KStatus.UNKNOWN, image=image, q_upper=small)
+        tiling = _legacy(box.Tiling, leaves=1, splits=0, volume=q)
+        totals = _legacy(ledger.Totals, leaves=1, leaf_fraction=small, volume=q,
+                         volume_fraction=small)
+        result, tiling, totals = _round_trip((result, tiling, totals))
+        for value in (*result.image[0].bounds(), result.q_upper, tiling.volume,
+                      totals.leaf_fraction, totals.volume, totals.volume_fraction):
+            self.assertIs(type(value.numerator), int)
+            self.assertIs(type(value.denominator), int)
+        self.assertEqual(tiling.volume * totals.volume, 2**64)
+        self.assertEqual(result.q_upper * totals.volume_fraction, Fraction(1, 2**64))
+        unknown = k.KResult(k.KStatus.UNKNOWN, None, None)
+        self.assertEqual(_round_trip(unknown), unknown)
+
+    def test_pickle_revalidates_bounds(self):
+        with self.assertRaisesRegex(ValueError, "reversed interval"):
+            _round_trip(_legacy(en.Interval, lo=Fraction(1), hi=Fraction(0), backend="stdlib"))
+        with self.assertRaisesRegex(ValueError, "positive widths"):
+            _round_trip(_legacy(box.Box, bounds=((1, 1),), backend="stdlib"))
+        with self.assertRaises(TypeError):
+            _round_trip(_legacy(en.Interval, lo=0.5, hi=Fraction(1), backend="stdlib"))
+
+    def test_non_integral_fraction(self):
+        class BadNumerator(Fraction):
+            numerator = 1.0
+
+        class BadDenominator(Fraction):
+            denominator = 1.0
+
+        with en.precision(backend="stdlib"):
+            for q in (BadNumerator(1), BadDenominator(1)):
+                with self.assertRaises(TypeError):
+                    en.point(q)
+                with self.assertRaises(TypeError):
+                    en.Interval(Fraction(0), q, "stdlib")
+                with self.assertRaises(TypeError):
+                    box.Box([(0, q)])
+                for option in (dict(C=[[q]]), dict(center=[q])):
+                    with self.assertRaises(TypeError):
+                        k.test(box.Box([(0, 2)]), self.fail, self.fail, **option)
+
+    def test_exact_zero(self):
+        for a, b, expected in [(0, 0, Sign.EXACT_ZERO), (0, 1, Sign.CONTAINS_ZERO),
+                               (-1, 0, Sign.CONTAINS_ZERO), (-1, 1, Sign.CONTAINS_ZERO),
+                               (-3, -1, Sign.NEG), (1, 3, Sign.POS)]:
+            self.assertEqual(sign(en.interval(a, b)), expected)
+
+    def test_interval_corners(self):
+        x, y = en.interval(-2, 3), en.interval(-4, -2)
+        for value, bounds in [(x*y, (-12, 8)), (x/y, (self.Q(-3, 2), 1)),
+                              (abs(x), (0, 3)), (en.sq(x), (0, 9)), (-x, (-3, 2)),
+                              (en.clip(x, y), (-2, -2)), (en.hull(x, y), (-4, 3))]:
+            self.assertEqual(value.bounds(), bounds)
+        self.assertIsNone(en.clip(y, en.point(0)))
+        with self.assertRaises(ZeroDivisionError):
+            y / x
+        with self.assertRaises(ValueError):
+            en.sqrtp(x)
+        with self.assertRaises(TypeError):
+            x + 1
+
+    def test_exact_negation_across_precisions(self):
+        with en.precision(258):
+            x = en.point("1/3")
+            y = en.point("-1/3")
+        a, b = x.bounds()
+        with en.precision(4):
+            self.assertEqual((-x).bounds(), (-b, -a))
+            self.assertEqual(abs(y).bounds(), (a, b))
+            self.assertEqual(abs(x).bounds(), (a, b))
+
+    def test_precision_and_sqrt(self):
+        before = en.sqrtp(en.point(2)).bounds()
+        with self.assertRaisesRegex(RuntimeError, "restore"):
+            with en.precision(4):
+                a, b = en.sqrtp(en.point(2)).bounds()
+                self.assertLess(a*a, 2)
+                self.assertGreater(b*b, 2)
+                if self.backend == "stdlib":
+                    self.assertEqual((a, b), (self.Q(11, 8), self.Q(23, 16)))
+                    self.assertEqual(en.sqrtp(en.point("1/9")).bounds(), (self.Q(1, 3),)*2)
+                raise RuntimeError("restore")
+        self.assertEqual(before, en.sqrtp(en.point(2)).bounds())
+        if self.backend == "arb":
+            import flint
+            self.assertEqual(en.from_arb(flint.arb(2)).bounds(), (2, 2))
+            with self.assertRaises(ArithmeticError):
+                en.from_arb(flint.arb("nan"))
+            with en.precision(backend="stdlib"):
+                with self.assertRaises(ValueError):
+                    en.from_arb(flint.arb(1))
+        else:
+            with self.assertRaises(ValueError):
+                en.from_arb(None)
+
+    def test_exp_log_exact(self):
+        self.assertEqual(en.exp(en.point(0)).bounds(), (1, 1))
+        self.assertEqual(en.logp(en.point(1)).bounds(), (0, 0))
+        for f in en.exp, en.logp:
+            with self.assertRaises(TypeError):
+                f(1)
+
+    def test_exp_log_monotone(self):
+        for f, a, b, lo, hi in ((en.exp, -1, 1, 5, 44), (en.logp, "1/2", 2, -12, 12)):
+            with en.precision(4):
+                y = f(en.interval(a, b))
+                self.assertEqual(y.bounds(), (f(en.point(a)).bounds()[0], f(en.point(b)).bounds()[1]))
+                if self.backend == "stdlib":
+                    self.assertEqual(y.bounds(), (self.Q(lo, 16), self.Q(hi, 16)))
+                    self.assertEqual(f(en.point(a)).bounds()[1], self.Q(lo + 1, 16))
+                    self.assertEqual(f(en.point(b)).bounds()[0], self.Q(hi - 1, 16))
+            with en.precision(37):
+                x = en.interval("1/3", "7/5")
+                if self.backend == "arb":
+                    raw = type(x.lo).exp if f is en.exp else type(x.lo).log
+                    self.assertEqual(f(x).bounds(), (raw(x.lo).lower().fmpq(),
+                                                     raw(x.hi).upper().fmpq()))
+                else:
+                    self.assertEqual(f(x).bounds(), (f(en.point("1/3")).lo, f(en.point("7/5")).hi))
+
+    def test_exp_log_limits(self):
+        for x in (en.interval(-1025, 0), en.interval(0, 1025), en.point("2049/2")):
+            with self.assertRaises(ValueError):
+                en.exp(x)
+        for x in (en.point(0), en.interval(-2, -1), en.interval(0, 1), en.interval(-1, 2)):
+            with self.assertRaises(ValueError):
+                en.logp(x)
+        a, b = en.exp(en.point(1024)).bounds()
+        self.assertTrue(2**1477 < a < b < 2**1478)
+        c, d = en.exp(en.point(-1024)).bounds()
+        self.assertTrue(0 <= c < d < self.Q(1, 2**127))
+        self.assertEqual(en.exp(en.interval(-1024, 1024)).bounds(), (c, b))
+        if self.backend == "stdlib":
+            step = self.Q(1, 2**128)
+            self.assertEqual((b - a, c, d), (step, 0, step))
+            with self.assertRaises(ValueError):
+                en.logp(en.exp(en.point(-1024)))
+        x = en.interval(self.Q(1, 2**4096), 2**4096)
+        lo, hi = en.logp(x).bounds()
+        self.assertTrue(-2840 < lo < -2839 and 2839 < hi < 2840)
+
+    def test_exp_log_close_to_grid(self):
+        # These integers bracket ln(2) and e after scaling by 2**256.
+        ln2 = 80260960185991308862233904206310070533990667611589946606122867505419956976171
+        e = 314755532053104800366792994148650327680839049479391720089470383831132767571951
+        h = self.Q(1, 2**128)
+        for f, k, target in ((en.exp, ln2, 2), (en.logp, e, 1)):
+            # At 128 absolute fractional bits the stdlib floor must change by one.
+            # Arb uses enough significant bits here to separate the two inputs.
+            p = 128 if self.backend == "stdlib" else 300
+            with en.precision(p):
+                left = f(en.point(self.Q(k, 2**256))).bounds()
+                right = f(en.point(self.Q(k + 1, 2**256))).bounds()
+                if self.backend == "stdlib":
+                    self.assertEqual(left, (target - h, target))
+                    self.assertEqual(right, (target, target + h))
+                else:
+                    self.assertLess(left[1], target)
+                    self.assertGreater(right[0], target)
+        if self.backend == "stdlib":
+            for f, x, y in ((en.exp, 0, 1), (en.logp, 1, 0)):
+                tiny = self.Q(1, 2**500)
+                self.assertEqual(f(en.point(x - tiny)).bounds(), (y - h, y))
+                self.assertEqual(f(en.point(x + tiny)).bounds(), (y, y + h))
+
+    def test_exp_log_replay(self):
+        s = cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+        if self.reference:
+            digest = {
+                "arb": "f1f4f91c909e11dc830affc54ac1d5c827924b6f253403c0e9f02906c65df084",
+                "stdlib": "ef73beb278a38756a35344a964f1518270083b76f83fd07e1a41012c3c520928",
+            }
+            self.assertEqual(s.ledger_sha256, digest[self.backend])
+        r = check.verify(self.out, leaves=[0])
+        self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*6 + ("STATE_MATCH",)*6)
+        self.assertIn(b'["1","1"],["0","0"],"EXP_RANGE","LOG_DOMAIN","EXP_RANGE",'
+                      b'"LOG_DOMAIN","EXP_RANGE","LOG_DOMAIN"', self.data.read_bytes())
+        self.rewrite(lambda raw: raw.replace(b'"LOG_DOMAIN"', b'"EXP_RANGE"', 1))
+        with self.assertRaisesRegex(check.CheckError, "probe 7 observed mismatch"):
+            check.verify(self.out, leaves=[0])
+
+    def downgrade(self, minor):
+        self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.3', f'geoenclosure/0.{minor}'.encode(), 1)
+                     .replace(b'"0.3.2"', f'"0.{minor}.0"'.encode(), 1))
+        self.claims.write_bytes(self.claims.read_bytes().replace(
+            b'# GeoEnclosure 0.3', f'# GeoEnclosure 0.{minor}'.encode(), 1))
+
+    def legacy_sample(self):
+        self.sample()
+        self.downgrade(1)
+
+    def test_legacy_replay(self):
+        self.legacy_sample()
+        r = check.verify(self.out, leaves=range(4), backend=self.backend)
+        if self.reference:
+            self.assertEqual(r.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][0])
+        self.assertEqual(r.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                    2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+
+    def test_legacy_reject_new_syntax_and_states(self):
+        self.legacy_sample()
+        original, claims = self.data.read_bytes(), self.claims.read_bytes()
+        self.claims.write_bytes(claims.replace(b'# GeoEnclosure 0.1', b'# GeoEnclosure 0.2'))
+        with self.assertRaisesRegex(check.CheckError, "CLAIMS.md"):
+            check.verify(self.out)
+        for old, new, error in (
+            (b'["axis",0]', b'["exp",["axis",0]]', "exp is invalid"),
+            (b'["axis",0]', b'["logp",["axis",0]]', "logp is invalid"),
+            (b'["axis",0]', b'["log",["axis",0]]', "unknown operation"),
+            (b'["-3/8","1/8"]', b'"EXP_RANGE"', "unknown observed state"),
+            (b'["-3/8","1/8"]', b'"LOG_DOMAIN"', "unknown observed state"),
+            (b'"0.1.0"', b'"0.2.0"', "wrong package_version"),
+            (b'geoenclosure/0.1', b'geoenclosure/0.2', "wrong package_version"),
+        ):
+            with self.subTest(new=new):
+                self.data.write_bytes(original)
+                self.claims.write_bytes(claims)
+                self.rewrite(lambda raw: raw.replace(old, new, 1))
+                with self.assertRaisesRegex(check.CheckError, error):
+                    check.verify(self.out)
+
+    def test_exp_log_grammar(self):
+        x = ["axis", 0]
+        for node in (["exp"], ["exp", x, x], ["logp"], ["logp", x, x], ["log", x]):
+            with self.assertRaises(ValueError):
+                replace(self.h.problem, probes=[x, node])
+
+    def test_angle_exact(self):
+        for f, expected in ((en.sin, 0), (en.cos, 1), (en.atan, 0)):
+            self.assertEqual(f(en.point(0)).bounds(), (expected, expected))
+            with self.assertRaises(TypeError):
+                f(0)
+
+    def test_angle_monotone(self):
+        for f, a, b, increasing in ((en.sin, -1, 1, True), (en.sin, 2, 4, False),
+                                    (en.cos, -3, -1, True), (en.cos, 0, 3, False),
+                                    (en.atan, -7, 11, True), (en.atan, 1, 2**4096, True)):
+            left, right = f(en.point(a)), f(en.point(b))
+            if not increasing:
+                left, right = right, left
+            self.assertLess(left.hi, right.lo)
+            self.assertEqual(f(en.interval(a, b)), en.hull(left, right))
+
+    def test_angle_extrema(self):
+        for f, a, b, peak in ((en.sin, 1, 2, True), (en.sin, -2, -1, False),
+                              (en.sin, -5, -4, True), (en.sin, 4, 5, False),
+                              (en.cos, 3, 4, False), (en.cos, -4, -3, False),
+                              (en.cos, -7, -6, True), (en.cos, 6, 7, True),
+                              (en.cos, -1, 1, True)):
+            lo, hi = en.hull(f(en.point(a)), f(en.point(b))).bounds()
+            self.assertTrue(-1 < lo <= hi < 1)
+            self.assertEqual(f(en.interval(a, b)).bounds(), (lo, 1) if peak else (-1, hi))
+        for a, b in ((-1, 0), (0, 1)):
+            self.assertEqual(en.cos(en.interval(a, b)).hi, 1)
+        for f in (en.sin, en.cos):
+            self.assertEqual(f(en.interval(-1024, 1024)).bounds(), (-1, 1))
+
+    def test_angle_endpoint_rounding(self):
+        # At low precision the upper endpoint image can exceed one on Arb.
+        # Replace it by exactly one only when a maximum lies in the interval.
+        with en.precision(4, backend=self.backend):
+            right = en.sin(en.point("3/2"))
+            left = en.sin(en.point(1))
+            short = en.sin(en.interval(1, "3/2"))
+            self.assertEqual(short, en.hull(left, right))
+            if self.reference:
+                expected = ((self.Q(11, 16), self.Q(9, 8)) if self.backend == "arb"
+                            else (self.Q(13, 16), 1))
+                self.assertEqual(short.bounds(), expected)
+            self.assertEqual(en.sin(en.interval("3/2", "7/4")).hi, 1)
+            self.assertEqual(en.sin(en.interval("-7/4", "-3/2")).lo, -1)
+
+    def test_angle_near_critical_points(self):
+        # floor(2**256 * t), t = pi/2 or pi. At 640 bits even endpoint
+        # images just to either side are strictly separated from the extremum.
+        step = self.Q(1, 2**256)
+        with en.precision(640, backend=self.backend):
+            for f, k in (
+                (en.sin, 181885788445883162140117471388864931326696688664196214979386075558969447233092),
+                (en.cos, 363771576891766324280234942777729862653393377328392429958772151117938894466185),
+            ):
+                for direction in (1, -1):
+                    a = (k if direction == 1 else -k - 1) * step
+                    b = a + step
+                    peak = f == en.sin and direction == 1
+                    for u, v in ((a - step, a), (b, b + step)):
+                        lo, hi = f(en.interval(u, v)).bounds()
+                        self.assertTrue(-1 < lo <= hi < 1)
+                    lo, hi = f(en.interval(a, b)).bounds()
+                    self.assertEqual(hi if peak else lo, 1 if peak else -1)
+
+    def test_angle_grid(self):
+        h = self.Q(1, 2**128)
+        for q in (h, self.Q(1, 2**500)):
+            for f in (en.sin, en.atan):
+                value = f(en.point(q))
+                self.assertEqual(f(en.point(-q)), -value)
+                if self.backend == "stdlib":
+                    self.assertEqual(value.bounds(), (0, h))
+                else:
+                    self.assertTrue(0 < value.lo <= value.hi)
+            value = en.cos(en.point(q))
+            self.assertEqual(en.cos(en.point(-q)), value)
+            if self.backend == "stdlib":
+                self.assertEqual(value.bounds(), (1 - h, 1))
+            else:
+                self.assertTrue(value.lo <= 1 <= value.hi)
+
+    def test_angle_limits(self):
+        for f in (en.sin, en.cos):
+            for v in (-1024, 1024):
+                lo, hi = f(en.point(v)).bounds()
+                self.assertTrue(-1 < lo < hi < 1)
+            for x in (en.interval(-1025, 0), en.interval(0, 1025),
+                      en.point(self.Q(2049, 2)), en.point(self.Q(-2049, 2))):
+                with self.assertRaises(ValueError):
+                    f(x)
+                self.assertTrue(-2 < en.atan(x).lo <= en.atan(x).hi < 2)
+
+    def test_angle_replay(self):
+        digests = {
+            "arb": ("69275bf9176de62991dfab81c91ad29902c085bf9198cef4d8e61d1d96ca3e4f",
+                    "4e17c0a30464d0c048dfb2857c90d4b70fcc8b376b70fa325237391aada7a8c4"),
+            "stdlib": ("2c16ca8db5fbcddcd01bc80fad7798dcec80c32955cb3009d9765c6e5f36ff57",
+                       "f0766b92a9d608c21573ed17e68909cd1b58b2ee81ea54fc6c9bc8c18557ff1b"),
+        }
+        parent = self.out.parent
+        for h, digest in zip(self.angles, digests[self.backend], strict=True):
+            self.out = parent / str(h.precision_bits)
+            self.data, self.claims = self.out / "ledger.jsonl", self.out / "CLAIMS.md"
+            s = cover.run(h, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+            if self.reference:
+                self.assertEqual(s.ledger_sha256, digest)
+            r = check.verify(self.out, leaves=[0])
+            self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*12 + ("STATE_MATCH",)*6)
+            self.assertIn(b'"TRIG_RANGE","TRIG_RANGE","TRIG_RANGE","EXP_RANGE",'
+                          b'"TRIG_RANGE","LOG_DOMAIN"', self.data.read_bytes())
+            self.rewrite(lambda raw: raw.replace(b'"TRIG_RANGE"', b'"EXP_RANGE"', 1))
+            with self.assertRaisesRegex(check.CheckError, "probe 12 observed mismatch"):
+                check.verify(self.out, leaves=[0])
+
+    def test_angle_grammar(self):
+        x = ["axis", 0]
+        for op in ("sin", "cos", "atan"):
+            for node in ([op], [op, x, x], ["tan", x]):
+                with self.assertRaises(ValueError):
+                    replace(self.h.problem, probes=[x, node])
+
+    def test_angle_reject_legacy(self):
+        self.sample()
+        data, claims = self.data.read_bytes(), self.claims.read_bytes()
+        for minor in (1, 2):
+            self.data.write_bytes(data)
+            self.claims.write_bytes(claims)
+            self.downgrade(minor)
+            old_data, old_claims = self.data.read_bytes(), self.claims.read_bytes()
+            cases = [(b'["-3/8","1/8"]', b'"TRIG_RANGE"', "unknown observed state"),
+                     (f'"0.{minor}.0"'.encode(), b'"0.3.0"', "wrong package_version")]
+            for op in ("sin", "cos", "atan"):
+                # An error in the left operand must not mask illegality on the right.
+                nested = f'["add",["div",["q","1"],["q","0"]],["{op}",["axis",0]]]'
+                cases.append((b'["axis",0]', nested.encode(), op + " is invalid"))
+            for old, new, error in cases:
+                with self.subTest(minor=minor, new=new):
+                    self.data.write_bytes(old_data)
+                    self.claims.write_bytes(old_claims)
+                    self.rewrite(lambda raw: raw.replace(old, new, 1))
+                    with self.assertRaisesRegex(check.CheckError, error):
+                        check.verify(self.out)
+
+    def test_v02_replay(self):
+        self.sample()
+        self.downgrade(2)
+        r = check.verify(self.out, leaves=range(4), backend=self.backend)
+        if self.reference:
+            self.assertEqual(r.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][1])
+        self.assertEqual(r.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                    2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+        self.claims.write_bytes(self.claims.read_bytes().replace(
+            b'# GeoEnclosure 0.2', b'# GeoEnclosure 0.3', 1))
+        with self.assertRaisesRegex(check.CheckError, "CLAIMS.md"):
+            check.verify(self.out)
+
+    def test_v030_replay(self):
+        self.sample()
+        self.downgrade(3)
+        report = check.verify(self.out, leaves=range(4))
+        self.assertEqual(report.replay[0], ("INTERVAL_MATCH",))
+        if self.reference:
+            self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][2])
+        self.rewrite(lambda raw: raw.replace(b'"0.3.0"', b'"0.3.3"', 1))
+        with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
+            check.verify(self.out)
+
+    def test_v031_replay(self):
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(b'"0.3.2"', b'"0.3.1"', 1))
+        report = check.verify(self.out, leaves=range(4))
+        self.assertEqual(report.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                         2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+        if self.reference:
+            self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][3])
+
+    def test_v02_exp_log(self):
+        cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+        self.downgrade(2)
+        r = check.verify(self.out, leaves=[0])
+        self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*6 + ("STATE_MATCH",)*6)
+        if self.reference:
+            digest = {
+                "arb": "5ff8a2eb1baf32a752ec11f8a858b646f32581db3461fce150cbbb948357e722",
+                "stdlib": "1b0a823fd07e7f8e8996fbe6ef6932170c733844018e674c3fb9b46b06026b80",
+            }
+            self.assertEqual(r.summary.ledger_sha256, digest[self.backend])
+
+    def test_rationals(self):
+        for q in ("-0", "2/4", "1/1", "0/7", "0.5", "1e3", "02", "１", "+1", "3/0"):
+            with self.subTest(q=q), self.assertRaises(ValueError):
+                en.point(q)
+        for q in (True, 0.5, None):
+            with self.assertRaises(TypeError):
+                en.point(q)
+        with self.assertRaises(ValueError):
+            box.Box([(1, 1)])
+        b = box.Box([("-1/3", "2/3"), (2, 4)])
+        self.assertEqual(b.midpoint(), (self.Q(1, 6), 3))
+        self.assertEqual(b.volume(), 2)
+        self.assertEqual(b.split(0)[1].backend, self.backend)
+
+    def test_tiling(self):
+        domain = self.p.domain
+        a, b = domain.split(1)
+        lo, hi = box.Tile([(1, 0)], a), box.Tile([(1, 1)], b)
+        self.assertEqual(box.check_tiling(domain, [lo, hi]).volume, 4)
+        for tiles in ([], [lo], [hi], [lo, lo], [hi, lo], [lo, hi, hi],
+                      [lo, box.Tile([(1, 1)], a)], [lo, box.Tile([(0, 1)], b)]):
+            with self.assertRaises(ValueError):
+                box.check_tiling(domain, tiles)
+
+    def test_missing_header_stops(self):
+        args = {n: getattr(self.h, n) for n in
+                ("problem", "domain", "claim", "excluded", "conventions", "limits", "budget")}
+        seen = []
+        for missing in ("claim", "excluded", "conventions", "limits"):
+            with self.subTest(missing=missing), self.assertRaises(TypeError):
+                h = ledger.Header(**{k: v for k, v in args.items() if k != missing})
+                cover.run(h, seen.append, out=self.out)
+        for key, value in (("limits", ""), ("claim", " leading"), ("claim", "a\u2028b"),
+                           ("excluded", []), ("excluded", self.h.excluded * 2), ("budget", 0),
+                           ("precision_bits", True), ("conventions", None), ("limits", "\u3000")):
+            with self.subTest(key=key), self.assertRaises((TypeError, ValueError)):
+                cover.run(replace(self.h, **{key: value}), seen.append, out=self.out)
+        self.assertEqual(seen, [])
+        self.assertFalse(self.out.exists())
+
+    def test_probe_validation_and_freezing(self):
+        for expr in (["axis", 1], ["axis", False], ["q", "1"], ["range", "4", "2"],
+                     ["sqrtp"], ["eval", "foo"], ["q", 1]):
+            with self.assertRaises((TypeError, ValueError)):
+                replace(self.h.problem, probes=[expr])
+        nodes = [["axis", 0]]
+        problem = replace(self.h.problem, probes=nodes)
+        nodes[0][1] = 1
+        self.assertEqual(problem.probes, (("axis", 0),))
+
+    def test_unregistered_exclusion_and_header_first(self):
+        def unexpected(tile):
+            initial = (self.out / "ledger.jsonl.partial").read_bytes()
+            self.assertEqual(initial, ledger.header_bytes(self.h))
+            return cover.EXCLUDED("X_OTHER")
+
+        with self.assertRaisesRegex(ValueError, "undeclared"):
+            cover.run(self.h, unexpected, out=self.out)
+        self.assertFalse(self.data.exists())
+        self.assertFalse(self.claims.exists())
+        with self.assertRaises(FileExistsError):
+            self.sample()
+
+    def test_user_errors_propagate(self):
+        with self.assertRaises(ZeroDivisionError):
+            cover.run(self.h, lambda tile: 1 // 0, out=self.out)
+        self.assertFalse(self.claims.exists())
+        with self.assertRaises(ValueError):
+            cover.UNDECIDED("BUDGET")
+        with self.assertRaises(ValueError):
+            cover.UNDECIDED("OTHER")
+
+    def test_classifier_chdir(self):
+        start = Path.cwd()
+        root = self.out.parent.resolve()
+        other = root / "other"
+        (other / "result").mkdir(parents=True)
+
+        def classify(tile):
+            os.chdir(other)
+            return _classify(tile)
+
+        try:
+            os.chdir(root)
+            summary = cover.run(self.h, classify, out="result")
+        finally:
+            os.chdir(start)
+        self.assertEqual(check.verify(self.out, leaves=range(4)).summary, summary)
+        self.assertEqual(set(self.out.iterdir()), {self.data, self.claims})
+        self.assertEqual(list((other / "result").iterdir()), [])
+
+    def test_section_8(self):
+        s = self.sample()
+        if self.reference:
+            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][4])
+        self.assertEqual((s.calls, s.total.leaves, s.budget), (6, 4, 6))
+        self.assertEqual(s.claimed.leaf_fraction, self.Q(1, 2))
+        self.assertEqual(s.claimed.volume_fraction, self.Q(3, 4))
+        self.assertEqual(s.excluded.volume_fraction, self.Q(1, 8))
+        self.assertEqual(s.undecided.volume_fraction, self.Q(1, 8))
+        self.assertIn(("NO_SOLUTION", "NO_SOLUTION", None), s.breakdown)
+        self.assertEqual(check.verify(self.out).replay, {})
+        report = check.verify(self.out, leaves=range(4), backend=self.backend)
+        self.assertEqual(report.summary, s)
+        self.assertEqual(report.tiling.splits, 3)
+        self.assertEqual(report.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                         2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+        with self.assertRaises(ValueError):
+            check.verify(self.out, leaves=[1, 1])
+        with self.assertRaises(check.CheckError):
+            check.verify(self.out, leaves=[4])
+
+    def test_last_call_split(self):
+        axes = iter((1, 0))
+        s = cover.run(self.p, lambda b: cover.SPLIT(next(axes)), out=self.out)
+        self.assertEqual((s.calls, s.total.leaves, s.undecided.volume), (2, 3, 4))
+        r = check.verify(self.out, leaves=[0, 1, 2])
+        self.assertEqual(tuple(r.replay.values()), ("NOT_EVALUATED",)*3)
+        self.assertEqual(s.claimed.leaves + s.excluded.leaves, 0)
+
+    def test_state_and_interval_replay(self):
+        s = cover.run(self.p, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+        self.assertEqual((s.calls, s.undecided.leaves, s.excluded.leaves), (1, 1, 0))
+        result = check.verify(self.out, leaves=[0])
+        self.assertEqual(result.replay[0], ("INTERVAL_MATCH",)*9 + ("STATE_MATCH",)*5)
+        self.assertIn(b'"EMPTY","DIV_ZERO","SQRT_DOMAIN","EMPTY","SQRT_DOMAIN"',
+                      self.data.read_bytes())
+        self.rewrite(lambda data: data.replace(b'"EMPTY"', b'"DIV_ZERO"', 1))
+        with self.assertRaisesRegex(check.CheckError, "observed mismatch"):
+            check.verify(self.out, leaves=[0])
+
+    def test_json_duplicate_key(self):
+        self.corrupt(b'"calls":1', b'"calls":1,"ca\\u006cls":1', "duplicate key")
+
+    def test_json_negative_zero(self):
+        self.corrupt(b'[0,0]', b'[0,-0]', "negative integer")
+
+    def test_json_ascii_integer(self):
+        # Newer scanners may reject this before calling parse_int.
+        for lexeme in ("12８", "1٢", "01", "1" * 601 + "８"):
+            with self.assertRaises(ValueError):
+                _wire._integer(lexeme)
+        self.assertEqual(_wire._integer("1" + "0" * 5000), 10**5000)
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(b'"precision_bits":128',
+                                             '"precision_bits":12８'.encode(), 1))
+        with patch.object(json.scanner, "make_scanner", json.scanner.py_make_scanner):
+            self.assertEqual(_wire.load_line(b'{"n":128}\n'), {"n": 128})
+            with self.assertRaises(ValueError):
+                _wire.load_line('{"n":12８}\n'.encode())
+            for leaves in ((), range(4)):
+                with self.assertRaisesRegex(check.CheckError, "ledger.jsonl line 1"):
+                    check.verify(self.out, leaves=leaves)
+
+    def test_json_exponent(self):
+        self.corrupt(b'"calls":1', b'"calls":1e0', "exponent")
+
+    def test_json_nonfinite(self):
+        self.corrupt(b'"budget":6', b'"budget":NaN', "nonfinite")
+
+    def test_json_unpaired_surrogate(self):
+        self.corrupt(b'"name":"', b'"name":"\\ud800', "unpaired surrogate")
+
+    def test_strict_fields(self):
+        self.sample()
+        original, claims = self.data.read_bytes(), self.claims.read_bytes()
+        for old, new in [(b'"calls":1', b'"calls":true'), (b'"calls":1', b'"calls":1.0'),
+                         (b'"budget":6', b'"budget":Infinity'), (b'"axis",0', b'"axis",false'),
+                         (b'"limits":', b'"other":'), (b'"budget":6', b'"budget":6,"foo":0'),
+                         (b'"0","1"', b'0,"1"'), (b'"1/2"', b'"2/4"'),
+                         (b'"X_BAND","calls"', b'"X_OTHER","calls"'),
+                         (b'"type":"leaf"', b'"type":"other"'),
+                         (b'\n', b'\r\n'), (b'\n', b' {}\n'), (b'\n', b'\n\n'),
+                         (b'{"type"', b'\xef\xbb\xbf{"type"')]:
+            with self.subTest(new=new):
+                self.data.write_bytes(original)
+                self.claims.write_bytes(claims)
+                self.rewrite(lambda raw: raw.replace(old, new, 1))
+                with self.assertRaisesRegex(check.CheckError, "ledger.jsonl line"):
+                    check.verify(self.out)
+
+    def test_raw_hash_and_whitespace(self):
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(b'{"type"', b' \t{ "type"'))
+        self.assertEqual(check.verify(self.out).summary.ledger_sha256,
+                         sha256(self.data.read_bytes()).hexdigest())
+        self.rewrite(lambda raw: raw[:-1])
+        with self.assertRaisesRegex(check.CheckError, "LF-terminated"):
+            check.verify(self.out)
+
+    def test_missing_leaf(self):
+        self.sample()
+        self.rewrite(lambda raw: b"".join(raw.splitlines(keepends=True)[:-1]))
+        with self.assertRaisesRegex(check.CheckError, "incomplete tiling"):
+            check.verify(self.out)
+
+    def test_equal_volume_duplicate(self):
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(raw.splitlines()[4], raw.splitlines()[3]))
+        with self.assertRaisesRegex(check.CheckError, "duplicated"):
+            check.verify(self.out)
+
+    def test_budget_order(self):
+        self.corrupt(b'"budget":6', b'"budget":7', "budget and calls")
+
+    def test_split_after_budget(self):
+        self.corrupt(b'"budget":6', b'"budget":4', "split after budget")
+
+    def test_replay_mismatch(self):
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(b'["1/8","3/8"]', b'["1/8","1/2"]'))
+        self.assertEqual(check.verify(self.out).replay, {})
+        with self.assertRaisesRegex(check.CheckError, "leaf 1.*observed mismatch"):
+            check.verify(self.out, leaves=[1])
+
+    def test_backend_mismatch(self):
+        self.sample()
+        other = "stdlib" if self.backend == "arb" else "arb"
+        for leaves in ([], [0]):
+            with self.assertRaisesRegex(check.CheckError, "backend differs"):
+                check.verify(self.out, leaves=leaves, backend=other)
+
+    def test_verify_backend_type(self):
+        for bad in (1, True, b"arb", []):
+            with self.assertRaises(TypeError):
+                check.verify(self.out, backend=bad)
+        with self.assertRaises(ValueError):
+            check.verify(self.out, backend="auto")
+
+    def test_version_mismatch(self):
+        self.sample()
+        if self.backend == "arb":
+            self.rewrite(lambda raw: raw.replace(b'"flint_version":"', b'"flint_version":"bad'))
+            self.assertEqual(check.verify(self.out).replay, {})
+            with self.assertRaisesRegex(check.CheckError, "version mismatch"):
+                check.verify(self.out, leaves=[0])
+        else:
+            self.rewrite(lambda raw: raw.replace(b'"flint_version":null', b'"flint_version":"null"'))
+            with self.assertRaisesRegex(check.CheckError, "null FLINT"):
+                check.verify(self.out)
+
+    def test_summary_tamper(self):
+        self.sample()
+        self.claims.write_bytes(self.claims.read_bytes().replace(b"claimed | 2", b"claimed | 1"))
+        with self.assertRaisesRegex(check.CheckError, "CLAIMS.md"):
+            check.verify(self.out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", choices=("auto", "stdlib", "arb"), default="auto")
+    args = parser.parse_args()
+    try:
+        Tests.backend = select(args.backend)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print("BACKEND", Tests.backend)
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Tests)
+    result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
+    failures = len(result.failures) + len(result.errors) + len(result.unexpectedSuccesses)
+    print("FAILURES", failures)
+    return int(not result.wasSuccessful())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,27 @@
+GeoEnclosure 0.3.1    2026-12-15 JST    Linux x86-64    DIAGNOSTIC_ONLY
+Preregistration 92eb8890554077c5c557ebeb178846b49e954ab1
+42a2df95e9a31392417be8341810823e9968268d6425ebcc28eb7a6d31fac99f  prereg/v031_selftests.jsonl
+
+Archive SHA-256 values reproduced with all three interpreters.
+342e85758849c6f5e2f6f42ec22a007ef7c151b04659d3b58ac3074cc6104965  geoenclosure-0.3.1-py3-none-any.whl
+9ffe8f969adf13351235010778b40041d704241cada59830e94b0ae422657816  geoenclosure-0.3.1.zip
+
+All 24 runs exited with status 0. Each ran 56 tests with FAILURES 0.
+Source, ZIP and wheel runs used a single package path with -B -S.
+Installed runs used -B -I in fresh virtual environments with the local wheel.
+The stdlib runs had no python-flint. Arb used python-flint 0.9.0 and FLINT 3.6.0.
+Each run checked the import location, version and five preregistered headers.
+Times below are in seconds as reported by unittest.
+
+CPython   Backend   Source   ZIP      Wheel    Installed
+3.11.18   stdlib    0.369    0.338    0.337    0.336
+3.11.18   arb       0.361    0.303    0.359    0.391
+3.12.14   stdlib    0.284    0.362    0.580    0.577
+3.12.14   arb       0.352    0.422    0.308    0.317
+3.13.5    stdlib    0.318    0.279    0.351    0.541
+3.13.5    arb       0.510    0.505    0.348    0.533
+
+Source-only builder tests passed on each interpreter.
+From package/ run python -B -S -m unittest discover -s tests -v.
+All 54 archived smoke-test pairs (66 leaves) passed structural checks and replay
+on CPython 3.12.14, with 456 interval matches and 36 state matches.

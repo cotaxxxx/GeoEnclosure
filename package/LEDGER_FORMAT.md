@@ -1,0 +1,320 @@
+# GeoEnclosure v0.3 ledger format
+
+2026-12-15 · Astra · Format `geoenclosure/0.3` · Reads `geoenclosure/0.1` and `geoenclosure/0.2`
+
+This is the canonical English specification. The [frozen Japanese source](https://github.com/cotaxxxx/GeoEnclosure/blob/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package/LEDGER_FORMAT.md) has SHA-256 `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb`. The [English 0.1 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/fc6d09435c97855c55b35a196f253d872b5e7d79/package/LEDGER_FORMAT.md) remains fixed at SHA-256 `57493b5929dd76e52e3c0c863ab57bc74a35a8084df88b7b291f20faadb1e4f2`. The [0.2 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/b5cd26f003ff464b86fa157fb08c15423c42ef6c/package/LEDGER_FORMAT.md) has SHA-256 `ed5360b15d7054eee53184f3c6ddf9c4ddcdbd7897f3afc5d3eb1e05ccb7d00f`. Format 0.2 added `exp` and `logp` and their failure states. Format 0.3 adds only `sin`, `cos`, `atan` and the state `TRIG_RANGE` (§7). The 0.3.1 package retains format 0.3 and enforces the existing ASCII integer rule across JSON decoders. No field, decision, reason code or accounting rule changes.
+
+**This document alone specifies the inputs, decisions, accounting and checks needed to build an independent verifier.** Report format verification and verification of the problem-specific mathematical claims separately. The evidence grade is `DIAGNOSTIC_ONLY`.
+
+## 1. What is counted
+
+The header's `domain` fixes the denominator. Parts excluded from the claim at the outset remain in that denominator. One ledger covers one problem, one rational box and one budget. Each leaf belongs to exactly one category.
+
+| Category | Decisions | Meaning |
+|---|---|---|
+| 主張 claimed | `DECIDED`, `NO_SOLUTION` | An answer was obtained for the box. Absence of solutions is an answer. |
+| 除外 excluded | `EXCLUDED` | The box falls within an exclusion declared in the header. |
+| 未決 undecided | `UNDECIDED` | No determination was made. Includes boxes left unvisited when the budget ran out. |
+
+Suppose the volume fraction of a predeclared excluded band is 17/4096 and every other box was decided. The three volume fractions are **4079/4096, 17/4096, 0**, respectively. Rounded to two decimal places, the percentages are 99.58%, 0.42% and 0%. Never assign the band to undecided or renormalize after subtracting exclusions. Quote all three categories together.
+
+The count is the **number of leaves**. Root counts, calls to the classifier and volume are separate quantities. For example, if two adjoining parameter boxes each yield the same root count, do not add those root counts.
+
+## 2. Files and values
+
+A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file contains one header line followed by one line per leaf. The second is a summary generated from that ledger. Both files use UTF-8 without a BOM and LF line endings, with exactly one final LF. Interrupted, incomplete output is never a complete pair. On budget exhaustion, finish writing all undecided leaves as specified in §5.
+
+- Each JSON line contains one object. Reject blank lines, comments, duplicate keys, missing or unknown keys, trailing values, nonfinite numbers, floating-point numbers and unpaired surrogates. Object key order and syntactic JSON whitespace are immaterial. Keys and enumeration values are case-sensitive. Every key shown in the examples is required.
+- JSON integers are nonnegative. Match the full token against `0|[1-9][0-9]*` using ASCII digits only before conversion. A mixed token such as `12８` is invalid. Booleans, `-0` and exponent notation are forbidden. Read counts and other integers without loss of precision.
+- A rational Q is a **JSON string** in ASCII. It is `0` or a positive integer optionally prefixed by `-` and optionally followed by `/denominator`. The denominator is a positive integer at least 2 and coprime to the numerator. Neither part has leading zeros. Omit the denominator for integers. Valid examples include `"0"`, `"-3"` and `"7/12"`. Reject `"-0"`, `"2/4"`, `"1/1"`, `"0/7"`, `"0.5"` and `"2^-14"`. Never accept an invalid spelling by reducing it during parsing.
+- A **text field** is a one-line Unicode string. Reject empty or whitespace-only strings, leading or trailing whitespace, control characters U+0000–001F and U+007F–009F, and line separators U+2028 and U+2029. Use the Unicode White_Space property. Compare decoded code point sequences without normalization or translation.
+- A box is `[[lo,hi], ...]` with dimension d ≥ 1. Each endpoint is Q and each axis has lo < hi. Only measured intervals allow lo = hi. Axis numbers start at 0.
+
+## 3. Header
+
+Package 0.3.2 writes only format 0.3 with its own package version. A reader must accept all five pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
+
+| `format` | `package_version` | First line of `CLAIMS.md` |
+|---|---|---|
+| `geoenclosure/0.3` | `0.3.2` | `# GeoEnclosure 0.3` |
+| `geoenclosure/0.3` | `0.3.1` | `# GeoEnclosure 0.3` |
+| `geoenclosure/0.3` | `0.3.0` | `# GeoEnclosure 0.3` |
+| `geoenclosure/0.2` | `0.2.0` | `# GeoEnclosure 0.2` |
+| `geoenclosure/0.1` | `0.1.0` | `# GeoEnclosure 0.1` |
+
+The following line specifies the 0.3 header shape. Section 8 follows the same example through the last leaf.
+
+```json
+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.2","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
+```
+
+| Key | Required value |
+|---|---|
+| `type`, `format` | The string `header` and the format string from the version table, respectively |
+| `problem` | `name` and `formula` are text fields giving the name and formula. `axes` is an array of d distinct axis names, each a text field, in box order. `probes` is a nonempty array of expressions for replay under §7. |
+| `domain` | The box in §2 before any exclusions |
+| `claim` | A text field stating the intended claim and its subject. Distinguish intent from the region actually decided. |
+| `excluded` | The string `"なし"` if there are no exclusions. Otherwise a nonempty array of objects with the three keys `code`, `where` and `reason`. The text field `where` specifies the condition including equality at boundaries. The text field `reason` explains the exclusion. Each `code` is a distinct ASCII string matching `X_[A-Z][A-Z0-9_]*` in full. Omission, an empty array and null are invalid. |
+| `conventions` | The text fields `boundaries` and `singularities` state open/closed and shared-face conventions and the treatment of singularities. Write `"なし"` for no singularities. |
+| `evidence_grade` | `DIAGNOSTIC_ONLY` in this version. Successful verification does not raise the grade. |
+| `budget` | A positive integer limiting the total number of outer classifier calls for this ledger |
+| `limits` | Required text field stating the inner call and depth limits and the unit to which they apply. If only one has a limit, explicitly mark the other as `なし`. If neither has a limit, write `"なし"`. An example is `"At most 1000 position tests per load cell and a maximum depth of 20 with the root at depth 0."` |
+| `package_version` | The matching package version string in the version table |
+| `backend` | Actual backend, either the primary `"arb"` or the standard-library fallback `"stdlib"`. It stays fixed throughout the ledger. `"auto"` is invalid here. |
+| `python_flint_version` | For `arb`, the string `"0.9.0"` from `flint.__version__`. For `stdlib`, JSON null. |
+| `flint_version` | For `arb`, the nonempty string returned unchanged by `flint.__FLINT_VERSION__`. Section 8 uses `"3.6.0"` as an example. For `stdlib`, JSON null. |
+| `precision_bits` | Integer p ≥ 2, default 128. For `arb`, the Arb working precision. For `stdlib`, the number of binary fractional bits on the grid used to enclose irrational results of `sqrtp`, `exp`, `logp`, `sin`, `cos` and `atan`. See §7. |
+
+Both version keys are mandatory even for `stdlib`. The string `"null"` is invalid. Do not start if an Arb version cannot be obtained or the backend and version fields are inconsistent. Validate every field and write the fixed header before calculation. In particular, never implicitly fill in `claim`, `excluded`, `conventions` or `limits`. Missing fields, wrong types, version mismatches and invalid expressions must stop execution before the first classifier call. Do not add exclusions during calculation. The mathematical adequacy of the text requires separate review.
+
+## 4. Leaves and reason codes
+
+Here `path` is the path from the root of the binary tree, `box` is checked against the reconstructed box, `calls` counts classifications at this terminal box and `observed` stores the interval records of §7.
+
+```json
+{"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"]]}
+```
+
+The `type` must be `leaf`. Allow only the combinations below. Here null means JSON null.
+
+| `decision` | `label` | `reason_code` | `calls` |
+|---|---|---|---:|
+| `DECIDED` | A text field giving the answer | `ANSWER` | 1 |
+| `NO_SOLUTION` | null | `NO_SOLUTION` | 1 |
+| `EXCLUDED` | null | One declared code beginning with `X_` | 1 |
+| `UNDECIDED` | null | One code below other than `BUDGET` | 1 |
+| `UNDECIDED` | null | `BUDGET` | 0 |
+
+`SPLIT` is allowed only at internal nodes and never written as a leaf. Treat `label` as an opaque string. When reporting a count, use `roots=k` for positive k in decimal without leading zeros and `NO_SOLUTION` for zero. Do not move a leaf between categories based on label contents.
+
+| Undecided code | Meaning |
+|---|---|
+| `BOUNDARY` | Could not separate an exclusion edge, membership boundary or possible change in count |
+| `SINGULARITY` | Could not rule out contact with a singularity or bound the distance strictly away from zero |
+| `SIGN` | Required strict sign or equality could not be established |
+| `KRAWCZYK` | Sufficient conditions for a unique root or absence of roots were inconclusive |
+| `OVERLAP` | Could not separate candidates or remove duplication |
+| `DEPTH` | Reached the depth limit set by the problem |
+| `INNER_LIMIT` | Reached the separately managed call limit for a subproblem |
+| `INCOMPLETE` | Other required coverage or certificates are incomplete |
+| `BUDGET` | The ledger's call limit prevented a visit. Only the search driver assigns this code. |
+
+Record one immediate cause of stopping. Exceptions, corrupt inputs, unregistered exclusions and unknown codes are errors. Stop without converting them to undecided.
+
+Apply an exclusion only if the whole box, under the boundary conventions, satisfies the declared condition. If several apply, choose the first declaration containing the whole box. Split a mixed box and mark it undecided if it cannot be separated. Because conditions are text, the verifier checks only registration and record consistency.
+
+## 5. Independent verification of bisection, tiling and budget
+
+1. The root path is `[]`. Each step `[axis,side]` has 0 ≤ axis < d, with side 0 for the lower child and 1 for the upper child. Form the midpoint `m = (lo + hi)/2` exactly over Q. Replace the upper endpoint by m in the lower child and the lower endpoint by m in the upper child. Leave every other axis unchanged. Every reconstructed endpoint must agree with `box` at every leaf.
+2. Group paths by common prefixes to reconstruct one tree from the root. Each node is either a terminal node with exactly one leaf record or an internal node with both children on one split axis. Reject an empty body, duplicate paths, descendants of a leaf, different split axes at the same parent, missing siblings and extra root occurrences. The file order must equal depth-first leaf order with the lower child first.
+3. The children then fill their parent with disjoint interiors. Include shared faces on both sides for safe interval enclosure. Shared faces have zero volume. Assign points and roots according to `conventions`. For closed load cells on both sides, each cell's claim must hold at the same shared boundary loads.
+4. Visit nodes from the root in lower-first depth-first order. Each internal node consumes one call. A leaf consumes `calls` calls. With L leaves there are L−1 internal nodes. The total is `T = (L−1) + Σ calls`. Count common ancestors only once. Interval operations and subsequent verification consume no classification calls.
+5. During verification, check the used count on entry to every node in the same order. Below the limit, consume one call and allow only an internal node or a leaf with `calls=1`. At the limit, allow only an `UNDECIDED / BUDGET / calls=0` terminal node. If the final call splits a node, retain both children in this form and retain every other unvisited box at its current size. Never subdivide an unvisited parent. If the final call completes all work, add no budget leaves.
+6. Check both `T ≤ budget` and the volume identities in §6. Volume alone can hide a missing leaf offset by a duplicate of equal volume. Step 2 rejects such a ledger even if the sum is correct.
+
+## 6. Summary in `CLAIMS.md`
+
+The volume is `V(B) = ∏(hi − lo)`. Let D denote the domain and C, E and U the three categories. For each G, report leaf count `N_G`, leaf fraction `N_G/L`, volume `V_G = Σ V(B)` and volume fraction `V_G/V(D)`. Write four zeros for an empty category. Check the following identities exactly, with no floating point or tolerance.
+
+- `N_C + N_E + N_U = L`
+- `V_C + V_E + V_U = V(D)`
+- `Σ N_G/L = 1` and `Σ V_G/V(D) = 1`
+- The counts and volumes in each category's breakdown sum to the corresponding category totals.
+
+Use the fixed template in §8 with the title from §3 for the recorded format. Match its headings, table order, delimiters, blank lines, indentation, spaces and final LF exactly. Substitute data as follows.
+
+- Each indented line after the title starts with four ASCII spaces. `problem` and `formula` give the problem name and formula. Next write one line per axis in numerical order as `axis i = NAME [lo,hi]`. Use the decimal axis number i, the axis name NAME and unquoted rational endpoints from the header. State open/closed conventions on the conventions line.
+- Copy `claim` and both conventions verbatim. Write one `excluded = なし` line if none are declared. Otherwise write `excluded CODE = WHERE ・ REASON` once per declaration in declaration order. Use the header's `evidence_grade`. Write `calls` as `T / budget`, immediately followed by `limits = TEXT` and `backend = NAME` on separate lines in that order, using unquoted header values. For `ledger_sha256`, use the 64 lowercase hexadecimal digits of SHA-256 over the original bytes of `ledger.jsonl`, including the final LF. Never hash a reserialization.
+- The four table rows are `主張 claimed`, `除外 excluded`, `未決 undecided` and `全体 total`, in order, each with a single ASCII space between the two names. Print the leaf count in decimal and the other values as unquoted Q from §2. The total row contains `L, 1, V(D), 1`. Rounded percentages cannot replace these values.
+- Include one breakdown line per combination that occurred. Use the same bilingual category name as in the table. After four ASCII spaces, print the category name, decision, reason code, leaf count, volume, volume fraction and label separated by single ASCII spaces. The label occupies the rest of the line. Use `-` for null. The denominator of the volume fraction is the volume of D. Group `DECIDED` by label, `NO_SOLUTION` as one group, `EXCLUDED` by code and `UNDECIDED` by reason.
+- Order the groups as `DECIDED` (ascending Unicode code point sequence of label), `NO_SOLUTION`, `EXCLUDED` (declaration order), `UNDECIDED` (ascending ASCII code order). Omit combinations that did not occur. Merely declaring an exclusion does not add to the measured excluded volume.
+- Rebuild the summary from only the header and leaves and compare it byte for byte with the distributed summary. The hash detects mismatched files. It provides neither a signature nor a guarantee of mathematical correctness.
+
+## 7. Replaying selected leaves from the ledger alone
+
+Record quantities for replay as an array of expressions in `problem.probes`. Their order is the order in `observed`. At least one expression must reference a box axis. In the problem definition, explain how the expressions relate to the measured quantities. Allow only finite nested arrays of the following forms. Never execute strings or import a module named by the ledger.
+
+| Array | Enclosed quantity |
+|---|---|
+| `["axis",i]` | Axis i of the reconstructed box, with zero-based integer i |
+| `["q",q]`, `["range",a,b]` | A rational point or closed rational interval with a ≤ b |
+| `["neg",u]`, `["abs",u]`, `["sq",u]`, `["sqrtp",u]` | Negation, absolute value, square, square root on a nonnegative interval |
+| `["exp",u]` | Exponential, formats 0.2 and 0.3 |
+| `["logp",u]` | Natural logarithm, formats 0.2 and 0.3 |
+| `["sin",u]`, `["cos",u]` | Sine and cosine in radians, format 0.3 only |
+| `["atan",u]` | Principal arctangent in radians, format 0.3 only |
+| `["add",u,v]`, `["sub",u,v]`, `["mul",u,v]`, `["div",u,v]` | Sum, difference, product, quotient |
+| `["clip",u,v]`, `["hull",u,v]` | Intersection, smallest enclosing interval |
+
+Here u and v are expressions. **Validate the entire tree before evaluation**, including the right child of an expression whose left child would return a state. In 0.1 and 0.2 reject `sin`, `cos` and `atan` at any depth and reject `"TRIG_RANGE"` in observations. In 0.1 also reject `exp` and `logp` at any depth and reject `"EXP_RANGE"` and `"LOG_DOMAIN"`. The remaining states, common to all three versions, are `"DIV_ZERO"`, `"SQRT_DOMAIN"` and `"EMPTY"`. Operations outside the table, including `log` and `tan`, are always invalid. Validate operation names, arity, types, axes, endpoints and endpoint order in the header. For `calls=1`, `observed` is an array of as many results as there are expressions. Each result is a pair of Q values `[lo,hi]` or a state string as defined below. Require `observed:null` exactly when `calls=0`. Never credit unvisited budget leaves with numerical evaluation.
+
+### Reproducing the operations
+
+Replay a selected leaf only at the recorded `backend` and `precision_bits`. For `arb`, `flint.__version__` and `flint.__FLINT_VERSION__` must also match the respective recorded version strings exactly. For `stdlib`, both version fields must be null and FLINT must not be used. Report any backend, version or precision mismatch or inability to reproduce the calculation. In these cases numerical verification cannot pass. Identical endpoints from another backend do not qualify. Tiling, budget and accounting can be checked independently.
+
+**Endpoint construction.** Neither backend may pass through strings or binary64 during arithmetic. The terms “down” and “up” have the following meanings.
+
+- With `arb`, compute endpoint values at working precision p and apply `lower()` for down or `upper()` for up exactly once. Retain two radius-zero Arb numbers. Convert an input Q by `arb(fmpq)`, taking the lower bound on the left and the upper bound on the right.
+- With `stdlib`, keep Q endpoints. For all operations except `sqrtp`, `exp`, `logp`, `sin`, `cos` and `atan`, down and up use exact rational arithmetic. Never approximate because a denominator is large.
+- For a nonnegative reduced fraction a/b with both a and b perfect squares, both square-root endpoints in `stdlib` are exactly `isqrt(a)/isqrt(b)`. Otherwise set `s = 2^p` and `k = isqrt(⌊a s² / b⌋)`. Use `k/s` for down and `(k+1)/s` for up. Use integer division for the floor and exact fractions elsewhere. The inequality `k² b ≤ a s² < (k+1)² b` guarantees containment. At p = 4, √2 gives [11/8,23/16] and √(1/9) gives [1/3,1/3].
+
+**Exponential and natural logarithm (0.2 and 0.3).** First evaluate the child, propagating a state unchanged. Test its resulting endpoints [a,b], including any rounding from previous operations.
+
+- `exp` gives `"EXP_RANGE"` if a < −1024 or b > 1024. Both limits themselves are allowed. Otherwise use [down(exp(a)), up(exp(b))].
+- `logp` gives `"LOG_DOMAIN"` if a ≤ 0. Otherwise use [down(ln(a)), up(ln(b))]. Never clip a nonpositive input.
+- On `arb`, evaluate `v.exp()` or `v.log()` at working precision p on each radius-zero endpoint v. Apply `lower()` to the left result and `upper()` to the right result exactly once. Do not take a second bound or clamp.
+- On `stdlib`, exp(0) is exactly 1 and ln(1) exactly 0 in both directions. For each other admissible rational endpoint q let f be exp or ln, s = 2^p and k = ⌊s f(q)⌋. Use k/s for down and (k+1)/s for up. This is a mathematical floor, also for negative values. The scaled value is irrational by Lindemann's theorem. A verifier may refine rigorous bounds until this floor is unique. The resulting rational endpoints must agree exactly. A very small positive exponential can have lower bound 0.
+- For example, at p = 4 on `stdlib`, `["exp",["range","-1","1"]]` gives `["5/16","11/4"]` and `["logp",["range","1/2","2"]]` gives `["-3/4","3/4"]`.
+- At p = 4, `["logp",["exp",["q","-1024"]]]` gives `"LOG_DOMAIN"` only on `stdlib`, where the inner interval starts at 0. On `arb` the inner interval stays positive and the result is a finite interval (`["-1280","-832"]` with FLINT 3.6.0). Replacing −1024 by −1025 propagates `"EXP_RANGE"` on both backends.
+
+**Angles in radians (0.3 only).** Propagate a child state unchanged. Use the child's actual interval [a,b] after all previous rounding. For `sin` and `cos`, a < −1024 or b > 1024 gives `"TRIG_RANGE"`. The two limits are inclusive. The principal `atan` accepts all finite inputs and has values between −π/2 and π/2.
+
+For a rational endpoint q, write d(q) and u(q) for down and up for the operation in question.
+
+- On `arb`, apply `v.sin()`, `v.cos()` or `v.atan()` at p bits to the radius-zero endpoint v. Take `lower()` for d and `upper()` for u exactly once in each required direction. Never round again or clamp an endpoint image to [−1,1].
+- On `stdlib`, sin(0) = atan(0) = 0 and cos(0) = 1 exactly in both directions. For every other allowed rational q, let s = 2^p and k = ⌊s f(q)⌋. Use d(q) = k/s and u(q) = (k+1)/s. For nonzero rational q, sin(q) and cos(q) are irrational by Lindemann's theorem. A rational nonzero atan(q) would contradict Lambert's theorem on the tangent of a nonzero rational. Refine rigorous bounds until the floor is unique, including for negative values.
+
+A point input gives [d(a),u(a)]. For a < b, use the following rules. Each extremum replaces only its own bound.
+
+| Function | Lower endpoint | Upper endpoint |
+|---|---|---|
+| `atan` | d(a) | u(b) |
+| `sin` | −1 if [a,b] contains −π/2 + 2kπ for some integer k, else min(d(a),d(b)) | 1 if it contains π/2 + 2kπ, else max(u(a),u(b)) |
+| `cos` | −1 if [a,b] contains π + 2kπ, else min(d(a),d(b)) | 1 if it contains 2kπ, else max(u(a),u(b)) |
+
+**Critical points on both backends.** Use the exact rational values of a and b, including for radius-zero Arb endpoints. The integers j with a ≤ jπ/2 ≤ b run from −⌊−2a/π⌋ to ⌊2b/π⌋ inclusive. A sine minimum and maximum have residues 3 and 1 modulo 4, respectively. A cosine minimum and maximum have residues 2 and 0. A residue r occurs if the first index plus the least nonnegative remainder of (r − first) modulo 4 is at most the last index. At an endpoint q = 0 the floor is exactly 0. In particular a ≤ 0 ≤ b includes the cosine maximum at 0 even at a shared boundary. For q ≠ 0 refine a rigorous enclosure of π until the floor of 2q/π is determined. No nonzero multiple of π/2 equals a rational. A fixed approximation of π or a floating-point comparison cannot decide containment.
+
+An independent implementation can bound π by 16 atan(1/5) − 4 atan(1/239), bounding each alternating series by successive partial sums. If 0 < L < Sπ < H with integer bounds and q = n/d > 0, the floor is determined when `(2*n*S) // (d*H)` and `(2*n*S - 1) // (d*L)` agree. The subtraction uses the strict upper bound on the ratio. For −q the floor is the negative of this integer minus one. The precision needed for this test is independent of p.
+
+**Common order of operations**
+
+- For addition, round the sum of left endpoints down and the sum of right endpoints up. For subtraction, round left minus the other right down and right minus the other left up. For products and quotients, evaluate all four endpoint combinations individually. Use the minimum of the lower bounds and the maximum of the upper bounds. Division by an interval containing zero gives `"DIV_ZERO"`.
+- Negate both endpoints exactly and exchange them. Absolute value uses the minimum and maximum of the endpoint magnitudes with an exact lower bound of 0 when the input contains 0. Square this absolute-value interval by multiplying each endpoint by itself, rounding down on the left and up on the right and clamping the lower bound to at least 0. For square root, a negative lower endpoint gives `"SQRT_DOMAIN"`. Otherwise use the lower bound of the left square root and upper bound of the right square root, clamping the lower bound to at least 0.
+- For `clip`, take the greater left endpoint and lesser right endpoint. Only reversed endpoints give `"EMPTY"`. Keep a single point of contact. For `hull`, take the lesser left endpoint and greater right endpoint. Comparisons and endpoint selection add no rounding.
+- If any child returns a state string, propagate the first state from left to right. Other nonfinite values or arithmetic failures are errors. Convert final endpoints of each expression exactly to Q. State strings provide no evidence of a zero or of absence of solutions.
+- Number the first leaf of the body 0. Recompute in the same order and require exact agreement of every endpoint or state. Report state matches separately from finite interval matches. Report `NOT_EVALUATED` for unvisited leaves. If the versions or precision cannot be reproduced, replay cannot pass.
+
+**Exponential and logarithm replay examples (0.2 and 0.3).** Take a single axis x = [1/2,2] at p = 32. The table gives the exact observed pairs for the first two probes and illustrates why nested operations must use the rounded child. The Arb examples use python-flint 0.9.0 and FLINT 3.6.0.
+
+| Probe | `arb` | `stdlib` |
+|---|---|---|
+| `["exp",["axis",0]]` | `["1770300983/1073741824","495871161/67108864"]` | `["7081203937/4294967296","15867877147/2147483648"]` |
+| `["logp",["axis",0]]` | `["-2977044473/4294967296","2977044473/4294967296"]` | `["-372130559/536870912","372130559/536870912"]` |
+| `["logp",["exp",["axis",0]]]` | `["2147483643/4294967296","1073741825/536870912"]` | `["2147483647/4294967296","8589934593/4294967296"]` |
+| `["exp",["logp",["axis",0]]]` | `["1073741823/2147483648","1073741825/536870912"]` | `["2147483647/4294967296","8589934593/4294967296"]` |
+
+**Angle replay examples (0.3).** Use axis 0 = [1,2], containing π/2. The constant interval [3,4] contains π. The Arb columns use python-flint 0.9.0 and FLINT 3.6.0. Use the indicated p for every child as well as the enclosing operation.
+
+| p | Probe | `arb` | `stdlib` |
+|---:|---|---|---|
+| 4 | `["sin",["axis",0]]` | `["11/16","1"]` | `["13/16","1"]` |
+| 4 | `["cos",["range","3","4"]]` | `["-1","-1/2"]` | `["-1","-5/8"]` |
+| 4 | `["atan",["axis",0]]` | `["3/4","5/4"]` | `["3/4","9/8"]` |
+| 4 | `["cos",["axis",0]]` | `["-15/32","5/8"]` | `["-7/16","9/16"]` |
+| 4 | `["sin",["range","3","4"]]` | `["-7/8","11/64"]` | `["-13/16","3/16"]` |
+| 4 | `["atan",["sin",["axis",0]]]` | `["15/32","7/8"]` | `["5/8","13/16"]` |
+| 32 | `["sin",["axis",0]]` | `["1807045179/2147483648","1"]` | `["451761295/536870912","1"]` |
+| 32 | `["cos",["range","3","4"]]` | `["-1","-701844493/1073741824"]` | `["-1","-1403688987/2147483648"]` |
+| 32 | `["atan",["axis",0]]` | `["3373259425/4294967296","2377583769/2147483648"]` | `["1686629713/2147483648","4755167535/4294967296"]` |
+| 32 | `["cos",["axis",0]]` | `["-893668527/2147483648","2320580735/4294967296"]` | `["-893668527/2147483648","1160290367/2147483648"]` |
+| 32 | `["sin",["range","3","4"]]` | `["-203152623/268435456","2424423279/17179869184"]` | `["-3250441967/4294967296","151526455/1073741824"]` |
+| 32 | `["atan",["sin",["axis",0]]]` | `["3004422581/4294967296","3373259427/4294967296"]` | `["3004422585/4294967296","3373259427/4294967296"]` |
+
+At p = 4 the Arb result of `["sin",["range","1","3/2"]]` is `["11/16","9/8"]`. No point in this interval has sine 1, so retain the outward upper endpoint even though it exceeds 1. Extending the right endpoint to 2 includes π/2 and sets the upper bound to exactly 1 as in the table.
+
+At both precisions and on both backends, `["sin",["q","2048"]]` and `["atan",["cos",["q","-2048"]]]` give `"TRIG_RANGE"`. In contrast, `["cos",["exp",["q","2048"]]]` gives `"EXP_RANGE"`. For `add` with `sin(2048)` on the left and `logp(0)` on the right, the result is `"TRIG_RANGE"`. Reversing the children gives `"LOG_DOMAIN"`.
+
+**Scope of verification.** Tiling, budget and totals can be checked with rational arithmetic alone. `INTERVAL_MATCH` means the recomputed interval for a registered expression matches the recorded interval. Replay does not rerun the classifier. If two leaves exchange decisions without changing the totals or breakdown, updating the ledger hash in `CLAIMS.md` can make the edited pair pass replay of every leaf. To detect such edits, compare the SHA-256 of `ledger.jsonl` with the digest published independently for that run, for example on Zenodo. Check the derivation of a count and the truth of exclusions separately. Report checks of totals separately from the replay selection and its results.
+
+## 8. Complete example
+
+Consider the zero of a linear function. Of six calls, three split internal nodes and three visit terminal leaves. The rightmost box remains unvisited. Together leaves 0 and 1 have leaf fraction 1/2 and volume fraction 3/4.
+
+**ledger.jsonl**
+
+```jsonl
+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.2","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
+{"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"]]}
+{"type":"leaf","path":[[0,1],[0,0]],"box":[["1/2","3/4"]],"decision":"NO_SOLUTION","label":null,"reason_code":"NO_SOLUTION","calls":1,"observed":[["1/8","3/8"]]}
+{"type":"leaf","path":[[0,1],[0,1],[0,0]],"box":[["3/4","7/8"]],"decision":"EXCLUDED","label":null,"reason_code":"X_BAND","calls":1,"observed":[["3/8","1/2"]]}
+{"type":"leaf","path":[[0,1],[0,1],[0,1]],"box":[["7/8","1"]],"decision":"UNDECIDED","label":null,"reason_code":"BUDGET","calls":0,"observed":null}
+```
+
+**CLAIMS.md**
+
+```markdown
+# GeoEnclosure 0.3
+
+    problem = 一次式の零
+    formula = F(x) = x - 3/8
+    axis 0 = x [0,1]
+    claim = 対象とする各区間で F の零の個数を数える。
+    boundaries = 左閉右開、全体の右端だけ含む。
+    singularities = なし
+    excluded X_BAND = 3/4 <= x < 7/8 ・ 比較の対象から帯を外す。
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 6 / 6
+    limits = なし
+    backend = arb
+    ledger_sha256 = cf68da97b1bd4d32691b5064940ab5ce2420604f2d8dda3d41e54981f9f2c52c
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 2 | 1/2 | 3/4 | 3/4 |
+| 除外 excluded | 1 | 1/4 | 1/8 | 1/8 |
+| 未決 undecided | 1 | 1/4 | 1/8 | 1/8 |
+| 全体 total | 4 | 1 | 1 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 1 1/2 1/2 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 1 1/4 1/4 -
+    除外 excluded EXCLUDED X_BAND 1 1/8 1/8 -
+    未決 undecided UNDECIDED BUDGET 1 1/8 1/8 -
+```
+
+**Separate standard-library example.** Replace only `"backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0"` in the JSONL header above by `"backend":"stdlib","python_flint_version":null,"flint_version":null`. Since this example uses only subtraction of dyadic rationals, the four leaf lines are unchanged. The two affected summary lines contain `backend = stdlib` and `ledger_sha256 = 09613510797ce01a1c8b723866fc0a2abce118f140cbc0602eb68c89863ad488`. Verify each ledger on its own backend.
+
+**Legacy test vectors.** For either backend set the format and package version to the matching pair in §3. With package 0.3.0 or 0.3.1 the format and title remain unchanged. Keep the four leaf lines identical. In the summary change the title and ledger hash to those of the selected version.
+
+| Backend | SHA-256 of 0.3 with package 0.3.1 |
+|---|---|
+| `arb` | `1d489abd357e146db94f6a3d9c2cafb250608f8177f1c311d96ab29ac9340b41` |
+| `stdlib` | `f08523991a5e3cabb1a470fd8c36e60b70b4158eaf3a089b5eef3eb4532230b9` |
+
+| Backend | SHA-256 of 0.3 with package 0.3.0 |
+|---|---|
+| `arb` | `93c9ce5e0a123cf85185873d1db556440ef0cfeac4955d3daa980dcbca01ded3` |
+| `stdlib` | `c32b7550674599607952023abdad01442daac2a960ca8cc532c4ac55e080e07a` |
+
+| Backend | SHA-256 of 0.2 `ledger.jsonl` |
+|---|---|
+| `arb` | `1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07` |
+| `stdlib` | `7cabed49037eca614688dadf5e3c53bd22e4f96075651e44276d651d10ba07f8` |
+
+| Backend | SHA-256 of 0.1 `ledger.jsonl` |
+|---|---|
+| `arb` | `15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5` |
+| `stdlib` | `8f22229c256e72475b633cbb6113fac52807f2ba7dab40526b7eb8a13dca1461` |
+
+An independent verifier must distinguish the following counterexamples. They remain invalid after recomputing the hash.
+
+| Modification | Reason to reject |
+|---|---|
+| Pair `geoenclosure/0.1` with `0.2.0` or the 0.2 title | The identifiers in §3 must agree |
+| Wrap an axis in `exp` or `logp` in a 0.1 probe | Reject before replay even for an unvisited leaf |
+| Use `"LOG_DOMAIN"` or `"EXP_RANGE"` in a 0.1 leaf | These states first appear in 0.2 |
+| Nest `sin`, `cos` or `atan` in any 0.1 or 0.2 probe, even after a failing left child | Reject the header before replay |
+| Put `"TRIG_RANGE"` in a 0.1 or 0.2 leaf | This state first appears in 0.3 |
+| Use a 0.3 title or package version in 0.2 | The identifiers in §3 must agree |
+| Replace the final digit of `"precision_bits":128` with fullwidth ８ | JSON integer digits must all be ASCII |
+| Delete `excluded` or set it to an empty array | No valid prior declaration |
+| Delete `limits` or set it to an empty string | Even an absence of inner limits requires `"なし"` |
+| Change `backend` to `"stdlib"` while retaining FLINT version strings | Both versions must be null |
+| Replace `X_BAND` by undeclared `X_OTHER` only in a leaf | No prior declaration of that exclusion |
+| Replace leaf 3 with a copy of leaf 2 | The volume sum agrees but one path is duplicated and another is missing |
+| Change `calls` on leaf 3 to 1 | The budget and reason no longer agree |
+| Subtract `NO_SOLUTION` from claimed and add it to excluded | The three categories still sum correctly but disagree with recomputation from decisions |
+| Change only the upper endpoint of the observation on leaf 1 to `"1/2"` | Tiling alone cannot detect this. Replaying leaf 1 detects the mismatch. |
+
+If only the `CLAIMS.md` title disagrees with the ledger format, `check.verify` rejects the pair with the general message `CLAIMS.md: summary or ledger SHA-256 mismatch`.

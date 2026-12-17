@@ -1,0 +1,704 @@
+Python 3.10.22 / source / --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests) ... ok
+test_budget_order (__main__.Tests) ... ok
+test_contact_and_pivot (__main__.Tests) ... ok
+test_equal_volume_duplicate (__main__.Tests) ... ok
+test_exact_negation_across_precisions (__main__.Tests) ... ok
+test_exact_zero (__main__.Tests) ... ok
+test_exp_log_close_to_grid (__main__.Tests) ... ok
+test_exp_log_exact (__main__.Tests) ... ok
+test_exp_log_grammar (__main__.Tests) ... ok
+test_exp_log_limits (__main__.Tests) ... ok
+test_exp_log_monotone (__main__.Tests) ... ok
+test_exp_log_replay (__main__.Tests) ... ok
+test_interval_corners (__main__.Tests) ... ok
+test_json_duplicate_key (__main__.Tests) ... ok
+test_json_exponent (__main__.Tests) ... ok
+test_json_negative_zero (__main__.Tests) ... ok
+test_json_nonfinite (__main__.Tests) ... ok
+test_json_unpaired_surrogate (__main__.Tests) ... ok
+test_last_call_split (__main__.Tests) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests) ... ok
+test_legacy_replay (__main__.Tests) ... ok
+test_missing_header_stops (__main__.Tests) ... ok
+test_missing_leaf (__main__.Tests) ... ok
+test_precision_and_sqrt (__main__.Tests) ... ok
+test_probe_validation_and_freezing (__main__.Tests) ... ok
+test_rationals (__main__.Tests) ... ok
+test_raw_hash_and_whitespace (__main__.Tests) ... ok
+test_replay_mismatch (__main__.Tests) ... ok
+test_section_8 (__main__.Tests) ... ok
+test_split_after_budget (__main__.Tests) ... ok
+test_state_and_interval_replay (__main__.Tests) ... ok
+test_strict_fields (__main__.Tests) ... ok
+test_summary_tamper (__main__.Tests) ... ok
+test_tiling (__main__.Tests) ... ok
+test_unique_and_no_root (__main__.Tests) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests) ... ok
+test_user_errors_propagate (__main__.Tests) ... ok
+test_version_mismatch (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.140s
+
+OK
+FAILURES 0
+
+Python 3.10.22 / source / --backend arb
+BACKEND arb
+test_backend_mismatch (__main__.Tests) ... ok
+test_budget_order (__main__.Tests) ... ok
+test_contact_and_pivot (__main__.Tests) ... ok
+test_equal_volume_duplicate (__main__.Tests) ... ok
+test_exact_negation_across_precisions (__main__.Tests) ... ok
+test_exact_zero (__main__.Tests) ... ok
+test_exp_log_close_to_grid (__main__.Tests) ... ok
+test_exp_log_exact (__main__.Tests) ... ok
+test_exp_log_grammar (__main__.Tests) ... ok
+test_exp_log_limits (__main__.Tests) ... ok
+test_exp_log_monotone (__main__.Tests) ... ok
+test_exp_log_replay (__main__.Tests) ... ok
+test_interval_corners (__main__.Tests) ... ok
+test_json_duplicate_key (__main__.Tests) ... ok
+test_json_exponent (__main__.Tests) ... ok
+test_json_negative_zero (__main__.Tests) ... ok
+test_json_nonfinite (__main__.Tests) ... ok
+test_json_unpaired_surrogate (__main__.Tests) ... ok
+test_last_call_split (__main__.Tests) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests) ... ok
+test_legacy_replay (__main__.Tests) ... ok
+test_missing_header_stops (__main__.Tests) ... ok
+test_missing_leaf (__main__.Tests) ... ok
+test_precision_and_sqrt (__main__.Tests) ... ok
+test_probe_validation_and_freezing (__main__.Tests) ... ok
+test_rationals (__main__.Tests) ... ok
+test_raw_hash_and_whitespace (__main__.Tests) ... ok
+test_replay_mismatch (__main__.Tests) ... ok
+test_section_8 (__main__.Tests) ... ok
+test_split_after_budget (__main__.Tests) ... ok
+test_state_and_interval_replay (__main__.Tests) ... ok
+test_strict_fields (__main__.Tests) ... ok
+test_summary_tamper (__main__.Tests) ... ok
+test_tiling (__main__.Tests) ... ok
+test_unique_and_no_root (__main__.Tests) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests) ... ok
+test_user_errors_propagate (__main__.Tests) ... ok
+test_version_mismatch (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.131s
+
+OK
+FAILURES 0
+
+Python 3.11.18 / source / --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.113s
+
+OK
+FAILURES 0
+
+Python 3.11.18 / source / --backend arb
+BACKEND arb
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.106s
+
+OK
+FAILURES 0
+
+Python 3.12.16 / source / --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.093s
+
+OK
+FAILURES 0
+
+Python 3.12.16 / source / --backend arb
+BACKEND arb
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.106s
+
+OK
+FAILURES 0
+
+Python 3.13.5 / source / --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.121s
+
+OK
+FAILURES 0
+
+Python 3.13.5 / source / --backend arb
+BACKEND arb
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.108s
+
+OK
+FAILURES 0
+
+Python 3.10.22 / zip / --backend auto
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests) ... ok
+test_budget_order (__main__.Tests) ... ok
+test_contact_and_pivot (__main__.Tests) ... ok
+test_equal_volume_duplicate (__main__.Tests) ... ok
+test_exact_negation_across_precisions (__main__.Tests) ... ok
+test_exact_zero (__main__.Tests) ... ok
+test_exp_log_close_to_grid (__main__.Tests) ... ok
+test_exp_log_exact (__main__.Tests) ... ok
+test_exp_log_grammar (__main__.Tests) ... ok
+test_exp_log_limits (__main__.Tests) ... ok
+test_exp_log_monotone (__main__.Tests) ... ok
+test_exp_log_replay (__main__.Tests) ... ok
+test_interval_corners (__main__.Tests) ... ok
+test_json_duplicate_key (__main__.Tests) ... ok
+test_json_exponent (__main__.Tests) ... ok
+test_json_negative_zero (__main__.Tests) ... ok
+test_json_nonfinite (__main__.Tests) ... ok
+test_json_unpaired_surrogate (__main__.Tests) ... ok
+test_last_call_split (__main__.Tests) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests) ... ok
+test_legacy_replay (__main__.Tests) ... ok
+test_missing_header_stops (__main__.Tests) ... ok
+test_missing_leaf (__main__.Tests) ... ok
+test_precision_and_sqrt (__main__.Tests) ... ok
+test_probe_validation_and_freezing (__main__.Tests) ... ok
+test_rationals (__main__.Tests) ... ok
+test_raw_hash_and_whitespace (__main__.Tests) ... ok
+test_replay_mismatch (__main__.Tests) ... ok
+test_section_8 (__main__.Tests) ... ok
+test_split_after_budget (__main__.Tests) ... ok
+test_state_and_interval_replay (__main__.Tests) ... ok
+test_strict_fields (__main__.Tests) ... ok
+test_summary_tamper (__main__.Tests) ... ok
+test_tiling (__main__.Tests) ... ok
+test_unique_and_no_root (__main__.Tests) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests) ... ok
+test_user_errors_propagate (__main__.Tests) ... ok
+test_version_mismatch (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.130s
+
+OK
+FAILURES 0
+
+Python 3.11.18 / zip / --backend auto
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.100s
+
+OK
+FAILURES 0
+
+Python 3.12.16 / zip / --backend auto
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.109s
+
+OK
+FAILURES 0
+
+Python 3.13.5 / zip / --backend auto
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.098s
+
+OK
+FAILURES 0
+
+Python 3.13.5 / zip / --backend arb
+BACKEND arb
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.112s
+
+OK
+FAILURES 0
+
+Python 3.13.5 / wheel / --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.105s
+
+OK
+FAILURES 0
+
+Python 3.13.5 / wheel / --backend arb
+BACKEND arb
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.108s
+
+OK
+FAILURES 0
