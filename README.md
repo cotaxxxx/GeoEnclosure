@@ -3,9 +3,13 @@
 **Decide What to Measure. Enclose Values. Read Signs.**  
 **何を測るか決める。値を包む。符号を読む。**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24421364.svg)](https://doi.org/10.5281/zenodo.24421364)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24421364.svg)](https://doi.org/10.5281/zenodo.24421364) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25378300.svg)](https://doi.org/10.5281/zenodo.25378300)
 
 **Zenodo：** 研究ノート v1.0（日本語が正本、英訳）、基準 v1.1、GeoEncloseReader 0.6.0 を一つの登録として公開（2026-11-22）。DOI [10.5281/zenodo.24421364](https://doi.org/10.5281/zenodo.24421364)。引用はこの DOI でお願いします。
+
+**GeoEnclosure 1.0（2026-12-18）：** 研究ノート、実例 5 題、実験数学 5 系列 13 本、研究 2 本をまとめた総覧（英語が正本、日本語版を添付）と、GeoEnclosure software 1.0（ソフト部品、版番号 0.3.2、タグ `software-1.0`）を一つの登録として公開。DOI [10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)。ソフトを使ったときは、この DOI で引用をお願いします。
+
+> Furuta, K. (2026). *GeoEnclosure 1.0 Compendium: Decide What to Measure, Enclose the Values, Read the Signs — A Research Note, Five Worked Examples, Five Series of Experiments, Two Research Papers and a Software Package* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25378300
 
 > Furuta, K. (2026). *GeoEnclosure: A Methodology of Interval Enclosure and Sign Determination Based on Problem Structure* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.24421364
 

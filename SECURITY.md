@@ -11,7 +11,7 @@ This policy covers the GeoEnclosure package under `package/` (version 0.3.2, pub
 
 ## Canonical source
 
-- The canonical source is the Zenodo record of the GeoEnclosure 1.0 compendium, which carries GeoEnclosure software 1.0 (`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`, SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`, 275,411 bytes), and in this repository the commit tagged `software-1.0`. The package has no DOI of its own; the related GeoEnclosure main record is DOI [10.5281/zenodo.24421364](https://doi.org/10.5281/zenodo.24421364).
+- The canonical source is the Zenodo record of the GeoEnclosure 1.0 compendium (DOI [10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)), which carries GeoEnclosure software 1.0 (`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`, SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`, 275,411 bytes), and in this repository the commit tagged `software-1.0`. The package has no DOI of its own; the related GeoEnclosure main record is DOI [10.5281/zenodo.24421364](https://doi.org/10.5281/zenodo.24421364).
 - Modified or redistributed copies (other mirrors, repackaged ZIPs or wheels, forks) have not been confirmed by the author. Compare the SHA-256 of what you hold with the hash on the Zenodo record before relying on it.
 
 ## What the package does and does not do
