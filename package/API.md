@@ -209,13 +209,13 @@ Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `Value
 - Join neighbouring open pieces into one window. If every joined piece has the same strict sign of dp, decide the window from the signs of p at its outer endpoints as above. This counts a root that moves across a split point as the parameters vary.
 - `tighten` halves each window up to that many times while p keeps strict opposite signs at its endpoints. It stops early at a point where the sign of p is not strict.
 - Each call of p or dp counts as one evaluation, including tightening. Running out during tightening keeps the result complete.
-- Raise `ValueError` if strict signs of p and dp contradict each other, because at least one enclosure is wrong. Raise `TypeError` if p or dp returns a non-`Interval`. Wrong argument types and values raise as in §2.
+- Raise `ValueError` when opposite strict signs of p at the ends of a monotone stretch contradict the strict sign of dp there, because at least one enclosure is wrong. This is a limited consistency check, not a validation of the caller's enclosures: a stretch that p's own sign already excludes never evaluates dp. Raise `TypeError` if p or dp returns a non-`Interval`. Wrong argument types and values raise as in §2.
 
 `Roots1D` has `complete: bool`, `windows: tuple[RootWindow, ...]`, `reason` and `evals: int`. `RootWindow` has exact rationals `lo < hi` and `slope`, `Sign.POS` or `Sign.NEG`, the sign of dp on the window. Windows are in increasing order. Their open interiors are disjoint, and neighbouring windows may share an endpoint, where p is nonzero.
 
 - **Complete.** For every parameter value, each window holds exactly one simple root in its open interior, p is nonzero at both endpoints of every window, and [lo, hi] holds no other root. `reason` is `None`.
-- **Incomplete.** `windows` is empty and nothing is claimed. `reason` is a ledger §4 code: `DEPTH` when a piece without a strict sign of dp reached the depth limit, `SIGN` when joined pieces have different signs of dp or a sign of p at a window endpoint contains zero (including a root at `lo` or `hi`), and `INNER_LIMIT` when `max_evals` ran out. Return `UNDECIDED` with this code, or split the box, in `classify`.
-- Double roots and tangencies never give a complete result. `isolate` runs outside the ledger's budget. State `max_depth` and `max_evals` in the header's `limits`.
+- **Incomplete.** `windows` is empty and nothing is claimed. `reason` is a ledger §4 code naming why the procedure stopped, not what kind of root is present: `DEPTH` when a piece without a strict sign of dp reached the depth limit, `SIGN` when joined pieces have different signs of dp or a sign of p at a window endpoint contains zero (including a root at `lo` or `hi`), and `INNER_LIMIT` when `max_evals` ran out. Return `UNDECIDED` with this code, or split the box, in `classify`.
+- For example, the double root of x² at the left end of [0, 1] gives `DEPTH`, because no piece around it has a strict sign of dp. Double roots and tangencies never give a complete result. `isolate` runs outside the ledger's budget. State `max_depth` and `max_evals` in the header's `limits`.
 
 ## Self-tests and acceptance scope
 

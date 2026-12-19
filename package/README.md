@@ -294,7 +294,7 @@ The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a7176
 
 ## Obtaining and checking a copy
 
-The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. Until the package has a separate release DOI, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `0.4.0` alone cannot distinguish builds.
+The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. Package 0.3.2 is published as GeoEnclosure software 1.0 in the GeoEnclosure 1.0 record ([doi:10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)). Package 0.4.0 has no release DOI yet. Until it does, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `0.4.0` alone cannot distinguish builds.
 
 For a published release, use the DOI of the specific version and keep a copy of the SHA-256 from its Zenodo record. [Zenodo permits limited corrections](https://help.zenodo.org/docs/deposit/manage-files/#modify-files-after-publication). If the digests differ, stop and check the source. A match indicates the same bytes as the reference file. It cannot establish authorship or correctness.
 

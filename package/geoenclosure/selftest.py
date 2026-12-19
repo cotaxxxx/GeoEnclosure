@@ -182,12 +182,13 @@ _CURRENT = f'"{__version__}"'.encode()
 
 def _as_032(data):
     """Ledger digests are pinned to the 0.3.2 bytes. A current ledger may differ only
-    in the header's package_version, so map it back before comparing digests."""
-    if _CURRENT == b'"0.3.2"':
-        return data
-    if data.count(_CURRENT) != 1:
-        raise AssertionError("expected one package_version string")
-    return data.replace(_CURRENT, b'"0.3.2"', 1)
+    in the package_version field of its first line, so map that field back before
+    comparing digests. No other byte changes."""
+    old, new = b'"package_version":' + _CURRENT, b'"package_version":"0.3.2"'
+    header, sep, body = data.partition(b"\n")
+    if header.count(old) != 1:
+        raise AssertionError("expected one package_version field in the first line")
+    return header.replace(old, new, 1) + sep + body
 
 
 # Complete §8 ledgers in package order (0.1.0, 0.2.0, 0.3.0, 0.3.1, 0.3.2).
@@ -803,6 +804,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(en.powi(en.interval(-3, -2), 3).bounds(), (-27, -8))
         lo, hi = en.powi(en.point("1/3"), 5).bounds()
         self.assertTrue(lo <= self.Q(1, 243) <= hi)
+        lo, hi = en.powi(en.point("-1/3"), 3).bounds()
+        self.assertTrue(lo <= self.Q(-1, 27) <= hi < 0)
         for bad in (-1, en.POWI_MAX + 1, 10**12):
             with self.assertRaises(ValueError):
                 en.powi(x, bad)
@@ -868,6 +871,11 @@ class Tests(unittest.TestCase):
         (a, b), (c, d) = ((w.lo, w.hi) for w in two.windows)
         self.assertEqual([w.slope for w in two.windows], [Sign.NEG, Sign.POS])
         self.assertTrue(a < Q(1, 3) < b <= c < Q(2, 3) < d)
+        # Tightening stops at a midpoint where p is exactly 0; the window stays valid.
+        r = roots1d.isolate(0, 1, lambda x: x - en.point("1/2"), one, max_depth=4,
+                            max_evals=100, tighten=3)
+        self.assertEqual((r.complete, r.windows, r.evals),
+                         (True, (roots1d.RootWindow(Q(0), Q(1), Sign.POS),), 5))
         none = roots1d.isolate("-1/2", "1/2", lambda x: x + en.point(1), one,
                                max_depth=4, max_evals=10)
         self.assertEqual((none.complete, none.windows, none.evals), (True, (), 1))
@@ -893,6 +901,13 @@ class Tests(unittest.TestCase):
         r = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
                             lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=3)
         self.assertEqual((r.complete, r.windows, r.reason, r.evals), (False, (), "INNER_LIMIT", 3))
+        zero = roots1d.isolate(0, 1, lambda x: en.point(0), lambda x: en.point(0),
+                               max_depth=3, max_evals=100)
+        self.assertEqual((zero.complete, zero.windows, zero.reason), (False, (), "DEPTH"))
+        half = en.point("1/2")
+        triple = roots1d.isolate(0, 1, lambda x: en.powi(x - half, 3),
+                                 lambda x: en.point(3) * en.sq(x - half), max_depth=6, max_evals=1000)
+        self.assertEqual((triple.complete, triple.windows, triple.reason), (False, (), "DEPTH"))
         top = roots1d.isolate(0, 1, lambda x: x - en.point(1), one, max_depth=3, max_evals=100)
         self.assertEqual((top.complete, top.windows, top.reason), (False, (), "SIGN"))
         flat = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
