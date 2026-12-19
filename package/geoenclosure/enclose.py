@@ -142,13 +142,18 @@ def sq(x):
         return _nonnegative(result)
 
 
+POWI_MAX = 1024
+
+
 def powi(x, n):
-    """Enclose x**n for a built-in integer n >= 0 from the endpoints (added in 0.4.0).
+    """Enclose x**n for a built-in integer 0 <= n <= 1024 from the endpoints (added in 0.4.0).
 
     Odd n is monotone. Even n uses |x|, so an interval containing 0 starts at 0.
+    The bound on n keeps exact powers and Arb conversions within reach.
     """
     typed(x, Interval, "x")
     integer(n, "n")
+    require(n <= POWI_MAX, f"n: maximum {POWI_MAX}")
     with work(x.backend):
         if n == 0:
             return point(1)
@@ -170,6 +175,8 @@ def horner(coefficients, x):
     require(terms, "no coefficients")
     with work(x.backend):
         terms = [c if isinstance(c, Interval) else point(c) for c in terms]
+        for c in terms:
+            x._same(c)
         result = terms[-1]
         for c in reversed(terms[:-1]):
             result = result * x + c

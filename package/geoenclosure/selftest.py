@@ -162,6 +162,21 @@ _REGISTERED = {
                "73eae3dafb746bb73c665552f851b2042fcfcfb3e41f53853680a093cbe4dcbe"),
 }
 
+_REGISTERED_032 = {
+    # The ten pinned 0.3.2 header digests (prereg/v032_selftests.jsonl). Each
+    # current header must equal its 0.3.2 counterpart apart from package_version.
+    "arb": ("7f2c06c631ac45c5f18217b848c99f61b06213c48f59d7ef6e5dee89f86c8b9c",
+            "405452914775acedd7ca908719fc294281957bbf7aa7c28f1cd2a95fda921136",
+            "1a46c23ca7e8c1b700416f7f8c369385015df9da2a74206fa8733755caaded2f",
+            "9984c0d5e291cf2f89e9788abbea15991ceefaba34f305935a4f12f5e77b76b0",
+            "31686eaa49a3bf76f4ce9370645a9cdd220066ea59ea208ed2b68c3f3d778528"),
+    "stdlib": ("ddac69dc99af82a8dc2f07c951862057f70c683a769da563da0ad337d374c444",
+               "541232094790508a2f2cb38af0d3656c3c92d48765af42c328a67e46970cdc20",
+               "2cee72afcfc224e7d20551e8050079438f2ef78b9c121fac6cee967a561bff3c",
+               "62822e0d3d5b6f67f23275c82adc56c5d8c2469329c5c830e831ad1387e18ce0",
+               "6ac41ac2c5650ada531ed80bd43c6dc19c0426eb10e447d72a6dde437378894e"),
+}
+
 _CURRENT = f'"{__version__}"'.encode()
 
 
@@ -227,8 +242,10 @@ class Tests(unittest.TestCase):
         self.reference = self.h.flint_version in (None, "3.6.0")
         if self.reference:
             fixtures = (self.h, self.p, self.e, *self.angles)
-            for h, digest in zip(fixtures, _REGISTERED[self.backend], strict=True):
+            for h, digest, old in zip(fixtures, _REGISTERED[self.backend],
+                                      _REGISTERED_032[self.backend], strict=True):
                 self.assertEqual(sha256(ledger.header_bytes(h)).hexdigest(), digest)
+                self.assertEqual(sha256(_as_032(ledger.header_bytes(h))).hexdigest(), old)
         context = en.precision(128, backend=self.backend)
         context.__enter__()
         self.addCleanup(context.__exit__, None, None, None)
@@ -786,8 +803,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(en.powi(en.interval(-3, -2), 3).bounds(), (-27, -8))
         lo, hi = en.powi(en.point("1/3"), 5).bounds()
         self.assertTrue(lo <= self.Q(1, 243) <= hi)
-        with self.assertRaises(ValueError):
-            en.powi(x, -1)
+        for bad in (-1, en.POWI_MAX + 1, 10**12):
+            with self.assertRaises(ValueError):
+                en.powi(x, bad)
+        self.assertEqual(en.powi(en.point(-1), en.POWI_MAX).bounds(), (1, 1))
         for bad in (True, 2.0):
             with self.assertRaises(TypeError):
                 en.powi(x, bad)
@@ -807,6 +826,12 @@ class Tests(unittest.TestCase):
         for bad in ([0.5], [True], "12"):
             with self.assertRaises(TypeError):
                 en.horner(bad, en.point(1))
+        if self.backend == "arb":
+            with en.precision(backend="stdlib"):
+                other = en.interval(1, 2)
+            for coefficients in ([other], [1, other]):
+                with self.assertRaisesRegex(ValueError, "mixed backends"):
+                    en.horner(coefficients, en.interval(0, 1))
 
     def test_roots1d_moving_root(self):
         # The root c moves across the split point 1/2. No single piece holds it;
@@ -868,12 +893,35 @@ class Tests(unittest.TestCase):
         r = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
                             lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=3)
         self.assertEqual((r.complete, r.windows, r.reason, r.evals), (False, (), "INNER_LIMIT", 3))
+        top = roots1d.isolate(0, 1, lambda x: x - en.point(1), one, max_depth=3, max_evals=100)
+        self.assertEqual((top.complete, top.windows, top.reason), (False, (), "SIGN"))
+        flat = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
+                               lambda x: en.horner([-1, 2], x), max_depth=0, max_evals=100)
+        self.assertEqual((flat.complete, flat.reason, flat.evals), (False, "DEPTH", 2))
+        c = en.interval("499/1000", "501/1000")
+
+        def wide(x):
+            lo, hi = x.bounds()
+            return en.interval(-1, 2) if hi - lo > Q(1, 4) else en.point(1)
+
+        # 16 evaluations reach the join; the join needs two more.
+        r = roots1d.isolate(0, 1, lambda x: x - c, wide, max_depth=6, max_evals=17)
+        self.assertEqual((r.complete, r.windows, r.reason, r.evals), (False, (), "INNER_LIMIT", 17))
 
     def test_roots1d_errors(self):
         p = lambda x: x - en.point("1/2")
         one = lambda x: en.point(1)
         with self.assertRaisesRegex(ValueError, "inconsistent"):
             roots1d.isolate(0, 1, p, lambda x: en.point(-1), max_depth=2, max_evals=10)
+        c = en.interval("499/1000", "501/1000")
+
+        def wrong(x):
+            lo, hi = x.bounds()
+            return en.interval(-1, 2) if hi - lo > self.Q(1, 4) else en.point(-1)
+
+        # The contradiction shows only when the two open pieces beside 1/2 are joined.
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            roots1d.isolate(0, 1, lambda x: x - c, wrong, max_depth=6, max_evals=100)
         for kwargs, error in (({"lo": 0.0}, TypeError), ({"lo": 1}, ValueError),
                               ({"max_depth": True}, TypeError), ({"max_evals": 0}, ValueError),
                               ({"tighten": -1}, ValueError), ({"p": lambda x: 0}, TypeError),

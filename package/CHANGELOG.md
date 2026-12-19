@@ -7,9 +7,10 @@ Versions follow the `package_version` field written to each ledger header. The "
 - Written by Claude (audit) on the Judge's ruling of 2026-12-19, from weaknesses that AI builders hit in experiment 6-1 and in the local-model trials (fix log items 1, 3 and 7). Not yet published.
 - New module `roots1d`: `isolate(lo, hi, p, dp, *, max_depth, max_evals, tighten=0)` returns root windows of a one-variable function with interval parameters, joining neighbouring open pieces so that a root moving across a split point can still be counted. Only a complete result claims anything.
 - `Interval.midpoint()` returns the exact rational midpoint of the stored endpoints, matching `Box.midpoint()`.
-- `enclose.powi(x, n)` encloses integer powers from the endpoints, and `enclose.horner(coefficients, x)` evaluates a polynomial with Interval or rational coefficients by Horner's rule.
+- `enclose.powi(x, n)` encloses integer powers 0 ≤ n ≤ 1024 from the endpoints, and `enclose.horner(coefficients, x)` evaluates a polynomial with Interval or rational coefficients of the same backend by Horner's rule.
 - Unchanged: every existing call, the ledger format and the bytes of records apart from `package_version`.
-- Self-test: 68 tests. The ten self-test headers are `prereg/v040_selftests.jsonl` (the 0.3.2 headers with `package_version` 0.4.0). Ledger digests stay pinned to the 0.3.2 bytes.
+- Self-test: 68 tests. The ten self-test headers are `prereg/v040_selftests.jsonl` (the 0.3.2 headers with `package_version` 0.4.0); the self-test also checks each against its pinned 0.3.2 digest after mapping `package_version` back. Ledger digests stay pinned to the 0.3.2 bytes.
+- An outside review by Claude Code (2026-12-19) found no soundness problem. Its five findings were fixed before release: a bound on `n` in `powi` (Arb crashed the interpreter for n = 10¹²), a backend check on single `horner` coefficients, the header-relation test, the C¹ assumption in API.md §8, and the API.md byline. It also listed untested paths in `roots1d`, now covered by tests.
 - Ledger format: writes `geoenclosure/0.3`; reads `/0.1`, `/0.2` and `/0.3` under their original rules, accepting `package_version` 0.3.0, 0.3.1, 0.3.2 and 0.4.0 for `/0.3`.
 
 ## 0.3.2 (2026-12-15) — published as GeoEnclosure software 1.0
