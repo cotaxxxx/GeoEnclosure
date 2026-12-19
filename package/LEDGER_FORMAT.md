@@ -32,17 +32,18 @@ A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file conta
 
 ## 3. Header
 
-Package 0.3.2 writes only format 0.3 with its own package version. A reader must accept all five pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
+Package 0.4.0 writes only format 0.3 with its own package version. A reader must accept all six pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
 
 | `format` | `package_version` | First line of `CLAIMS.md` |
 |---|---|---|
+| `geoenclosure/0.3` | `0.4.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.2` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.1` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.2` | `0.2.0` | `# GeoEnclosure 0.2` |
 | `geoenclosure/0.1` | `0.1.0` | `# GeoEnclosure 0.1` |
 
-The following line specifies the 0.3 header shape. Section 8 follows the same example through the last leaf.
+The examples in this document were written by package 0.3.2. A 0.4.0 record of the same run differs only in `package_version`. The following line specifies the 0.3 header shape. Section 8 follows the same example through the last leaf.
 
 ```json
 {"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.2","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}

@@ -1,6 +1,16 @@
 # Changelog
 
-Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
+Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
+
+## 0.4.0 (2026-12-19) — candidate for GeoEnclosure software 1.1
+
+- Written by Claude (audit) on the Judge's ruling of 2026-12-19, from weaknesses that AI builders hit in experiment 6-1 and in the local-model trials (fix log items 1, 3 and 7). Not yet published.
+- New module `roots1d`: `isolate(lo, hi, p, dp, *, max_depth, max_evals, tighten=0)` returns root windows of a one-variable function with interval parameters, joining neighbouring open pieces so that a root moving across a split point can still be counted. Only a complete result claims anything.
+- `Interval.midpoint()` returns the exact rational midpoint of the stored endpoints, matching `Box.midpoint()`.
+- `enclose.powi(x, n)` encloses integer powers from the endpoints, and `enclose.horner(coefficients, x)` evaluates a polynomial with Interval or rational coefficients by Horner's rule.
+- Unchanged: every existing call, the ledger format and the bytes of records apart from `package_version`.
+- Self-test: 68 tests. The ten self-test headers are `prereg/v040_selftests.jsonl` (the 0.3.2 headers with `package_version` 0.4.0). Ledger digests stay pinned to the 0.3.2 bytes.
+- Ledger format: writes `geoenclosure/0.3`; reads `/0.1`, `/0.2` and `/0.3` under their original rules, accepting `package_version` 0.3.0, 0.3.1, 0.3.2 and 0.4.0 for `/0.3`.
 
 ## 0.3.2 (2026-12-15) — published as GeoEnclosure software 1.0
 

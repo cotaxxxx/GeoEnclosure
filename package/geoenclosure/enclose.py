@@ -5,14 +5,14 @@ from fractions import Fraction
 from math import isqrt
 from operator import mul, truediv
 
-from ._core import (bits, flint_module, normalize_fraction_fields, precision,
-                    rational, require, select, typed, work)
+from ._core import (bits, flint_module, integer, normalize_fraction_fields, precision,
+                    rational, require, select, sequence, typed, work)
 from ._transcendental import exp_bounds, log_bounds
 from ._trig import atan_bounds, circular_bounds, extrema
 from .box import Box
 
 __all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box",
-           "sq", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
+           "sq", "powi", "horner", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
 
 
 def _finite(x):
@@ -59,6 +59,11 @@ class Interval:
         if self.backend == "arb":
             return self.lo.fmpq(), self.hi.fmpq()
         return self.lo, self.hi
+
+    def midpoint(self):
+        """Exact rational midpoint of the stored endpoints (added in 0.4.0)."""
+        lo, hi = self.bounds()
+        return (lo + hi) / 2
 
     def _same(self, y):
         require(self.backend == typed(y, Interval, "operand").backend, "mixed backends")
@@ -135,6 +140,40 @@ def sq(x):
     with work(a.backend):
         result = _rounded(a.lo * a.lo, a.hi * a.hi, a.backend)
         return _nonnegative(result)
+
+
+def powi(x, n):
+    """Enclose x**n for a built-in integer n >= 0 from the endpoints (added in 0.4.0).
+
+    Odd n is monotone. Even n uses |x|, so an interval containing 0 starts at 0.
+    """
+    typed(x, Interval, "x")
+    integer(n, "n")
+    with work(x.backend):
+        if n == 0:
+            return point(1)
+        if n % 2:
+            return _rounded(x.lo ** n, x.hi ** n, x.backend)
+        a = abs(x)
+        return _nonnegative(_rounded(a.lo ** n, a.hi ** n, a.backend))
+
+
+def horner(coefficients, x):
+    """Enclose c0 + c1*x + ... + cn*x**n by Horner's rule (added in 0.4.0).
+
+    Coefficients come lowest degree first. Each is an Interval (for example one
+    that depends on parameters) or a QInput. The result encloses the polynomial
+    over x and over every coefficient value, possibly with overestimation.
+    """
+    typed(x, Interval, "x")
+    terms = sequence(coefficients, "coefficients")
+    require(terms, "no coefficients")
+    with work(x.backend):
+        terms = [c if isinstance(c, Interval) else point(c) for c in terms]
+        result = terms[-1]
+        for c in reversed(terms[:-1]):
+            result = result * x + c
+        return result
 
 
 def _nonnegative(x):

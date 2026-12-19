@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from . import _wire, box, check, cover, enclose as en, krawczyk as k, ledger
+from . import __version__, _wire, box, check, cover, enclose as en, krawczyk as k, ledger, roots1d
 from ._core import qtype, select
 from .read import Sign, sign
 
@@ -148,19 +148,35 @@ def _angles(backend, precision):
         budget=1, limits="なし", precision_bits=precision)
 
 _REGISTERED = {
-    "arb": ("7f2c06c631ac45c5f18217b848c99f61b06213c48f59d7ef6e5dee89f86c8b9c",
-            "405452914775acedd7ca908719fc294281957bbf7aa7c28f1cd2a95fda921136",
-            "1a46c23ca7e8c1b700416f7f8c369385015df9da2a74206fa8733755caaded2f",
-            "9984c0d5e291cf2f89e9788abbea15991ceefaba34f305935a4f12f5e77b76b0",
-            "31686eaa49a3bf76f4ce9370645a9cdd220066ea59ea208ed2b68c3f3d778528"),
-    "stdlib": ("ddac69dc99af82a8dc2f07c951862057f70c683a769da563da0ad337d374c444",
-               "541232094790508a2f2cb38af0d3656c3c92d48765af42c328a67e46970cdc20",
-               "2cee72afcfc224e7d20551e8050079438f2ef78b9c121fac6cee967a561bff3c",
-               "62822e0d3d5b6f67f23275c82adc56c5d8c2469329c5c830e831ad1387e18ce0",
-               "6ac41ac2c5650ada531ed80bd43c6dc19c0426eb10e447d72a6dde437378894e"),
+    # SHA-256 of each line (with its LF) of prereg/v040_selftests.jsonl, Arb first.
+    # The file is prereg/v032_selftests.jsonl with only package_version changed.
+    "arb": ("ec9978fd9534751b87f9500629b320b5439e13de28f1f340ba0297d0608ba55d",
+            "815851b62e1841ddecc8f9896fe672bdb0e7a49f89f5e82b4f4165ec8fdc4dea",
+            "20320b358dad933f8d4896daca88d857b44cf827abdc4e932a566782e19e0570",
+            "a82d39c7f9b7df46ac500611059af09461cb2c5d836706b507eb885108cb1636",
+            "ad05031dd9c2449da51524d51bbf3e8b7f7993a76feaa1e5466070bde5c8a05c"),
+    "stdlib": ("d4ca56626eb7f4e08c2702f1157be9faf4322f1599cdb9273a8965671d87556c",
+               "7deec94383812046b0b6517b429549bdb14a3059e233717c493058bf88a86943",
+               "d7a205554ff3970400f19e02310458135cc7a31f192f9932ea0bc54d594968aa",
+               "b2ef4c0a18ea37cd04adc8d11d4885fc6d4a78ad56f381d242dd5e5a3204f3df",
+               "73eae3dafb746bb73c665552f851b2042fcfcfb3e41f53853680a093cbe4dcbe"),
 }
 
+_CURRENT = f'"{__version__}"'.encode()
+
+
+def _as_032(data):
+    """Ledger digests are pinned to the 0.3.2 bytes. A current ledger may differ only
+    in the header's package_version, so map it back before comparing digests."""
+    if _CURRENT == b'"0.3.2"':
+        return data
+    if data.count(_CURRENT) != 1:
+        raise AssertionError("expected one package_version string")
+    return data.replace(_CURRENT, b'"0.3.2"', 1)
+
+
 # Complete §8 ledgers in package order (0.1.0, 0.2.0, 0.3.0, 0.3.1, 0.3.2).
+# Digests of the current ledgers use _as_032.
 _EXAMPLE_SHA = {
     "arb": ("15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5",
             "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07",
@@ -506,7 +522,8 @@ class Tests(unittest.TestCase):
                 "arb": "f1f4f91c909e11dc830affc54ac1d5c827924b6f253403c0e9f02906c65df084",
                 "stdlib": "ef73beb278a38756a35344a964f1518270083b76f83fd07e1a41012c3c520928",
             }
-            self.assertEqual(s.ledger_sha256, digest[self.backend])
+            self.assertEqual(sha256(_as_032(self.data.read_bytes())).hexdigest(), digest[self.backend])
+        self.assertEqual(s.ledger_sha256, sha256(self.data.read_bytes()).hexdigest())
         r = check.verify(self.out, leaves=[0])
         self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*6 + ("STATE_MATCH",)*6)
         self.assertIn(b'["1","1"],["0","0"],"EXP_RANGE","LOG_DOMAIN","EXP_RANGE",'
@@ -517,7 +534,7 @@ class Tests(unittest.TestCase):
 
     def downgrade(self, minor):
         self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.3', f'geoenclosure/0.{minor}'.encode(), 1)
-                     .replace(b'"0.3.2"', f'"0.{minor}.0"'.encode(), 1))
+                     .replace(_CURRENT, f'"0.{minor}.0"'.encode(), 1))
         self.claims.write_bytes(self.claims.read_bytes().replace(
             b'# GeoEnclosure 0.3', f'# GeoEnclosure 0.{minor}'.encode(), 1))
 
@@ -666,7 +683,8 @@ class Tests(unittest.TestCase):
             self.data, self.claims = self.out / "ledger.jsonl", self.out / "CLAIMS.md"
             s = cover.run(h, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
             if self.reference:
-                self.assertEqual(s.ledger_sha256, digest)
+                self.assertEqual(sha256(_as_032(self.data.read_bytes())).hexdigest(), digest)
+            self.assertEqual(s.ledger_sha256, sha256(self.data.read_bytes()).hexdigest())
             r = check.verify(self.out, leaves=[0])
             self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*12 + ("STATE_MATCH",)*6)
             self.assertIn(b'"TRIG_RANGE","TRIG_RANGE","TRIG_RANGE","EXP_RANGE",'
@@ -730,12 +748,141 @@ class Tests(unittest.TestCase):
 
     def test_v031_replay(self):
         self.sample()
-        self.rewrite(lambda raw: raw.replace(b'"0.3.2"', b'"0.3.1"', 1))
+        self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.3.1"', 1))
         report = check.verify(self.out, leaves=range(4))
         self.assertEqual(report.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
                                          2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
         if self.reference:
             self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][3])
+
+    def test_v032_replay(self):
+        # 0.4.0 keeps reading 0.3.2 ledgers; their bytes are the pinned §8 ledger.
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.3.2"', 1))
+        report = check.verify(self.out, leaves=range(4))
+        self.assertEqual(report.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                         2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+        if self.reference:
+            self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][4])
+        self.rewrite(lambda raw: raw.replace(b'"0.3.2"', b'"0.3.9"', 1))
+        with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
+            check.verify(self.out)
+
+    def test_interval_midpoint(self):
+        for x, m in ((en.interval("1/4", "3/4"), self.Q(1, 2)), (en.point("3/8"), self.Q(3, 8)),
+                     (en.interval(-2, 3), self.Q(1, 2))):
+            self.assertEqual(x.midpoint(), m)
+            self.assertIsInstance(x.midpoint(), self.Q)
+        lo, hi = en.interval("1/3", "1/2").bounds()
+        self.assertEqual(en.interval("1/3", "1/2").midpoint(), (lo + hi) / 2)
+
+    def test_powi(self):
+        x = en.interval(-2, 3)
+        self.assertEqual(en.powi(x, 0).bounds(), (1, 1))
+        self.assertEqual(en.powi(x, 1).bounds(), (-2, 3))
+        self.assertEqual(en.powi(x, 2).bounds(), (0, 9))
+        self.assertEqual(en.powi(x, 3).bounds(), (-8, 27))
+        self.assertEqual(en.powi(en.interval(-3, -2), 2).bounds(), (4, 9))
+        self.assertEqual(en.powi(en.interval(-3, -2), 3).bounds(), (-27, -8))
+        lo, hi = en.powi(en.point("1/3"), 5).bounds()
+        self.assertTrue(lo <= self.Q(1, 243) <= hi)
+        with self.assertRaises(ValueError):
+            en.powi(x, -1)
+        for bad in (True, 2.0):
+            with self.assertRaises(TypeError):
+                en.powi(x, bad)
+        with self.assertRaises(TypeError):
+            en.powi(3, 2)
+
+    def test_horner(self):
+        self.assertEqual(en.horner([1, -3, 0, 1], en.interval(0, 2)).bounds(), (-5, 3))
+        self.assertEqual(en.horner(["1/2"], en.interval(0, 2)).bounds(),
+                         (self.Q(1, 2), self.Q(1, 2)))
+        self.assertEqual(en.horner([en.point(1), en.interval(-1, 1)], en.interval(2, 3)).bounds(),
+                         (-2, 4))
+        lo, hi = en.horner(["2/9", -1, 1], en.point("1/3")).bounds()
+        self.assertTrue(lo <= 0 <= hi)
+        with self.assertRaises(ValueError):
+            en.horner([], en.point(1))
+        for bad in ([0.5], [True], "12"):
+            with self.assertRaises(TypeError):
+                en.horner(bad, en.point(1))
+
+    def test_roots1d_moving_root(self):
+        # The root c moves across the split point 1/2. No single piece holds it;
+        # the two open pieces beside 1/2 join into one window.
+        Q = self.Q
+        c = en.interval("499/1000", "501/1000")
+
+        def dp(x):
+            lo, hi = x.bounds()
+            return en.interval(-1, 2) if hi - lo > Q(1, 4) else en.point(1)
+
+        r = roots1d.isolate(0, 1, lambda x: x - c, dp, max_depth=6, max_evals=100)
+        self.assertEqual(r, roots1d.Roots1D(
+            True, (roots1d.RootWindow(Q(1, 4), Q(3, 4), Sign.POS),), None, 18))
+        r = roots1d.isolate(0, 1, lambda x: x - c, dp, max_depth=6, max_evals=100, tighten=3)
+        self.assertEqual(r.windows, (roots1d.RootWindow(Q(1, 4), Q(3, 4), Sign.POS),))
+
+    def test_roots1d_counts_and_tighten(self):
+        Q = self.Q
+        p = lambda x: x - en.point("1/3")
+        one = lambda x: en.point(1)
+        r = roots1d.isolate(0, 1, p, one, max_depth=4, max_evals=100)
+        self.assertEqual((r.complete, r.windows, r.reason, r.evals),
+                         (True, (roots1d.RootWindow(Q(0), Q(1), Sign.POS),), None, 4))
+        r = roots1d.isolate(0, 1, p, one, max_depth=4, max_evals=100, tighten=4)
+        self.assertEqual((r.windows, r.evals),
+                         ((roots1d.RootWindow(Q(5, 16), Q(3, 8), Sign.POS),), 8))
+        r = roots1d.isolate(0, 1, p, one, max_depth=4, max_evals=6, tighten=4)
+        self.assertEqual((r.complete, r.windows, r.evals),
+                         (True, (roots1d.RootWindow(Q(1, 4), Q(1, 2), Sign.POS),), 6))
+        two = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
+                              lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=1000)
+        self.assertTrue(two.complete)
+        (a, b), (c, d) = ((w.lo, w.hi) for w in two.windows)
+        self.assertEqual([w.slope for w in two.windows], [Sign.NEG, Sign.POS])
+        self.assertTrue(a < Q(1, 3) < b <= c < Q(2, 3) < d)
+        none = roots1d.isolate("-1/2", "1/2", lambda x: x + en.point(1), one,
+                               max_depth=4, max_evals=10)
+        self.assertEqual((none.complete, none.windows, none.evals), (True, (), 1))
+
+    def test_roots1d_incomplete(self):
+        Q = self.Q
+        one = lambda x: en.point(1)
+        third = en.point("1/3")
+        double = roots1d.isolate(0, 1, lambda x: en.sq(x - third),
+                                 lambda x: en.point(2) * (x - third), max_depth=6, max_evals=1000)
+        self.assertEqual((double.complete, double.windows, double.reason), (False, (), "DEPTH"))
+        edge = roots1d.isolate(0, 1, lambda x: x, one, max_depth=4, max_evals=100)
+        self.assertEqual((edge.complete, edge.windows, edge.reason), (False, (), "SIGN"))
+
+        def mixed(x):
+            lo, hi = x.bounds()
+            if hi <= Q(1, 2):
+                return en.point(1)
+            return en.point(-1) if lo >= Q(1, 2) else en.interval(-1, 1)
+
+        r = roots1d.isolate(0, 1, lambda x: en.interval(-1, 1), mixed, max_depth=3, max_evals=100)
+        self.assertEqual((r.complete, r.reason), (False, "SIGN"))
+        r = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
+                            lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=3)
+        self.assertEqual((r.complete, r.windows, r.reason, r.evals), (False, (), "INNER_LIMIT", 3))
+
+    def test_roots1d_errors(self):
+        p = lambda x: x - en.point("1/2")
+        one = lambda x: en.point(1)
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            roots1d.isolate(0, 1, p, lambda x: en.point(-1), max_depth=2, max_evals=10)
+        for kwargs, error in (({"lo": 0.0}, TypeError), ({"lo": 1}, ValueError),
+                              ({"max_depth": True}, TypeError), ({"max_evals": 0}, ValueError),
+                              ({"tighten": -1}, ValueError), ({"p": lambda x: 0}, TypeError),
+                              ({"dp": None}, ValueError)):
+            args = {"lo": 0, "hi": 1, "p": p, "dp": one, "max_depth": 1, "max_evals": 5}
+            args.update(kwargs)
+            with self.subTest(kwargs=kwargs), self.assertRaises(error):
+                roots1d.isolate(args.pop("lo"), args.pop("hi"), args.pop("p"), args.pop("dp"),
+                                **args)
 
     def test_v02_exp_log(self):
         cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
@@ -843,7 +990,10 @@ class Tests(unittest.TestCase):
     def test_section_8(self):
         s = self.sample()
         if self.reference:
-            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][4])
+            self.assertEqual(sha256(_as_032(self.data.read_bytes())).hexdigest(),
+                             _EXAMPLE_SHA[self.backend][4])
+        self.assertEqual(s.ledger_sha256, sha256(self.data.read_bytes()).hexdigest())
+        self.assertIn(b'"package_version":' + _CURRENT, self.data.read_bytes())
         self.assertEqual((s.calls, s.total.leaves, s.budget), (6, 4, 6))
         self.assertEqual(s.claimed.leaf_fraction, self.Q(1, 2))
         self.assertEqual(s.claimed.volume_fraction, self.Q(3, 4))
