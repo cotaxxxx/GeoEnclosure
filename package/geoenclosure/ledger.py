@@ -253,7 +253,8 @@ class Problem:
                         named |= _witnesses_in(probes[item[0]])
                 for j, _ in r.counts:
                     loose = sorted(_scan_witnesses(scans[j]) - named)
-                    require(not loose,
+                    if loose:
+                        require(False,
                             f"rule for {r.decision} {r.label or '-'}: scan {scans[j].name} refers "
                             f"to witness {loose[0]}, which no plain requirement of the rule names "
                             "(an unpinned witness would let each leaf move the counted range)")
