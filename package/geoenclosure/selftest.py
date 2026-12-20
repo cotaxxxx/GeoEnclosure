@@ -1219,8 +1219,13 @@ class Tests(unittest.TestCase):
     # ---- 0.5.0 ----
 
     def test_messages_050(self):
-        with self.assertRaisesRegex(TypeError, r'got float\. Write Fraction\("1/4"\)'):
+        name = "fractions.Fraction" if self.backend == "stdlib" else "flint.fmpq"
+        with self.assertRaisesRegex(TypeError, rf'expected {name}, .*got float\. Write {name}\(1, 4\)'):
             en.point(0.25)
+        if self.backend == "arb":
+            # A Fraction on arb names the type arb takes (found by the 0.5.0 counterexample search).
+            with self.assertRaisesRegex(TypeError, "got Fraction. The arb backend takes flint.fmpq"):
+                en.point(Fraction(1, 4))
         with self.assertRaisesRegex(TypeError, "got NoneType"):
             en.point(None)
         with self.assertRaisesRegex(ValueError, "accepts only 'DIAGNOSTIC_ONLY'"):

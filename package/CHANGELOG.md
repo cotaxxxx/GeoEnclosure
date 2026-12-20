@@ -10,7 +10,7 @@ Versions follow the `package_version` field written to each ledger header. The "
 - `roots1d`: `Roots1D.detail` says where an incomplete call stopped; `shrink` narrows a window from both ends independently (fix log 9); `clear_end` finds an end where p is strictly signed (fix log 18). API.md §8 states that window ends have strict signs (fix log 13) and explains why a root crossing an end makes the whole call `SIGN` (fix log 18, found in experiment 6-4).
 - New module `poly`: `enclose` (Horner intersected with the mean-value form), `derivative`, `near_zero` and `tail` (fix log 10, 11).
 - `enclose.dyadic` rounds to a dyadic grid (fix log 15).
-- Messages: a float passed as a rational now says what was passed and how to write it (fix log 5); a wrong evidence grade names the accepted value (fix log 16).
+- Messages: a non-rational input now says what was passed, which type the active backend takes (`fractions.Fraction` or `flint.fmpq`) and how to write it (fix log 5; the backend-specific wording came from the counterexample search, where a `Fraction` passed on arb gave the confusing "expected Fraction … got Fraction"); a wrong evidence grade names the accepted value (fix log 16).
 - API.md: a table of common mistakes (fix log 6), counting only some cells by registered exclusion (fix log 4), and habits near an edge with a multiple root (fix log 17).
 - Unchanged: every existing call, and the bytes of format 0.3 records apart from `package_version`.
 - Self-test: 68 earlier tests and 10 new ones (78). The ten self-test headers are `prereg/v050_selftests.jsonl` (the 0.4.0 headers with `package_version` 0.5.0).

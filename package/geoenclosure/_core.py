@@ -162,9 +162,14 @@ def rational(value, backend):
     if type(value) is int:
         return Q(value)
     if not isinstance(value, str):
-        # Fix log 5: say what was passed and how to write it instead.
-        hint = ' Write Fraction("1/4") or "1/4", not 0.25.' if isinstance(value, float) else ""
-        raise TypeError('rational: expected Fraction, int or a rational string such as "1/4", '
+        # Fix log 5: say what was passed, what this backend takes and how to write it.
+        name = "fractions.Fraction" if Q is Fraction else "flint.fmpq"
+        hint = ""
+        if isinstance(value, float):
+            hint = f' Write {name}(1, 4) or "1/4", not 0.25.'
+        elif isinstance(value, (Fraction, int)) or type(value).__name__ in ("fmpq", "Fraction"):
+            hint = f' The {backend} backend takes {name}; a string such as "1/4" works on both.'
+        raise TypeError(f'rational: expected {name}, int or a rational string such as "1/4", '
                         f"got {type(value).__name__}.{hint}")
     require(_rational.fullmatch(value), "invalid rational syntax")
     num, sep, den = value.partition("/")
