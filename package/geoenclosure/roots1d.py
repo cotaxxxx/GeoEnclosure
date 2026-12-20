@@ -20,16 +20,24 @@ split point as the parameters vary, where no single piece can hold it.
 Only a complete result claims anything. Then, for every parameter value, each
 window holds exactly one simple root in its open interior, p is nonzero at
 both window endpoints, and [lo, hi] holds no other root. An incomplete result
-returns no windows and states one ledger reason code.
+returns no windows and states one ledger reason code, and (from 0.5.0) a short
+detail saying where it stopped.
+
+A root that moves with the parameters and crosses lo or hi makes the whole call
+incomplete (SIGN): the sign of p at that end is not strict over the parameter
+cell. Splitting the cell does not help, because the small cell that holds the
+crossing always remains. Choose ends where p is strictly signed; clear_end()
+moves an end until it is (added in 0.5.0). shrink() narrows a window from both
+ends independently, so it also narrows a window whose root moves inside it.
 """
 
 from dataclasses import dataclass
 
-from ._core import integer, rational, require, select, typed, work
+from ._core import integer, qstr, rational, require, select, typed, work
 from .enclose import Interval, interval, point
 from .read import Sign, sign
 
-__all__ = ["RootWindow", "Roots1D", "isolate"]
+__all__ = ["RootWindow", "Roots1D", "isolate", "shrink", "clear_end"]
 
 _STRICT = (Sign.POS, Sign.NEG)
 
@@ -44,11 +52,13 @@ class RootWindow:
 
 @dataclass(frozen=True)
 class Roots1D:
-    """complete, windows in increasing order, reason (None or a ledger code), evals."""
+    """complete, windows in increasing order, reason (None or a ledger code), evals,
+    and detail: None when complete, else one line saying where it stopped (0.5.0)."""
     complete: bool
     windows: tuple
     reason: object
     evals: int
+    detail: object = None
 
 
 class _Limit(Exception):
@@ -69,11 +79,16 @@ class _Calls:
         return sign(value)
 
 
-def _ends(calls, p, a, b, slope):
-    """Decide a monotone stretch [a, b] from the signs of p at its endpoints."""
+def _ends(calls, p, a, b, slope, where=None):
+    """Decide a monotone stretch [a, b] from the signs of p at its endpoints.
+
+    `where`, if given, is a list that receives the first endpoint whose sign of p
+    is not strict."""
     left = calls.sign(p, point(a), "p value")
     right = calls.sign(p, point(b), "p value")
     if left not in _STRICT or right not in _STRICT:
+        if where is not None:
+            where.append(a if left not in _STRICT else b)
         return "open"
     if left == right:
         return "none"
@@ -103,18 +118,25 @@ def _pieces(calls, p, dp, a0, b0, max_depth):
 
 
 def _join(calls, p, group):
-    """Return (window or None, reason or None) for a run of neighbouring open pieces."""
-    slopes = {slope for _, _, _, slope in group}
-    if None in slopes:
-        return None, "DEPTH"
-    if len(slopes) != 1:
-        return None, "SIGN"
-    slope, = slopes
+    """Return (window or None, reason or None, detail or None) for a run of
+    neighbouring open pieces."""
     a, b = group[0][0], group[-1][1]
-    kind = _ends(calls, p, a, b, slope)
+    span = f"[{qstr(a)}, {qstr(b)}]"
+    deep = [piece for piece in group if piece[3] is None]
+    if deep:
+        x, y = deep[0][0], deep[0][1]
+        return None, "DEPTH", (f"no strict sign of dp on [{qstr(x)}, {qstr(y)}] "
+                               "at the depth limit")
+    slopes = {slope for _, _, _, slope in group}
+    if len(slopes) != 1:
+        return None, "SIGN", f"joined pieces on {span} have different signs of dp"
+    slope, = slopes
+    where = []
+    kind = _ends(calls, p, a, b, slope, where)
     if kind == "open":
-        return None, "SIGN"
-    return (RootWindow(a, b, slope) if kind == "one" else None), None
+        return None, "SIGN", (f"sign of p not strict at x = {qstr(where[0])}, an end of "
+                              f"the window {span}")
+    return (RootWindow(a, b, slope) if kind == "one" else None), None, None
 
 
 def _tighten(calls, p, window, times):
@@ -159,21 +181,91 @@ def isolate(lo, hi, p, dp, *, max_depth, max_evals, tighten=0):
                     group.append(piece)
                     continue
                 if group:
-                    window, reason = _join(calls, p, group)
+                    window, reason, detail = _join(calls, p, group)
                     if reason:
-                        return Roots1D(False, (), reason, calls.count)
+                        return Roots1D(False, (), reason, calls.count, detail)
                     if window:
                         windows.append(window)
                     group = []
                 if piece[2] == "one":
                     windows.append(RootWindow(piece[0], piece[1], piece[3]))
             if group:
-                window, reason = _join(calls, p, group)
+                window, reason, detail = _join(calls, p, group)
                 if reason:
-                    return Roots1D(False, (), reason, calls.count)
+                    return Roots1D(False, (), reason, calls.count, detail)
                 if window:
                     windows.append(window)
         except _Limit:
-            return Roots1D(False, (), "INNER_LIMIT", calls.count)
+            return Roots1D(False, (), "INNER_LIMIT", calls.count,
+                           f"max_evals = {max_evals} reached")
         windows = tuple(_tighten(calls, p, w, tighten) for w in windows)
     return Roots1D(True, windows, None, calls.count)
+
+
+def shrink(window, p, *, times, max_evals):
+    """Narrow a window of a complete result from both ends independently (0.5.0).
+
+    The lower end moves up by bisection while p keeps its strict sign there, and
+    then the upper end moves down in the same way. Unlike `tighten`, which halves
+    the whole window and stops where the root moves across the midpoint, each end
+    approaches the range swept by the root over the parameter cell. p must be the
+    same enclosure that produced the window, over the same parameters. Each end
+    takes at most `times` evaluations, and all of them at most `max_evals`.
+    Returns (RootWindow, evals). Running out keeps the window valid.
+    """
+    typed(window, RootWindow, "window")
+    require(window.slope in _STRICT, "window slope must be POS or NEG")
+    integer(times, "times")
+    integer(max_evals, "max_evals", 1)
+    require(callable(p), "p must be callable")
+    backend = select()
+    lo, hi = rational(window.lo, backend), rational(window.hi, backend)
+    require(lo < hi, "expected lo < hi")
+    left = Sign.NEG if window.slope == Sign.POS else Sign.POS
+    right = Sign.POS if window.slope == Sign.POS else Sign.NEG
+    calls = _Calls(backend, max_evals)
+    with work(backend):
+        try:
+            top = hi
+            for _ in range(times):
+                m = (lo + top) / 2
+                if calls.sign(p, point(m), "p value") == left:
+                    lo = m
+                else:
+                    top = m
+            bottom = lo
+            for _ in range(times):
+                m = (bottom + hi) / 2
+                if calls.sign(p, point(m), "p value") == right:
+                    hi = m
+                else:
+                    bottom = m
+        except _Limit:
+            pass
+    return RootWindow(lo, hi, window.slope), calls.count
+
+
+def clear_end(p, q, step, *, max_steps):
+    """Find an end where p is strictly signed over the parameter cell (0.5.0).
+
+    Try q, q + step, q + 2*step, ... (step may be negative) and return
+    (x, sign, evals) for the first x where the sign of p(point(x)) is strict,
+    or (None, None, evals) after max_steps evaluations. Use it before isolate()
+    when a root moving with the parameters may cross the intended end. Keeping
+    x inside the range that matters is the caller's responsibility.
+    """
+    require(callable(p), "p must be callable")
+    integer(max_steps, "max_steps", 1)
+    backend = select()
+    x, h = rational(q, backend), rational(step, backend)
+    require(h != 0, "step must be nonzero")
+    calls = _Calls(backend, max_steps)
+    with work(backend):
+        try:
+            while True:
+                s = calls.sign(p, point(x), "p value")
+                if s in _STRICT:
+                    return x, s, calls.count
+                x = x + h
+        except _Limit:
+            return None, None, calls.count

@@ -14,8 +14,10 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import warnings
 
-from . import __version__, _wire, box, check, cover, enclose as en, krawczyk as k, ledger, roots1d
+from . import (__version__, _wire, box, check, cover, enclose as en, krawczyk as k, ledger,
+               poly, roots1d)
 from ._core import qtype, select
 from .read import Sign, sign
 
@@ -148,18 +150,18 @@ def _angles(backend, precision):
         budget=1, limits="なし", precision_bits=precision)
 
 _REGISTERED = {
-    # SHA-256 of each line (with its LF) of prereg/v040_selftests.jsonl, Arb first.
+    # SHA-256 of each line (with its LF) of prereg/v050_selftests.jsonl, Arb first.
     # The file is prereg/v032_selftests.jsonl with only package_version changed.
-    "arb": ("ec9978fd9534751b87f9500629b320b5439e13de28f1f340ba0297d0608ba55d",
-            "815851b62e1841ddecc8f9896fe672bdb0e7a49f89f5e82b4f4165ec8fdc4dea",
-            "20320b358dad933f8d4896daca88d857b44cf827abdc4e932a566782e19e0570",
-            "a82d39c7f9b7df46ac500611059af09461cb2c5d836706b507eb885108cb1636",
-            "ad05031dd9c2449da51524d51bbf3e8b7f7993a76feaa1e5466070bde5c8a05c"),
-    "stdlib": ("d4ca56626eb7f4e08c2702f1157be9faf4322f1599cdb9273a8965671d87556c",
-               "7deec94383812046b0b6517b429549bdb14a3059e233717c493058bf88a86943",
-               "d7a205554ff3970400f19e02310458135cc7a31f192f9932ea0bc54d594968aa",
-               "b2ef4c0a18ea37cd04adc8d11d4885fc6d4a78ad56f381d242dd5e5a3204f3df",
-               "73eae3dafb746bb73c665552f851b2042fcfcfb3e41f53853680a093cbe4dcbe"),
+    "arb": ("59130e0df3d0b967bd679a499708e283c9952540b2aa4546994665d203382f86",
+            "d47c2cc4e9f2536b5309e1db49864328372cf3dacb0ba4bb7d5f3f4109cfabb6",
+            "871c533c3f388bfc38111c171d13b4a2437dfb10b7f7f3184428f78b6d30cd4c",
+            "15f8dc33e9669d5fdf8afa532a69c6322f9c3ef22d0c5a4e89a7e644ee0127f2",
+            "d8c27194939d6e6ca139e7edf661e95d8008d8e09e28b2b7610b22814437a89a"),
+    "stdlib": ("7d2a206fd931c5d7a6206e66f57331d03ba345c231d35d586452f760aaa70d2b",
+               "45993b4764f4a16e5028519ef3512f6bee41204ff2daec445cd202175fe978a1",
+               "abd94c9abb40ef930daac16947dcf2f71faafad43a9956a6666b173e1d72d59b",
+               "92f615299f15bb00599f311ed31b887638f16787d1424c22410eca819f8c6e9e",
+               "8066054a6471e3379b23cc1b646768dd32c1c0dcdc399357510b12bb607834cd"),
 }
 
 _REGISTERED_032 = {
@@ -250,6 +252,11 @@ class Tests(unittest.TestCase):
         context = en.precision(128, backend=self.backend)
         context.__enter__()
         self.addCleanup(context.__exit__, None, None, None)
+        # Format 0.3 ledgers have no rules; cover.run says so once per run (fix log 2).
+        quiet = warnings.catch_warnings()
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
+        warnings.simplefilter("ignore", cover.LedgerWarning)
 
     def sample(self):
         return cover.run(self.h, _classify, out=self.out)
@@ -1208,6 +1215,201 @@ class Tests(unittest.TestCase):
         self.claims.write_bytes(self.claims.read_bytes().replace(b"claimed | 2", b"claimed | 1"))
         with self.assertRaisesRegex(check.CheckError, "CLAIMS.md"):
             check.verify(self.out)
+
+    # ---- 0.5.0 ----
+
+    def test_messages_050(self):
+        with self.assertRaisesRegex(TypeError, r'got float\. Write Fraction\("1/4"\)'):
+            en.point(0.25)
+        with self.assertRaisesRegex(TypeError, "got NoneType"):
+            en.point(None)
+        with self.assertRaisesRegex(ValueError, "accepts only 'DIAGNOSTIC_ONLY'"):
+            replace(self.h, evidence_grade="CERTIFIED")
+
+    def test_dyadic(self):
+        Q = self.Q
+        self.assertEqual(en.dyadic("1/3", 4, "down"), Q(5, 16))
+        self.assertEqual(en.dyadic("1/3", 4, "up"), Q(3, 8))
+        self.assertEqual(en.dyadic("-1/3", 4, "down"), Q(-3, 8))
+        self.assertEqual(en.dyadic("-1/3", 4, "up"), Q(-5, 16))
+        self.assertEqual(en.dyadic("3/8", 4, "down"), Q(3, 8))
+        self.assertEqual(en.dyadic(7, 0, "up"), Q(7))
+        self.assertIsInstance(en.dyadic("1/3", 4, "down"), Q)
+        with self.assertRaises(ValueError):
+            en.dyadic("1/3", 4, "nearest")
+
+    def test_roots1d_detail(self):
+        one = lambda x: en.point(1)
+        r = roots1d.isolate(0, 1, lambda x: x - en.point("1/3"), one, max_depth=4, max_evals=100)
+        self.assertIsNone(r.detail)
+        edge = roots1d.isolate(0, 1, lambda x: x, one, max_depth=4, max_evals=100)
+        self.assertEqual(edge.reason, "SIGN")
+        self.assertIn("not strict at x = 0", edge.detail)
+        third = en.point("1/3")
+        double = roots1d.isolate(0, 1, lambda x: en.sq(x - third),
+                                 lambda x: en.point(2) * (x - third), max_depth=6, max_evals=1000)
+        self.assertEqual(double.reason, "DEPTH")
+        self.assertIn("depth limit", double.detail)
+        r = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
+                            lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=3)
+        self.assertEqual((r.reason, r.detail), ("INNER_LIMIT", "max_evals = 3 reached"))
+
+    def test_roots1d_shrink_and_clear_end(self):
+        Q = self.Q
+        c = en.interval("499/1000", "501/1000")
+        p = lambda x: x - c
+        window = roots1d.RootWindow(Q(1, 4), Q(3, 4), Sign.POS)
+        w, evals = roots1d.shrink(window, p, times=10, max_evals=100)
+        self.assertTrue(w.lo < Q(499, 1000) and Q(501, 1000) < w.hi and w.hi - w.lo < Q(1, 100))
+        self.assertEqual((w.slope, evals), (Sign.POS, 20))
+        self.assertEqual(sign(p(en.point(w.lo))), Sign.NEG)
+        self.assertEqual(sign(p(en.point(w.hi))), Sign.POS)
+        w, evals = roots1d.shrink(window, p, times=10, max_evals=3)
+        self.assertEqual(evals, 3)
+        self.assertEqual(sign(p(en.point(w.lo))), Sign.NEG)
+        self.assertEqual(roots1d.clear_end(p, "1/2", "-1/64", max_steps=5),
+                         (Q(31, 64), Sign.NEG, 2))
+        self.assertEqual(roots1d.clear_end(p, "1/2", "-1/64", max_steps=1), (None, None, 1))
+        with self.assertRaises(ValueError):
+            roots1d.clear_end(p, "1/2", 0, max_steps=3)
+
+    def test_poly(self):
+        Q = self.Q
+        self.assertEqual([d.bounds() for d in poly.derivative([1, 2, 3])], [(2, 2), (6, 6)])
+        self.assertEqual([d.bounds() for d in poly.derivative([5])], [(0, 0)])
+        x = en.interval("9/10", "11/10")
+        p_lo, p_hi = en.horner([1, -2, 1], x).bounds()
+        lo, hi = poly.enclose([1, -2, 1], x).bounds()
+        self.assertTrue(p_lo <= lo <= 0 <= hi < p_hi)
+        cubic = [0, 0, 1, -10]
+        self.assertEqual(poly.near_zero(cubic, "1/20"), Sign.POS)
+        self.assertIsNone(poly.near_zero(cubic, "1/5"))
+        self.assertEqual(poly.near_zero([en.interval(0, "1/10"), 0, 1, -10], "1/20"), Sign.POS)
+        self.assertIsNone(poly.near_zero([en.interval("-1/10", 0), 0, 1, -10], "1/20"))
+        self.assertEqual(poly.near_zero([0, -1, 5], "1/10"), Sign.NEG)
+        self.assertEqual(poly.tail([-100, 0, 1], 20), Sign.POS)
+        self.assertIsNone(poly.tail([-100, 0, 1], 5))
+        self.assertEqual(poly.tail([1, 0, en.interval(-3, -2)], 1), Sign.NEG)
+        with self.assertRaises(ValueError):
+            poly.tail([1, 1], 0)
+
+    def _v4(self, rules=True):
+        x, w = ["axis", 0], ["wit", 0]
+        f = lambda u: ["sub", u, ["q", "3/8"]]
+        probes = [f(x), f(["lo", w]), f(["hi", w]), ["mid", w],
+                  ["powi", x, 3], ["horner", x, ["q", "1"], ["q", "-2"], ["q", "1"]]]
+        r = "なし"
+        if rules:
+            r = [ledger.Rule("DECIDED", "roots=1", [(1, "NEG"), (2, "POS")]),
+                 ledger.Rule("NO_SOLUTION", None, [(0, "POS")])]
+        return ledger.Header(
+            problem=ledger.Problem("一次式の零（証人つき）", ["x"], "F(x) = x - 3/8", probes,
+                                   [ledger.Witness("root_window", "F の根を含む区間")], r),
+            domain=box.Box([(0, 1)], backend=self.backend),
+            claim="対象とする各区間で F の零の個数を数える。",
+            excluded=[ledger.Exclusion("X_BAND", "3/4 <= x < 7/8", "比較の対象から帯を外す。")],
+            conventions=ledger.Conventions("左閉右開、全体の右端だけ含む。", "なし"),
+            budget=6, limits="なし", format=ledger.FORMAT4)
+
+    @staticmethod
+    def _classify_v4(tile):
+        decision = _classify(tile)
+        if decision.kind == "DECIDED":
+            return cover.DECIDED("roots=1", witness=[tile.bounds[0]], note="根の窓は区画そのもの")
+        if decision.kind == "NO_SOLUTION":
+            return cover.no_solution(note="F は正")
+        return decision
+
+    def test_format_04(self):
+        h = self._v4()
+        summary = cover.run(h, self._classify_v4, out=self.out)
+        self.assertEqual(summary.calls, 6)
+        lines = self.data.read_bytes().decode().splitlines()
+        head = json.loads(lines[0])
+        self.assertEqual((head["format"], head["package_version"]), (ledger.FORMAT4, __version__))
+        self.assertEqual(head["problem"]["rules"][0]["require"], [[1, "NEG"], [2, "POS"]])
+        leaves = [json.loads(line) for line in lines[1:]]
+        self.assertEqual(leaves[0]["witness"], [["0", "1/2"]])
+        self.assertEqual(leaves[0]["note"], "根の窓は区画そのもの")
+        self.assertEqual(leaves[1]["witness"], [None])
+        self.assertEqual(leaves[1]["observed"][1:4], ["NO_WITNESS"] * 3)
+        self.assertEqual(leaves[2]["witness"], [None])
+        self.assertEqual((leaves[3]["witness"], leaves[3]["note"]), (None, None))
+        self.assertTrue(self.claims.read_text(encoding="utf-8").startswith("# GeoEnclosure 0.4\n"))
+        report = check.verify(self.out, leaves=range(4))
+        self.assertEqual(report.ruled, 2)
+        self.assertEqual(report.replay[0], ("INTERVAL_MATCH",) * 6)
+        self.assertEqual(report.replay[1], ("INTERVAL_MATCH",) + ("STATE_MATCH",) * 3
+                         + ("INTERVAL_MATCH",) * 2)
+        self.assertEqual(report.replay[3], "NOT_EVALUATED")
+        # ledger.evaluate gives the same values the ledger recorded.
+        tile = box.Box([(0, "1/2")], backend=self.backend)
+        values = ledger.evaluate(h, tile, [(0, "1/2")])
+        self.assertEqual(tuple(tuple(map(str, v.bounds())) for v in values),
+                         tuple(tuple(x) for x in leaves[0]["observed"]))
+        self.assertEqual(values[3].bounds(), (self.Q(1, 4), self.Q(1, 4)))
+
+    def test_format_04_rules(self):
+        cover.run(self._v4(), self._classify_v4, out=self.out)
+        # A recorded observation that breaks a rule is rejected even without replay.
+        self.rewrite(lambda raw: raw.replace(b'"observed":[["-3/8","1/8"],["-3/8","-3/8"]',
+                                             b'"observed":[["-3/8","1/8"],["3/8","3/8"]', 1))
+        with self.assertRaisesRegex(check.CheckError, "leaf 0.*probe 1 is not strictly NEG"):
+            check.verify(self.out)
+        # A classifier whose decision breaks a rule stops the run.
+        out = self.out.parent / "bad"
+        bad = lambda t: (cover.DECIDED("roots=1", witness=[(0, "1/4")])
+                         if _classify(t).kind == "DECIDED" else self._classify_v4(t))
+        with self.assertRaisesRegex(ValueError, "probe 2 is not strictly POS"):
+            cover.run(self._v4(), bad, out=out)
+
+    def test_format_04_grammar(self):
+        h4 = self._v4()
+        with self.assertRaisesRegex(ValueError, "need format"):
+            replace(h4, format=ledger.FORMAT)
+        with self.assertRaisesRegex(ValueError, "invalid in format 0.3"):
+            ledger.Header(problem=ledger.Problem("冪", ["x"], "x^3", [["powi", ["axis", 0], 3]]),
+                          domain=box.Box([(0, 1)], backend=self.backend), claim="試験。",
+                          excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"),
+                          budget=1, limits="なし")
+        for probes, error in (([["wit", 1], ["axis", 0]], "witness index"),
+                              ([["powi", ["axis", 0], 1025]], "maximum 1024"),
+                              ([["horner", ["axis", 0]]], "at least one coefficient"),
+                              ([["lo", ["axis", 0], ["axis", 0]]], "expected 2")):
+            with self.subTest(probes=probes), self.assertRaisesRegex(ValueError, error):
+                ledger.Problem("誤り", ["x"], "x", probes, [ledger.Witness("w", "窓")])
+        with self.assertRaisesRegex(ValueError, "rule probe index"):
+            ledger.Problem("誤り", ["x"], "x", [["axis", 0]], "なし",
+                           [ledger.Rule("DECIDED", "a", [(1, "POS")])])
+        with self.assertRaisesRegex(ValueError, "duplicate rule"):
+            ledger.Problem("誤り", ["x"], "x", [["axis", 0]], "なし",
+                           [ledger.Rule("NO_SOLUTION", None, [(0, "POS")])] * 2)
+        with self.assertRaisesRegex(ValueError, "need format"):
+            cover.run(self.h, lambda t: cover.no_solution(note="説明"), out=self.out)
+
+    def test_format_04_warning(self):
+        with self.assertWarns(cover.LedgerWarning):
+            cover.run(self._v4(rules=False), self._classify_v4, out=self.out)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", cover.LedgerWarning)
+            cover.run(self._v4(), self._classify_v4, out=self.out.parent / "ruled")
+
+    def test_format_04_leaf_fields(self):
+        cover.run(self._v4(), self._classify_v4, out=self.out)
+        for old, new, error in (
+                (b'"witness":[["0","1/2"]]', b'"witness":[["1/2","0"]]', "reversed witness"),
+                (b'"witness":[["0","1/2"]]', b'"witness":[]', "expected 1 entries"),
+                (b'"note":"F \xe3\x81\xaf\xe6\xad\xa3"', b'"note":" "', "note"),
+                (b'"calls":0,"observed":null,"witness":null', b'"calls":0,"observed":null,'
+                 b'"witness":[null]', "null witness and note")):
+            with self.subTest(old=old):
+                data, claims = self.data.read_bytes(), self.claims.read_bytes()
+                self.rewrite(lambda raw: raw.replace(old, new, 1))
+                with self.assertRaisesRegex(check.CheckError, error):
+                    check.verify(self.out)
+                self.data.write_bytes(data)
+                self.claims.write_bytes(claims)
+        check.verify(self.out)
 
 
 def main():

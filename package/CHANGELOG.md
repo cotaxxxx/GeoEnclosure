@@ -2,6 +2,20 @@
 
 Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
 
+## 0.5.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
+
+- Written by Claude (audit) on the Judge's ruling of 2026-12-20, from the GE fix log items 2, 4–6 and 8–18 (experiments 6-1, 6-3 and 6-4 and the local-model trials). Not yet published. Software 1.1 is to carry both 0.4.0 and 0.5.0.
+- Ledger format 0.4 (LEDGER_FORMAT.md §9), opted into with `Header(format=ledger.FORMAT4)`: per-leaf witnesses (`ledger.Witness`, `["wit",k]`), the probe operations `lo`, `hi`, `mid`, `powi` and `horner`, the state `NO_WITNESS`, declared sign rules (`ledger.Rule`) that `check.verify` checks on every claimed leaf, and leaf notes. `cover.DECIDED`, `cover.UNDECIDED` and the new `cover.no_solution` take `witness` and `note`. `ledger.evaluate` evaluates the probes exactly as they will be recorded. `CheckReport.ruled` counts the leaves a rule covered. Fix log 8, 12, 14.
+- `cover.run` issues `cover.LedgerWarning` when no rules are declared (fix log 2).
+- `roots1d`: `Roots1D.detail` says where an incomplete call stopped; `shrink` narrows a window from both ends independently (fix log 9); `clear_end` finds an end where p is strictly signed (fix log 18). API.md §8 states that window ends have strict signs (fix log 13) and explains why a root crossing an end makes the whole call `SIGN` (fix log 18, found in experiment 6-4).
+- New module `poly`: `enclose` (Horner intersected with the mean-value form), `derivative`, `near_zero` and `tail` (fix log 10, 11).
+- `enclose.dyadic` rounds to a dyadic grid (fix log 15).
+- Messages: a float passed as a rational now says what was passed and how to write it (fix log 5); a wrong evidence grade names the accepted value (fix log 16).
+- API.md: a table of common mistakes (fix log 6), counting only some cells by registered exclusion (fix log 4), and habits near an edge with a multiple root (fix log 17).
+- Unchanged: every existing call, and the bytes of format 0.3 records apart from `package_version`.
+- Self-test: 68 earlier tests and 10 new ones (78). The ten self-test headers are `prereg/v050_selftests.jsonl` (the 0.4.0 headers with `package_version` 0.5.0).
+- Ledger format: writes `geoenclosure/0.3`, or `/0.4` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.5.0) and `/0.4` (package 0.5.0).
+
 ## 0.4.0 (2026-12-19) — candidate for GeoEnclosure software 1.1
 
 - Written by Claude (audit) on the Judge's ruling of 2026-12-19, from weaknesses that AI builders hit in experiment 6-1 and in the local-model trials (fix log items 1, 3 and 7). Not yet published.

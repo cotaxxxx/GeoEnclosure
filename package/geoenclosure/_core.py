@@ -161,7 +161,11 @@ def rational(value, backend):
         return exact_fraction(value) if Q is Fraction else value
     if type(value) is int:
         return Q(value)
-    typed(value, str, "rational")
+    if not isinstance(value, str):
+        # Fix log 5: say what was passed and how to write it instead.
+        hint = ' Write Fraction("1/4") or "1/4", not 0.25.' if isinstance(value, float) else ""
+        raise TypeError('rational: expected Fraction, int or a rational string such as "1/4", '
+                        f"got {type(value).__name__}.{hint}")
     require(_rational.fullmatch(value), "invalid rational syntax")
     num, sep, den = value.partition("/")
     a = digits(num)

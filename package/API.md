@@ -1,8 +1,8 @@
-# GeoEnclosure v0.4 public API
+# GeoEnclosure v0.5 public API
 
-2026-12-19 · Astra (through 0.3.2), Claude (0.4.0 additions) · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
+2026-12-20 · Astra (through 0.3.2), Claude (0.4.0 and 0.5.0 additions) · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
 
-**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.4.0`. Version 0.4.0 adds `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Records and their format are unchanged from 0.3.2 apart from `package_version`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
+**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.5.0`. Version 0.4.0 added `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Version 0.5.0 adds `dyadic` (§2), `roots1d.shrink`, `roots1d.clear_end` and `Roots1D.detail` (§8), the module `poly` (§9), and ledger format 0.4 with witnesses, rules and leaf notes (§§5–7). Without witnesses or rules the writer still emits format 0.3, byte for byte as 0.4.0 apart from `package_version`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
 
 - The primary backend `arb` uses the optional extra `geoenclosure[arb]`. Only this extra in `pyproject.toml` specifies `python-flint==0.9.0`. See [distribution information](https://pypi.org/project/python-flint/0.9.0/).
 - The fallback `stdlib` is pure Python using only the standard library. The ZIP contains `geoenclosure/` at its root. Add the ZIP or its extracted directory to the Python search path to use it without a network connection, pip or additional C extensions. Importing the package never requires `flint`. Explicit `stdlib` selection does not import `flint`.
@@ -13,6 +13,17 @@
 This contract follows the [approved design](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/448d435b3ba34dfba82f3b0ffcbe29a75abd1dd3/docs/ge_tool_20261213/DESIGN_GE_TOOL_v0_1_20261213.md) (SHA-256 `dadebcc0c8f55cc2d1fcd85ae16aeb812a8d0870d4a0096f670148a347cd2caa`) with the additional ruling above for dependencies and backends. [LEDGER_FORMAT.md](LEDGER_FORMAT.md) governs file interpretation and verification. This specification gives types and call contracts. Implementation and test records are separate.
 
 **Offline guide to the design decisions.** The ZIP contains the full call contracts here and the record rules in `LEDGER_FORMAT.md`. The external links give their provenance. The original design separates the caller's classification from bisection, accounting and replay. It keeps excluded and undecided boxes in the denominator. The backend ruling permits an offline standard-library run and requires replay on the recorded backend. The stage E addendum adds `exp` and `logp` on both backends (§2) and their probes in format 0.2 (§6). Format 0.3 adds `sin`, `cos` and `atan` in radians, with one range state. The verifier reads all three formats (§7).
+
+## Common mistakes
+
+| Written | Instead |
+|---|---|
+| `en.roots(...)`, `en.axis`, `en.div` | These do not exist. Roots of one variable: `roots1d.isolate` (§8). Axes: `enclose.from_box(box)`. Division: the `/` operator on intervals |
+| `point(0.25)`, `Box([(0, 0.5)])` | A float is rejected. Write `Fraction("1/4")` or `"1/4"` |
+| `x.midpoint()` on a tuple of bounds | `Interval.midpoint()` and `Box.midpoint()` exist; a tuple from `bounds()` has none |
+| An `isolate` end where a moving root may sit | The whole call returns `SIGN`, and splitting the cell does not help (§8). Use `roots1d.clear_end` |
+| An end from `sqrtp` passed straight to `isolate` on `stdlib` | Denominators grow and evaluation slows sharply. Round with `dyadic(q, bits, "down")` or `"up"` (§2) |
+| Deciding from a tighter enclosure than the ledger records | With rules (§6), the recorded signs must show the decision. Decide from `ledger.evaluate` |
 
 ## Backend selection
 
@@ -71,6 +82,7 @@ The header records p even when every operation on `stdlib` is exact over the rat
 | `atan(x: Interval) -> Interval` | Enclose the principal arctangent in radians. Accept all finite intervals. |
 | `clip(x: Interval, y: Interval) -> Interval or None` | Intersection. Return `None` only for an empty intersection. Preserve point contact. |
 | `hull(x: Interval, y: Interval) -> Interval` | Smallest closed interval containing both |
+| `dyadic(q: QInput, bits: int, direction: str) -> Q` | Round q to the grid 2^−bits, `"down"` or `"up"` (0.5.0). Exact, with equality only for q already on the grid. Use it to keep denominators short, for example for an end from `sqrtp` before `roots1d.isolate` on `stdlib` |
 
 ### Outward rounding
 
@@ -154,13 +166,19 @@ Both [0,1] and [−1,0] give `CONTAINS_ZERO`. Empty sets and nonfinite values re
 
 | Return from `classify(box)` | Action |
 |---|---|
-| `DECIDED(label: str)` | Record a claimed leaf with reason `ANSWER`. For a positive root count k use `roots=k`. |
+| `DECIDED(label: str, *, witness=None, note=None)` | Record a claimed leaf with reason `ANSWER`. For a positive root count k use `roots=k`. `witness` and `note` need format 0.4 (below). |
 | `EXCLUDED(reason: str)` | The code must start with `X_` and be registered in advance. Use only if the whole box satisfies that condition. Stop immediately on undeclared exclusions. |
 | `SPLIT(axis: int)` | Bisect this axis and continue depth-first with the lower child. Write no leaf at this node. |
-| `UNDECIDED(reason_code: str)` | Use one undecided code from ledger §4. `BUDGET` is reserved for the driver. |
-| `NO_SOLUTION` | Constant taking no arguments. Absence of solutions belongs to claimed. |
+| `UNDECIDED(reason_code: str, *, witness=None, note=None)` | Use one undecided code from ledger §4. `BUDGET` is reserved for the driver. |
+| `NO_SOLUTION` | Constant taking no arguments. Absence of solutions belongs to claimed. `no_solution(*, witness=None, note=None)` is the same decision with a witness or note (0.5.0). |
 
 Each call on one box counts once, including calls on internal nodes. Check the remaining budget before every classification. When exhausted, record every unvisited box as `UNDECIDED`, `BUDGET`, `calls=0`, `observed=null`. Retain both children if the last call splits. Hitting the limit is a normal termination condition. Never discard remaining boxes. Compute T and totals by undecided reason as in ledger §5.
+
+**Witnesses and notes (format 0.4, 0.5.0).** `witness` is a sequence with one entry per witness declared in the problem (§6): an `Interval`, a pair of QInput values or `None` when that witness was not found. `None` for the whole argument means none was found. `note` is one line of text, for example which lemma of the classifier stopped. Neither changes accounting. With a format 0.3 header, passing either raises `ValueError`. A decision that breaks a declared rule stops the run with `ValueError`.
+
+`run` issues a `cover.LedgerWarning` when the problem declares no rules: the ledger is valid, but it cannot confirm any decision by itself (fix log 2). Filter the warning with the standard `warnings` module when that is intended.
+
+**Counting only some cells.** To run a set of cells that does not form one box, for example cells chosen for a trial, declare an exclusion for the rest, such as `X_NOT_IN_TRIAL`, and return `EXCLUDED("X_NOT_IN_TRIAL")` for every box wholly outside the set. Split boxes that contain both. The excluded volume stays in the denominator, as ledger §1 requires.
 
 Interval operations and auxiliary work inside `classify` consume no extra outer calls. State inner call and depth limits and their units in the required text field `limits`. If neither applies, write `"なし"`. The problem enforces inner limits. `budget` limits only the outer search. If a subsearch also uses `run`, give it a separate header, budget and output directory. Propagate inconclusive results to the parent with `INNER_LIMIT` or another appropriate code. Never combine volumes in different variable spaces.
 
@@ -168,19 +186,22 @@ Interval operations and auxiliary work inside `classify` consume no extra outer 
 
 | Public type or function | Contract |
 |---|---|
-| `Problem(name, axes, formula, probes)` | Name, sequence of axis names, formula text and sequence of replay expressions under ledger §7. Expressions are data and cannot designate Python call targets. |
+| `Problem(name, axes, formula, probes, witnesses="なし", rules="なし")` | Name, sequence of axis names, formula text and sequence of replay expressions under ledger §7. Expressions are data and cannot designate Python call targets. `witnesses` and `rules` (0.5.0) are `"なし"` or nonempty sequences of `Witness` and `Rule`; either needs format 0.4. |
+| `Witness(name, meaning)` | A rational interval that the classifier finds for each leaf, such as a root window, named and explained in text (0.5.0). Probes refer to witness k as `["wit", k]`. |
+| `Rule(decision, label, require)` | Every leaf with `decision` `"DECIDED"` and this `label`, or `"NO_SOLUTION"` with label `None`, must have the strict signs in `require`, a sequence of `(probe index, "POS" or "NEG")`, on its recorded observations (0.5.0). Whether the signs suffice for the decision is reviewed outside the package. |
 | `Exclusion(code, where, reason)` | Declared code, condition including boundary treatment and reason |
 | `Conventions(boundaries, singularities)` | Text fields for boundary counting and treatment of singularities |
-| `Header(*, problem, domain, claim, excluded, conventions, budget, limits, evidence_grade="DIAGNOSTIC_ONLY", precision_bits=128)` | Require a `Problem`, `Box`, claim text, explicit `"なし"` or a nonempty `Exclusion` sequence, `Conventions`, positive integer and inner limits text. The package supplies format and package version and records `domain.backend`. For Arb, obtain `python_flint_version` and `flint_version` from `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields are JSON null. |
+| `Header(*, problem, domain, claim, excluded, conventions, budget, limits, evidence_grade="DIAGNOSTIC_ONLY", precision_bits=128, format="geoenclosure/0.3")` | `format` is `ledger.FORMAT` (0.3) or `ledger.FORMAT4` (0.4, 0.5.0). Require a `Problem`, `Box`, claim text, explicit `"なし"` or a nonempty `Exclusion` sequence, `Conventions`, positive integer and inner limits text. The package supplies format and package version and records `domain.backend`. For Arb, obtain `python_flint_version` and `flint_version` from `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields are JSON null. |
 | `validate(header: Header) -> None` | Check ledger §§2–3, expression structure, axis indices, duplicate exclusions and consistency of backend, versions and precision. Applied on construction and before search. |
 | `Header.backend: str` | Read-only attribute set from `header.domain.backend`. Its value is `"arb"` or `"stdlib"`, even when the box was created with `backend="auto"`. Use `header.backend` when requesting replay of this run. |
 | `ledger.header_bytes(header: Header) -> bytes` | Validate the header and return the exact UTF-8 JSON line that `cover.run` will write, including one final LF. Commit these bytes before calculation and compare them directly with the planned header. |
-| `Leaf` | `path`, `box`, `decision`, `label`, `reason_code`, `calls`, `observed`. Types and combinations follow ledger §§4 and 7. |
+| `Leaf` | `path`, `box`, `decision`, `label`, `reason_code`, `calls`, `observed`, and in format 0.4 `witness` and `note`. Types and combinations follow ledger §§4 and 7. |
+| `evaluate(header: Header, box: Box, witness=None) -> tuple[Interval or str, ...]` | Evaluate the header's probes on the box and witnesses exactly as `cover.run` will record them, returning intervals and state strings (0.5.0). A classifier that decides from these values agrees with the ledger's observations and rules by construction. |
 | `Totals` | `leaves: int`, `leaf_fraction: Q`, `volume: Q`, `volume_fraction: Q` |
 | `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
 | `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
 
-The writer emits only `geoenclosure/0.3` with `package_version="0.4.0"`. For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
+The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4`, both with `package_version="0.5.0"`. For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
 
 `cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
 
@@ -192,16 +213,18 @@ The writer emits only `geoenclosure/0.3` with `package_version="0.4.0"`. For `["
 
 Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `ValueError` before the files are read. A nonnegative index past the last leaf raises `CheckError`, a subclass of `ValueError`, at the end of the ledger. Catch `ValueError` to handle both cases.
 
-1. Accept `geoenclosure/0.3` with `package_version="0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
+1. Accept `geoenclosure/0.4` with `package_version="0.5.0"`, `geoenclosure/0.3` with `package_version="0.5.0"`, `"0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
 2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.
 3. `backend=None` selects the header backend. Any other value must be a string (`TypeError` for a wrong type, `ValueError` for an unknown name). Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
 4. Only when conditions match, re-evaluate expressions on the selected leaves. Never call the original `classify`, external files or search routine for replay. Report exact endpoint and state matches separately. Structure and accounting alone can be checked over Q and never count as successful numerical replay.
 
-`CheckReport` has `summary: Summary`, `tiling: Tiling` and `replay`. The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
+In format 0.4, also check every leaf's witnesses and note, and check every declared rule on the recorded observations of every claimed leaf, with or without replay. `CheckReport.ruled` counts the leaves that a rule covered (0.5.0). Replay of a leaf uses its recorded witnesses as data; it never recomputes them.
+
+`CheckReport` has `summary: Summary`, `tiling: Tiling`, `replay` and `ruled: int`. The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
 
 `INTERVAL_MATCH` means the recomputed interval for a registered expression matches the recorded interval. Replay does not rerun the classifier. If two leaves exchange decisions without changing the totals or breakdown, updating the ledger hash in `CLAIMS.md` can make the edited pair pass replay of every leaf. To detect such edits, compare the SHA-256 of `ledger.jsonl` with the digest published independently for that run, for example on Zenodo. Classification reasoning and problem-specific mathematics remain subject to independent verification and review.
 
-## 8. `geoenclosure.roots1d` — root windows in one variable (0.4.0)
+## 8. `geoenclosure.roots1d` — root windows in one variable (0.4.0, 0.5.0)
 
 `isolate(lo: QInput, hi: QInput, p, dp, *, max_depth: int, max_evals: int, tighten: int = 0) -> Roots1D`. The caller supplies `p(Interval) -> Interval` and `dp(Interval) -> Interval` enclosing a function of one variable and its derivative over an interval of x. The function must be continuously differentiable on [lo, hi] for every parameter value, and dp must enclose its derivative; the monotonicity and intermediate-value arguments below rely on this. When parameters vary over intervals, both must enclose the same parameter range, as for `krawczyk`. Correctness of both enclosures is the caller's responsibility. Call `isolate` inside `classify` or under `precision`; it uses the active backend.
 
@@ -216,6 +239,30 @@ Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `Value
 - **Complete.** For every parameter value, each window holds exactly one simple root in its open interior, p is nonzero at both endpoints of every window, and [lo, hi] holds no other root. `reason` is `None`.
 - **Incomplete.** `windows` is empty and nothing is claimed. `reason` is a ledger §4 code naming why the procedure stopped, not what kind of root is present: `DEPTH` when a piece without a strict sign of dp reached the depth limit, `SIGN` when joined pieces have different signs of dp or a sign of p at a window endpoint contains zero (including a root at `lo` or `hi`), and `INNER_LIMIT` when `max_evals` ran out. Return `UNDECIDED` with this code, or split the box, in `classify`.
 - For example, the double root of x² at the left end of [0, 1] gives `DEPTH`, because no piece around it has a strict sign of dp. Double roots and tangencies never give a complete result. `isolate` runs outside the ledger's budget. State `max_depth` and `max_evals` in the header's `limits`.
+- `Roots1D.detail` (0.5.0) is `None` for a complete result and otherwise one line saying where the procedure stopped, for example `sign of p not strict at x = 1/8, an end of the window [1/8, 1/4]`. Copy it into the leaf's `note` (format 0.4) so the ledger says why the leaf is undecided.
+
+**Window ends are strict (0.5.0 clarifies).** In a complete result, the sign of p at each window end is strict for every parameter value: opposite to the sign of dp at the lower end and equal to it at the upper end. A caller may rely on this, for example to move an end inward by bisection while the sign stays strict, as `shrink` does.
+
+**Choosing lo and hi.** A root that moves with the parameters and crosses `lo` or `hi` makes the whole call incomplete with `SIGN`, because the sign of p at that end is not strict over the parameter cell. Splitting the cell does not help: the small cell that holds the crossing always remains. This happens even when the crossing root is irrelevant to the question. In experiment 6-4 an end chosen as a power of 2 met an unneeded small root of the same polynomial inside one column of cells, which stayed undecided at every depth. Check the sign of p at both ends first and move an end with `clear_end` when it is not strict. On `stdlib`, round ends to short dyadic rationals with `enclose.dyadic`; an end taken straight from `sqrtp` has a long denominator that slows every exact evaluation.
+
+`shrink(window: RootWindow, p, *, times: int, max_evals: int) -> tuple[RootWindow, int]` (0.5.0). Narrow a window of a complete result from both ends independently: the lower end moves up by bisection while p keeps its strict sign there, then the upper end moves down the same way. `tighten` halves the whole window and stops where a moving root crosses the midpoint; `shrink` approaches the range swept by the root over the parameter cell from both sides. p must be the enclosure that produced the window. Each end takes at most `times` evaluations and all of them at most `max_evals`; running out keeps the window valid. Returns the window and the number of evaluations.
+
+`clear_end(p, q: QInput, step: QInput, *, max_steps: int) -> tuple[Q or None, Sign or None, int]` (0.5.0). Try q, q + step, q + 2·step, … (step nonzero, possibly negative) and return the first point where the sign of p is strict, with that sign and the number of evaluations, or `(None, None, n)` after `max_steps` evaluations. Keeping the point inside the range that matters is the caller's responsibility.
+
+**Ends at multiple roots of the parameters (example, 6-4).** Near the edge w = 0 of a parameter plane where the polynomial in r has a multiple root, enclosures over the cell widen fast and cells there stay undecided (51 cells of one column in experiment 6-4 on `stdlib`). Two habits help. Split the cell toward the edge first (return `SPLIT` on that axis while the cell touches it), so that the widening stays in thin cells. And take the centre of a mean-value form at the midpoint of each small cell, not at the edge itself, where the derivative bound is largest.
+
+## 9. `geoenclosure.poly` — polynomials with interval coefficients (0.5.0)
+
+Coefficients come lowest degree first, as for `horner`. Each is an `Interval`, for example one that depends on the parameters of a cell, or a QInput. Every function encloses or decides for every value of every coefficient at once.
+
+| Function | Contract |
+|---|---|
+| `enclose(coefficients, x: Interval) -> Interval` | Horner's rule intersected with the mean-value form centred at the midpoint of x. Narrower than Horner alone where the polynomial is small and x is short, as near a root. Raise `ArithmeticError` if the two enclosures do not meet, which means an enclosure is wrong |
+| `derivative(coefficients) -> list[Interval]` | Coefficients of the derivative. A constant gives `[0]` |
+| `near_zero(coefficients, eps: QInput) -> Sign or None` | A strict sign of the polynomial on (0, eps], or `None`. Let m be the first index with a strictly signed coefficient, of sign s. If every lower coefficient has the weak sign s and inf\|cₘ\| > Σ_{k>m} sup\|cₖ\| eps^{k−m}, the sign is s. Exact rationals only |
+| `tail(coefficients, X: QInput) -> Sign or None` | A strict sign of the polynomial on [X, ∞) for X > 0, or `None`. With n the degree, if cₙ has a strict sign s and inf\|cₙ\| > Σ_{k<n} sup\|cₖ\| X^{k−n}, the sign is s. Exact rationals only |
+
+`near_zero` and `tail` cover the two ends that `isolate` cannot take: an end at 0 where the polynomial vanishes for every parameter (a factor x^m), and a half-infinite interval. For example, with p(r) = r²q(r) and q(0) > 0, call `isolate` on [eps, X] after `near_zero` on (0, eps] and `tail` on [X, ∞).
 
 ## Self-tests and acceptance scope
 

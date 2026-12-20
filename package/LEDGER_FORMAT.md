@@ -1,8 +1,8 @@
-# GeoEnclosure v0.3 ledger format
+# GeoEnclosure v0.4 ledger format
 
-2026-12-15 · Astra · Format `geoenclosure/0.3` · Reads `geoenclosure/0.1` and `geoenclosure/0.2`
+2026-12-15 · Astra (formats 0.1–0.3) · 2026-12-20 · Claude (format 0.4, §9) · Formats `geoenclosure/0.3` and `geoenclosure/0.4` · Reads `geoenclosure/0.1` and `geoenclosure/0.2`
 
-This is the canonical English specification. The [frozen Japanese source](https://github.com/cotaxxxx/GeoEnclosure/blob/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package/LEDGER_FORMAT.md) has SHA-256 `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb`. The [English 0.1 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/fc6d09435c97855c55b35a196f253d872b5e7d79/package/LEDGER_FORMAT.md) remains fixed at SHA-256 `57493b5929dd76e52e3c0c863ab57bc74a35a8084df88b7b291f20faadb1e4f2`. The [0.2 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/b5cd26f003ff464b86fa157fb08c15423c42ef6c/package/LEDGER_FORMAT.md) has SHA-256 `ed5360b15d7054eee53184f3c6ddf9c4ddcdbd7897f3afc5d3eb1e05ccb7d00f`. Format 0.2 added `exp` and `logp` and their failure states. Format 0.3 adds only `sin`, `cos`, `atan` and the state `TRIG_RANGE` (§7). The 0.3.1 package retains format 0.3 and enforces the existing ASCII integer rule across JSON decoders. No field, decision, reason code or accounting rule changes.
+This is the canonical English specification. The [frozen Japanese source](https://github.com/cotaxxxx/GeoEnclosure/blob/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package/LEDGER_FORMAT.md) has SHA-256 `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb`. The [English 0.1 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/fc6d09435c97855c55b35a196f253d872b5e7d79/package/LEDGER_FORMAT.md) remains fixed at SHA-256 `57493b5929dd76e52e3c0c863ab57bc74a35a8084df88b7b291f20faadb1e4f2`. The [0.2 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/b5cd26f003ff464b86fa157fb08c15423c42ef6c/package/LEDGER_FORMAT.md) has SHA-256 `ed5360b15d7054eee53184f3c6ddf9c4ddcdbd7897f3afc5d3eb1e05ccb7d00f`. Format 0.2 added `exp` and `logp` and their failure states. Format 0.3 adds only `sin`, `cos`, `atan` and the state `TRIG_RANGE` (§7). The 0.3.1 package retains format 0.3 and enforces the existing ASCII integer rule across JSON decoders. No field, decision, reason code or accounting rule changes. Format 0.4 (package 0.5.0, §9) adds per-leaf witnesses, six probe operations, declared sign rules and leaf notes. It changes no accounting rule, and a format 0.3 ledger written by 0.5.0 differs from one written by 0.4.0 only in `package_version`.
 
 **This document alone specifies the inputs, decisions, accounting and checks needed to build an independent verifier.** Report format verification and verification of the problem-specific mathematical claims separately. The evidence grade is `DIAGNOSTIC_ONLY`.
 
@@ -32,10 +32,12 @@ A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file conta
 
 ## 3. Header
 
-Package 0.4.0 writes only format 0.3 with its own package version. A reader must accept all six pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
+Package 0.5.0 writes format 0.3, or format 0.4 when the header asks for it (§9), with its own package version. Package 0.4.0 wrote only format 0.3. A reader must accept all eight pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
 
 | `format` | `package_version` | First line of `CLAIMS.md` |
 |---|---|---|
+| `geoenclosure/0.4` | `0.5.0` | `# GeoEnclosure 0.4` |
+| `geoenclosure/0.3` | `0.5.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.4.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.2` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.3.1` | `# GeoEnclosure 0.3` |
@@ -319,3 +321,48 @@ An independent verifier must distinguish the following counterexamples. They rem
 | Change only the upper endpoint of the observation on leaf 1 to `"1/2"` | Tiling alone cannot detect this. Replaying leaf 1 detects the mismatch. |
 
 If only the `CLAIMS.md` title disagrees with the ledger format, `check.verify` rejects the pair with the general message `CLAIMS.md: summary or ledger SHA-256 mismatch`.
+
+## 9. Format 0.4 (package 0.5.0)
+
+Format 0.4 keeps every rule of §§1–8 and adds the following. It exists because the decision of a leaf often rests on a quantity that depends on the leaf, such as a window holding the root of an equation, which an expression of the box axes alone cannot record. Experiments 6-3 and 6-4 met this: their ledgers could replay the axis quantities but not the decisions.
+
+**Header.** `problem` has two more required keys.
+- `witnesses`: the string `"なし"` or a nonempty array of objects with the keys `name` and `meaning`, both text fields. Names are distinct. Witness k is the k-th entry, numbered from 0.
+- `rules`: the string `"なし"` or a nonempty array of objects with the keys `decision`, `label` and `require`. `decision` is `"DECIDED"` with a text-field `label`, or `"NO_SOLUTION"` with `label` null. `require` is a nonempty array of pairs `[i, "POS"]` or `[i, "NEG"]` with i a probe index. No two rules share the same decision and label.
+
+A format 0.3 header has neither key. Declaring witnesses or rules requires format 0.4.
+
+**Leaves.** Every leaf has two more required keys.
+- `witness`: for `calls=1`, an array with one entry per declared witness (empty if none), each a pair `[lo,hi]` of Q with lo ≤ hi or null when the classifier did not find that witness; for `calls=0`, null. A witness is data supplied by the classifier. The verifier never recomputes it.
+- `note`: for `calls=1`, a text field or null; for `calls=0`, null. It explains the leaf, for example which lemma stopped. It never changes a decision, a category or a total.
+
+**Probe operations (format 0.4 only).** Reject them in formats 0.1–0.3 at any depth.
+
+| Array | Enclosed quantity |
+|---|---|
+| `["wit",k]` | Witness k of this leaf as a closed interval, converted like `["range",lo,hi]`. A null witness gives the state `"NO_WITNESS"` |
+| `["lo",u]`, `["hi",u]` | The lower or upper endpoint of u's interval as a point, converted like `["q",…]` from the exact rational endpoint |
+| `["mid",u]` | The exact rational midpoint of u's endpoints as a point, converted like `["q",…]` |
+| `["powi",u,n]` | uⁿ for a JSON integer 0 ≤ n ≤ 1024: n = 0 gives [1,1]; odd n gives [down(aⁿ), up(bⁿ)]; even n applies the same rule to the absolute-value interval of u and clamps the lower end to at least 0 |
+| `["horner",x,c0,c1,…,cn]` | c0 + c1·x + … + cn·xⁿ by Horner's rule with at least one coefficient: start from cn, then repeatedly multiply by x and add the next lower coefficient, each step under the common order of operations |
+
+States propagate from left to right as in §7; for `horner` the variable comes first, then the coefficients in order. The states of format 0.4 are those of format 0.3 and `"NO_WITNESS"`. At least one expression must still refer to a box axis.
+
+**Rules.** For every leaf with `calls=1` whose decision and label match a rule, each pair `[i, s]` requires the recorded observation i to be an interval with lower endpoint > 0 for `"POS"` or upper endpoint < 0 for `"NEG"`. A state fails. Check rules on the recorded observations during every verification, with or without replay. Replay then shows that the recorded observations are the real values on the recorded box and witnesses. Together they show that each claimed leaf covered by a rule satisfies the declared sign conditions. Whether those conditions suffice for the decision is problem-specific mathematics and is reviewed separately. A leaf matched by no rule is checked as in format 0.3.
+
+**Summary.** `CLAIMS.md` follows §§6 and 8 with the title `# GeoEnclosure 0.4`. Witnesses, rules and notes do not appear in it.
+
+**Example (illustrative bytes).** The linear zero of §8 with one witness, the window that holds the root. The header's `problem` becomes:
+
+```json
+{"name":"一次式の零（証人つき）","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]],["sub",["lo",["wit",0]],["q","3/8"]],["sub",["hi",["wit",0]],["q","3/8"]]],"witnesses":[{"name":"root_window","meaning":"F の根を含む区間"}],"rules":[{"decision":"DECIDED","label":"roots=1","require":[[1,"NEG"],[2,"POS"]]},{"decision":"NO_SOLUTION","label":null,"require":[[0,"POS"]]}]}
+```
+
+The first two leaves become:
+
+```jsonl
+{"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"],["-3/8","-3/8"],["1/8","1/8"]],"witness":[["0","1/2"]],"note":"根の窓は区画そのもの"}
+{"type":"leaf","path":[[0,1],[0,0]],"box":[["1/2","3/4"]],"decision":"NO_SOLUTION","label":null,"reason_code":"NO_SOLUTION","calls":1,"observed":[["1/8","3/8"],"NO_WITNESS","NO_WITNESS"],"witness":[null],"note":"F は正"}
+```
+
+The rule for `roots=1` reads observations 1 and 2: F is negative at the lower end of the window and positive at the upper end. Together with a sign of F′ on the window, which a third rule could require, that is the certificate of exactly one root inside. The self-test `test_format_04` builds a ledger of this form, with three more probes, on the selected backend and checks it, including a tampered observation that breaks a rule.

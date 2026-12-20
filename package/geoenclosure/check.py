@@ -6,14 +6,15 @@ from pathlib import Path
 from types import MappingProxyType
 
 from . import __version__, _probes, _wire, ledger
-from ._core import PIN, integer, rational, require, sequence, typed, versions
+from ._core import PIN, integer, rational, require, sentence, sequence, typed, versions
 from .box import Box, Tile, Tiling, _Partition
 from .enclose import precision
 
 _FORMATS = {
     "geoenclosure/0.1": (("0.1.0",), 1, _probes.V01_STATES),
     "geoenclosure/0.2": (("0.2.0",), 2, _probes.V02_STATES),
-    ledger.FORMAT: (("0.3.0", "0.3.1", "0.3.2", __version__), 3, _probes.STATES),
+    ledger.FORMAT: (("0.3.0", "0.3.1", "0.3.2", "0.4.0", __version__), 3, _probes.STATES),
+    ledger.FORMAT4: ((__version__,), 4, _probes.V04_STATES),
 }
 
 
@@ -26,6 +27,7 @@ class CheckReport:
     summary: ledger.Summary
     tiling: Tiling
     replay: object
+    ruled: int = 0  # claimed leaves whose recorded signs satisfied a rule (format 0.4)
 
 
 def _box(data, backend):
@@ -56,9 +58,18 @@ def _read_header(obj, requested, replay):
 
     # Structural verification must work even on machines without FLINT.
     domain = _box(obj["domain"], backend if replay else "stdlib")
-    p = _wire.keys(obj["problem"], "name axes formula probes")
-    if version < 3:
-        _probes.freeze(p["probes"], domain.dim, version=version)
+    if version < 4:
+        p = _wire.keys(obj["problem"], "name axes formula probes")
+    else:
+        p = dict(_wire.keys(obj["problem"], "name axes formula probes witnesses rules"))
+        if isinstance(p["witnesses"], list):
+            p["witnesses"] = [ledger.Witness(**_wire.keys(w, "name meaning"))
+                              for w in p["witnesses"]]
+        if isinstance(p["rules"], list):
+            p["rules"] = [ledger.Rule(**_wire.keys(r, "decision label require"))
+                          for r in p["rules"]]
+    if version != 4:
+        _probes.freeze(p["probes"], domain.dim, version=min(version, 3))
     c = _wire.keys(obj["conventions"], "boundaries singularities")
     excluded = obj["excluded"]
     if isinstance(excluded, list):
@@ -66,12 +77,16 @@ def _read_header(obj, requested, replay):
     h = ledger.Header(problem=ledger.Problem(**p), domain=domain, claim=obj["claim"],
                       excluded=excluded, conventions=ledger.Conventions(**c),
                       budget=obj["budget"], limits=obj["limits"],
-                      evidence_grade=obj["evidence_grade"], precision_bits=obj["precision_bits"])
-    return h, states
+                      evidence_grade=obj["evidence_grade"], precision_bits=obj["precision_bits"],
+                      format=ledger.FORMAT4 if version == 4 else ledger.FORMAT)
+    return h, states, version
 
 
-def _read_leaf(obj, header, codes, states):
-    _wire.keys(obj, "type path box decision label reason_code calls observed")
+def _read_leaf(obj, header, codes, states, version=3):
+    if version < 4:
+        _wire.keys(obj, "type path box decision label reason_code calls observed")
+    else:
+        _wire.keys(obj, "type path box decision label reason_code calls observed witness note")
     require(obj["type"] == "leaf", "expected leaf")
     tile = Tile(obj["path"], _box(obj["box"], header.domain.backend))
     decision, label, reason = obj["decision"], obj["label"], obj["reason_code"]
@@ -88,14 +103,31 @@ def _read_leaf(obj, header, codes, states):
                 lo = rational(typed(a, str, "observed Q"), "stdlib")
                 hi = rational(typed(b, str, "observed Q"), "stdlib")
                 require(lo <= hi, "reversed observed interval")
-    return tile, ledger.Leaf(tile.path, tile.box, decision, label, reason, calls, observed)
+    witness = note = None
+    if version == 4:
+        witness, note = obj["witness"], obj["note"]
+        if not calls:
+            require(witness is None and note is None, "unvisited leaf must have null witness and note")
+        else:
+            if note is not None:
+                sentence(note, "note")
+            count = header.problem.witness_count
+            for item in sequence(witness, "witness", count):
+                if item is not None:
+                    a, b = sequence(item, "witness endpoints", 2)
+                    lo = rational(typed(a, str, "witness Q"), "stdlib")
+                    hi = rational(typed(b, str, "witness Q"), "stdlib")
+                    require(lo <= hi, "reversed witness interval")
+    return tile, ledger.Leaf(tile.path, tile.box, decision, label, reason, calls, observed,
+                             witness, note)
 
 
 def _replay(leaf, h):
     if not leaf.calls:
         return "NOT_EVALUATED"
+    witness = leaf.witness if leaf.witness is not None else ()
     with precision(h.precision_bits, backend=h.backend):
-        values = _probes.observe(h.problem.probes, leaf.box)
+        values = _probes.observe(h.problem.probes, leaf.box, witness)
     results = []
     for index, (actual, saved) in enumerate(zip(values, leaf.observed)):
         require(actual == saved, f"probe {index} observed mismatch")
@@ -112,21 +144,22 @@ def _verify(data_path, claims_path, selected, backend):
             first = stream.readline()
             digest.update(first)
             record = _wire.load_line(first)
-            h, states = _read_header(record, backend, bool(selected))
+            h, states, version = _read_header(record, backend, bool(selected))
             codes = ledger._codes(h)
             partition = _Partition(h.domain)
             tally = ledger._Tally(h)
-            calls = 0
+            calls = ruled = 0
             for index, raw in enumerate(stream):
                 location = f"ledger.jsonl line {index + 2} (leaf {index})"
                 digest.update(raw)
-                tile, leaf = _read_leaf(_wire.load_line(raw), h, codes, states)
+                tile, leaf = _read_leaf(_wire.load_line(raw), h, codes, states, version)
                 # Newly entered ancestors are internal calls before this leaf.
                 calls += partition.add(tile)
                 require(calls <= h.budget, "split after budget exhaustion")
                 require(leaf.calls == int(calls < h.budget), "budget and calls disagree")
                 calls += leaf.calls
                 tally.add(leaf)
+                ruled += ledger.check_rules(h, leaf)
                 if index in selected:
                     replay[index] = _replay(leaf, h)
         location = "ledger.jsonl end"
@@ -139,7 +172,7 @@ def _verify(data_path, claims_path, selected, backend):
         require(expected == claims_path.read_bytes(), "summary or ledger SHA-256 mismatch")
     except (ValueError, TypeError, ArithmeticError, RecursionError, ImportError) as exc:
         raise CheckError(f"{location}: {exc}") from exc
-    return CheckReport(summary, tiling, MappingProxyType(replay))
+    return CheckReport(summary, tiling, MappingProxyType(replay), ruled)
 
 
 def verify(out, *, leaves=(), backend=None):

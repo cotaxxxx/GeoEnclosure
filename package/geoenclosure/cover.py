@@ -3,20 +3,35 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+import warnings
 
 from . import _probes, check, ledger
 from ._core import integer, require, sentence, typed, work
 from .enclose import precision
 
 
+class LedgerWarning(UserWarning):
+    """A ledger that is valid but cannot confirm its decisions by itself (0.5.0)."""
+
+
 @dataclass(frozen=True)
 class Decision:
     kind: str
     value: str | int | None = None
+    witness: tuple | None = None
+    note: str | None = None
 
 
-def DECIDED(label):
-    return Decision("DECIDED", sentence(label, "label"))
+def _extras(witness, note):
+    if note is not None:
+        sentence(note, "note")
+    if witness is not None:
+        witness = tuple(witness)
+    return witness, note
+
+
+def DECIDED(label, *, witness=None, note=None):
+    return Decision("DECIDED", sentence(label, "label"), *_extras(witness, note))
 
 
 def EXCLUDED(reason):
@@ -27,12 +42,17 @@ def SPLIT(axis):
     return Decision("SPLIT", integer(axis, "axis"))
 
 
-def UNDECIDED(reason_code):
+def UNDECIDED(reason_code, *, witness=None, note=None):
     require(typed(reason_code, str, "reason") in ledger.REASONS, "unknown or reserved reason")
-    return Decision("UNDECIDED", reason_code)
+    return Decision("UNDECIDED", reason_code, *_extras(witness, note))
 
 
 NO_SOLUTION = Decision("NO_SOLUTION")
+
+
+def no_solution(*, witness=None, note=None):
+    """NO_SOLUTION with witnesses or a note (format 0.4)."""
+    return Decision("NO_SOLUTION", None, *_extras(witness, note))
 
 
 def _terminal(decision, codes):
@@ -51,6 +71,8 @@ def _terminal(decision, codes):
 def _search(h, classify, stream, digest):
     tally = ledger._Tally(h)
     codes = ledger._codes(h)
+    v4 = h.format == ledger.FORMAT4
+    count = h.problem.witness_count
     pending = [((), h.domain)]
     calls = 0
     while pending:
@@ -68,9 +90,15 @@ def _search(h, classify, stream, digest):
                     pending.append((path + ((axis, 0),), low))
                     continue
                 kind, label, reason = _terminal(decision, codes)
-                observed = _probes.observe(h.problem.probes, box)
-                leaf = ledger.Leaf(path, box, kind, label, reason, 1, observed)
-        raw = ledger._leaf_bytes(leaf)
+                if not v4:
+                    require(decision.witness is None and decision.note is None,
+                            f"witness and note need format {ledger.FORMAT4!r}")
+                witness = ledger.witness_values(decision.witness, count, h.backend)
+                observed = _probes.observe(h.problem.probes, box, witness)
+                leaf = ledger.Leaf(path, box, kind, label, reason, 1, observed,
+                                   witness if v4 else None, decision.note)
+                ledger.check_rules(h, leaf)
+        raw = ledger._leaf_bytes(leaf, h.format)
         stream.write(raw)
         digest.update(raw)
         tally.add(leaf)
@@ -81,6 +109,11 @@ def run(header, classify, *, out):
     first = ledger.header_bytes(header)
     if not callable(classify):
         raise TypeError("classify must be callable")
+    if header.problem.rules == "なし":
+        # Fix log 2: the ledger stays valid, but nothing in it confirms a decision.
+        warnings.warn("no rules: check.verify can replay the observations but cannot confirm "
+                      "any decision from the ledger (LEDGER_FORMAT.md §7, format 0.4)",
+                      LedgerWarning, stacklevel=2)
     # The classifier can change the process working directory between writes.
     directory = Path(out).absolute()
     directory.mkdir(parents=True, exist_ok=False)

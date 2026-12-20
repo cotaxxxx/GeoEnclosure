@@ -6,12 +6,12 @@ from math import isqrt
 from operator import mul, truediv
 
 from ._core import (bits, flint_module, integer, normalize_fraction_fields, precision,
-                    rational, require, select, sequence, typed, work)
+                    qtype, rational, require, select, sequence, typed, work)
 from ._transcendental import exp_bounds, log_bounds
 from ._trig import atan_bounds, circular_bounds, extrema
 from .box import Box
 
-__all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box",
+__all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box", "dyadic",
            "sq", "powi", "horner", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
 
 
@@ -128,6 +128,24 @@ def from_arb(value):
     typed(value, flint_module().arb, "value")
     with work("arb"):
         return _rounded(value, value, "arb")
+
+
+def dyadic(q, bits, direction):
+    """Round q to the grid 2**-bits, "down" or "up" (added in 0.5.0).
+
+    Use it to give root-window ends and other endpoints short denominators before
+    exact arithmetic on stdlib, for example an end obtained from sqrtp. The result
+    is an exact rational of the active backend: down <= q <= up, with equality
+    only when q is already on the grid.
+    """
+    backend = select()
+    q = rational(q, backend)
+    integer(bits, "bits")
+    require(direction in ("down", "up"), 'direction: expected "down" or "up"')
+    a, b = (q.numerator, q.denominator) if isinstance(q, Fraction) else (int(q.p), int(q.q))
+    s = 1 << bits
+    k = (a * s) // b if direction == "down" else -((-a * s) // b)
+    return qtype(backend)(k, s)
 
 
 def from_box(box):
