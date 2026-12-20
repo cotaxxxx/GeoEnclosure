@@ -7,7 +7,10 @@ its interval at once.
 
 - enclose(c, x): Horner's rule intersected with the mean-value form at the
   midpoint of x. Narrower than Horner alone where the polynomial is small and x
-  is short, as near a root.
+  is short, as near a root. A point x takes Horner's rule only (0.6.0).
+- enclose_split(coefficients_of, box, x, parts): the hull of enclose over the
+  sub-boxes of a parameter box cut into `parts` equal pieces along every axis
+  (0.6.0). Narrows enclosures whose coefficients cancel across the parameters.
 - derivative(c): the coefficients of the derivative.
 - near_zero(c, eps): a strict sign of the polynomial on (0, eps], or None.
 - tail(c, X): a strict sign of the polynomial on [X, oo), or None.
@@ -17,11 +20,14 @@ cover the two ends that roots1d.isolate cannot take: an end at 0 where the
 polynomial vanishes, and a half-infinite interval.
 """
 
-from ._core import qtype, rational, require, select, sequence, typed, work
-from .enclose import Interval, clip, horner, point
+from ._core import integer, qtype, rational, require, select, sequence, typed, work
+from .box import Box
+from .enclose import Interval, clip, horner, hull, point
 from .read import Sign
 
-__all__ = ["enclose", "derivative", "near_zero", "tail"]
+__all__ = ["enclose", "enclose_split", "derivative", "near_zero", "tail"]
+
+SPLIT_BOXES = 512
 
 
 def _terms(coefficients):
@@ -48,7 +54,9 @@ def enclose(coefficients, x):
         for c in terms:
             x._same(c)
         plain = horner(terms, x)
-        if len(terms) == 1:
+        lo, hi = x.bounds()
+        if len(terms) == 1 or lo == hi:
+            # Fix log 24: at a point the mean-value term is zero; Horner alone is the same.
             return plain
         m = point(x.midpoint())
         mean = horner(terms, m) + horner(derivative(terms), x) * (x - m)
@@ -56,6 +64,34 @@ def enclose(coefficients, x):
         if both is None:
             raise ArithmeticError("Horner and mean-value enclosures do not meet")
         return both
+
+
+def enclose_split(coefficients_of, box, x, parts):
+    """Hull of enclose(coefficients_of(sub), x) over the sub-boxes of `box` (0.6.0).
+
+    coefficients_of maps a Box of parameters to the coefficients (lowest degree
+    first) valid on that box. Each axis of `box` is cut into `parts` equal pieces,
+    so parts**dim sub-boxes are evaluated (at most 512). The result encloses the
+    polynomial for every parameter value in `box` and every value in x. Pass
+    `lambda x: poly.enclose_split(f, cell, x, 4)` to roots1d.isolate as p.
+    """
+    require(callable(coefficients_of), "coefficients_of must be callable")
+    typed(box, Box, "box")
+    typed(x, Interval, "x")
+    integer(parts, "parts", 1)
+    require(parts ** box.dim <= SPLIT_BOXES, f"enclose_split: at most {SPLIT_BOXES} sub-boxes")
+    require(box.backend == x.backend, "box and x backends differ")
+    with work(x.backend):
+        subs = [[]]
+        for a, b in box.bounds:
+            step = (b - a) / parts
+            cuts = [a + step * k for k in range(parts)] + [b]
+            subs = [s + [(cuts[k], cuts[k + 1])] for s in subs for k in range(parts)]
+        result = None
+        for bounds in subs:
+            value = enclose(coefficients_of(Box(bounds, backend=box.backend)), x)
+            result = value if result is None else hull(result, value)
+        return result
 
 
 def _bounds(terms):

@@ -150,18 +150,18 @@ def _angles(backend, precision):
         budget=1, limits="なし", precision_bits=precision)
 
 _REGISTERED = {
-    # SHA-256 of each line (with its LF) of prereg/v050_selftests.jsonl, Arb first.
+    # SHA-256 of each line (with its LF) of prereg/v060_selftests.jsonl, Arb first.
     # The file is prereg/v032_selftests.jsonl with only package_version changed.
-    "arb": ("59130e0df3d0b967bd679a499708e283c9952540b2aa4546994665d203382f86",
-            "d47c2cc4e9f2536b5309e1db49864328372cf3dacb0ba4bb7d5f3f4109cfabb6",
-            "871c533c3f388bfc38111c171d13b4a2437dfb10b7f7f3184428f78b6d30cd4c",
-            "15f8dc33e9669d5fdf8afa532a69c6322f9c3ef22d0c5a4e89a7e644ee0127f2",
-            "d8c27194939d6e6ca139e7edf661e95d8008d8e09e28b2b7610b22814437a89a"),
-    "stdlib": ("7d2a206fd931c5d7a6206e66f57331d03ba345c231d35d586452f760aaa70d2b",
-               "45993b4764f4a16e5028519ef3512f6bee41204ff2daec445cd202175fe978a1",
-               "abd94c9abb40ef930daac16947dcf2f71faafad43a9956a6666b173e1d72d59b",
-               "92f615299f15bb00599f311ed31b887638f16787d1424c22410eca819f8c6e9e",
-               "8066054a6471e3379b23cc1b646768dd32c1c0dcdc399357510b12bb607834cd"),
+    "arb": ("491c3e37a54cabbb823b622a78d34e02992286bdbb50f45002113c42fc87032d",
+            "771b80805d37d9f220257b82efd91ddee10844fa2c52f446411ca029a6d71f63",
+            "6b8d0035f69a0d5e86d34d4eaae376df68f931afff34979260c4f4d97536a369",
+            "aa975656ae8aab67c00f22d31ffcfe952456b26e29cbdbb7e14fc92329910947",
+            "45af6a08156f6e79ad818da012396a9a07d712981a3b6ecad2e8e06e77491ac3"),
+    "stdlib": ("48fb6b23882188e756f8f5d1823edbb414a039f9556752e1d0377e9e2839b677",
+               "e672d2624bebfeca9e5000ea5bcc31bf7e4584ef3f710292b83fe2f1ec188845",
+               "071f709846cfc5a0f413f3684d6a52bf09d10f78d61e54bb093e5cdc4f618864",
+               "d1c46a5dd2ea5bfb90c75ff3420d316e0974468edeea98f3f0e1febcf6571f84",
+               "22e82e3a1ff427498e6e6efdabcd24774681c8b3eb6e1f358bfa039c49594f76"),
 }
 
 _REGISTERED_032 = {
@@ -1431,6 +1431,308 @@ class Tests(unittest.TestCase):
                 self.data.write_bytes(data)
                 self.claims.write_bytes(claims)
         check.verify(self.out)
+
+
+    # ---- 0.6.0 (format 0.5) ----
+
+    def _v5(self, rules=None, ucodes="なし"):
+        # Kerr's equatorial light rings: r(r - 3)^2 = 4a^2, two roots in [1, 8] for a in [1/4, 1/2].
+        a2 = ["sq", ["axis", 0]]
+        f = ["poly_mv", ["var"], ["mul", ["q", "-4"], a2], ["q", "9"], ["q", "-6"], ["q", "1"]]
+        df = ["poly_mv", ["var"], ["q", "9"], ["q", "-12"], ["q", "3"]]
+        scan = ledger.Scan("F", "r(r - 3)^2 - 4a^2 の根", f, df, ["q", "1"], ["q", "8"],
+                           tests=[ledger.ScanTest(["sub", ["var"], ["q", "1"]], "r - 1")],
+                           roots=(0, 1))
+        probes = [["add", ["axis", 0], ["q", "1"]],
+                  ["sub", ["hi", ["wit", 1]], ["lo", ["wit", 0]]]]
+        if rules is None:
+            rules = [ledger.Rule("DECIDED", "rings=2", [(1, "POS")], counts=[(0, 2)])]
+        return ledger.Header(
+            problem=ledger.Problem("Kerr の光の輪", ["a"], "r(r - 3)^2 = 4a^2", probes,
+                                   [ledger.Witness("inner", "内側の根の窓"),
+                                    ledger.Witness("outer", "外側の根の窓")], rules, [scan]),
+            domain=box.Box([("1/4", "1/2")], backend=self.backend),
+            claim="r in [1, 8] の根を数える。", excluded="なし",
+            conventions=ledger.Conventions("閉区間。", "なし"), budget=1, limits="なし",
+            undecided_codes=ucodes, format=ledger.FORMAT5)
+
+    @staticmethod
+    def _rings(h):
+        def classify(tile):
+            p, dp, _ = ledger.scan_functions(h, "F", tile)
+            r = roots1d.isolate(1, 8, p, dp, max_depth=14, max_evals=4000)
+            if not r.complete:
+                return cover.UNDECIDED(r.reason)
+            pieces = roots1d.to_cover(r, list(range(len(r.windows))), merge=p)
+            return cover.DECIDED(f"rings={len(r.windows)}",
+                                 witness=[(w.lo, w.hi) for w in r.windows], cover={"F": pieces})
+        return classify
+
+    def _leaf_v5(self, h, cover_, witness):
+        return ledger.Leaf((), h.domain, "DECIDED", "rings=2", "ANSWER", 1, None,
+                           ledger.witness_values(witness, 2, self.backend), None,
+                           ledger.cover_values(cover_, h))
+
+    def test_format_05_cover(self):
+        h = self._v5()
+        summary = cover.run(h, self._rings(h), out=self.out)
+        self.assertEqual(summary.claimed.leaves, 1)
+        lines = self.data.read_bytes().decode().splitlines()
+        head, leaf = json.loads(lines[0]), json.loads(lines[1])
+        self.assertEqual((head["format"], head["package_version"]), (ledger.FORMAT5, __version__))
+        self.assertEqual(head["problem"]["rules"][0]["counts"], [[0, 2]])
+        self.assertEqual(head["problem"]["scans"][0]["roots"], [0, 1])
+        self.assertEqual(leaf["label"], "rings=2")
+        pieces = leaf["cover"][0]
+        self.assertEqual([x[0] for x in pieces].count("ROOT"), 2)
+        self.assertEqual(pieces[0][1], "1")
+        self.assertEqual(pieces[-1][2], "8")
+        for x, y in zip(pieces, pieces[1:]):
+            self.assertEqual(x[2], y[1])
+        self.assertTrue(self.claims.read_text(encoding="utf-8").startswith("# GeoEnclosure 0.5\n"))
+        report = check.verify(self.out, leaves=[0])
+        self.assertEqual((report.ruled, report.ruled_with_witness, report.ruled_without_witness,
+                          report.covered, report.unruled), (1, 1, 0, 1, 0))
+        self.assertEqual(report.replay[0], ("INTERVAL_MATCH",) * 2)
+        # Without replay the cover is checked for structure only, and nothing is covered.
+        self.assertEqual(check.verify(self.out).covered, 0)
+
+    def test_format_05_cover_rejects(self):
+        h = self._v5()
+        with en.precision(h.precision_bits, backend=self.backend):
+            p, dp, _ = ledger.scan_functions(h, "F", h.domain)
+            r = roots1d.isolate(1, 8, p, dp, max_depth=14, max_evals=4000)
+            self.assertTrue(r.complete)
+            self.assertEqual(len(r.windows), 2)
+            pieces = roots1d.to_cover(r, [0, 1])
+            windows = [(w.lo, w.hi) for w in r.windows]
+            good = self._leaf_v5(h, {"F": pieces}, windows)
+            self.assertEqual(ledger.check_cover(h, good), 1)
+            roots = [i for i, x in enumerate(pieces) if x[0] == "ROOT"]
+            first = next(i for i, x in enumerate(pieces) if x[0] in ("SIGN", "MONO"))
+
+            def bad(new_pieces, error, witness=windows):
+                with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                    ledger.check_cover(h, self._leaf_v5(h, {"F": new_pieces}, witness))
+
+            gap = list(pieces)
+            x = gap[first]
+            mid = (en.exact(x[1]) + en.exact(x[2])) / 2
+            gap[first] = (x[0], mid, *x[2:])
+            bad(gap, "starts above the start" if first == 0 else "gap or overlap")
+            bad(pieces[:-1], "ends below the end")
+            flipped = list(pieces)
+            y = flipped[first]
+            flipped[first] = (y[0], y[1], y[2], "NEG" if y[3] == "POS" else "POS", *y[4:])
+            bad(flipped, "not strictly")
+            hidden = list(pieces)
+            z = hidden[roots[0]]
+            hidden[roots[0]] = ("SIGN", z[1], z[2], "POS")
+            bad(hidden, "function not strictly")
+            twice = list(pieces)
+            twice[roots[1]] = (*twice[roots[1]][:3], 0, twice[roots[1]][4])
+            bad(twice, "differs from witness|used by two")
+            moved = [(w[0], w[1]) for w in windows]
+            moved[0] = (en.exact(moved[0][0]) - en.exact("1/1024"), moved[0][1])
+            bad(pieces, "differs from witness", moved)
+            # The rule's counts read the cover: one root piece is not two.
+            one = self._leaf_v5(h, {"F": hidden}, windows)
+            with self.assertRaisesRegex(ValueError, "has 1 root pieces, not 2"):
+                ledger.check_rules(h, replace(one, observed=(("5/4", "5/4"), ("1", "1"))))
+
+    def test_format_05_ends(self):
+        # r^2 - 4 on (0, oo): NEAR_ZERO and TAIL close both ends.
+        f = ["poly_mv", ["var"], ["q", "-4"], ["q", "0"], ["q", "1"]]
+        scan = ledger.Scan("G", "r^2 - 4 の根", f, ["mul", ["q", "2"], ["var"]], "0+", "oo",
+                           roots=(0,), ends=ledger.ScanEnds([["q", "-4"], ["q", "0"], ["q", "1"]],
+                                                            "r^2 - 4 そのもの"))
+        h = ledger.Header(
+            problem=ledger.Problem("二次式", ["a"], "r^2 = 4", [["axis", 0]],
+                                   [ledger.Witness("w", "根の窓")], "なし", [scan]),
+            domain=box.Box([(0, 1)], backend=self.backend), claim="r > 0 の根を数える。",
+            excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"), budget=1,
+            limits="なし", format=ledger.FORMAT5)
+        good = [("NEAR_ZERO", 1, "NEG"), ("SIGN", 1, "3/2", "NEG"), ("ROOT", "3/2", "5/2", 0, ()),
+                ("SIGN", "5/2", 3, "POS"), ("TAIL", 3, "POS")]
+        leaf = lambda pieces: ledger.Leaf((), h.domain, "NO_SOLUTION", None, "NO_SOLUTION", 1, None,
+                                          ledger.witness_values([("3/2", "5/2")], 1, self.backend),
+                                          None, ledger.cover_values({"G": pieces}, h))
+        with en.precision(h.precision_bits, backend=self.backend):
+            self.assertEqual(ledger.check_cover(h, leaf(good)), 1)
+            for pieces, error in (
+                    (good[:-1], "must end with TAIL"),
+                    ([good[0], ("TAIL", 1, "POS")], "TAIL at 1 not strictly POS"),
+                    ([("NEAR_ZERO", 3, "NEG")] + good[2:], "NEAR_ZERO at 3 not strictly NEG|gap"),
+                    (good[1:], "must start at 0"),
+                    ([good[1], good[0]] + good[2:], "NEAR_ZERO must be the first|gap")):
+                with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                    ledger.check_cover(h, leaf(pieces))
+
+    def test_format_05_operations(self):
+        x = ["axis", 0]
+        probes = [["poly_mv", x, ["q", "-1"], ["q", "0"], ["q", "1"]],
+                  ["horner", x, ["q", "-1"], ["q", "0"], ["q", "1"]],
+                  ["clip_ok", ["div", ["q", "1"], ["sub", x, x]], ["add", x, ["q", "1"]]],
+                  ["clip_ok", ["range", "0", "1"], ["range", "2", "3"]],
+                  ["clip_ok", ["div", ["q", "1"], ["sub", x, x]], ["sqrtp", ["q", "-1"]]],
+                  ["split", 4, ["mul", x, ["sub", ["q", "1"], x]]],
+                  ["mul", x, ["sub", ["q", "1"], x]]]
+        h = ledger.Header(problem=ledger.Problem("演算 0.5", ["x"], "試験", probes),
+                          domain=box.Box([(0, 1)], backend=self.backend), claim="試験。",
+                          excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"),
+                          budget=1, limits="なし", format=ledger.FORMAT5)
+        v = ledger.evaluate(h, h.domain)
+        Q = self.Q
+        with en.precision(h.precision_bits, backend=self.backend):
+            direct = poly.enclose([-1, 0, 1], en.interval(0, 1))
+        self.assertEqual(v[0], direct)
+        self.assertTrue(v[0].lo >= v[1].lo and v[0].hi <= v[1].hi)
+        self.assertEqual(v[2].bounds(), (Q(1), Q(2)))
+        self.assertEqual(v[3], "EMPTY")
+        self.assertEqual(v[4], "DIV_ZERO")
+        self.assertEqual(v[5].bounds(), (Q(0), Q(3, 8)))
+        self.assertEqual(v[6].bounds(), (Q(0), Q(1)))
+        cover.run(h, lambda b: cover.NO_SOLUTION, out=self.out)
+        self.assertEqual(check.verify(self.out, leaves=[0]).replay[0],
+                         ("INTERVAL_MATCH",) * 3 + ("STATE_MATCH",) * 2 + ("INTERVAL_MATCH",) * 2)
+
+    def test_format_05_grammar(self):
+        def header(probes, fmt, **extra):
+            return ledger.Header(problem=ledger.Problem("誤り", ["x"], "x", probes, **extra),
+                                 domain=box.Box([(0, 1)], backend=self.backend), claim="試験。",
+                                 excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"),
+                                 budget=1, limits="なし", format=fmt)
+        poly_mv = [["poly_mv", ["axis", 0], ["q", "1"]]]
+        with self.assertRaisesRegex(ValueError, "invalid in format 0.4"):
+            header(poly_mv, ledger.FORMAT4)
+        with self.assertRaisesRegex(ValueError, "invalid in format 0.3"):
+            header([["split", 2, ["axis", 0]]], ledger.FORMAT)
+        header(poly_mv, ledger.FORMAT5)
+        for probes, error in (([["var"]], "only in scan"),
+                              ([["split", 9, ["axis", 0]]], "2 to 8"),
+                              ([["split", 1, ["axis", 0]]], "2 to 8"),
+                              ([["poly_mv", ["axis", 0]]], "at least one coefficient"),
+                              ([["clip_ok", ["axis", 0]]], "expected 3")):
+            with self.subTest(probes=probes), self.assertRaisesRegex(ValueError, error):
+                ledger.Problem("誤り", ["x"], "x", probes)
+        scan = ledger.Scan("S", "試験", ["var"], roots=())
+        with self.assertRaisesRegex(ValueError, "scans need format"):
+            header([["axis", 0]], ledger.FORMAT4, scans=[scan])
+        anyrule = ledger.Rule("DECIDED", "a", [("ANY", ((0, "POS"), (0, "NEG")))])
+        with self.assertRaisesRegex(ValueError, "ANY and counts"):
+            header([["axis", 0]], ledger.FORMAT4, rules=[anyrule])
+        with self.assertRaisesRegex(ValueError, "at least two"):
+            ledger.Rule("DECIDED", "a", [("ANY", ((0, "POS"),))])
+        with self.assertRaisesRegex(ValueError, "rule scan index"):
+            ledger.Problem("誤り", ["x"], "x", [["axis", 0]], "なし",
+                           [ledger.Rule("DECIDED", "a", [], counts=[(0, 1)])])
+        with self.assertRaisesRegex(ValueError, "scan root witness out of range"):
+            ledger.Problem("誤り", ["x"], "x", [["axis", 0]], "なし", "なし",
+                           [ledger.Scan("S", "試験", ["var"], roots=(0,))])
+        with self.assertRaisesRegex(ValueError, "invalid undecided code"):
+            ledger.UndecidedCode("X_BAD", "試験")
+        with self.assertRaisesRegex(ValueError, "undecided_codes need format"):
+            replace(header([["axis", 0]], ledger.FORMAT),
+                    undecided_codes=[ledger.UndecidedCode("U_A", "試験")])
+
+    def test_format_05_any_rule(self):
+        rule = ledger.Rule("DECIDED", "a", [("ANY", ((0, "POS"), (1, "NEG"))), (2, "POS")])
+        h = ledger.Header(problem=ledger.Problem("または", ["x"], "x",
+                                                 [["axis", 0], ["axis", 0], ["axis", 0]],
+                                                 "なし", [rule]),
+                          domain=box.Box([(0, 1)], backend=self.backend), claim="試験。",
+                          excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"),
+                          budget=1, limits="なし", format=ledger.FORMAT5)
+        leaf = lambda obs: ledger.Leaf((), h.domain, "DECIDED", "a", "ANSWER", 1, obs, (), None)
+        self.assertEqual(ledger.check_rules(h, leaf(("DIV_ZERO", ("-2", "-1"), ("1", "2")))), 1)
+        self.assertEqual(ledger.check_rules(h, leaf((("1", "2"), "EMPTY", ("1", "2")))), 1)
+        with self.assertRaisesRegex(ValueError, "none of probes"):
+            ledger.check_rules(h, leaf((("0", "2"), ("-1", "1"), ("1", "2"))))
+        with self.assertRaisesRegex(ValueError, "probe 2 is not strictly POS"):
+            ledger.check_rules(h, leaf((("1", "2"), ("-1", "1"), ("0", "2"))))
+        header = json.loads(ledger.header_bytes(h))
+        self.assertEqual(header["problem"]["rules"][0]["require"],
+                         [["ANY", [[0, "POS"], [1, "NEG"]]], [2, "POS"]])
+
+    def test_format_05_undecided_codes_and_report(self):
+        codes = [ledger.UndecidedCode("U_TOO_MANY", "根が 3 個以上")]
+        plain = [ledger.Rule("DECIDED", "rings=2", [(0, "POS")])]
+        h = self._v5(rules=plain, ucodes=codes)
+        with self.assertWarnsRegex(cover.LedgerWarning, "no witness and no cover"):
+            cover.run(h, self._rings(h), out=self.out)
+        report = check.verify(self.out)
+        self.assertEqual((report.ruled, report.ruled_with_witness, report.ruled_without_witness),
+                         (1, 0, 1))
+        self.assertIn("undecided U_TOO_MANY = 根が 3 個以上",
+                      self.claims.read_text(encoding="utf-8"))
+        out = self.out.parent / "u"
+        cover.run(h, lambda b: cover.UNDECIDED("U_TOO_MANY"), out=out)
+        self.assertIn(b'"reason_code":"U_TOO_MANY"', (out / "ledger.jsonl").read_bytes())
+        check.verify(out)
+        with self.assertRaisesRegex(ValueError, "unknown undecided reason"):
+            cover.run(h, lambda b: cover.UNDECIDED("U_OTHER"), out=self.out.parent / "v")
+        with self.assertRaisesRegex(ValueError, "unknown or reserved"):
+            cover.UNDECIDED("TOO_MANY")
+
+    def test_format_04_written_by_050(self):
+        # 0.6.0 reads a format 0.4 ledger written by 0.5.0 (the bytes differ only in the version).
+        cover.run(self._v4(), self._classify_v4, out=self.out)
+        self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.5.0"', 1))
+        report = check.verify(self.out, leaves=range(4))
+        self.assertEqual((report.ruled, report.unruled), (2, 0))
+        self.assertEqual((report.ruled_with_witness, report.ruled_without_witness), (1, 1))
+
+    def test_fraction_exact_and_poly_060(self):
+        Q = self.Q
+        q = Q(-7, 12)
+        self.assertEqual(en.fraction(q), Fraction(-7, 12))
+        self.assertEqual(en.fraction("3/4"), Fraction(3, 4))
+        self.assertEqual(en.fraction(5), Fraction(5))
+        with en.precision(64, backend=self.backend):
+            self.assertEqual(en.exact(Fraction(-7, 12)), q)
+            self.assertEqual(en.exact(en.fraction(q)), q)
+            self.assertEqual(en.exact("1/3"), Q(1, 3))
+            with self.assertRaises(TypeError):
+                en.fraction(0.5)
+            c = [en.interval(-1, 1), en.point(0), en.point(1)]
+            self.assertEqual(poly.enclose(c, en.point(2)), en.horner(c, en.point(2)))
+            cell = box.Box([(0, 1)], backend=self.backend)
+            coefficients = lambda b: [en.interval(*b.bounds[0]) * en.point(-1), en.point(1)]
+            whole = poly.enclose(coefficients(cell), en.interval(0, 1))
+            split = poly.enclose_split(coefficients, cell, en.interval(0, 1), 4)
+            self.assertEqual(split, whole)
+            sq = lambda b: [en.sq(en.interval(*b.bounds[0])) - en.interval(*b.bounds[0])]
+            self.assertTrue(poly.enclose_split(sq, cell, en.point(0), 4).hi
+                            < poly.enclose(sq(cell), en.point(0)).hi)
+            with self.assertRaisesRegex(ValueError, "at most 512"):
+                poly.enclose_split(sq, cell, en.point(0), 513)
+
+    def test_roots1d_to_cover(self):
+        Q = self.Q
+        p = lambda x: x - en.point("1/3")
+        one = lambda x: en.point(1)
+        r = roots1d.isolate(0, 1, p, one, max_depth=4, max_evals=100)
+        self.assertEqual(roots1d.to_cover(r, [0]), [("ROOT", Q(0), Q(1), 0, ())])
+        narrow, _ = roots1d.shrink(r.windows[0], p, times=3, max_evals=20)
+        pieces = roots1d.to_cover(r, [0], windows=[narrow])
+        self.assertEqual([x[0] for x in pieces], ["MONO", "ROOT", "MONO"])
+        self.assertEqual((pieces[0][1], pieces[-1][2]), (Q(0), Q(1)))
+        self.assertEqual((pieces[0][3], pieces[2][3]), ("NEG", "POS"))
+        self.assertEqual((pieces[1][1], pieces[1][2]), (narrow.lo, narrow.hi))
+        two = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
+                              lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=1000)
+        pieces = roots1d.to_cover(two, [0, 1])
+        self.assertEqual(sum(x[0] == "ROOT" for x in pieces), 2)
+        for x, y in zip(pieces, pieces[1:]):
+            self.assertEqual(x[2], y[1])
+        self.assertEqual((pieces[0][1], pieces[-1][2]), (Q(0), Q(1)))
+        merged = roots1d.to_cover(two, [0, 1], merge=lambda x: en.horner(["2/9", -1, 1], x))
+        self.assertLessEqual(len(merged), len(pieces))
+        with self.assertRaisesRegex(ValueError, "one witness index per window"):
+            roots1d.to_cover(two, [0])
+        bad = roots1d.isolate(0, 1, lambda x: x, one, max_depth=4, max_evals=100)
+        with self.assertRaisesRegex(ValueError, "complete result"):
+            roots1d.to_cover(bad, [])
 
 
 def main():

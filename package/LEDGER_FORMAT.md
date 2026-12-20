@@ -1,6 +1,6 @@
-# GeoEnclosure v0.4 ledger format
+# GeoEnclosure ledger format (formats 0.1–0.5)
 
-2026-12-15 · Astra (formats 0.1–0.3) · 2026-12-20 · Claude (format 0.4, §9) · Formats `geoenclosure/0.3` and `geoenclosure/0.4` · Reads `geoenclosure/0.1` and `geoenclosure/0.2`
+2026-12-15 · Astra (formats 0.1–0.3) · 2026-12-20 · Claude (format 0.4, §9; format 0.5, §10) · Formats `geoenclosure/0.3`, `geoenclosure/0.4` and `geoenclosure/0.5` · Reads `geoenclosure/0.1` and `geoenclosure/0.2`
 
 This is the canonical English specification. The [frozen Japanese source](https://github.com/cotaxxxx/GeoEnclosure/blob/6c650c6e595e4ff9d3312ade595e7ad9abc7626c/package/LEDGER_FORMAT.md) has SHA-256 `5e9178feed618335e26bcf72e4e03f50664ec06b2be9459543381111ae8fdfeb`. The [English 0.1 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/fc6d09435c97855c55b35a196f253d872b5e7d79/package/LEDGER_FORMAT.md) remains fixed at SHA-256 `57493b5929dd76e52e3c0c863ab57bc74a35a8084df88b7b291f20faadb1e4f2`. The [0.2 specification](https://github.com/cotaxxxx/GeoEnclosure/blob/b5cd26f003ff464b86fa157fb08c15423c42ef6c/package/LEDGER_FORMAT.md) has SHA-256 `ed5360b15d7054eee53184f3c6ddf9c4ddcdbd7897f3afc5d3eb1e05ccb7d00f`. Format 0.2 added `exp` and `logp` and their failure states. Format 0.3 adds only `sin`, `cos`, `atan` and the state `TRIG_RANGE` (§7). The 0.3.1 package retains format 0.3 and enforces the existing ASCII integer rule across JSON decoders. No field, decision, reason code or accounting rule changes. Format 0.4 (package 0.5.0, §9) adds per-leaf witnesses, six probe operations, declared sign rules and leaf notes. It changes no accounting rule. A format 0.3 `ledger.jsonl` written by 0.5.0 differs from one written by 0.4.0 only in the header's `package_version`; its SHA-256, and so the `ledger_sha256` line of `CLAIMS.md`, differ accordingly.
 
@@ -366,3 +366,59 @@ The first two leaves become:
 ```
 
 The rule for `roots=1` reads observations 1 and 2: F is negative at the lower end of the window and positive at the upper end. Together with a sign of F′ on the window, which a third rule could require, that is the certificate of exactly one root inside. The self-test `test_format_04` builds a ledger of this form, with three more probes, on the selected backend and checks it, including a tampered observation that breaks a rule.
+
+## 10. Format 0.5 (package 0.6.0)
+
+Format 0.5 keeps every rule of §§1–9 and adds the following. It exists because format 0.4 rules support local facts only: a rule can show that each root window holds a root, but not that no root lies outside the windows, so a count "exactly n" was decided inside the classifier and not in the ledger (experiment 6-5, fix log 20). Format 0.5 lets a leaf record a **cover**: a chain of pieces that spans the whole range of a declared scan, each piece checkable from the ledger alone.
+
+**Header.** The header has one more required key, and `problem` has one more.
+- `undecided_codes` (header): the string `"なし"` or a nonempty array of objects with the keys `code` and `meaning`. A code matches `U_[A-Z][A-Z0-9_]*`; `meaning` is a text field; codes are distinct. An `UNDECIDED` leaf may use a declared code as its `reason_code`, besides those of §4 (fix log 23).
+- `scans` (problem): the string `"なし"` or a nonempty array of scan objects with the keys `name`, `meaning`, `function`, `derivative`, `start`, `end`, `tests`, `roots`, `admit` and `ends`:
+  - `name`, `meaning`: text fields; names are distinct.
+  - `function`: an expression that may use `["var"]`, the scanned variable, besides axes and witnesses. `derivative`: such an expression, or `"なし"`. The verifier does not check that `derivative` is the derivative of `function`; it is the maker's declaration, reviewed with the mathematics.
+  - `start`: `"0+"` (the open end 0) or an expression without `var`. `end`: `"oo"` or an expression without `var`.
+  - `tests`: `"なし"` or a nonempty array of objects with the keys `expression` (with `var`) and `meaning`. A test's strict sign on a piece states what the meaning says (for example that the piece lies outside the counted domain).
+  - `roots`: an array of distinct witness indices that may serve as root windows of this scan.
+  - `admit`: `"なし"` or a nonempty array of pairs `[t, s]`: every root window must give test t the strict sign s.
+  - `ends`: `"なし"` or an object with the keys `coefficients` (a nonempty array of expressions without `var`, lowest degree first) and `meaning`: a polynomial in the variable whose sign stands for the function near 0 and towards infinity.
+- A rule (§9) has one more required key, `counts`: `"なし"` or a nonempty array of pairs `[scan, n]` with distinct scan indices. An entry of `require` may also be `["ANY", [[i, s], [j, t], …]]` with at least two pairs: it holds when at least one pair holds. A rule may have an empty `require` when `counts` is not `"なし"`.
+
+Formats 0.1–0.4 have none of these. Declaring scans, undecided codes, `ANY` or `counts` requires format 0.5.
+
+**Leaves.** Every leaf has one more required key, `cover`: null, or (only for a claimed leaf with `calls=1`) an array with one entry per declared scan, each null or a nonempty array of pieces. Rationals are Q strings (§2); s is `"POS"` or `"NEG"`.
+
+| Piece | Spans | Holds when |
+|---|---|---|
+| `["SIGN", lo, hi, s]` | [lo, hi] | the function, with var = [lo, hi], has the strict sign s |
+| `["MONO", lo, hi, s, cuts]` | [lo, hi] | the derivative has one common strict sign on every piece between lo, the cuts and hi, and the function has the strict sign s at the point lo and at the point hi |
+| `["ROOT", lo, hi, k, cuts]` | [lo, hi] | witness k is exactly [lo, hi] and k is in `roots`; the derivative has one common strict sign σ on every piece between the cuts; the function is strictly negative at lo and positive at hi if σ is POS (the reverse if NEG); every `admit` pair holds with var = [lo, hi] |
+| `["TEST", lo, hi, t, s]` | [lo, hi] | test t has the strict sign s |
+| `["NEAR_ZERO", eps, s]` | (0, eps] | the `ends` polynomial, coefficients enclosed on the box, passes the near-zero lemma below with sign s |
+| `["TAIL", X, s]` | [X, ∞) | the `ends` polynomial passes the tail lemma below with sign s |
+
+Every check is made on the leaf's box with its recorded witnesses, as in §7, with var the stated interval or point. Cuts increase strictly inside (lo, hi). A SIGN or MONO piece holds no root of the function; a ROOT piece holds exactly one simple root (strict monotonicity and opposite end signs); a TEST piece holds none that is counted, by the test's declared meaning.
+
+**Structure (checked on every verification, without arithmetic).** Within one scan's cover: each piece has the shape above; lo < hi, eps > 0, X > 0; consecutive pieces meet exactly (hi of one is lo of the next; NEAR_ZERO ends at eps, TAIL starts at X); NEAR_ZERO only first and TAIL only last; with `start = "0+"` the cover starts at 0; with `end = "oo"` it ends with TAIL, and TAIL needs `end = "oo"`; NEAR_ZERO and TAIL need `ends`; MONO and ROOT need a derivative; a witness serves at most one ROOT piece in the leaf and equals it exactly. A rule's `counts` pair `[scan, n]` requires that cover to be present and to hold exactly n ROOT pieces.
+
+**Arithmetic (checked on replay, and by the writer before each leaf is written).** Every piece holds as in the table. With a `start` expression, the cover's first end is ≤ the lower endpoint of `start` enclosed on the box; with an `end` expression, its last end is ≥ the upper endpoint of `end`. A state fails any check.
+
+**Lemmas.** For coefficients c₀ … cₙ enclosed as intervals: near zero, let m be the first index whose coefficient has a strict sign s; every lower coefficient must have the weak sign s, and inf|c_m| > Σ_{k>m} sup|c_k| eps^{k−m}; then the polynomial has the sign s on (0, eps]. Tail: the leading coefficient has a strict sign s and inf|cₙ| > Σ_{k<n} sup|c_k| X^{k−n}; then the sign s holds on [X, ∞). Exact rationals only (as `poly.near_zero` and `poly.tail`).
+
+**What a cover shows.** For a leaf whose rule has `counts`, the cover shows from the ledger alone that, for every parameter point of the box, the scanned range from `start` to `end` holds exactly n simple roots of the function in the root windows and none elsewhere outside the TEST pieces. What remains outside the ledger is the meaning of the declarations: that `function` and `derivative` are the intended quantity and its derivative, that `start` and `end` bound the counted range, that the tests and the `ends` polynomial mean what they say. A reviewer reads those once, in the header.
+
+**Probe operations (format 0.5 only).** Reject them in formats 0.1–0.4 at any depth.
+
+| Array | Enclosed quantity |
+|---|---|
+| `["poly_mv",x,c0,…,cn]` | The same polynomial as `horner`, enclosed as `poly.enclose` does: Horner's rule intersected with the mean-value form at the exact midpoint of x (Horner alone when x is a point). If the two do not meet, the state `"EMPTY"` |
+| `["clip_ok",u,v]` | Two enclosures of one quantity: their intersection when both are intervals (`"EMPTY"` if disjoint); the other one when exactly one is a state; u's state when both are |
+| `["split",n,e]` | For an integer 2 ≤ n ≤ 8 with n^d ≤ 512 (d the number of axes): e enclosed on each of the n^d sub-boxes that cut every axis of the box into n equal parts, and their hull. Witnesses and var are not cut. The first state in sub-box order (axis 0 slowest) is the result |
+| `["var"]` | The scanned variable. Only inside scan expressions |
+
+No new state. `clip` keeps its meaning (§7): a state on either side is the result.
+
+**Reporting.** A verifier should report, besides the count of unruled claims (§9): the claimed leaves covered by a rule that refers to at least one witness or has counts, those covered by a rule that refers to none (such a rule checks nothing found for the leaf, for example `w + 1 > 0`), and the replayed leaves whose cover was recomputed. `check.verify` reports them as `ruled_with_witness`, `ruled_without_witness` and `covered`; format 0.4 ledgers get the first two as well.
+
+**Summary.** `CLAIMS.md` follows §§6, 8 and 9 with the title `# GeoEnclosure 0.5`. After the `excluded` lines comes `undecided_codes = なし` or one line `undecided U_… = meaning` per declared code. Declared codes sort after exclusions in the breakdown order. Scans and covers do not appear in it.
+
+**Example.** The self-test `test_format_05_cover` counts Kerr's equatorial light rings, r(r − 3)² = 4a², on r ∈ [1, 8] for a ∈ [1/4, 1/2] with one scan whose function is `["poly_mv",["var"],-4a²,9,-6,1]`, two root witnesses, and the rule `{"decision":"DECIDED","label":"rings=2","require":[[1,"POS"]],"counts":[[0,2]]}`. Its cover is a chain of SIGN, MONO and ROOT pieces from 1 to 8 with two ROOT pieces. `test_format_05_cover_rejects` and `test_format_05_ends` show the pieces that fail: a gap, a short end, a wrong sign, a root hidden in a SIGN piece, a root window that differs from its witness, a witness used twice, a TAIL whose X is too small, a NEAR_ZERO that is not first.

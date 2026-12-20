@@ -4,16 +4,21 @@ from dataclasses import dataclass, field
 import re
 from types import MappingProxyType
 
-from . import __version__, _probes, _wire
+from . import __version__, _probes, _wire, poly
 from ._core import (decimal, integer, normalize_fraction_fields, precision, qstr, qtype,
                     rational, require, sentence, sequence, typed, versions)
 from .box import Box
-from .enclose import Interval
+from .enclose import Interval, interval, point
+from .read import Sign, sign
 
 FORMAT = "geoenclosure/0.3"
 # Format 0.4 (package 0.5.0) adds witnesses, rules and leaf notes. Opt in with
 # Header(format=FORMAT4); without witnesses or rules, format 0.3 stays the default.
 FORMAT4 = "geoenclosure/0.4"
+# Format 0.5 (package 0.6.0) adds scans and covers, the operations poly_mv, clip_ok and
+# split, ANY requirements and counts in rules, and declared undecided codes U_*.
+FORMAT5 = "geoenclosure/0.5"
+RICH = (FORMAT4, FORMAT5)
 SIGNS = ("POS", "NEG")
 GRADE = "DIAGNOSTIC_ONLY"
 REASONS = ("BOUNDARY", "SINGULARITY", "SIGN", "KRAWCZYK", "OVERLAP",
@@ -33,13 +38,25 @@ class Witness:
         sentence(self.meaning, "witness meaning")
 
 
+def _pair(pair):
+    index, required = sequence(pair, "rule requirement", 2)
+    integer(index, "rule probe index")
+    require(required in SIGNS, 'rule sign: expected "POS" or "NEG"')
+    return (index, required)
+
+
 @dataclass(frozen=True)
 class Rule:
     """Every leaf with this decision and label must have the strict signs listed in
-    `require`: pairs (probe index, "POS" or "NEG") on its recorded observations."""
+    `require`: pairs (probe index, "POS" or "NEG") on its recorded observations.
+
+    Format 0.5 (package 0.6.0): an entry may also be ("ANY", pairs), satisfied when at
+    least one of the pairs is; and `counts`, pairs (scan index, n), requires the leaf's
+    cover of that scan to hold exactly n root pieces."""
     decision: str
     label: str | None
     require: tuple
+    counts: str | tuple = "なし"
 
     def __post_init__(self):
         require(self.decision in ("DECIDED", "NO_SOLUTION"),
@@ -49,13 +66,127 @@ class Rule:
         else:
             require(self.label is None, "a NO_SOLUTION rule takes label None")
         pairs = []
-        for pair in sequence(self.require, "rule require"):
-            index, sign = sequence(pair, "rule requirement", 2)
-            integer(index, "rule probe index")
-            require(sign in SIGNS, 'rule sign: expected "POS" or "NEG"')
-            pairs.append((index, sign))
-        require(pairs, "empty rule")
+        for item in sequence(self.require, "rule require"):
+            item = sequence(item, "rule requirement")
+            if item and item[0] == "ANY":
+                _, members = sequence(item, "ANY requirement", 2)
+                members = tuple(_pair(m) for m in sequence(members, "ANY members"))
+                require(len(members) >= 2, "ANY needs at least two requirements")
+                pairs.append(("ANY", members))
+            else:
+                pairs.append(_pair(item))
+        counts = self.counts
+        if isinstance(counts, str):
+            require(counts == "なし", "rule counts: expected なし or a nonempty list")
+        else:
+            items = []
+            for pair in sequence(counts, "rule counts"):
+                scan, n = sequence(pair, "rule count", 2)
+                items.append((integer(scan, "rule scan index"), integer(n, "rule count")))
+            require(items, "rule counts: expected なし or a nonempty list")
+            require(len({i for i, _ in items}) == len(items), "duplicate scan in rule counts")
+            counts = tuple(items)
+        require(pairs or counts != "なし", "empty rule")
         object.__setattr__(self, "require", tuple(pairs))
+        object.__setattr__(self, "counts", counts)
+
+    def pairs(self):
+        """Every (probe index, sign) named by the rule, ANY members included."""
+        for item in self.require:
+            if item[0] == "ANY":
+                yield from item[1]
+            else:
+                yield item
+
+    @property
+    def rich(self):
+        """True when the rule uses a format 0.5 feature (ANY or counts)."""
+        return self.counts != "なし" or any(item[0] == "ANY" for item in self.require)
+
+
+@dataclass(frozen=True)
+class UndecidedCode:
+    """A problem-specific reason for an UNDECIDED leaf (format 0.5): code U_[A-Z][A-Z0-9_]*."""
+    code: str
+    meaning: str
+
+    def __post_init__(self):
+        require(re.fullmatch(r"U_[A-Z][A-Z0-9_]*", typed(self.code, str, "undecided code")),
+                "invalid undecided code: expected U_ followed by capitals, digits or _")
+        sentence(self.meaning, "undecided code meaning")
+
+
+@dataclass(frozen=True)
+class ScanTest:
+    """An expression in ["var"] whose strict sign on a piece says what the piece is."""
+    expression: object
+    meaning: str
+
+    def __post_init__(self):
+        sentence(self.meaning, "scan test meaning")
+
+
+@dataclass(frozen=True)
+class ScanEnds:
+    """Coefficients (lowest degree first, expressions without var) of a polynomial whose
+    sign stands for the scanned function near 0 (NEAR_ZERO) and towards infinity (TAIL)."""
+    coefficients: tuple
+    meaning: str
+
+    def __post_init__(self):
+        require(sequence(self.coefficients, "ends coefficients"), "ends: no coefficients")
+        sentence(self.meaning, "ends meaning")
+
+
+@dataclass(frozen=True)
+class Scan:
+    """A function of one variable whose roots a leaf can count in a cover (format 0.5).
+
+    function and derivative are expressions in ["var"] (and axes and witnesses).
+    start is an expression or "0+" (the open end 0); end is an expression or "oo".
+    roots lists the witness indices that may serve as root windows. admit lists
+    (test index, sign) pairs that every root window must satisfy strictly."""
+    name: str
+    meaning: str
+    function: object
+    derivative: object = "なし"
+    start: object = "0+"
+    end: object = "oo"
+    tests: str | tuple = "なし"
+    roots: tuple = ()
+    admit: str | tuple = "なし"
+    ends: object = "なし"
+
+    def __post_init__(self):
+        sentence(self.name, "scan name")
+        sentence(self.meaning, "scan meaning")
+        tests = _declared(self.tests, ScanTest, "scan tests")
+        if tests != "なし":
+            tests = tuple(ScanTest(t.expression, t.meaning) for t in tests)
+        object.__setattr__(self, "tests", tests)
+        roots = tuple(integer(k, "scan root witness") for k in sequence(self.roots, "scan roots"))
+        require(len(set(roots)) == len(roots), "duplicate scan root witness")
+        object.__setattr__(self, "roots", roots)
+        admit = self.admit
+        if not isinstance(admit, str):
+            admit = tuple(_pair(a) for a in sequence(admit, "scan admit"))
+            require(admit, "scan admit: expected なし or a nonempty list")
+        else:
+            require(admit == "なし", "scan admit: expected なし or a nonempty list")
+        object.__setattr__(self, "admit", admit)
+        if self.ends != "なし":
+            e = typed(self.ends, ScanEnds, "scan ends")
+            object.__setattr__(self, "ends", ScanEnds(tuple(e.coefficients), e.meaning))
+        require(self.derivative == "なし" or not isinstance(self.derivative, str),
+                "scan derivative: expected なし or an expression")
+        require(self.start == "0+" or not isinstance(self.start, str),
+                'scan start: expected "0+" or an expression')
+        require(self.end == "oo" or not isinstance(self.end, str),
+                'scan end: expected "oo" or an expression')
+
+    @property
+    def test_count(self):
+        return 0 if self.tests == "なし" else len(self.tests)
 
 
 def _declared(values, cls, name):
@@ -75,6 +206,7 @@ class Problem:
     probes: tuple
     witnesses: str | tuple = "なし"
     rules: str | tuple = "なし"
+    scans: str | tuple = "なし"
 
     def __post_init__(self):
         sentence(self.name, "name")
@@ -89,20 +221,54 @@ class Problem:
             require(len({w.name for w in witnesses}) == len(witnesses), "duplicate witness name")
         object.__setattr__(self, "witnesses", witnesses)
         count = 0 if witnesses == "なし" else len(witnesses)
-        probes = _probes.freeze(self.probes, len(axes), version=4, witnesses=count)
+        probes = _probes.freeze(self.probes, len(axes), version=5, witnesses=count)
         object.__setattr__(self, "probes", probes)
+        scans = _declared(self.scans, Scan, "scans")
+        if scans != "なし":
+            scans = tuple(_freeze_scan(sc, len(axes), count) for sc in scans)
+            require(len({sc.name for sc in scans}) == len(scans), "duplicate scan name")
+        object.__setattr__(self, "scans", scans)
         rules = _declared(self.rules, Rule, "rules")
         if rules != "なし":
+            rules = tuple(Rule(r.decision, r.label, r.require, r.counts) for r in rules)
             for r in rules:
-                Rule(r.decision, r.label, r.require)
-                require(all(i < len(probes) for i, _ in r.require), "rule probe index out of range")
+                require(all(i < len(probes) for i, _ in r.pairs()), "rule probe index out of range")
+                if r.counts != "なし":
+                    require(all(i < self.scan_count for i, _ in r.counts),
+                            "rule scan index out of range")
             keys = [(r.decision, r.label) for r in rules]
             require(len(set(keys)) == len(keys), "duplicate rule for one decision and label")
         object.__setattr__(self, "rules", rules)
 
     @property
+    def scan_count(self):
+        return 0 if self.scans == "なし" else len(self.scans)
+
+    @property
     def witness_count(self):
         return 0 if self.witnesses == "なし" else len(self.witnesses)
+
+
+def _freeze_scan(sc, dim, witnesses):
+    sc = typed(sc, Scan, "scans entry")
+
+    def f(e, var=True):
+        return _probes.freeze([e], dim, version=5, witnesses=witnesses, var=var,
+                              need_axis=False)[0]
+
+    tests = sc.tests if sc.tests == "なし" else tuple(
+        ScanTest(f(t.expression), t.meaning) for t in sc.tests)
+    ends = sc.ends if sc.ends == "なし" else ScanEnds(
+        tuple(f(c, var=False) for c in sc.ends.coefficients), sc.ends.meaning)
+    frozen = Scan(sc.name, sc.meaning, f(sc.function),
+                  sc.derivative if sc.derivative == "なし" else f(sc.derivative),
+                  sc.start if sc.start == "0+" else f(sc.start, var=False),
+                  sc.end if sc.end == "oo" else f(sc.end, var=False),
+                  tests, sc.roots, sc.admit, ends)
+    require(all(k < witnesses for k in frozen.roots), "scan root witness out of range")
+    if frozen.admit != "なし":
+        require(all(t < frozen.test_count for t, _ in frozen.admit), "scan admit test out of range")
+    return frozen
 
 
 def _code(value):
@@ -144,6 +310,7 @@ class Header:
     limits: str
     evidence_grade: str = GRADE
     precision_bits: int = 128
+    undecided_codes: str | tuple = "なし"
     backend: str = field(init=False)
     python_flint_version: str | None = field(init=False)
     flint_version: str | None = field(init=False)
@@ -154,6 +321,9 @@ class Header:
         backend = typed(self.domain, Box, "domain").backend
         if not isinstance(self.excluded, str):
             object.__setattr__(self, "excluded", sequence(self.excluded, "excluded"))
+        if not isinstance(self.undecided_codes, str):
+            object.__setattr__(self, "undecided_codes",
+                               sequence(self.undecided_codes, "undecided_codes"))
         binding, core = versions(backend)
         object.__setattr__(self, "backend", backend)
         object.__setattr__(self, "python_flint_version", binding)
@@ -165,17 +335,37 @@ def _codes(h):
     return () if h.excluded == "なし" else tuple(e.code for e in h.excluded)
 
 
+def _ucodes(h):
+    return () if h.undecided_codes == "なし" else tuple(u.code for u in h.undecided_codes)
+
+
 def validate(header):
     h = typed(header, Header, "header")
     p = typed(h.problem, Problem, "problem")
     require(len(p.axes) == typed(h.domain, Box, "domain").dim, "axis count mismatch")
-    Problem(p.name, p.axes, p.formula, p.probes, p.witnesses, p.rules)
-    require(h.format in (FORMAT, FORMAT4), f"format: expected {FORMAT!r} or {FORMAT4!r}")
+    Problem(p.name, p.axes, p.formula, p.probes, p.witnesses, p.rules, p.scans)
+    require(h.format in (FORMAT, FORMAT4, FORMAT5),
+            f"format: expected {FORMAT!r}, {FORMAT4!r} or {FORMAT5!r}")
     if h.format == FORMAT:
         require(p.witnesses == "なし" and p.rules == "なし",
                 f"witnesses and rules need format {FORMAT4!r}")
         # Probes valid in format 0.3 only; the new operations need 0.4.
         _probes.freeze(p.probes, len(p.axes), version=3)
+    if h.format != FORMAT5:
+        require(p.scans == "なし", f"scans need format {FORMAT5!r}")
+        require(p.rules == "なし" or not any(r.rich for r in p.rules),
+                f"ANY and counts in rules need format {FORMAT5!r}")
+        require(h.undecided_codes == "なし", f"undecided_codes need format {FORMAT5!r}")
+    if h.format == FORMAT4:
+        _probes.freeze(p.probes, len(p.axes), version=4, witnesses=p.witness_count)
+    if isinstance(h.undecided_codes, str):
+        require(h.undecided_codes == "なし", "expected explicit なし or declared undecided codes")
+    else:
+        require(sequence(h.undecided_codes, "undecided_codes"), "empty undecided_codes")
+        for u in h.undecided_codes:
+            typed(u, UndecidedCode, "undecided_codes entry")
+            UndecidedCode(u.code, u.meaning)
+        require(len(set(_ucodes(h))) == len(h.undecided_codes), "duplicate undecided code")
     sentence(h.claim, "claim")
     sentence(h.limits, "limits")
     c = typed(h.conventions, Conventions, "conventions")
@@ -209,13 +399,20 @@ def header_bytes(header):
     excluded = "なし" if h.excluded == "なし" else [
         dict(code=e.code, where=e.where, reason=e.reason) for e in h.excluded]
     problem = dict(name=p.name, axes=p.axes, formula=p.formula, probes=p.probes)
-    if h.format == FORMAT4:
+    if h.format in RICH:
         problem["witnesses"] = "なし" if p.witnesses == "なし" else [
             dict(name=w.name, meaning=w.meaning) for w in p.witnesses]
-        problem["rules"] = "なし" if p.rules == "なし" else [
-            dict(decision=r.decision, label=r.label, require=[list(x) for x in r.require])
-            for r in p.rules]
-    return _wire.line(dict(
+
+        def rule(r):
+            d = dict(decision=r.decision, label=r.label, require=[list(x) for x in r.require])
+            if h.format == FORMAT5:
+                d["counts"] = r.counts if r.counts == "なし" else [list(x) for x in r.counts]
+            return d
+
+        problem["rules"] = "なし" if p.rules == "なし" else [rule(r) for r in p.rules]
+    if h.format == FORMAT5:
+        problem["scans"] = "なし" if p.scans == "なし" else [_scan_record(sc) for sc in p.scans]
+    record = dict(
         type="header", format=h.format,
         problem=problem,
         domain=_coordinates(h.domain), claim=h.claim, excluded=excluded,
@@ -223,7 +420,23 @@ def header_bytes(header):
         evidence_grade=h.evidence_grade, budget=h.budget, limits=h.limits,
         package_version=h.package_version, backend=h.backend,
         python_flint_version=h.python_flint_version, flint_version=h.flint_version,
-        precision_bits=h.precision_bits))
+        precision_bits=h.precision_bits)
+    if h.format == FORMAT5:
+        record["undecided_codes"] = "なし" if h.undecided_codes == "なし" else [
+            dict(code=u.code, meaning=u.meaning) for u in h.undecided_codes]
+    return _wire.line(record)
+
+
+def _scan_record(sc):
+    return dict(
+        name=sc.name, meaning=sc.meaning, function=sc.function, derivative=sc.derivative,
+        start=sc.start, end=sc.end,
+        tests="なし" if sc.tests == "なし" else [
+            dict(expression=t.expression, meaning=t.meaning) for t in sc.tests],
+        roots=list(sc.roots),
+        admit="なし" if sc.admit == "なし" else [list(a) for a in sc.admit],
+        ends="なし" if sc.ends == "なし" else dict(
+            coefficients=list(sc.ends.coefficients), meaning=sc.ends.meaning))
 
 
 @dataclass(frozen=True)
@@ -237,6 +450,7 @@ class Leaf:
     observed: tuple | None
     witness: tuple | None = None
     note: str | None = None
+    cover: tuple | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "path", tuple(tuple(step) for step in self.path))
@@ -246,15 +460,21 @@ class Leaf:
         if self.witness is not None:
             frozen = tuple(None if x is None else tuple(x) for x in self.witness)
             object.__setattr__(self, "witness", frozen)
+        if self.cover is not None:
+            def freeze(x):
+                return tuple(freeze(y) for y in x) if isinstance(x, (list, tuple)) else x
+            object.__setattr__(self, "cover", freeze(self.cover))
 
 
 def _leaf_bytes(leaf, fmt=FORMAT):
     record = dict(type="leaf", path=leaf.path, box=_coordinates(leaf.box),
                   decision=leaf.decision, label=leaf.label, reason_code=leaf.reason_code,
                   calls=leaf.calls, observed=leaf.observed)
-    if fmt == FORMAT4:
+    if fmt in RICH:
         record["witness"] = leaf.witness
         record["note"] = leaf.note
+    if fmt == FORMAT5:
+        record["cover"] = leaf.cover
     return _wire.line(record)
 
 
@@ -279,19 +499,56 @@ def witness_values(values, count, backend):
     return tuple(result)
 
 
-def check_rules(header, leaf):
-    """Raise ValueError if a claimed leaf breaks a declared rule (format 0.4)."""
+def rule_for(header, leaf):
+    """The declared rule for the leaf's decision and label, or None."""
     rules = header.problem.rules
     if rules == "なし" or not leaf.calls:
-        return 0
+        return None
     for rule in rules:
         if (rule.decision, rule.label) == (leaf.decision, leaf.label):
-            for index, required in rule.require:
-                require(_probes.sign_of(leaf.observed[index], required),
-                        f"rule for {leaf.decision} {leaf.label or '-'}: probe {index} "
-                        f"is not strictly {required}")
-            return 1
-    return 0
+            return rule
+    return None
+
+
+def _refers_to_witness(node):
+    if isinstance(node, (list, tuple)):
+        if node and node[0] == "wit":
+            return True
+        return any(_refers_to_witness(child) for child in node[1:])
+    return False
+
+
+def rule_uses_witness(header, rule):
+    """True when the rule checks something found for the leaf: an observation that
+    refers to a witness, or counts on a cover (0.6.0, fix log 21)."""
+    probes = header.problem.probes
+    return rule.counts != "なし" or any(_refers_to_witness(probes[i]) for i, _ in rule.pairs())
+
+
+def check_rules(header, leaf):
+    """Raise ValueError if a claimed leaf breaks a declared rule (format 0.4 and 0.5).
+
+    Returns 1 when a rule covers the leaf, else 0."""
+    rule = rule_for(header, leaf)
+    if rule is None:
+        return 0
+    where = f"rule for {leaf.decision} {leaf.label or '-'}"
+    for item in rule.require:
+        if item[0] == "ANY":
+            require(any(_probes.sign_of(leaf.observed[i], s) for i, s in item[1]),
+                    f"{where}: none of probes {[i for i, _ in item[1]]} has its sign")
+        else:
+            index, required = item
+            require(_probes.sign_of(leaf.observed[index], required),
+                    f"{where}: probe {index} is not strictly {required}")
+    if rule.counts != "なし":
+        require(leaf.cover is not None, f"{where}: counts need a cover")
+        for scan, n in rule.counts:
+            pieces = leaf.cover[scan]
+            require(pieces is not None, f"{where}: no cover for scan {scan}")
+            roots = sum(1 for piece in pieces if piece[0] == "ROOT")
+            require(roots == n, f"{where}: scan {scan} has {roots} root pieces, not {n}")
+    return 1
 
 
 def evaluate(header, box, witness=None):
@@ -310,7 +567,7 @@ def evaluate(header, box, witness=None):
         return _probes.evaluate(h.problem.probes, box, values)
 
 
-def _check_decision(decision, label, reason, calls, codes):
+def _check_decision(decision, label, reason, calls, codes, ucodes=()):
     typed(decision, str, "decision")
     typed(reason, str, "reason_code")
     integer(calls, "calls")
@@ -326,7 +583,8 @@ def _check_decision(decision, label, reason, calls, codes):
     elif decision == "EXCLUDED":
         require(reason in codes, f"undeclared exclusion {reason!r}")
     else:
-        require(reason in REASONS + ("BUDGET",), "unknown undecided reason")
+        require(reason in REASONS + ("BUDGET",) or reason in ucodes,
+                f"unknown undecided reason {reason!r}")
 
 
 @dataclass(frozen=True)
@@ -413,6 +671,11 @@ def _render_claims(h, s, backend, format_id=FORMAT):
         intro.append("excluded = なし")
     else:
         intro.extend(f"excluded {e.code} = {e.where} ・ {e.reason}" for e in h.excluded)
+    if format_id == FORMAT5:
+        if h.undecided_codes == "なし":
+            intro.append("undecided_codes = なし")
+        else:
+            intro.extend(f"undecided {u.code} = {u.meaning}" for u in h.undecided_codes)
     intro += [f"evidence_grade = {h.evidence_grade}", f"calls = {s.calls} / {decimal(h.budget)}",
               f"limits = {h.limits}", f"backend = {backend}", f"ledger_sha256 = {s.ledger_sha256}"]
     title = "# GeoEnclosure " + format_id.split("/")[1]
@@ -422,7 +685,7 @@ def _render_claims(h, s, backend, format_id=FORMAT):
         lines.append(f"| {name} | {t.leaves} | {qstr(t.leaf_fraction)} | "
                      f"{qstr(t.volume)} | {qstr(t.volume_fraction)} |")
     lines += ["", "## 内訳", ""]
-    order = {code: i for i, code in enumerate(_codes(h))}
+    order = {code: i for i, code in enumerate(_codes(h) + _ucodes(h))}
 
     def sort_key(key):
         decision, reason, label = key
@@ -434,3 +697,267 @@ def _render_claims(h, s, backend, format_id=FORMAT):
         lines.append(f"    {_NAMES[_GROUP[decision]]} {decision} {reason} {t.leaves} "
                      f"{qstr(t.volume)} {qstr(t.volume_fraction)} {label or '-'}")
     return "\n".join(lines) + "\n"
+
+
+# ---- Format 0.5: covers (package 0.6.0, fix log 20) -------------------------------
+
+KINDS = ("SIGN", "MONO", "ROOT", "TEST", "NEAR_ZERO", "TAIL")
+_SHAPES = {"SIGN": 4, "MONO": 5, "ROOT": 5, "TEST": 5, "NEAR_ZERO": 3, "TAIL": 3}
+
+
+def _q(value, backend, name):
+    """A rational of any accepted input form, as its canonical string."""
+    if isinstance(value, str):
+        return qstr(rational(value, "stdlib"))
+    return qstr(rational(value, backend))
+
+
+def cover_values(values, header):
+    """Normalize a classifier's cover to the recorded form: a tuple with one entry per
+    scan, each None or a tuple of pieces whose rationals are canonical strings.
+
+    `values` is None, a mapping from scan name to pieces, or a sequence of one entry
+    per scan. A piece is one of
+      ("SIGN", lo, hi, s)            the function has the strict sign s on [lo, hi]
+      ("MONO", lo, hi, s, cuts)      the derivative has one strict sign on every piece
+                                     between the cuts, and the function has the strict
+                                     sign s at lo and at hi
+      ("ROOT", lo, hi, k, cuts)      witness k is [lo, hi] and holds exactly one simple root:
+                                     the derivative has one strict sign on every piece
+                                     between the cuts, and the function has opposite
+                                     strict signs at lo and hi
+      ("TEST", lo, hi, t, s)         test t has the strict sign s on [lo, hi]
+      ("NEAR_ZERO", eps, s)          the ends polynomial has the strict sign s on (0, eps]
+      ("TAIL", X, s)                 the ends polynomial has the strict sign s on [X, oo)
+    with s "POS" or "NEG", on every point of the leaf's box."""
+    if values is None:
+        return None
+    p = header.problem
+    require(p.scans != "なし", "cover needs declared scans")
+    names = [sc.name for sc in p.scans]
+    if hasattr(values, "keys"):
+        require(set(values.keys()) <= set(names), "cover names an undeclared scan")
+        entries = [values.get(n) for n in names]
+    else:
+        entries = list(sequence(values, "cover", len(names)))
+    backend = header.backend
+    result = []
+    for entry in entries:
+        if entry is None:
+            result.append(None)
+            continue
+        pieces = []
+        for piece in sequence(entry, "cover pieces"):
+            piece = tuple(x.value if isinstance(x, Sign) else x
+                          for x in sequence(piece, "cover piece"))
+            require(piece and piece[0] in KINDS, f"cover piece kind: expected one of {KINDS}")
+            kind = piece[0]
+            require(len(piece) == _SHAPES[kind], f"{kind} piece: expected {_SHAPES[kind]} entries")
+            if kind == "SIGN":
+                pieces.append((kind, _q(piece[1], backend, "lo"), _q(piece[2], backend, "hi"),
+                               piece[3]))
+            elif kind in ("MONO", "ROOT"):
+                cuts = tuple(_q(c, backend, "cut") for c in sequence(piece[4], f"{kind} cuts"))
+                pieces.append((kind, _q(piece[1], backend, "lo"), _q(piece[2], backend, "hi"),
+                               piece[3], cuts))
+            elif kind == "TEST":
+                pieces.append((kind, _q(piece[1], backend, "lo"), _q(piece[2], backend, "hi"),
+                               piece[3], piece[4]))
+            else:
+                pieces.append((kind, _q(piece[1], backend, "end"), piece[2]))
+        result.append(tuple(pieces))
+    return tuple(result)
+
+
+def _span(piece):
+    """(lo, hi) as stdlib Fractions; hi None for TAIL."""
+    kind = piece[0]
+    if kind == "NEAR_ZERO":
+        return rational("0", "stdlib"), rational(piece[1], "stdlib")
+    if kind == "TAIL":
+        return rational(piece[1], "stdlib"), None
+    return rational(piece[1], "stdlib"), rational(piece[2], "stdlib")
+
+
+def cover_structure(header, leaf):
+    """Check a recorded cover without arithmetic: shapes, canonical rationals,
+    contiguity, ends, root windows equal to their witnesses. Raise ValueError."""
+    p = header.problem
+    if leaf.cover is None:
+        return
+    require(leaf.calls and leaf.decision in ("DECIDED", "NO_SOLUTION"),
+            "a cover belongs to a claimed leaf")
+    require(p.scans != "なし", "cover needs declared scans")
+    entries = sequence(leaf.cover, "cover", len(p.scans))
+    used = set()
+    for sc, entry in zip(p.scans, entries):
+        if entry is None:
+            continue
+        pieces = sequence(entry, f"cover of {sc.name}")
+        require(pieces, f"cover of {sc.name}: expected null or a nonempty list")
+        previous = None
+        for i, piece in enumerate(pieces):
+            piece = sequence(piece, "cover piece")
+            require(piece and piece[0] in KINDS, "unknown cover piece kind")
+            kind = piece[0]
+            require(len(piece) == _SHAPES[kind], f"{kind} piece: expected {_SHAPES[kind]} entries")
+            for value in piece[1:3] if kind not in ("NEAR_ZERO", "TAIL") else piece[1:2]:
+                rational(typed(value, str, "cover Q"), "stdlib")
+            if kind in ("SIGN", "MONO"):
+                require(piece[3] in SIGNS, f"{kind} sign: expected POS or NEG")
+            if kind == "TEST":
+                require(integer(piece[3], "TEST index") < sc.test_count, "TEST index out of range")
+                require(piece[4] in SIGNS, "TEST sign: expected POS or NEG")
+            elif kind == "ROOT":
+                k = integer(piece[3], "ROOT witness")
+                require(k in sc.roots, f"witness {k} is not a root window of {sc.name}")
+                require(k not in used, f"witness {k} used by two root pieces")
+                used.add(k)
+                require(leaf.witness is not None and leaf.witness[k] is not None,
+                        f"ROOT piece needs witness {k}")
+                require(tuple(leaf.witness[k]) == (piece[1], piece[2]),
+                        f"ROOT piece differs from witness {k}")
+            if kind in ("MONO", "ROOT"):
+                lo, hi = _span(piece)
+                last = lo
+                for c in sequence(piece[4], f"{kind} cuts"):
+                    c = rational(typed(c, str, "cut Q"), "stdlib")
+                    require(last < c < hi, f"{kind} cuts must increase strictly inside the piece")
+                    last = c
+            if kind in ("NEAR_ZERO", "TAIL"):
+                require(piece[2] in SIGNS, f"{kind} sign: expected POS or NEG")
+                require(sc.ends != "なし", f"{kind} needs declared ends for {sc.name}")
+            if kind in ("MONO", "ROOT"):
+                require(sc.derivative != "なし", f"{kind} needs a declared derivative")
+            lo, hi = _span(piece)
+            if kind == "NEAR_ZERO":
+                require(hi > 0, "NEAR_ZERO: expected eps > 0")
+                require(i == 0, "NEAR_ZERO must be the first piece")
+            elif kind == "TAIL":
+                require(lo > 0, "TAIL: expected X > 0")
+            else:
+                require(lo < hi, f"{kind} piece: expected lo < hi")
+            if kind == "TAIL":
+                require(i == len(pieces) - 1, "TAIL must be the last piece")
+            if previous is not None:
+                require(lo == previous, f"cover of {sc.name}: gap or overlap at {qstr(previous)}")
+            previous = hi
+        first, last = _span(pieces[0]), _span(pieces[-1])
+        if sc.start == "0+":
+            require(first[0] == 0, f"cover of {sc.name} must start at 0")
+        if sc.end == "oo":
+            require(pieces[-1][0] == "TAIL", f"cover of {sc.name} must end with TAIL")
+        else:
+            require(pieces[-1][0] != "TAIL", f"TAIL needs end oo in {sc.name}")
+
+
+def _sign_name(x):
+    if isinstance(x, str):
+        return None
+    s = sign(x)
+    return s.value if s in (Sign.POS, Sign.NEG) else None
+
+
+def check_cover(header, leaf):
+    """Recompute every piece of a leaf's cover on its box (format 0.5). Raise ValueError
+    on the first piece that fails. Call under the header's backend and precision."""
+    if leaf.cover is None:
+        return 0
+    cover_structure(header, leaf)
+    p = header.problem
+    witness = leaf.witness if leaf.witness is not None else ()
+
+    def ev(expr, var=None):
+        return _probes.evaluate((expr,), leaf.box, witness, var)[0]
+
+    for sc, entry in zip(p.scans, leaf.cover):
+        if entry is None:
+            continue
+        where = f"cover of {sc.name}"
+        f = lambda x: ev(sc.function, x)
+        df = lambda x: ev(sc.derivative, x)
+        for piece in entry:
+            kind = piece[0]
+            if kind in ("SIGN", "MONO", "ROOT", "TEST"):
+                lo, hi = rational(piece[1], header.backend), rational(piece[2], header.backend)
+                span = f"{kind} [{piece[1]}, {piece[2]}]"
+            if kind == "SIGN":
+                require(_sign_name(f(interval(lo, hi))) == piece[3],
+                        f"{where}: {span}: function not strictly {piece[3]}")
+            elif kind == "TEST":
+                t = sc.tests[piece[3]]
+                require(_sign_name(ev(t.expression, interval(lo, hi))) == piece[4],
+                        f"{where}: {span}: test {piece[3]} not strictly {piece[4]}")
+            elif kind == "MONO":
+                cuts = [lo] + [rational(c, header.backend) for c in piece[4]] + [hi]
+                slopes = {_sign_name(df(interval(a, b))) for a, b in zip(cuts, cuts[1:])}
+                require(len(slopes) == 1 and None not in slopes,
+                        f"{where}: {span}: derivative not strictly of one sign")
+                for x in (lo, hi):
+                    require(_sign_name(f(point(x))) == piece[3],
+                            f"{where}: {span}: function not strictly {piece[3]} at {qstr(x)}")
+            elif kind == "ROOT":
+                cuts = [lo] + [rational(c, header.backend) for c in piece[4]] + [hi]
+                slopes = {_sign_name(df(interval(a, b))) for a, b in zip(cuts, cuts[1:])}
+                require(len(slopes) == 1 and None not in slopes,
+                        f"{where}: {span}: derivative not strictly of one sign")
+                slope, = slopes
+                ends = (_sign_name(f(point(lo))), _sign_name(f(point(hi))))
+                want = ("NEG", "POS") if slope == "POS" else ("POS", "NEG")
+                require(ends == want, f"{where}: {span}: function signs at the ends are {ends}")
+                if sc.admit != "なし":
+                    for t, s in sc.admit:
+                        require(_sign_name(ev(sc.tests[t].expression, interval(lo, hi))) == s,
+                                f"{where}: {span}: admit test {t} not strictly {s}")
+            else:
+                coefficients = [ev(c) for c in sc.ends.coefficients]
+                require(not any(isinstance(c, str) for c in coefficients),
+                        f"{where}: ends coefficients have a state")
+                end = rational(piece[1], header.backend)
+                found = poly.near_zero(coefficients, end) if kind == "NEAR_ZERO" else \
+                    poly.tail(coefficients, end)
+                require(found is not None and found.value == piece[2],
+                        f"{where}: {kind} at {piece[1]} not strictly {piece[2]}")
+        if sc.start != "0+":
+            s = ev(sc.start)
+            require(not isinstance(s, str), f"{where}: start has a state")
+            require(_span(entry[0])[0] <= rational(qstr(s.bounds()[0]), "stdlib"),
+                    f"{where}: the cover starts above the start")
+        if sc.end != "oo":
+            e = ev(sc.end)
+            require(not isinstance(e, str), f"{where}: end has a state")
+            require(_span(entry[-1])[1] >= rational(qstr(e.bounds()[1]), "stdlib"),
+                    f"{where}: the cover ends below the end")
+    return 1
+
+
+def scan_functions(header, name, box, witness=None):
+    """Callables (p, dp, tests) that enclose a declared scan's function, derivative and
+    tests over an Interval of the variable, for every point of `box` (format 0.5).
+
+    They evaluate exactly as the ledger recomputes a cover, at the header's backend and
+    precision, so pieces found with them pass check_cover (pass p and dp to
+    roots1d.isolate, then roots1d.to_cover). A state (such as DIV_ZERO) raises
+    ArithmeticError naming it; dp is None when the scan declares no derivative."""
+    h = typed(header, Header, "header")
+    typed(box, Box, "box")
+    require(box.backend == h.backend, "box backend differs from ledger")
+    require(h.problem.scans != "なし", "no scans declared")
+    found = [sc for sc in h.problem.scans if sc.name == name]
+    require(found, f"no scan named {name!r}")
+    sc, = found
+    values = witness_values(witness, h.problem.witness_count, h.backend)
+
+    def make(expr):
+        def f(x):
+            typed(x, Interval, "x")
+            with precision(h.precision_bits, backend=h.backend):
+                v = _probes.evaluate((expr,), box, values, x)[0]
+            if isinstance(v, str):
+                raise ArithmeticError(f"scan {name}: {v}")
+            return v
+        return f
+
+    tests = () if sc.tests == "なし" else tuple(make(t.expression) for t in sc.tests)
+    dp = None if sc.derivative == "なし" else make(sc.derivative)
+    return make(sc.function), dp, tests

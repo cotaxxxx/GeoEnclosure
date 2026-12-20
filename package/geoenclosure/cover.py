@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+import re
 import warnings
 
 from . import _probes, check, ledger
@@ -20,6 +21,7 @@ class Decision:
     value: str | int | None = None
     witness: tuple | None = None
     note: str | None = None
+    cover: object = None
 
 
 def _extras(witness, note):
@@ -30,8 +32,10 @@ def _extras(witness, note):
     return witness, note
 
 
-def DECIDED(label, *, witness=None, note=None):
-    return Decision("DECIDED", sentence(label, "label"), *_extras(witness, note))
+def DECIDED(label, *, witness=None, note=None, cover=None):
+    """A claimed answer. `cover` (format 0.5) maps scan names to pieces; see
+    ledger.cover_values."""
+    return Decision("DECIDED", sentence(label, "label"), *_extras(witness, note), cover)
 
 
 def EXCLUDED(reason):
@@ -43,19 +47,23 @@ def SPLIT(axis):
 
 
 def UNDECIDED(reason_code, *, witness=None, note=None):
-    require(typed(reason_code, str, "reason") in ledger.REASONS, "unknown or reserved reason")
+    """An undecided leaf: one of ledger.REASONS, or a code U_* declared in the header's
+    undecided_codes (format 0.5, fix log 23)."""
+    code = typed(reason_code, str, "reason")
+    require(code in ledger.REASONS or re.fullmatch(r"U_[A-Z][A-Z0-9_]*", code),
+            "unknown or reserved reason")
     return Decision("UNDECIDED", reason_code, *_extras(witness, note))
 
 
 NO_SOLUTION = Decision("NO_SOLUTION")
 
 
-def no_solution(*, witness=None, note=None):
-    """NO_SOLUTION with witnesses or a note (format 0.4)."""
-    return Decision("NO_SOLUTION", None, *_extras(witness, note))
+def no_solution(*, witness=None, note=None, cover=None):
+    """NO_SOLUTION with witnesses, a note (format 0.4) or a cover (format 0.5)."""
+    return Decision("NO_SOLUTION", None, *_extras(witness, note), cover)
 
 
-def _terminal(decision, codes):
+def _terminal(decision, codes, ucodes=()):
     kind, value = decision.kind, decision.value
     if kind == "DECIDED":
         label, reason = value, "ANSWER"
@@ -64,14 +72,15 @@ def _terminal(decision, codes):
         label, reason = None, kind
     else:
         label, reason = None, value
-    ledger._check_decision(kind, label, reason, 1, codes)
+    ledger._check_decision(kind, label, reason, 1, codes, ucodes)
     return kind, label, reason
 
 
 def _search(h, classify, stream, digest):
     tally = ledger._Tally(h)
-    codes = ledger._codes(h)
-    v4 = h.format == ledger.FORMAT4
+    codes, ucodes = ledger._codes(h), ledger._ucodes(h)
+    v4 = h.format in ledger.RICH
+    v5 = h.format == ledger.FORMAT5
     count = h.problem.witness_count
     pending = [((), h.domain)]
     calls = 0
@@ -89,15 +98,20 @@ def _search(h, classify, stream, digest):
                     pending.append((path + ((axis, 1),), high))
                     pending.append((path + ((axis, 0),), low))
                     continue
-                kind, label, reason = _terminal(decision, codes)
+                kind, label, reason = _terminal(decision, codes, ucodes)
                 if not v4:
                     require(decision.witness is None and decision.note is None,
                             f"witness and note need format {ledger.FORMAT4!r}")
+                if not v5:
+                    require(decision.cover is None, f"cover needs format {ledger.FORMAT5!r}")
                 witness = ledger.witness_values(decision.witness, count, h.backend)
                 observed = _probes.observe(h.problem.probes, box, witness)
+                cover_ = ledger.cover_values(decision.cover, h)
                 leaf = ledger.Leaf(path, box, kind, label, reason, 1, observed,
-                                   witness if v4 else None, decision.note)
+                                   witness if v4 else None, decision.note, cover_)
                 ledger.check_rules(h, leaf)
+                # A cover is recomputed before it is written (fix log 20).
+                ledger.check_cover(h, leaf)
         raw = ledger._leaf_bytes(leaf, h.format)
         stream.write(raw)
         digest.update(raw)
@@ -114,6 +128,15 @@ def run(header, classify, *, out):
         warnings.warn("no rules: check.verify can replay the observations but cannot confirm "
                       "any decision from the ledger (LEDGER_FORMAT.md §7, format 0.4)",
                       LedgerWarning, stacklevel=2)
+    else:
+        # Fix log 21: a DECIDED rule that refers to no witness and no cover checks nothing
+        # found for the leaf's answer, such as w + 1 > 0. NO_SOLUTION rules often need none.
+        plain = [f"{r.decision} {r.label}" for r in header.problem.rules
+                 if r.decision == "DECIDED" and not ledger.rule_uses_witness(header, r)]
+        if plain:
+            warnings.warn("rules that refer to no witness and no cover: " + "; ".join(plain)
+                          + " (check.verify reports their leaves as ruled_without_witness)",
+                          LedgerWarning, stacklevel=2)
     # The classifier can change the process working directory between writes.
     directory = Path(out).absolute()
     directory.mkdir(parents=True, exist_ok=False)

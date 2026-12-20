@@ -2,6 +2,23 @@
 
 Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
 
+## 0.6.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
+
+- Written by Claude (audit) on the Judge's ruling of 2026-12-20, from the GE fix log items 19–26 (experiment 6-5). Design: `docs/ge_software_0_6_0_20261220/DESIGN_GE_0_6_0_20261220.md` in the experimental-mathematics-ai-collaboration repository. Not yet published. Software 1.1 is to carry 0.4.0, 0.5.0 and 0.6.0.
+- Ledger format 0.5 (LEDGER_FORMAT.md §10), opted into with `Header(format=ledger.FORMAT5)`:
+  - **Scans and covers (fix log 20).** `ledger.Scan` declares a function of `["var"]` with its derivative, range, tests, root witnesses and end polynomial. A leaf may record a cover, a chain of SIGN, MONO, ROOT, TEST, NEAR_ZERO and TAIL pieces spanning the range; the writer recomputes it before writing and `check.verify` checks its structure on every leaf and recomputes it on replay. A rule's `counts` require exactly n ROOT pieces. Together they let a ledger show by itself that the range holds exactly n roots in its windows and none elsewhere, which format 0.4 rules could not.
+  - Probe operations `poly_mv` (fix log 19), `clip_ok` (fix log 22) and `split` (fix log 25), and `var` inside scans.
+  - `ANY` requirements in rules (fix log 22).
+  - Declared undecided codes `U_*` in `Header(undecided_codes=…)`, accepted by `cover.UNDECIDED` and listed in `CLAIMS.md` (fix log 23).
+- `CheckReport.ruled_with_witness`, `ruled_without_witness` and `covered`; `cover.run` warns about a `DECIDED` rule that refers to no witness and has no counts (fix log 21).
+- `roots1d`: `Roots1D.trail` records the decided stretches of a complete result (not compared); `to_cover` turns them into cover pieces, with narrowed windows and merging. `ledger.scan_functions` gives p, dp and tests that evaluate as the ledger does.
+- `poly.enclose` takes Horner's rule alone at a point (fix log 24); `poly.enclose_split` takes the hull over equal sub-boxes of the parameters (fix log 25).
+- `enclose.fraction` and `enclose.exact` convert between backend rationals and `Fraction` (fix log 26). API.md shows how to run classification in parallel and record once.
+- README warning 4 and API.md common mistakes: what a format 0.4 rule shows and what it does not.
+- Unchanged: every existing call, and each line of format 0.3 and 0.4 ledgers apart from the header's `package_version`. `Roots1D` equality ignores the new `trail`.
+- Self-test: 79 earlier tests and 10 new ones (89). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
+- Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.6.0), `/0.4` (0.5.0, 0.6.0) and `/0.5` (0.6.0).
+
 ## 0.5.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
 
 - Written by Claude (audit) on the Judge's ruling of 2026-12-20, from the GE fix log items 2, 4–6 and 8–18 (experiments 6-1, 6-3 and 6-4 and the local-model trials). Not yet published. Software 1.1 is to carry both 0.4.0 and 0.5.0.

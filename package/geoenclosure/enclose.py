@@ -12,6 +12,7 @@ from ._trig import atan_bounds, circular_bounds, extrema
 from .box import Box
 
 __all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box", "dyadic",
+           "fraction", "exact",
            "sq", "powi", "horner", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
 
 
@@ -146,6 +147,33 @@ def dyadic(q, bits, direction):
     s = 1 << bits
     k = (a * s) // b if direction == "down" else -((-a * s) // b)
     return qtype(backend)(k, s)
+
+
+def fraction(q):
+    """The exact value of a backend rational (Fraction or flint.fmpq), an int or a
+    rational string, as a Python Fraction (added in 0.6.0). Use it to pass values
+    between processes or backends; exact() converts back."""
+    if isinstance(q, Fraction):
+        return q
+    if isinstance(q, int) and not isinstance(q, bool):
+        return Fraction(q)
+    if isinstance(q, str):
+        return Fraction(rational(q, "stdlib"))
+    if type(q).__name__ == "fmpq" and isinstance(q, flint_module().fmpq):
+        return Fraction(int(q.p), int(q.q))
+    raise TypeError(f"fraction: expected Fraction, flint.fmpq, int or a rational string, "
+                    f"got {type(q).__name__}")
+
+
+def exact(q):
+    """q (a Fraction, flint.fmpq, int or rational string) as an exact rational of the
+    active backend (added in 0.6.0). The inverse of fraction()."""
+    backend = select()
+    if isinstance(q, Fraction):
+        q = str(q)
+    elif not isinstance(q, (int, str)) or isinstance(q, bool):
+        q = str(fraction(q))
+    return rational(q, backend)
 
 
 def from_box(box):
