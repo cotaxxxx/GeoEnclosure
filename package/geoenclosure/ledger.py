@@ -118,12 +118,18 @@ class UndecidedCode:
 
 @dataclass(frozen=True)
 class ScanTest:
-    """An expression in ["var"] whose strict sign on a piece says what the piece is."""
+    """An expression in ["var"]. Its strict sign `excludes` ("POS" or "NEG") on a piece
+    means that no root in the piece is counted (for example: the piece lies outside the
+    counted domain); `meaning` says why. Only that sign may mark a TEST piece, and an
+    admit pair must require the other sign (0.6.0 review: without a declared sign, a TEST
+    piece of the wrong sign could hide a counted root)."""
     expression: object
     meaning: str
+    excludes: str
 
     def __post_init__(self):
         sentence(self.meaning, "scan test meaning")
+        require(self.excludes in SIGNS, 'scan test excludes: expected "POS" or "NEG"')
 
 
 @dataclass(frozen=True)
@@ -162,7 +168,7 @@ class Scan:
         sentence(self.meaning, "scan meaning")
         tests = _declared(self.tests, ScanTest, "scan tests")
         if tests != "なし":
-            tests = tuple(ScanTest(t.expression, t.meaning) for t in tests)
+            tests = tuple(ScanTest(t.expression, t.meaning, t.excludes) for t in tests)
         object.__setattr__(self, "tests", tests)
         roots = tuple(integer(k, "scan root witness") for k in sequence(self.roots, "scan roots"))
         require(len(set(roots)) == len(roots), "duplicate scan root witness")
@@ -257,7 +263,7 @@ def _freeze_scan(sc, dim, witnesses):
                               need_axis=False)[0]
 
     tests = sc.tests if sc.tests == "なし" else tuple(
-        ScanTest(f(t.expression), t.meaning) for t in sc.tests)
+        ScanTest(f(t.expression), t.meaning, t.excludes) for t in sc.tests)
     ends = sc.ends if sc.ends == "なし" else ScanEnds(
         tuple(f(c, var=False) for c in sc.ends.coefficients), sc.ends.meaning)
     frozen = Scan(sc.name, sc.meaning, f(sc.function),
@@ -268,6 +274,8 @@ def _freeze_scan(sc, dim, witnesses):
     require(all(k < witnesses for k in frozen.roots), "scan root witness out of range")
     if frozen.admit != "なし":
         require(all(t < frozen.test_count for t, _ in frozen.admit), "scan admit test out of range")
+        require(all(s != frozen.tests[t].excludes for t, s in frozen.admit),
+                "scan admit: a root window must have the counted sign, not the test's excludes")
     return frozen
 
 
@@ -432,7 +440,8 @@ def _scan_record(sc):
         name=sc.name, meaning=sc.meaning, function=sc.function, derivative=sc.derivative,
         start=sc.start, end=sc.end,
         tests="なし" if sc.tests == "なし" else [
-            dict(expression=t.expression, meaning=t.meaning) for t in sc.tests],
+            dict(expression=t.expression, meaning=t.meaning, excludes=t.excludes)
+            for t in sc.tests],
         roots=list(sc.roots),
         admit="なし" if sc.admit == "なし" else [list(a) for a in sc.admit],
         ends="なし" if sc.ends == "なし" else dict(
@@ -519,10 +528,18 @@ def _refers_to_witness(node):
 
 
 def rule_uses_witness(header, rule):
-    """True when the rule checks something found for the leaf: an observation that
-    refers to a witness, or counts on a cover (0.6.0, fix log 21)."""
+    """True when the rule surely checks something found for the leaf: counts on a cover,
+    a plain requirement on an observation that refers to a witness, or an ANY whose every
+    member refers to one (0.6.0, fix log 21; an ANY that a witness-free member can meet
+    does not count, found by the 0.6.0 review)."""
     probes = header.problem.probes
-    return rule.counts != "なし" or any(_refers_to_witness(probes[i]) for i, _ in rule.pairs())
+    if rule.counts != "なし":
+        return True
+    for item in rule.require:
+        members = item[1] if item[0] == "ANY" else (item,)
+        if all(_refers_to_witness(probes[i]) for i, _ in members):
+            return True
+    return False
 
 
 def check_rules(header, leaf):
@@ -807,7 +824,9 @@ def cover_structure(header, leaf):
                 require(piece[3] in SIGNS, f"{kind} sign: expected POS or NEG")
             if kind == "TEST":
                 require(integer(piece[3], "TEST index") < sc.test_count, "TEST index out of range")
-                require(piece[4] in SIGNS, "TEST sign: expected POS or NEG")
+                require(piece[4] == sc.tests[piece[3]].excludes,
+                        f"TEST piece: test {piece[3]} excludes only with sign "
+                        f"{sc.tests[piece[3]].excludes}")
             elif kind == "ROOT":
                 k = integer(piece[3], "ROOT witness")
                 require(k in sc.roots, f"witness {k} is not a root window of {sc.name}")
@@ -887,12 +906,24 @@ def check_cover(header, leaf):
     def ev(expr, var=None):
         return _probes.evaluate((expr,), leaf.box, witness, var)[0]
 
+    def bounds(expr, where, name):
+        """(lower, upper) of a start or end as stdlib rationals: exact for a constant or
+        a witness end, else the endpoints of its enclosure on the box."""
+        exact = _exact_end(expr, leaf)
+        if exact is not None:
+            return exact, exact
+        v = ev(expr)
+        require(not isinstance(v, str), f"{where}: {name} has a state")
+        return tuple(rational(qstr(b), "stdlib") for b in v.bounds())
+
     for sc, entry in zip(p.scans, leaf.cover):
         if entry is None:
             continue
         where = f"cover of {sc.name}"
         f = lambda x: ev(sc.function, x)
         df = lambda x: ev(sc.derivative, x)
+        s_lo, s_hi = (0, 0) if sc.start == "0+" else bounds(sc.start, where, "start")
+        e_lo, e_hi = (None, None) if sc.end == "oo" else bounds(sc.end, where, "end")
         for piece in entry:
             kind = piece[0]
             if kind in ("SIGN", "MONO", "ROOT", "TEST"):
@@ -914,6 +945,11 @@ def check_cover(header, leaf):
                     require(_sign_name(f(point(x))) == piece[3],
                             f"{where}: {span}: function not strictly {piece[3]} at {qstr(x)}")
             elif kind == "ROOT":
+                # A counted root window lies in [start, end] for every parameter point
+                # (0.6.0 review: a cover reaching past start could count a root outside).
+                w_lo, w_hi = _span(piece)
+                require(w_lo >= s_hi and (e_lo is None or w_hi <= e_lo),
+                        f"{where}: {span}: root window outside the counted range [start, end]")
                 cuts = [lo] + [rational(c, header.backend) for c in piece[4]] + [hi]
                 slopes = {_sign_name(df(interval(a, b))) for a, b in zip(cuts, cuts[1:])}
                 require(len(slopes) == 1 and None not in slopes,
@@ -936,19 +972,9 @@ def check_cover(header, leaf):
                 require(found is not None and found.value == piece[2],
                         f"{where}: {kind} at {piece[1]} not strictly {piece[2]}")
         if sc.start != "0+":
-            s = _exact_end(sc.start, leaf)
-            if s is None:
-                s = ev(sc.start)
-                require(not isinstance(s, str), f"{where}: start has a state")
-                s = rational(qstr(s.bounds()[0]), "stdlib")
-            require(_span(entry[0])[0] <= s, f"{where}: the cover starts above the start")
+            require(_span(entry[0])[0] <= s_lo, f"{where}: the cover starts above the start")
         if sc.end != "oo":
-            e = _exact_end(sc.end, leaf)
-            if e is None:
-                e = ev(sc.end)
-                require(not isinstance(e, str), f"{where}: end has a state")
-                e = rational(qstr(e.bounds()[1]), "stdlib")
-            require(_span(entry[-1])[1] >= e, f"{where}: the cover ends below the end")
+            require(_span(entry[-1])[1] >= e_hi, f"{where}: the cover ends below the end")
     return 1
 
 

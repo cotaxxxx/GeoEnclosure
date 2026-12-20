@@ -77,7 +77,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
 def build_zip(directory):
     files = _files()
     files["LICENSE"] = _license_bytes()
-    for name in ("README.md", "API.md", "LEDGER_FORMAT.md", "pyproject.toml",
+    for name in ("README.md", "API.md", "LEDGER_FORMAT.md", "CHANGELOG.md", "pyproject.toml",
                  "build_backend.py", "timing.py", "ESTIMATE_STAGE2.md"):
         files[name] = (ROOT / name).read_bytes()
     for src in sorted((ROOT / "prereg").glob("*.jsonl")):

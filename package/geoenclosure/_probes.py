@@ -25,9 +25,10 @@ def freeze(probes, dim, *, version=3, witnesses=0, var=False, need_axis=True):
     """Validate and freeze probe expressions. `var` allows ["var"] (scan expressions of
     format 0.5); `need_axis` requires at least one ["axis", i] somewhere."""
     found_axis = False
+    in_split = False
 
     def expression(node):
-        nonlocal found_axis
+        nonlocal found_axis, in_split
         node = sequence(node, "probe")
         require(node, "empty probe")
         op = typed(node[0], str, "operation")
@@ -47,7 +48,13 @@ def freeze(probes, dim, *, version=3, witnesses=0, var=False, need_axis=True):
             integer(n, "split parts")
             require(2 <= n <= SPLIT_MAX, f"split parts: expected 2 to {SPLIT_MAX}")
             require(n ** dim <= SPLIT_BOXES, f"split: at most {SPLIT_BOXES} sub-boxes")
-            return (op, n, expression(child))
+            # 0.6.0 review: nested splits multiply the work without bound when replayed.
+            require(not in_split, "split cannot contain another split")
+            in_split = True
+            try:
+                return (op, n, expression(child))
+            finally:
+                in_split = False
         if op == "poly_mv":
             require(len(node) >= 3, "poly_mv: expected a variable and at least one coefficient")
             return (op, *(expression(child) for child in node[1:]))

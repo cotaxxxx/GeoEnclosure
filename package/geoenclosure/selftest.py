@@ -1435,22 +1435,23 @@ class Tests(unittest.TestCase):
 
     # ---- 0.6.0 (format 0.5) ----
 
-    def _v5(self, rules=None, ucodes="なし"):
+    def _v5(self, rules=None, ucodes="なし", nwit=2):
         # Kerr's equatorial light rings: r(r - 3)^2 = 4a^2, two roots in [1, 8] for a in [1/4, 1/2].
         a2 = ["sq", ["axis", 0]]
         f = ["poly_mv", ["var"], ["mul", ["q", "-4"], a2], ["q", "9"], ["q", "-6"], ["q", "1"]]
         df = ["poly_mv", ["var"], ["q", "9"], ["q", "-12"], ["q", "3"]]
         scan = ledger.Scan("F", "r(r - 3)^2 - 4a^2 の根", f, df, ["q", "1"], ["q", "8"],
-                           tests=[ledger.ScanTest(["sub", ["var"], ["q", "1"]], "r - 1")],
-                           roots=(0, 1))
+                           tests=[ledger.ScanTest(["sub", ["var"], ["q", "1"]],
+                                                  "r < 1 は数える範囲の外", "NEG")],
+                           roots=tuple(range(nwit)))
         probes = [["add", ["axis", 0], ["q", "1"]],
                   ["sub", ["hi", ["wit", 1]], ["lo", ["wit", 0]]]]
         if rules is None:
             rules = [ledger.Rule("DECIDED", "rings=2", [(1, "POS")], counts=[(0, 2)])]
         return ledger.Header(
             problem=ledger.Problem("Kerr の光の輪", ["a"], "r(r - 3)^2 = 4a^2", probes,
-                                   [ledger.Witness("inner", "内側の根の窓"),
-                                    ledger.Witness("outer", "外側の根の窓")], rules, [scan]),
+                                   [ledger.Witness(f"w{k}", f"根の窓 {k}") for k in range(nwit)],
+                                   rules, [scan]),
             domain=box.Box([("1/4", "1/2")], backend=self.backend),
             claim="r in [1, 8] の根を数える。", excluded="なし",
             conventions=ledger.Conventions("閉区間。", "なし"), budget=1, limits="なし",
@@ -1464,13 +1465,17 @@ class Tests(unittest.TestCase):
             if not r.complete:
                 return cover.UNDECIDED(r.reason)
             pieces = roots1d.to_cover(r, list(range(len(r.windows))), merge=p)
+            pad = [None] * (h.problem.witness_count - len(r.windows))
             return cover.DECIDED(f"rings={len(r.windows)}",
-                                 witness=[(w.lo, w.hi) for w in r.windows], cover={"F": pieces})
+                                 witness=[(w.lo, w.hi) for w in r.windows] + pad,
+                                 cover={"F": pieces})
         return classify
 
     def _leaf_v5(self, h, cover_, witness):
+        n = h.problem.witness_count
+        witness = list(witness) + [None] * (n - len(witness))
         return ledger.Leaf((), h.domain, "DECIDED", "rings=2", "ANSWER", 1, None,
-                           ledger.witness_values(witness, 2, self.backend), None,
+                           ledger.witness_values(witness, n, self.backend), None,
                            ledger.cover_values(cover_, h))
 
     def test_format_05_cover(self):
@@ -1567,6 +1572,43 @@ class Tests(unittest.TestCase):
                     ([good[1], good[0]] + good[2:], "NEAR_ZERO must be the first|gap")):
                 with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                     ledger.check_cover(h, leaf(pieces))
+
+    def test_format_05_review_060(self):
+        # Findings of the outside review of 0.6.0 (2026-12-20).
+        h = self._v5(nwit=3)
+        with en.precision(h.precision_bits, backend=self.backend):
+            p, dp, _ = ledger.scan_functions(h, "F", h.domain)
+            # A cover reaching below start = 1 must not count the root near r = 4a^2/9.
+            r = roots1d.isolate("1/64", 8, p, dp, max_depth=14, max_evals=4000)
+            self.assertEqual((r.complete, len(r.windows)), (True, 3))
+            wide = self._leaf_v5(h, {"F": roots1d.to_cover(r, [0, 1, 2])},
+                                 [(w.lo, w.hi) for w in r.windows])
+            with self.assertRaisesRegex(ValueError, "outside the counted range"):
+                ledger.check_cover(h, wide)
+            # A TEST piece may mark only the sign its test excludes.
+            r = roots1d.isolate(1, 8, p, dp, max_depth=14, max_evals=4000)
+            pieces = roots1d.to_cover(r, [0, 1])
+            windows = [(w.lo, w.hi) for w in r.windows]
+            i = next(k for k, x in enumerate(pieces) if x[0] == "ROOT")
+            x = pieces[i]
+            for s, error in (("POS", "excludes only with sign NEG"), ("NEG", "test 0 not strictly NEG")):
+                hidden = pieces[:i] + [("TEST", x[1], x[2], 0, s)] + pieces[i + 1:]
+                with self.subTest(sign=s), self.assertRaisesRegex(ValueError, error):
+                    ledger.check_cover(h, self._leaf_v5(h, {"F": hidden}, windows))
+        with self.assertRaisesRegex(ValueError, "counted sign"):
+            ledger.Problem("誤り", ["a"], "x", [["axis", 0]], [ledger.Witness("w", "窓")], "なし",
+                           [ledger.Scan("S", "試験", ["var"], tests=[
+                               ledger.ScanTest(["var"], "負なら外", "NEG")], roots=(0,),
+                               admit=[(0, "NEG")])])
+        # An ANY that a witness-free member can meet is not a witness rule.
+        mixed = ledger.Rule("DECIDED", "rings=2", [("ANY", ((0, "POS"), (1, "POS")))])
+        self.assertFalse(ledger.rule_uses_witness(h, mixed))
+        self.assertTrue(ledger.rule_uses_witness(
+            h, ledger.Rule("DECIDED", "rings=2", [("ANY", ((1, "POS"), (1, "NEG")))])))
+        self.assertTrue(ledger.rule_uses_witness(h, ledger.Rule("DECIDED", "rings=2", [(1, "POS")])))
+        with self.assertRaisesRegex(ValueError, "cannot contain another split"):
+            ledger.Problem("入れ子", ["x"], "x", [["split", 2, ["add", ["split", 2, ["axis", 0]],
+                                                              ["axis", 0]]]])
 
     def test_format_05_exact_ends(self):
         # A start or end that is a non-dyadic constant or a witness end is compared exactly;

@@ -47,7 +47,7 @@ def _box(data, backend):
 def _scan(obj):
     d = dict(_wire.keys(obj, "name meaning function derivative start end tests roots admit ends"))
     if isinstance(d["tests"], list):
-        d["tests"] = [ledger.ScanTest(**_wire.keys(t, "expression meaning")) for t in d["tests"]]
+        d["tests"] = [ledger.ScanTest(**_wire.keys(t, "expression meaning excludes")) for t in d["tests"]]
     if isinstance(d["ends"], dict):
         d["ends"] = ledger.ScanEnds(**_wire.keys(d["ends"], "coefficients meaning"))
     return ledger.Scan(**d)
