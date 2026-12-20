@@ -1572,7 +1572,7 @@ class Tests(unittest.TestCase):
         # A start or end that is a non-dyadic constant or a witness end is compared exactly;
         # on arb its conversion rounds outward (found by the 0.6.0 counterexample search).
         scan = ledger.Scan("H", "x - 1/2 の根", ["sub", ["var"], ["q", "1/2"]], ["q", "1"],
-                           ["q", "1/3"], ["hi", ["wit", 0]], roots=(0,))
+                           ["q", "1/3"], ["hi", ["wit", 1]], roots=(0,))
         h = ledger.Header(
             problem=ledger.Problem("一次式", ["a"], "x = 1/2", [["axis", 0]],
                                    [ledger.Witness("w", "根の窓"), ledger.Witness("e", "終わり")],
