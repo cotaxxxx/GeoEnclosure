@@ -1568,6 +1568,30 @@ class Tests(unittest.TestCase):
                 with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                     ledger.check_cover(h, leaf(pieces))
 
+    def test_format_05_exact_ends(self):
+        # A start or end that is a non-dyadic constant or a witness end is compared exactly;
+        # on arb its conversion rounds outward (found by the 0.6.0 counterexample search).
+        scan = ledger.Scan("H", "x - 1/2 の根", ["sub", ["var"], ["q", "1/2"]], ["q", "1"],
+                           ["q", "1/3"], ["hi", ["wit", 0]], roots=(0,))
+        h = ledger.Header(
+            problem=ledger.Problem("一次式", ["a"], "x = 1/2", [["axis", 0]],
+                                   [ledger.Witness("w", "根の窓"), ledger.Witness("e", "終わり")],
+                                   "なし", [scan]),
+            domain=box.Box([(0, 1)], backend=self.backend), claim="根を数える。",
+            excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"), budget=1,
+            limits="なし", format=ledger.FORMAT5)
+        good = [("SIGN", "1/3", "2/5", "NEG"), ("ROOT", "2/5", "3/5", 0, ()), ("SIGN", "3/5", "5/7", "POS")]
+        leaf = lambda pieces, end="5/7": ledger.Leaf(
+            (), h.domain, "NO_SOLUTION", None, "NO_SOLUTION", 1, None,
+            ledger.witness_values([("2/5", "3/5"), ("1/7", end)], 2, self.backend), None,
+            ledger.cover_values({"H": pieces}, h))
+        with en.precision(h.precision_bits, backend=self.backend):
+            self.assertEqual(ledger.check_cover(h, leaf(good)), 1)
+            with self.assertRaisesRegex(ValueError, "starts above the start"):
+                ledger.check_cover(h, leaf(good[1:]))
+            with self.assertRaisesRegex(ValueError, "ends below the end"):
+                ledger.check_cover(h, leaf(good, end="6/7"))
+
     def test_format_05_operations(self):
         x = ["axis", 0]
         probes = [["poly_mv", x, ["q", "-1"], ["q", "0"], ["q", "1"]],

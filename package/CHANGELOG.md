@@ -16,7 +16,8 @@ Versions follow the `package_version` field written to each ledger header. The "
 - `enclose.fraction` and `enclose.exact` convert between backend rationals and `Fraction` (fix log 26). API.md shows how to run classification in parallel and record once.
 - README warning 4 and API.md common mistakes: what a format 0.4 rule shows and what it does not.
 - Unchanged: every existing call, and each line of format 0.3 and 0.4 ledgers apart from the header's `package_version`. `Roots1D` equality ignores the new `trail`.
-- Self-test: 79 earlier tests and 10 new ones (89). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
+- A `start` or `end` that is a constant or a witness end is compared exactly (found on arb by the first counterexample search: a cover starting exactly at a non-dyadic constant failed against its outward-rounded conversion).
+- Self-test: 79 earlier tests and 11 new ones (90). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
 - Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.6.0), `/0.4` (0.5.0, 0.6.0) and `/0.5` (0.6.0).
 
 ## 0.5.0 (2026-12-20) — candidate for GeoEnclosure software 1.1

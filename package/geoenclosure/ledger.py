@@ -851,6 +851,23 @@ def cover_structure(header, leaf):
             require(pieces[-1][0] != "TAIL", f"TAIL needs end oo in {sc.name}")
 
 
+def _exact_end(expr, leaf):
+    """The exact value of a start or end that is a rational constant ["q", r] or an end
+    or midpoint of a recorded witness, as a stdlib rational; else None. On arb these
+    convert with outward rounding, which a cover that starts exactly there must not fail
+    (found by the 0.6.0 counterexample search on arb)."""
+    op = expr[0]
+    if op == "q":
+        return rational(expr[1], "stdlib")
+    if op in ("lo", "hi", "mid") and expr[1][0] == "wit":
+        k = expr[1][1]
+        if leaf.witness is None or leaf.witness[k] is None:
+            return None
+        a, b = (rational(v, "stdlib") for v in leaf.witness[k])
+        return a if op == "lo" else b if op == "hi" else (a + b) / 2
+    return None
+
+
 def _sign_name(x):
     if isinstance(x, str):
         return None
@@ -919,15 +936,19 @@ def check_cover(header, leaf):
                 require(found is not None and found.value == piece[2],
                         f"{where}: {kind} at {piece[1]} not strictly {piece[2]}")
         if sc.start != "0+":
-            s = ev(sc.start)
-            require(not isinstance(s, str), f"{where}: start has a state")
-            require(_span(entry[0])[0] <= rational(qstr(s.bounds()[0]), "stdlib"),
-                    f"{where}: the cover starts above the start")
+            s = _exact_end(sc.start, leaf)
+            if s is None:
+                s = ev(sc.start)
+                require(not isinstance(s, str), f"{where}: start has a state")
+                s = rational(qstr(s.bounds()[0]), "stdlib")
+            require(_span(entry[0])[0] <= s, f"{where}: the cover starts above the start")
         if sc.end != "oo":
-            e = ev(sc.end)
-            require(not isinstance(e, str), f"{where}: end has a state")
-            require(_span(entry[-1])[1] >= rational(qstr(e.bounds()[1]), "stdlib"),
-                    f"{where}: the cover ends below the end")
+            e = _exact_end(sc.end, leaf)
+            if e is None:
+                e = ev(sc.end)
+                require(not isinstance(e, str), f"{where}: end has a state")
+                e = rational(qstr(e.bounds()[1]), "stdlib")
+            require(_span(entry[-1])[1] >= e, f"{where}: the cover ends below the end")
     return 1
 
 
