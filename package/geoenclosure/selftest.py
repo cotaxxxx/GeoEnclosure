@@ -1610,6 +1610,34 @@ class Tests(unittest.TestCase):
             ledger.Problem("入れ子", ["x"], "x", [["split", 2, ["add", ["split", 2, ["axis", 0]],
                                                               ["axis", 0]]]])
 
+    def test_format_05_review2_060(self):
+        # Second outside review of 0.6.0 (2026-12-20): a witness that a counted scan refers to
+        # must be named by a plain requirement of the rule, or each leaf could move the range.
+        a2 = ["sq", ["axis", 0]]
+        f = ["poly_mv", ["var"], ["mul", ["q", "-4"], a2], ["q", "9"], ["q", "-6"], ["q", "1"]]
+        df = ["poly_mv", ["var"], ["q", "9"], ["q", "-12"], ["q", "3"]]
+        probes = [["add", ["axis", 0], ["q", "1"]], ["sub", ["hi", ["wit", 2]], ["q", "1"]]]
+        wits = [ledger.Witness(f"w{k}", f"窓 {k}") for k in range(3)]
+
+        def problem(require, start=None, tests="なし"):
+            start = ["hi", ["wit", 2]] if start is None else start
+            scan = ledger.Scan("F", "光の輪", f, df, start, ["q", "8"], tests=tests,
+                               roots=(0, 1))
+            rule = ledger.Rule("DECIDED", "rings=2", require, counts=[(0, 2)])
+            return ledger.Problem("Kerr", ["a"], "r(r - 3)^2 = 4a^2", probes, wits, [rule], [scan])
+
+        for require in ([(0, "POS")], [("ANY", ((1, "POS"), (0, "POS")))]):
+            with self.subTest(require=require), self.assertRaisesRegex(
+                    ValueError, "scan F refers to witness 2, which no plain requirement"):
+                problem(require)
+        problem([(1, "POS")])
+        problem([(0, "POS")], start=["q", "1"])
+        with self.assertRaisesRegex(ValueError, "refers to witness 2"):
+            problem([(0, "POS")], start=["q", "1"], tests=[ledger.ScanTest(
+                ["sub", ["var"], ["lo", ["wit", 2]]], "窓より下は数えない", "NEG")])
+        # Root windows alone need no requirement: each ROOT piece equals its witness.
+        self.assertEqual(problem([(0, "POS")], start=["q", "1"]).scans[0].roots, (0, 1))
+
     def test_format_05_exact_ends(self):
         # A start or end that is a non-dyadic constant or a witness end is compared exactly;
         # on arb its conversion rounds outward (found by the 0.6.0 counterexample search).

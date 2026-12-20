@@ -244,6 +244,19 @@ class Problem:
                             "rule scan index out of range")
             keys = [(r.decision, r.label) for r in rules]
             require(len(set(keys)) == len(keys), "duplicate rule for one decision and label")
+            for r in rules:
+                if r.counts == "なし":
+                    continue
+                named = set()
+                for item in r.require:
+                    if item[0] != "ANY":
+                        named |= _witnesses_in(probes[item[0]])
+                for j, _ in r.counts:
+                    loose = sorted(_scan_witnesses(scans[j]) - named)
+                    require(not loose,
+                            f"rule for {r.decision} {r.label or '-'}: scan {scans[j].name} refers "
+                            f"to witness {loose[0]}, which no plain requirement of the rule names "
+                            "(an unpinned witness would let each leaf move the counted range)")
         object.__setattr__(self, "rules", rules)
 
     @property
@@ -517,6 +530,33 @@ def rule_for(header, leaf):
         if (rule.decision, rule.label) == (leaf.decision, leaf.label):
             return rule
     return None
+
+
+def _witnesses_in(node):
+    """The witness indices an expression refers to."""
+    found = set()
+    if isinstance(node, (list, tuple)) and node:
+        if node[0] == "wit":
+            found.add(node[1])
+        else:
+            for child in node[1:]:
+                found |= _witnesses_in(child)
+    return found
+
+
+def _scan_witnesses(sc):
+    """Witnesses a scan's expressions refer to (function, derivative, start, end, tests,
+    ends); its root windows are not among them unless an expression names them too."""
+    exprs = [sc.function]
+    exprs += [] if sc.derivative == "なし" else [sc.derivative]
+    exprs += [] if sc.start == "0+" else [sc.start]
+    exprs += [] if sc.end == "oo" else [sc.end]
+    exprs += [] if sc.tests == "なし" else [t.expression for t in sc.tests]
+    exprs += [] if sc.ends == "なし" else list(sc.ends.coefficients)
+    found = set()
+    for e in exprs:
+        found |= _witnesses_in(e)
+    return found
 
 
 def _refers_to_witness(node):
