@@ -1573,6 +1573,34 @@ class Tests(unittest.TestCase):
                 with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                     ledger.check_cover(h, leaf(pieces))
 
+    def test_format_05_review3_060(self):
+        # Third outside review of 0.6.0 (Codex, 2026-12-21), F-01: NEAR_ZERO gives the sign on
+        # (0, eps] only, so it needs start "0+"; with a closed start 0 the root x = 0 of x would
+        # go uncounted.
+        def header(start):
+            scan = ledger.Scan("X", "x の根", ["var"], ["q", "1"], start, ["q", "1"], roots=(0,),
+                               ends=ledger.ScanEnds([["q", "0"], ["q", "1"]], "x そのもの"))
+            return ledger.Header(
+                problem=ledger.Problem("一次式", ["a"], "x = 0", [["axis", 0]],
+                                       [ledger.Witness("w", "根の窓")], "なし", [scan]),
+                domain=box.Box([(0, 1)], backend=self.backend), claim="x の根を数える。",
+                excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"), budget=1,
+                limits="なし", format=ledger.FORMAT5)
+
+        def leaf(h):
+            return ledger.Leaf((), h.domain, "NO_SOLUTION", None, "NO_SOLUTION", 1, None,
+                               ledger.witness_values([("1/2", "3/4")], 1, self.backend), None,
+                               ledger.cover_values({"X": [("NEAR_ZERO", 1, "POS")]}, h))
+
+        h = header("0+")
+        with en.precision(h.precision_bits, backend=self.backend):
+            self.assertEqual(ledger.check_cover(h, leaf(h)), 1)
+        for start in (["q", "0"], ["q", "-1"]):
+            h = header(start)
+            with self.subTest(start=start), en.precision(h.precision_bits, backend=self.backend), \
+                    self.assertRaisesRegex(ValueError, "NEAR_ZERO needs start 0\\+"):
+                ledger.check_cover(h, leaf(h))
+
     def test_format_05_review_060(self):
         # Findings of the outside review of 0.6.0 (2026-12-20).
         h = self._v5(nwit=3)

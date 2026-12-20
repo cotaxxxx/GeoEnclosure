@@ -785,7 +785,8 @@ def cover_values(values, header):
                                      between the cuts, and the function has opposite
                                      strict signs at lo and hi
       ("TEST", lo, hi, t, s)         test t has the strict sign s on [lo, hi]
-      ("NEAR_ZERO", eps, s)          the ends polynomial has the strict sign s on (0, eps]
+      ("NEAR_ZERO", eps, s)          the ends polynomial has the strict sign s on (0, eps];
+                                     only first, and only with start "0+"
       ("TAIL", X, s)                 the ends polynomial has the strict sign s on [X, oo)
     with s "POS" or "NEG", on every point of the leaf's box."""
     if values is None:
@@ -893,6 +894,9 @@ def cover_structure(header, leaf):
             if kind == "NEAR_ZERO":
                 require(hi > 0, "NEAR_ZERO: expected eps > 0")
                 require(i == 0, "NEAR_ZERO must be the first piece")
+                # The lemma gives the sign on (0, eps] only: a closed start at or below 0 would
+                # leave the point 0 uncounted (0.6.0 Codex review F-01).
+                require(sc.start == "0+", f"NEAR_ZERO needs start 0+ in {sc.name}")
             elif kind == "TAIL":
                 require(lo > 0, "TAIL: expected X > 0")
             else:
