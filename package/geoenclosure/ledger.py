@@ -5,8 +5,8 @@ import re
 from types import MappingProxyType
 
 from . import __version__, _probes, _wire
-from ._core import (decimal, integer, normalize_fraction_fields, qstr, qtype, rational,
-                    require, sentence, sequence, typed, versions, work)
+from ._core import (decimal, integer, normalize_fraction_fields, precision, qstr, qtype,
+                    rational, require, sentence, sequence, typed, versions)
 from .box import Box
 from .enclose import Interval
 
@@ -298,13 +298,15 @@ def evaluate(header, box, witness=None):
     """Evaluate the header's probes on a box and witnesses, as cover.run will record them.
 
     Returns Intervals and state strings. A classifier that decides from these values
-    agrees with the ledger's observations and rules by construction (0.5.0).
+    agrees with the ledger's observations and rules by construction (0.5.0). The
+    evaluation uses the header's backend and precision_bits, as cover.run and replay do,
+    whatever precision is active when it is called.
     """
     h = typed(header, Header, "header")
     typed(box, Box, "box")
     require(box.backend == h.backend, "box backend differs from ledger")
     values = witness_values(witness, h.problem.witness_count, h.backend)
-    with work(h.backend):
+    with precision(h.precision_bits, backend=h.backend):
         return _probes.evaluate(h.problem.probes, box, values)
 
 

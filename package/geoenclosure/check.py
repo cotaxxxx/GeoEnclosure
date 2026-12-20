@@ -28,6 +28,7 @@ class CheckReport:
     tiling: Tiling
     replay: object
     ruled: int = 0  # claimed leaves whose recorded signs satisfied a rule (format 0.4)
+    unruled: int = 0  # visited claimed leaves that no rule covers (every format)
 
 
 def _box(data, backend):
@@ -148,7 +149,7 @@ def _verify(data_path, claims_path, selected, backend):
             codes = ledger._codes(h)
             partition = _Partition(h.domain)
             tally = ledger._Tally(h)
-            calls = ruled = 0
+            calls = ruled = unruled = 0
             for index, raw in enumerate(stream):
                 location = f"ledger.jsonl line {index + 2} (leaf {index})"
                 digest.update(raw)
@@ -159,7 +160,10 @@ def _verify(data_path, claims_path, selected, backend):
                 require(leaf.calls == int(calls < h.budget), "budget and calls disagree")
                 calls += leaf.calls
                 tally.add(leaf)
-                ruled += ledger.check_rules(h, leaf)
+                covered = ledger.check_rules(h, leaf)
+                ruled += covered
+                if leaf.calls and leaf.decision in ("DECIDED", "NO_SOLUTION") and not covered:
+                    unruled += 1
                 if index in selected:
                     replay[index] = _replay(leaf, h)
         location = "ledger.jsonl end"
@@ -172,7 +176,7 @@ def _verify(data_path, claims_path, selected, backend):
         require(expected == claims_path.read_bytes(), "summary or ledger SHA-256 mismatch")
     except (ValueError, TypeError, ArithmeticError, RecursionError, ImportError) as exc:
         raise CheckError(f"{location}: {exc}") from exc
-    return CheckReport(summary, tiling, MappingProxyType(replay), ruled)
+    return CheckReport(summary, tiling, MappingProxyType(replay), ruled, unruled)
 
 
 def verify(out, *, leaves=(), backend=None):

@@ -12,8 +12,9 @@ Versions follow the `package_version` field written to each ledger header. The "
 - `enclose.dyadic` rounds to a dyadic grid (fix log 15).
 - Messages: a non-rational input now says what was passed, which type the active backend takes (`fractions.Fraction` or `flint.fmpq`) and how to write it (fix log 5; the backend-specific wording came from the counterexample search, where a `Fraction` passed on arb gave the confusing "expected Fraction … got Fraction"); a wrong evidence grade names the accepted value (fix log 16).
 - API.md: a table of common mistakes (fix log 6), counting only some cells by registered exclusion (fix log 4), and habits near an edge with a multiple root (fix log 17).
-- Unchanged: every existing call, and the bytes of format 0.3 records apart from `package_version`.
-- Self-test: 68 earlier tests and 10 new ones (78). The ten self-test headers are `prereg/v050_selftests.jsonl` (the 0.4.0 headers with `package_version` 0.5.0).
+- Outside review by ChatGPT (GPT-6.2, OpenAI; requested of Codex), 2026-12-20: no soundness problem in `poly`, `shrink`, `clear_end`, `isolate` or format 0.4 rule checks. Fixed before release: `ledger.evaluate` now uses the header's precision (F-01, reproduced by the reviewer; new test); documents on witness endpoints rounded on arb (F-02) and on which bytes change with `package_version` (F-03); `CheckReport.unruled` counts claims no rule covers (F-04).
+- Unchanged: every existing call, and each line of format 0.3 `ledger.jsonl` apart from the header's `package_version` (the ledger digest changes with it).
+- Self-test: 68 earlier tests and 11 new ones (79). The ten self-test headers are `prereg/v050_selftests.jsonl` (the 0.4.0 headers with `package_version` 0.5.0).
 - Ledger format: writes `geoenclosure/0.3`, or `/0.4` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.5.0) and `/0.4` (package 0.5.0).
 
 ## 0.4.0 (2026-12-19) — candidate for GeoEnclosure software 1.1

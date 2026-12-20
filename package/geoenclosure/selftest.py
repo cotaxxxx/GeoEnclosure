@@ -1353,6 +1353,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(tuple(tuple(map(str, v.bounds())) for v in values),
                          tuple(tuple(x) for x in leaves[0]["observed"]))
         self.assertEqual(values[3].bounds(), (self.Q(1, 4), self.Q(1, 4)))
+        self.assertEqual(report.unruled, 0)
+        # In format 0.3 no claim is covered by a rule: leaves 0 and 1 of §8.
+        self.assertEqual(cover.run(self.h, _classify, out=self.out.parent / "v3").calls, 6)
+        self.assertEqual(check.verify(self.out.parent / "v3").unruled, 2)
+
+    def test_evaluate_uses_header_precision(self):
+        # Outer review (2026-12-20, F-01): evaluate must use the header's precision,
+        # not the active one, so that it returns what cover.run records.
+        h = ledger.Header(problem=ledger.Problem("平方根", ["x"], "sqrt(x)", [["sqrtp", ["axis", 0]]]),
+                          domain=box.Box([(0, 2)], backend=self.backend), claim="試験。",
+                          excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"),
+                          budget=1, limits="なし", precision_bits=2)
+        value = ledger.evaluate(h, h.domain)[0]
+        cover.run(h, lambda b: cover.NO_SOLUTION, out=self.out)
+        recorded = json.loads(self.data.read_text(encoding="utf-8").splitlines()[1])["observed"][0]
+        self.assertEqual([str(v) for v in value.bounds()], recorded)
 
     def test_format_04_rules(self):
         cover.run(self._v4(), self._classify_v4, out=self.out)
