@@ -32,10 +32,13 @@ A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file conta
 
 ## 3. Header
 
-Package 0.5.0 writes format 0.3, or format 0.4 when the header asks for it (§9), with its own package version. Package 0.4.0 wrote only format 0.3. A reader must accept all eight pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
+Package 0.6.0 writes format 0.3, or format 0.4 or 0.5 when the header asks for it (§§9, 10), with its own package version. Package 0.5.0 wrote format 0.3 or 0.4; package 0.4.0 wrote only format 0.3. A reader must accept all eleven pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
 
 | `format` | `package_version` | First line of `CLAIMS.md` |
 |---|---|---|
+| `geoenclosure/0.5` | `0.6.0` | `# GeoEnclosure 0.5` |
+| `geoenclosure/0.4` | `0.6.0` | `# GeoEnclosure 0.4` |
+| `geoenclosure/0.3` | `0.6.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.4` | `0.5.0` | `# GeoEnclosure 0.4` |
 | `geoenclosure/0.3` | `0.5.0` | `# GeoEnclosure 0.3` |
 | `geoenclosure/0.3` | `0.4.0` | `# GeoEnclosure 0.3` |

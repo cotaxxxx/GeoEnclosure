@@ -75,7 +75,7 @@ runpy.run_module("geoenclosure.selftest", run_name="__main__")
 PY
 ```
 
-The 68 self-tests exercise the package using built-in examples and temporary directories. The pickle regression tests restore only trusted data created in memory by the tests. Use the JSON Lines ledger to exchange results across versions. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
+The 93 self-tests exercise the package using built-in examples and temporary directories. The pickle regression tests restore only trusted data created in memory by the tests. Use the JSON Lines ledger to exchange results across versions. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
 
 For Arb, run these commands from the source root.
 
