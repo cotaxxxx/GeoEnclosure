@@ -152,18 +152,18 @@ def _angles(backend, precision):
         budget=1, limits="なし", precision_bits=precision)
 
 _REGISTERED = {
-    # SHA-256 of each line (with its LF) of prereg/v070_selftests.jsonl, Arb first.
+    # SHA-256 of each line (with its LF) of prereg/v110_selftests.jsonl, Arb first.
     # The file is prereg/v032_selftests.jsonl with only package_version changed.
-    "arb": ("652083d78ade17a838b560cf977f6318ce037537ad988a0dd597702f085a987b",
-            "5b1628e406aca4fc9832f99193c662fd521370a56a28db6cc32a8b456093fe87",
-            "3285ed1e380a0f6e1b50aa141a8875f6bae82c19004a5427f8e58ca85cabc128",
-            "2e1629af1ec41dc87fd411290cdfe923b7789b952d860074eba786f725228310",
-            "9c78b2f1697dd68da2b19e0db4f5d2ba8c66259477171cbddbe36362edf7c6a7"),
-    "stdlib": ("bdd868f91b8eab796506df6a38862ab65f803f05e6e25adfb5208090586bbb31",
-               "804a976e2672abfe64ae9a7b8e864ab64ebc0d7ac50f82931a7b0a9e148d1903",
-               "dc59137cfe9be325d2575713906a3e2a021d5383844e1b7dd15917dc00850d15",
-               "feffe3df342ca160549bd707929e032ec4a994b38c68ebe22e4e81b447ccce05",
-               "31cba41176f09eb3c509a3979ff6183461b2967e6c726915ba9401b2aa707bf3"),
+    "arb": ("13f474e85735c6681e82898c0ae74d9e36820ae1f69d3adc859606628ed2ece7",
+            "9cb0a89ed841ad5391767ef8785dc030f86e06021050f51bed531eb779360c7c",
+            "6d0681ce6a9568935b27a2ae4ab1e8b985a7a6ba81338cd0651a1a6080852c7d",
+            "8c678c915930aa3880097eca7ff9a493e4e5fca43a0202b22ee66da150fc14a5",
+            "91590c83fec9d04128810eded17d8d176718ee294b9d59dc5dd1d4d2e31cd0fa"),
+    "stdlib": ("4c86c23053ff716d82570e5527cefba3b15c7217e9870da6bed4032079e93b79",
+               "90dd3c46120c5ee6fa33abf168851e61eca105daf5e0ea24a96631e2ff125412",
+               "2e7fbc29dc3f6d98a341af3b5e1b134c75819f6a26f3625a680c5d676cc15d8e",
+               "e4696680bea028bfa4b46a4af4fa6dd32b5e716861c1aea06c9c3f39867e3fa4",
+               "c89dbd9affa1616e299fdbed41ff21a5e93938755b75163ad6a39fad600c97f8"),
 }
 
 _REGISTERED_032 = {
@@ -1858,9 +1858,9 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "complete result"):
             roots1d.to_cover(bad, [])
 
-    # ---- 0.7.0 ----
+    # ---- 1.1.0 ----
 
-    def test_decimal_070(self):
+    def test_decimal_110(self):
         d = en.decimal
         for q, places, down, up in (
             ("1/3", 2, "0.33", "0.34"), ("-1/3", 2, "-0.34", "-0.33"),
@@ -1884,7 +1884,7 @@ class Tests(unittest.TestCase):
         with self.assertRaises(TypeError):
             en.decimals("1/3", 2)
 
-    def test_significant_070(self):
+    def test_significant_110(self):
         Q = self.Q
         both = lambda q, n: (en.significant(q, n, "down"), en.significant(q, n, "up"))
         for q, n, down, up in (
@@ -1924,7 +1924,7 @@ class Tests(unittest.TestCase):
         w = Fraction(width)
         return [[en.interval(en.exact(v - w), en.exact(v + w)) for v in row] for row in rows]
 
-    def test_definite_070(self):
+    def test_definite_110(self):
         m = self._matrix
         plain = matrix.definite(m([[2, 1], [1, 2]]))
         self.assertTrue(plain)
@@ -1951,7 +1951,7 @@ class Tests(unittest.TestCase):
         self.assertFalse(matrix.definite(m([[2, 1], [1, 2]]), [[1, 1], [1, 1]]))  # singular S
         self.assertEqual(matrix.definite(m([[3]])).margin, 3)
 
-    def test_definite_grouping_070(self):
+    def test_definite_grouping_110(self):
         # With S = [[1, 1], [1, -1]] the entry T_01 is M_00 - M_11: M_01 enters with the
         # coefficients -1 and +1, which must cancel before the interval is used.
         one, wide = en.point(1), en.interval("-1/2", "1/2")
@@ -1959,7 +1959,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(r.margin, 1)
         self.assertTrue(r)
 
-    def test_definite_rejects_070(self):
+    def test_definite_rejects_110(self):
         one, two = en.point(1), en.point(2)
         identity = [[one if i == j else en.point(0) for j in range(33)] for i in range(33)]
         self.assertTrue(matrix.definite([row[:32] for row in identity[:32]]))
@@ -1982,14 +1982,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(every.replay), leaves)
         return every
 
-    def test_verify_all_070(self):
+    def test_verify_all_110(self):
         self.sample()
         self.assertEqual(self._same_as_range(4).replay[3], "NOT_EVALUATED")
         for leaves in ("ALL", "none", "0"):
             with self.subTest(leaves=leaves), self.assertRaises(TypeError):
                 check.verify(self.out, leaves=leaves)
 
-    def test_verify_all_formats_070(self):
+    def test_verify_all_formats_110(self):
         cover.run(self._v4(), self._classify_v4, out=self.out)
         self.assertEqual(self._same_as_range(4).ruled, 2)
         self.out = self.out.parent / "five"
@@ -1997,7 +1997,7 @@ class Tests(unittest.TestCase):
         cover.run(h, self._rings(h), out=self.out)
         self.assertEqual(self._same_as_range(1).covered, 1)
 
-    def test_verify_all_finds_a_late_change_070(self):
+    def test_verify_all_finds_a_late_change_110(self):
         # Leaf 2 is the last evaluated leaf of the §8 ledger. Its recorded interval is
         # changed and the digest repaired, so only replay can notice.
         self.sample()
@@ -2022,7 +2022,7 @@ class Tests(unittest.TestCase):
                 code = stop.code
         return code, out.getvalue(), err.getvalue()
 
-    def test_check_command_070(self):
+    def test_check_command_110(self):
         self.sample()
         code, out, err = self._command(self.out)
         self.assertEqual((code, err), (0, ""))
@@ -2043,7 +2043,7 @@ class Tests(unittest.TestCase):
         self.assertEqual((code, out), (1, ""))
         self.assertIn("SHA-256 mismatch", err)
 
-    def test_expr_trees_070(self):
+    def test_expr_trees_110(self):
         e = expr
         x, y, c = e.axis(0), e.axis(1), lambda v: ("q", v)
         X, Y = ("axis", 0), ("axis", 1)
@@ -2069,7 +2069,7 @@ class Tests(unittest.TestCase):
         self.assertNotEqual(x + 1, 1 + x)
         self.assertEqual(len({x, e.axis(0), y}), 2)
 
-    def test_expr_rejects_070(self):
+    def test_expr_rejects_110(self):
         e, x = expr, expr.axis(0)
         for error, f in (
             (TypeError, lambda: x + 0.5), (TypeError, lambda: True * x),
@@ -2086,7 +2086,7 @@ class Tests(unittest.TestCase):
             with self.assertRaises(error):
                 f()
 
-    def test_expr_in_a_ledger_070(self):
+    def test_expr_in_a_ledger_110(self):
         e = expr
         x, w = e.axis(0), e.wit(0)
         f = lambda u: u - "3/8"
@@ -2105,7 +2105,7 @@ class Tests(unittest.TestCase):
             replace(self.h, problem=replace(self.h.problem, probes=e.trees(x ** 2)))
 
     def test_formats_written_by_060(self):
-        # 0.7.0 reads what 0.6.0 wrote in every format (the bytes differ only in the version).
+        # 1.1.0 reads what 0.6.0 wrote in every format (the bytes differ only in the version).
         self.sample()
         self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.6.0"', 1))
         check.verify(self.out, leaves="all")

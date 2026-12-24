@@ -191,7 +191,7 @@ def _direction(value):
 
 def decimal(q, places, direction):
     """q rounded outward to a decimal string with exactly `places` digits after the point
-    (added in 0.7.0, fix log 37). "down" rounds towards -infinity and "up" towards
+    (added in 1.1.0, fix log 37). "down" rounds towards -infinity and "up" towards
     +infinity, so the string is never above, respectively below, q. No exponent, and no
     sign on zero. Takes what fraction() takes, on either backend."""
     q = exact_fraction(fraction(q))
@@ -207,7 +207,7 @@ def decimal(q, places, direction):
 
 def decimals(x, places):
     """The endpoints of x as decimal strings, lower rounded down and upper rounded up
-    (added in 0.7.0)."""
+    (added in 1.1.0)."""
     lo, hi = typed(x, Interval, "x").bounds()
     return decimal(lo, places, "down"), decimal(hi, places, "up")
 
@@ -229,7 +229,7 @@ def _significant(q, size, direction):
 
 
 def significant(q, bits, direction):
-    """Round q to `bits` significant binary digits, "down" or "up" (added in 0.7.0, fix
+    """Round q to `bits` significant binary digits, "down" or "up" (added in 1.1.0, fix
     log 39). With 2**e <= |q| < 2**(e+1) the grid is 2**(e+1-bits), so the error is at
     most |q| * 2**(1-bits) whatever the size of q, where dyadic() has one absolute grid.
     The sign is kept, and a nonzero q never becomes 0. The result is an exact rational of
@@ -244,7 +244,7 @@ def significant(q, bits, direction):
 
 def coarsen(x, bits):
     """An interval that contains x, with endpoints rounded outward to `bits` significant
-    binary digits (added in 0.7.0). On arb an endpoint with more digits than the working
+    binary digits (added in 1.1.0). On arb an endpoint with more digits than the working
     precision is rounded outward once more."""
     with work(typed(x, Interval, "x").backend):
         lo, hi = x.bounds()

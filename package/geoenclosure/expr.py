@@ -1,4 +1,4 @@
-"""Write probe expressions of the ledger with operators (added in 0.7.0, fix log 28).
+"""Write probe expressions of the ledger with operators (added in 1.1.0, fix log 28).
 
     from geoenclosure.expr import axis, trees
     x = axis(0)

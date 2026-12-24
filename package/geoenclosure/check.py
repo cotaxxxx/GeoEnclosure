@@ -1,6 +1,6 @@
 """Read a finished ledger without access to its classifier or any user code.
 
-From the command line (0.7.0), replay every leaf of the ledger in the directory OUT:
+From the command line (1.1.0), replay every leaf of the ledger in the directory OUT:
 
     python -m geoenclosure.check OUT [--leaves all|none] [--backend arb|stdlib]
 
@@ -182,7 +182,7 @@ def _replay(leaf, h):
 
 
 def _verify(data_path, claims_path, selected, backend):
-    every = selected is None  # leaves="all" (0.7.0): the leaves are not counted beforehand
+    every = selected is None  # leaves="all" (1.1.0): the leaves are not counted beforehand
     digest = sha256()
     replay = {}
     location = "ledger.jsonl line 1"

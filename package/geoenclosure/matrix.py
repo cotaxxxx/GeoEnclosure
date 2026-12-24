@@ -1,4 +1,4 @@
-"""Positive definiteness of interval symmetric matrices (added in 0.7.0, fix log 40).
+"""Positive definiteness of interval symmetric matrices (added in 1.1.0, fix log 40).
 
 definite(H, S) encloses T = S^T M S, in exact rational arithmetic, for every real
 symmetric matrix M with entries in H. If every diagonal lower bound of T exceeds the
