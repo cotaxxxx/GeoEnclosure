@@ -12,6 +12,7 @@ from operator import index
 import os
 from pathlib import Path
 import pickle
+import re
 import sys
 import tempfile
 import unittest
@@ -2124,6 +2125,112 @@ class Tests(unittest.TestCase):
         self.rewrite(lambda raw: raw.replace(b'"0.6.0"', b'"0.5.0"', 1))
         with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
             check.verify(self.out)
+
+    # Regression tests after the outside review of 1.1.0 by Codex (fix log 43-48).
+
+    def test_definite_counts_every_entry_110(self):
+        # Row 1 is dominated only if the entry in column 2 is counted: eigenvalue -1.
+        r = matrix.definite(self._matrix([[1, 0, 0], [0, 1, 2], [0, 2, 1]]))
+        self.assertEqual(r.margin, -1)
+        self.assertFalse(r)
+        r = matrix.definite(self._matrix([[9, 1, 2, 3], [1, 9, 4, 1], [2, 4, 9, 2],
+                                          [3, 1, 2, 9]]))
+        self.assertEqual(r.margin, 1)
+
+    def test_coarsen_points_110(self):
+        for q, lo, hi in (("1/3", (1, 4), (3, 8)), ("-1/3", (-3, 8), (-1, 4)),
+                          (5, (4, 1), (6, 1)), ("3/4", (3, 4), (3, 4))):
+            x = en.interval(q, q)
+            with self.subTest(q=q):
+                self.assertEqual(en.coarsen(x, 2).bounds(), (self.Q(*lo), self.Q(*hi)))
+
+    def test_huge_fractions_110(self):
+        n = 10 ** 5000
+        for q in (Fraction(n, 3), Fraction(1, n), Fraction(-n)):
+            self.assertEqual(en.fraction(en.exact(q)), q)
+        self.assertEqual(en.exact(self.Q(-2, 3)), self.Q(-2, 3))
+        self.assertEqual(en.exact(Fraction(_Int64(3), _Int64(4))), self.Q(3, 4))
+
+    def test_direction_types_110(self):
+        for f in (en.decimal, en.significant):
+            for value in (False, 1.5, None):
+                with self.subTest(f=f.__name__, value=value), self.assertRaises(TypeError):
+                    f(1, 2, value)
+            with self.assertRaises(ValueError):
+                f(1, 2, "LEFT")
+
+    def test_expr_order_and_ranges_110(self):
+        e = expr
+        x, y = e.axis(0), e.axis(1)
+        self.assertEqual((x * y).tree, ("mul", ("axis", 0), ("axis", 1)))
+        self.assertEqual((x + y).tree, ("add", ("axis", 0), ("axis", 1)))
+        n = 2 ** 32
+        wide, small = Fraction(_Int64(n), 1), Fraction(1, n)
+        self.assertEqual(e.rng(small, wide).tree, ("range", f"1/{n}", str(n)))
+        self.assertEqual(e.rng(wide, n).tree, ("range", str(n), str(n)))
+        with self.assertRaises(ValueError):
+            e.rng(wide, small)
+
+    def test_expr_is_fixed_110(self):
+        for tree in (("add", ("axis", 0), ["q", "1"]), ["axis", 0], (), ("q", 0.5),
+                     ("axis", True), ("neg", ()), "axis"):
+            with self.subTest(tree=tree), self.assertRaises(TypeError):
+                expr.Expr(tree)
+        same = expr.Expr(("add", ("axis", 0), ("q", "1")))
+        self.assertEqual(same, expr.axis(0) + 1)
+        self.assertEqual(hash(same), hash(expr.axis(0) + 1))
+
+    def test_replay_recomputes_covers_110(self):
+        h = self._v5()
+        cover.run(h, self._rings(h), out=self.out)
+        self.assertIn(b'"SIGN"', self.data.read_bytes())
+        pattern = re.compile(rb'(\["SIGN","[^"]+","[^"]+",)"POS"\]')
+        self.rewrite(lambda raw: pattern.sub(rb'\1"NEG"]', raw, count=1))
+        self.assertEqual(check.verify(self.out).covered, 0)  # the structure is still valid
+        with self.assertRaisesRegex(check.CheckError, "cover of F"):
+            check.verify(self.out, leaves="all")
+        self.assertEqual(self._command(self.out)[0], 1)
+
+    def test_empty_cover_is_not_counted_110(self):
+        h = self._v5(rules=[ledger.Rule("DECIDED", "rings=2", [(1, "POS")])])
+        found = [(1, 2), (3, 4)]
+        cover.run(h, lambda tile: cover.DECIDED("rings=2", witness=found, cover={}),
+                  out=self.out)
+        self.assertEqual(check.verify(self.out, leaves="all").covered, 0)
+        code, out, _ = self._command(self.out)
+        self.assertEqual(code, 0)
+        self.assertIn("claimed leaves with a recomputed cover: 0\n", out)
+
+    def test_command_reads_the_ledger_once_110(self):
+        self.sample()
+        opened, original = [], Path.open
+
+        def counted(path, *args, **kwargs):
+            opened.append(path.name)
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "open", counted):
+            code, out, _ = self._command(self.out)
+        self.assertEqual((code, opened.count("ledger.jsonl")), (0, 1))
+        self.assertIn(f"backend {self.backend}, {self.h.precision_bits} bits\n", out)
+        self.assertIn(sha256(self.data.read_bytes()).hexdigest(), out)
+
+    def test_command_backend_110(self):
+        self.sample()
+        other = "arb" if self.backend == "stdlib" else "stdlib"
+        self.assertEqual(self._command(self.out, "--backend", self.backend)[0], 0)
+        code, out, err = self._command(self.out, "--backend", other)
+        self.assertEqual((code, out), (1, ""))
+        self.assertTrue(err.startswith("FAIL "))
+
+    def test_command_long_precision_110(self):
+        if self.backend != "stdlib":
+            return  # a working precision, not a grid, on arb
+        bits = 10 ** 4500  # longer than the default limit on decimal strings
+        cover.run(replace(self.h, precision_bits=bits), _classify, out=self.out)
+        code, out, err = self._command(self.out)
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("backend stdlib, 1" + "0" * 4500 + " bits\n", out)
 
 
 def main():

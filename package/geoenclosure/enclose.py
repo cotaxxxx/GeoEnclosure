@@ -170,11 +170,12 @@ def exact(q):
     """q (a Fraction, flint.fmpq, int or rational string) as an exact rational of the
     active backend (added in 0.6.0). The inverse of fraction()."""
     backend = select()
-    if isinstance(q, Fraction):
-        q = str(q)
-    elif not isinstance(q, (int, str)) or isinstance(q, bool):
-        q = str(fraction(q))
-    return rational(q, backend)
+    if isinstance(q, (int, str)) and not isinstance(q, bool):
+        return rational(q, backend)
+    # Built from the integers, so the length limit on decimal strings does not apply
+    # (corrected in 1.1.0, fix log 46).
+    q = exact_fraction(fraction(q))
+    return qtype(backend)(q.numerator, q.denominator)
 
 
 DECIMAL_PLACES_MAX = 4096
@@ -186,6 +187,7 @@ def _step(a, b, direction):
 
 
 def _direction(value):
+    typed(value, str, "direction")
     require(value in ("down", "up"), 'direction: expected "down" or "up"')
 
 

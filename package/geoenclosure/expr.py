@@ -23,9 +23,27 @@ __all__ = ["Expr", "axis", "q", "rng", "wit", "var", "sq", "sqrtp", "exp", "logp
 
 @dataclass(frozen=True)
 class Expr:
-    """One expression. `tree` is the nested tuple that ledger.Problem takes."""
+    """One expression. `tree` is the nested tuple that ledger.Problem takes.
+
+    Use the functions of this module to build one. Expr(tree) accepts only nonempty
+    nested tuples of strings and integers, so that an Expr can never change; whether the
+    tree is a valid probe is checked by ledger.Problem."""
 
     tree: tuple
+
+    def __post_init__(self):
+        pending = [self.tree]
+        while pending:
+            node = pending.pop()
+            if type(node) is not tuple or not node:
+                raise TypeError("Expr: expected nonempty nested tuples; use the functions of "
+                                "geoenclosure.expr")
+            for item in node:
+                if type(item) is tuple:
+                    pending.append(item)
+                elif type(item) not in (str, int):
+                    raise TypeError(f"Expr: expected str or int in a tree, got "
+                                    f"{type(item).__name__}")
 
     def __bool__(self):
         raise TypeError("an expression has no truth value: it is data for the ledger, "
@@ -65,11 +83,18 @@ class Expr:
         """powi, for a built-in integer 0 <= n <= 1024 (format 0.4)."""
         integer(n, "power")
         require(n <= POWI_MAX, f"power: maximum {POWI_MAX}")
-        return Expr(("powi", self.tree, n))
+        return _make(("powi", self.tree, n))
 
 
-def _string(value):
-    return qstr(exact_fraction(fraction(value)))
+def _make(tree):
+    """An Expr from a tree built here out of checked parts, without walking it again."""
+    e = object.__new__(Expr)
+    object.__setattr__(e, "tree", tree)
+    return e
+
+
+def _exact(value):
+    return exact_fraction(fraction(value))
 
 
 def _lift(value):
@@ -77,33 +102,34 @@ def _lift(value):
 
 
 def _node(op, *children):
-    return Expr((op, *(_lift(child).tree for child in children)))
+    return _make((op, *(_lift(child).tree for child in children)))
 
 
 def axis(i):
     """Axis i of the box, counted from 0."""
-    return Expr(("axis", integer(i, "axis")))
+    return _make(("axis", integer(i, "axis")))
 
 
 def q(value):
     """A rational constant: int, rational string, Fraction or flint.fmpq."""
-    return Expr(("q", _string(value)))
+    return _make(("q", qstr(_exact(value))))
 
 
 def rng(low, high):
     """The fixed interval [low, high] of two rationals (the operation "range")."""
-    require(fraction(low) <= fraction(high), "reversed range")
-    return Expr(("range", _string(low), _string(high)))
+    low, high = _exact(low), _exact(high)  # before comparing: fixed-width products wrap
+    require(low <= high, "reversed range")
+    return _make(("range", qstr(low), qstr(high)))
 
 
 def wit(k):
     """Witness k of the leaf (format 0.4)."""
-    return Expr(("wit", integer(k, "witness index")))
+    return _make(("wit", integer(k, "witness index")))
 
 
 def var():
     """The variable of a scan (format 0.5, scan expressions only)."""
-    return Expr(("var",))
+    return _make(("var",))
 
 
 def _unary(op, text):
@@ -143,7 +169,7 @@ def clip_ok(x, y):
 
 def split(n, x):
     """Hull over n equal parts of every axis (format 0.5)."""
-    return Expr(("split", integer(n, "split parts", 2), _lift(x).tree))
+    return _make(("split", integer(n, "split parts", 2), _lift(x).tree))
 
 
 def horner(x, *coefficients):

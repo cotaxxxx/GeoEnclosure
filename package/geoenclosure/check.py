@@ -16,7 +16,7 @@ import sys
 from types import MappingProxyType
 
 from . import __version__, _probes, _wire, ledger
-from ._core import PIN, integer, rational, require, sentence, sequence, typed, versions
+from ._core import decimal, PIN, integer, rational, require, sentence, sequence, typed, versions
 from .box import Box, Tile, Tiling, _Partition
 from .enclose import precision
 
@@ -45,7 +45,9 @@ class CheckReport:
     # 0.6.0 (fix log 21): ruled = ruled_with_witness + ruled_without_witness.
     ruled_with_witness: int = 0  # the rule refers to a witness or has counts on a cover
     ruled_without_witness: int = 0  # the rule checks nothing found for the leaf
-    covered: int = 0  # replayed claimed leaves whose cover was recomputed (format 0.5)
+    # Replayed claimed leaves with at least one recomputed cover (format 0.5). A leaf whose
+    # entries are all null has none to recompute (corrected in 1.1.0, fix log 45).
+    covered: int = 0
 
 
 def _box(data, backend):
@@ -182,6 +184,7 @@ def _replay(leaf, h):
 
 
 def _verify(data_path, claims_path, selected, backend):
+    """The report and the checked header record, both from one reading of the ledger."""
     every = selected is None  # leaves="all" (1.1.0): the leaves are not counted beforehand
     digest = sha256()
     replay = {}
@@ -214,7 +217,8 @@ def _verify(data_path, claims_path, selected, backend):
                     unruled += 1
                 if every or index in selected:
                     replay[index] = _replay(leaf, h)
-                    covered += int(leaf.cover is not None)
+                    covered += int(leaf.cover is not None
+                                   and any(entry is not None for entry in leaf.cover))
         location = "ledger.jsonl end"
         tiling = partition.finish()
         require(every or selected == replay.keys(), "requested leaf index out of range")
@@ -226,10 +230,10 @@ def _verify(data_path, claims_path, selected, backend):
     except (ValueError, TypeError, ArithmeticError, RecursionError, ImportError) as exc:
         raise CheckError(f"{location}: {exc}") from exc
     return CheckReport(summary, tiling, MappingProxyType(replay), ruled, unruled,
-                       with_witness, ruled - with_witness, covered)
+                       with_witness, ruled - with_witness, covered), record
 
 
-def verify(out, *, leaves=(), backend=None):
+def _check(out, leaves, backend):
     if isinstance(leaves, str) and leaves == "all":
         selected = None
     else:
@@ -241,6 +245,33 @@ def verify(out, *, leaves=(), backend=None):
         require(backend in ("arb", "stdlib"), "invalid replay backend")
     directory = Path(out)
     return _verify(directory / "ledger.jsonl", directory / "CLAIMS.md", selected, backend)
+
+
+def verify(out, *, leaves=(), backend=None):
+    return _check(out, leaves, backend)[0]
+
+
+def _lines(r, head, every):
+    """The text of the command. The header is the one that was checked and hashed."""
+    s = r.summary
+    evaluated = sum(v != "NOT_EVALUATED" for v in r.replay.values())
+    yield f"geoenclosure.check {__version__}"
+    yield (f"ledger: {head['format']}, written by package {head['package_version']}, "
+           f"backend {head['backend']}, {decimal(head['precision_bits'])} bits")
+    yield f"ledger_sha256: {s.ledger_sha256}"
+    yield (f"leaves: {s.total.leaves} = claimed {s.claimed.leaves} + excluded "
+           f"{s.excluded.leaves} + undecided {s.undecided.leaves}")
+    if every:
+        yield (f"replayed: {evaluated} leaves; {len(r.replay) - evaluated} were never evaluated "
+               "in the run")
+    else:
+        yield "replayed: none (structure and accounting only; use --leaves all to replay)"
+    yield (f"claimed leaves with a rule: {r.ruled_with_witness} referring to a witness or a "
+           f"count, {r.ruled_without_witness} not; without a rule: {r.unruled}")
+    yield f"claimed leaves with a recomputed cover: {r.covered}"
+    yield "PASS" if every else "PASS (nothing was replayed)"
+    yield ("DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a "
+           "mathematical proof.")
 
 
 def main(argv=None):
@@ -256,31 +287,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     every = args.leaves == "all"
     try:
-        r = verify(args.out, leaves="all" if every else (), backend=args.backend)
-        with (Path(args.out) / "ledger.jsonl").open("rb") as stream:
-            head = _wire.load_line(stream.readline())
+        report, head = _check(args.out, "all" if every else (), args.backend)
+        text = "\n".join(_lines(report, head, every))
     except (ValueError, OSError) as exc:
         print(f"FAIL {' '.join(str(exc).split())}", file=sys.stderr)
         return 1
-    s = r.summary
-    evaluated = sum(v != "NOT_EVALUATED" for v in r.replay.values())
-    print(f"geoenclosure.check {__version__}")
-    print(f"ledger: {head['format']}, written by package {head['package_version']}, "
-          f"backend {head['backend']}, {head['precision_bits']} bits")
-    print(f"ledger_sha256: {s.ledger_sha256}")
-    print(f"leaves: {s.total.leaves} = claimed {s.claimed.leaves} + excluded "
-          f"{s.excluded.leaves} + undecided {s.undecided.leaves}")
-    if every:
-        print(f"replayed: {evaluated} leaves; {len(r.replay) - evaluated} were never evaluated "
-              "in the run")
-    else:
-        print("replayed: none (structure and accounting only; use --leaves all to replay)")
-    print(f"claimed leaves with a rule: {r.ruled_with_witness} referring to a witness or a "
-          f"count, {r.ruled_without_witness} not; without a rule: {r.unruled}")
-    print(f"covers recomputed: {r.covered}")
-    print("PASS" if every else "PASS (nothing was replayed)")
-    print("DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a "
-          "mathematical proof.")
+    print(text)
     return 0
 
 
