@@ -1,9 +1,11 @@
 """Run with python -m geoenclosure.selftest [--backend arb|stdlib|auto]."""
 
 import argparse
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 from fractions import Fraction
 from hashlib import sha256
+import io
 import json.scanner
 from numbers import Integral
 from operator import index
@@ -16,8 +18,8 @@ import unittest
 from unittest.mock import patch
 import warnings
 
-from . import (__version__, _wire, box, check, cover, enclose as en, krawczyk as k, ledger,
-               poly, roots1d)
+from . import (__version__, _wire, box, check, cover, enclose as en, expr, krawczyk as k,
+               ledger, matrix, poly, roots1d)
 from ._core import qtype, select
 from .read import Sign, sign
 
@@ -150,18 +152,18 @@ def _angles(backend, precision):
         budget=1, limits="なし", precision_bits=precision)
 
 _REGISTERED = {
-    # SHA-256 of each line (with its LF) of prereg/v060_selftests.jsonl, Arb first.
+    # SHA-256 of each line (with its LF) of prereg/v070_selftests.jsonl, Arb first.
     # The file is prereg/v032_selftests.jsonl with only package_version changed.
-    "arb": ("491c3e37a54cabbb823b622a78d34e02992286bdbb50f45002113c42fc87032d",
-            "771b80805d37d9f220257b82efd91ddee10844fa2c52f446411ca029a6d71f63",
-            "6b8d0035f69a0d5e86d34d4eaae376df68f931afff34979260c4f4d97536a369",
-            "aa975656ae8aab67c00f22d31ffcfe952456b26e29cbdbb7e14fc92329910947",
-            "45af6a08156f6e79ad818da012396a9a07d712981a3b6ecad2e8e06e77491ac3"),
-    "stdlib": ("48fb6b23882188e756f8f5d1823edbb414a039f9556752e1d0377e9e2839b677",
-               "e672d2624bebfeca9e5000ea5bcc31bf7e4584ef3f710292b83fe2f1ec188845",
-               "071f709846cfc5a0f413f3684d6a52bf09d10f78d61e54bb093e5cdc4f618864",
-               "d1c46a5dd2ea5bfb90c75ff3420d316e0974468edeea98f3f0e1febcf6571f84",
-               "22e82e3a1ff427498e6e6efdabcd24774681c8b3eb6e1f358bfa039c49594f76"),
+    "arb": ("652083d78ade17a838b560cf977f6318ce037537ad988a0dd597702f085a987b",
+            "5b1628e406aca4fc9832f99193c662fd521370a56a28db6cc32a8b456093fe87",
+            "3285ed1e380a0f6e1b50aa141a8875f6bae82c19004a5427f8e58ca85cabc128",
+            "2e1629af1ec41dc87fd411290cdfe923b7789b952d860074eba786f725228310",
+            "9c78b2f1697dd68da2b19e0db4f5d2ba8c66259477171cbddbe36362edf7c6a7"),
+    "stdlib": ("bdd868f91b8eab796506df6a38862ab65f803f05e6e25adfb5208090586bbb31",
+               "804a976e2672abfe64ae9a7b8e864ab64ebc0d7ac50f82931a7b0a9e148d1903",
+               "dc59137cfe9be325d2575713906a3e2a021d5383844e1b7dd15917dc00850d15",
+               "feffe3df342ca160549bd707929e032ec4a994b38c68ebe22e4e81b447ccce05",
+               "31cba41176f09eb3c509a3979ff6183461b2967e6c726915ba9401b2aa707bf3"),
 }
 
 _REGISTERED_032 = {
@@ -1855,6 +1857,273 @@ class Tests(unittest.TestCase):
         bad = roots1d.isolate(0, 1, lambda x: x, one, max_depth=4, max_evals=100)
         with self.assertRaisesRegex(ValueError, "complete result"):
             roots1d.to_cover(bad, [])
+
+    # ---- 0.7.0 ----
+
+    def test_decimal_070(self):
+        d = en.decimal
+        for q, places, down, up in (
+            ("1/3", 2, "0.33", "0.34"), ("-1/3", 2, "-0.34", "-0.33"),
+            (0, 3, "0.000", "0.000"), (0, 0, "0", "0"), ("1/4", 2, "0.25", "0.25"),
+            ("999/1000", 2, "0.99", "1.00"), ("-999/1000", 2, "-1.00", "-0.99"),
+            ("1/1000", 2, "0.00", "0.01"), ("-1/1000", 2, "-0.01", "0.00"),
+            ("7/2", 0, "3", "4"), ("-7/2", 0, "-4", "-3"), (-12, 1, "-12.0", "-12.0"),
+        ):
+            with self.subTest(q=q, places=places):
+                self.assertEqual((d(q, places, "down"), d(q, places, "up")), (down, up))
+        self.assertEqual(d(self.Q(-1, 3), 2, "down"), "-0.34")
+        self.assertEqual(d(Fraction(1, 3), 2, "up"), "0.34")  # on both backends
+        self.assertEqual(d("1/3", 4096, "down"), "0." + "3" * 4096)
+        self.assertEqual(d(10 ** 5000, 1, "up"), "1" + "0" * 5000 + ".0")
+        self.assertEqual(en.decimals(en.interval("-1/4", "3/4"), 1), ("-0.3", "0.8"))
+        for error, args in ((TypeError, (0.5, 2, "up")), (TypeError, (True, 2, "up")),
+                            (TypeError, (1, 2.0, "up")), (ValueError, (1, -1, "up")),
+                            (ValueError, (1, 4097, "up")), (ValueError, (1, 2, "out"))):
+            with self.subTest(args=args), self.assertRaises(error):
+                d(*args)
+        with self.assertRaises(TypeError):
+            en.decimals("1/3", 2)
+
+    def test_significant_070(self):
+        Q = self.Q
+        both = lambda q, n: (en.significant(q, n, "down"), en.significant(q, n, "up"))
+        for q, n, down, up in (
+            (0, 5, Q(0), Q(0)), (1, 1, Q(1), Q(1)), (3, 1, Q(2), Q(4)), (-3, 1, Q(-4), Q(-2)),
+            (5, 2, Q(4), Q(6)), (7, 2, Q(6), Q(8)), (8, 2, Q(8), Q(8)), (9, 2, Q(8), Q(12)),
+            ("1/3", 2, Q(1, 4), Q(3, 8)), ("-1/3", 2, Q(-3, 8), Q(-1, 4)),
+            ("1/8", 3, Q(1, 8), Q(1, 8)), ("15/16", 3, Q(7, 8), Q(1)),
+        ):
+            with self.subTest(q=q, n=n):
+                self.assertEqual(both(q, n), (down, up))
+        big = 7 * 10 ** 21 + 1
+        for q in (Fraction(big), Fraction(1, big), Fraction(-big, 3), Fraction(-3, big),
+                  Fraction(2 ** 90 - 1, 2 ** 90), Fraction(2 ** 90 + 1, 2 ** 90)):
+            for n in (1, 2, 24, 64):
+                down, up = map(en.fraction, both(q, n))
+                with self.subTest(q=q, n=n):
+                    self.assertTrue(down < q < up)
+                    self.assertTrue(up - down <= abs(q) * Fraction(2) / 2 ** n)
+                    self.assertTrue(down * q > 0 and up * q > 0)
+        self.assertIsInstance(en.significant(3, 1, "up"), Q)
+        x = en.interval("-1/3", big)
+        y = en.coarsen(x, 8)
+        self.assertTrue(y.lo < x.lo and x.hi < y.hi)
+        self.assertEqual(y.bounds()[0], Q(-171, 512))
+        self.assertEqual(en.coarsen(y, 8), y)
+        zero = en.coarsen(en.interval(0, "1/3"), 2)
+        self.assertEqual(zero.bounds(), (Q(0), Q(3, 8)))
+        for error, args in ((TypeError, (0.5, 8, "up")), (ValueError, (1, 0, "up")),
+                            (TypeError, (1, True, "up")), (ValueError, (1, 8, "near"))):
+            with self.subTest(args=args), self.assertRaises(error):
+                en.significant(*args)
+        with self.assertRaises(TypeError):
+            en.coarsen(1, 8)
+
+    @staticmethod
+    def _matrix(rows, width=0):
+        w = Fraction(width)
+        return [[en.interval(en.exact(v - w), en.exact(v + w)) for v in row] for row in rows]
+
+    def test_definite_070(self):
+        m = self._matrix
+        plain = matrix.definite(m([[2, 1], [1, 2]]))
+        self.assertTrue(plain)
+        self.assertIs(plain.positive, True)
+        self.assertEqual(plain.margin, 1)
+        self.assertIsInstance(plain.margin, Fraction)
+        # Positive definite (determinant 1) but not diagonally dominant: S is needed.
+        H = m([[5, 2], [2, 1]])
+        self.assertFalse(matrix.definite(H))
+        self.assertEqual(matrix.definite(H, [[1, "-2/5"], [0, 1]]).margin, Fraction(1, 5))
+        S = matrix.suggest(H)
+        self.assertEqual(S[1][0], 0)
+        self.assertGreater(matrix.definite(H, S).margin, Fraction(99, 100))
+        self.assertTrue(matrix.definite(m([[5, 2], [2, 1]], Fraction(1, 100)), S))
+        # With radius 1/2 the box holds an indefinite matrix, so no S may succeed.
+        wide = m([[5, 2], [2, 1]], Fraction(1, 2))
+        self.assertFalse(matrix.definite(wide, S))
+        self.assertFalse(matrix.definite(wide, matrix.suggest(wide)))
+        for rows in ([[1, 1], [1, 1]], [[1, 2], [2, 1]], [[-1, 0], [0, 3]], [[0]]):
+            with self.subTest(rows=rows):
+                self.assertFalse(matrix.definite(m(rows)))
+                self.assertFalse(matrix.definite(m(rows), [[0] * len(rows)] * len(rows)))
+                self.assertIsNone(matrix.suggest(m(rows)))
+        self.assertFalse(matrix.definite(m([[2, 1], [1, 2]]), [[1, 1], [1, 1]]))  # singular S
+        self.assertEqual(matrix.definite(m([[3]])).margin, 3)
+
+    def test_definite_grouping_070(self):
+        # With S = [[1, 1], [1, -1]] the entry T_01 is M_00 - M_11: M_01 enters with the
+        # coefficients -1 and +1, which must cancel before the interval is used.
+        one, wide = en.point(1), en.interval("-1/2", "1/2")
+        r = matrix.definite([[one, wide], [wide, one]], [[1, 1], [1, -1]])
+        self.assertEqual(r.margin, 1)
+        self.assertTrue(r)
+
+    def test_definite_rejects_070(self):
+        one, two = en.point(1), en.point(2)
+        identity = [[one if i == j else en.point(0) for j in range(33)] for i in range(33)]
+        self.assertTrue(matrix.definite([row[:32] for row in identity[:32]]))
+        for error, args in (
+            (ValueError, (identity,)), (ValueError, ([],)), (ValueError, ([[one, two]],)),
+            (ValueError, ([[one, two], [one, one]],)), (TypeError, ([[1]],)),
+            (TypeError, (one,)), (ValueError, ([[one]], [[1, 0], [0, 1]])),
+            (TypeError, ([[one]], [[0.5]])),
+        ):
+            with self.subTest(args=str(args)[:60]), self.assertRaises(error):
+                matrix.definite(*args)
+        with self.assertRaises(ValueError):
+            matrix.suggest([[one]], bits=0)
+
+    def _same_as_range(self, leaves):
+        every, listed = check.verify(self.out, leaves="all"), check.verify(self.out,
+                                                                           leaves=range(leaves))
+        self.assertEqual(dict(every.replay), dict(listed.replay))
+        self.assertEqual(replace(every, replay=None), replace(listed, replay=None))
+        self.assertEqual(len(every.replay), leaves)
+        return every
+
+    def test_verify_all_070(self):
+        self.sample()
+        self.assertEqual(self._same_as_range(4).replay[3], "NOT_EVALUATED")
+        for leaves in ("ALL", "none", "0"):
+            with self.subTest(leaves=leaves), self.assertRaises(TypeError):
+                check.verify(self.out, leaves=leaves)
+
+    def test_verify_all_formats_070(self):
+        cover.run(self._v4(), self._classify_v4, out=self.out)
+        self.assertEqual(self._same_as_range(4).ruled, 2)
+        self.out = self.out.parent / "five"
+        h = self._v5()
+        cover.run(h, self._rings(h), out=self.out)
+        self.assertEqual(self._same_as_range(1).covered, 1)
+
+    def test_verify_all_finds_a_late_change_070(self):
+        # Leaf 2 is the last evaluated leaf of the §8 ledger. Its recorded interval is
+        # changed and the digest repaired, so only replay can notice.
+        self.sample()
+        lines = self.data.read_bytes().split(b"\n")
+        leaf = json.loads(lines[3])
+        self.assertEqual(leaf["calls"], 1)
+        old = json.dumps(leaf["observed"], separators=(",", ":")).encode()
+        self.assertEqual(lines[3].count(old), 1)
+        lines[3] = lines[3].replace(old, b'[["1/3","1/2"]]')
+        self.rewrite(lambda raw: b"\n".join(lines))
+        check.verify(self.out)
+        check.verify(self.out, leaves=[0, 1])
+        with self.assertRaisesRegex(check.CheckError, "observed mismatch"):
+            check.verify(self.out, leaves="all")
+
+    def _command(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            try:
+                code = check.main([str(a) for a in args])
+            except SystemExit as stop:
+                code = stop.code
+        return code, out.getvalue(), err.getvalue()
+
+    def test_check_command_070(self):
+        self.sample()
+        code, out, err = self._command(self.out)
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("leaves: 4 = claimed 2 + excluded 1 + undecided 1", out)
+        self.assertIn("replayed: 3 leaves; 1 were never evaluated", out)
+        self.assertIn("\nPASS\n", out)
+        self.assertIn("not a mathematical proof", out)
+        code, out, _ = self._command(self.out, "--leaves", "none")
+        self.assertEqual(code, 0)
+        self.assertIn("PASS (nothing was replayed)", out)
+        self.assertEqual(self._command(self.out, "--leaves", "some")[0], 2)
+        self.assertEqual(self._command()[0], 2)
+        code, out, err = self._command(self.out / "missing")
+        self.assertEqual((code, out), (1, ""))
+        self.assertTrue(err.startswith("FAIL ") and err.count("\n") == 1)
+        self.claims.write_bytes(self.claims.read_bytes() + b"x")
+        code, out, err = self._command(self.out)
+        self.assertEqual((code, out), (1, ""))
+        self.assertIn("SHA-256 mismatch", err)
+
+    def test_expr_trees_070(self):
+        e = expr
+        x, y, c = e.axis(0), e.axis(1), lambda v: ("q", v)
+        X, Y = ("axis", 0), ("axis", 1)
+        for built, tree in (
+            (x - "3/8", ("sub", X, c("3/8"))), ("3/8" - x, ("sub", c("3/8"), X)),
+            (x + 0, ("add", X, c("0"))), (Fraction(2, 4) * x, ("mul", c("1/2"), X)),
+            (self.Q(1, 2) * x, ("mul", c("1/2"), X)), (1 / (x + 2), ("div", c("1"),
+                                                                    ("add", X, c("2")))),
+            (x / y, ("div", X, Y)), (-x, ("neg", X)), (abs(x - y), ("abs", ("sub", X, Y))),
+            (x ** 3, ("powi", X, 3)), (e.rng("-1/2", 1), ("range", "-1/2", "1")),
+            (e.sq(e.sin(x)), ("sq", ("sin", X))), (e.hi(e.wit(1)), ("hi", ("wit", 1))),
+            (e.clip(x, 1), ("clip", X, c("1"))), (e.hull(x, y), ("hull", X, Y)),
+            (e.clip_ok(x, y), ("clip_ok", X, Y)), (e.split(4, x), ("split", 4, X)),
+            (e.horner(x, 1, y), ("horner", X, c("1"), Y)),
+            (e.polynomial([1, "-2/3", y], x), ("horner", X, c("1"), c("-2/3"), Y)),
+            (e.poly_mv(e.var(), 0, 1), ("poly_mv", ("var",), c("0"), c("1"))),
+        ):
+            with self.subTest(tree=tree):
+                self.assertEqual(built.tree, tree)
+        for name in ("sq", "sqrtp", "exp", "logp", "sin", "cos", "atan", "lo", "hi", "mid"):
+            self.assertEqual(getattr(e, name)(x).tree, (name, X))
+        self.assertEqual(x + 1, e.axis(0) + 1)
+        self.assertNotEqual(x + 1, 1 + x)
+        self.assertEqual(len({x, e.axis(0), y}), 2)
+
+    def test_expr_rejects_070(self):
+        e, x = expr, expr.axis(0)
+        for error, f in (
+            (TypeError, lambda: x + 0.5), (TypeError, lambda: True * x),
+            (TypeError, lambda: x ** 0.5), (TypeError, lambda: x ** True),
+            (ValueError, lambda: x ** -1), (ValueError, lambda: x ** 1025),
+            (TypeError, lambda: 2 ** x), (TypeError, lambda: bool(x)),
+            (TypeError, lambda: x < 1), (TypeError, lambda: min(x, x)),
+            (ValueError, lambda: x + "2/4"), (ValueError, lambda: e.rng(1, 0)),
+            (TypeError, lambda: e.axis("0")), (ValueError, lambda: e.axis(-1)),
+            (ValueError, lambda: e.split(1, x)), (ValueError, lambda: e.horner(x)),
+            (TypeError, lambda: e.trees(("axis", 0))), (ValueError, lambda: e.trees()),
+            (TypeError, lambda: e.polynomial("12", x)),
+        ):
+            with self.assertRaises(error):
+                f()
+
+    def test_expr_in_a_ledger_070(self):
+        e = expr
+        x, w = e.axis(0), e.wit(0)
+        f = lambda u: u - "3/8"
+        probes = e.trees(f(x), f(e.lo(w)), f(e.hi(w)), e.mid(w), x ** 3,
+                         e.polynomial([1, -2, 1], x))
+        h = self._v4()
+        built = replace(h, problem=replace(h.problem, probes=probes))
+        self.assertEqual(ledger.header_bytes(built), ledger.header_bytes(h))
+        cover.run(built, self._classify_v4, out=self.out)
+        cover.run(h, self._classify_v4, out=self.out.parent / "hand")
+        self.assertEqual(self.data.read_bytes(),
+                         (self.out.parent / "hand" / "ledger.jsonl").read_bytes())
+        self.assertEqual(check.verify(self.out, leaves="all").ruled, 2)
+        # The format decides which operations are allowed, as for hand-written trees.
+        with self.assertRaises(ValueError):
+            replace(self.h, problem=replace(self.h.problem, probes=e.trees(x ** 2)))
+
+    def test_formats_written_by_060(self):
+        # 0.7.0 reads what 0.6.0 wrote in every format (the bytes differ only in the version).
+        self.sample()
+        self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.6.0"', 1))
+        check.verify(self.out, leaves="all")
+        self.rewrite(lambda raw: raw.replace(b"geoenclosure/0.3", b"geoenclosure/0.2", 1))
+        with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
+            check.verify(self.out)
+        root = self.out.parent
+        for name, h, classify in (("four", self._v4(), self._classify_v4),
+                                  ("five", self._v5(), self._rings(self._v5()))):
+            self.out = root / name
+            self.data, self.claims = self.out / "ledger.jsonl", self.out / "CLAIMS.md"
+            cover.run(h, classify, out=self.out)
+            self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.6.0"', 1))
+            with self.subTest(name=name):
+                self.assertEqual(check.verify(self.out, leaves="all").unruled, 0)
+        self.rewrite(lambda raw: raw.replace(b'"0.6.0"', b'"0.5.0"', 1))
+        with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
+            check.verify(self.out)
 
 
 def main():

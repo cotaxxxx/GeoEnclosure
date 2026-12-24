@@ -5,14 +5,15 @@ from fractions import Fraction
 from math import isqrt
 from operator import mul, truediv
 
-from ._core import (bits, flint_module, integer, normalize_fraction_fields, precision,
-                    qtype, rational, require, select, sequence, typed, work)
+from ._core import (bits, decimal as _digits, exact_fraction, flint_module, integer,
+                    normalize_fraction_fields, precision, qtype, rational, require, select,
+                    sequence, typed, work)
 from ._transcendental import exp_bounds, log_bounds
 from ._trig import atan_bounds, circular_bounds, extrema
 from .box import Box
 
 __all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box", "dyadic",
-           "fraction", "exact",
+           "fraction", "exact", "decimal", "decimals", "significant", "coarsen",
            "sq", "powi", "horner", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
 
 
@@ -174,6 +175,80 @@ def exact(q):
     elif not isinstance(q, (int, str)) or isinstance(q, bool):
         q = str(fraction(q))
     return rational(q, backend)
+
+
+DECIMAL_PLACES_MAX = 4096
+
+
+def _step(a, b, direction):
+    """a / b rounded to an integer towards -infinity ("down") or +infinity ("up"), b > 0."""
+    return a // b if direction == "down" else -(-a // b)
+
+
+def _direction(value):
+    require(value in ("down", "up"), 'direction: expected "down" or "up"')
+
+
+def decimal(q, places, direction):
+    """q rounded outward to a decimal string with exactly `places` digits after the point
+    (added in 0.7.0, fix log 37). "down" rounds towards -infinity and "up" towards
+    +infinity, so the string is never above, respectively below, q. No exponent, and no
+    sign on zero. Takes what fraction() takes, on either backend."""
+    q = exact_fraction(fraction(q))
+    integer(places, "places")
+    require(places <= DECIMAL_PLACES_MAX, f"places: maximum {DECIMAL_PLACES_MAX}")
+    _direction(direction)
+    k = _step(q.numerator * 10 ** places, q.denominator, direction)
+    text = _digits(abs(k)).zfill(places + 1)
+    if places:
+        text = text[:-places] + "." + text[-places:]
+    return "-" + text if k < 0 else text
+
+
+def decimals(x, places):
+    """The endpoints of x as decimal strings, lower rounded down and upper rounded up
+    (added in 0.7.0)."""
+    lo, hi = typed(x, Interval, "x").bounds()
+    return decimal(lo, places, "down"), decimal(hi, places, "up")
+
+
+def _significant(q, size, direction):
+    """A Fraction rounded to `size` significant bits."""
+    a, b = q.numerator, q.denominator
+    if not a:
+        return q
+    m = abs(a)
+    e = m.bit_length() - b.bit_length()  # 2**(e-1) < |q| < 2**(e+1)
+    if (m < b << e) if e >= 0 else (m << -e < b):
+        e -= 1
+    # Now 2**e <= |q| < 2**(e+1). Round to the grid 2**(e+1-size) = 2**-shift.
+    shift = size - 1 - e
+    if shift >= 0:
+        return Fraction(_step(a << shift, b, direction), 1 << shift)
+    return Fraction(_step(a, b << -shift, direction) << -shift)
+
+
+def significant(q, bits, direction):
+    """Round q to `bits` significant binary digits, "down" or "up" (added in 0.7.0, fix
+    log 39). With 2**e <= |q| < 2**(e+1) the grid is 2**(e+1-bits), so the error is at
+    most |q| * 2**(1-bits) whatever the size of q, where dyadic() has one absolute grid.
+    The sign is kept, and a nonzero q never becomes 0. The result is an exact rational of
+    the active backend: down <= q <= up, with equality only when q is on the grid."""
+    backend = select()
+    q = exact_fraction(fraction(q))
+    integer(bits, "bits", 1)
+    _direction(direction)
+    r = _significant(q, bits, direction)
+    return qtype(backend)(r.numerator, r.denominator)
+
+
+def coarsen(x, bits):
+    """An interval that contains x, with endpoints rounded outward to `bits` significant
+    binary digits (added in 0.7.0). On arb an endpoint with more digits than the working
+    precision is rounded outward once more."""
+    with work(typed(x, Interval, "x").backend):
+        lo, hi = x.bounds()
+        return interval(significant(lo, bits, "down"), significant(hi, bits, "up"))
 
 
 def from_box(box):

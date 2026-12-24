@@ -2,6 +2,18 @@
 
 Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
 
+## 0.7.0 (2026-12-24) — candidate for GeoEnclosure software 1.1
+
+- Written by Claude (audit) on the Judge's ruling of 2026-12-24, from the GE fix log items 28, 30, 37, 39 and 40 (experiments 6-6, 7-2 and 7-3). Specification: `docs/ge_software_0_7_0_20261224/SPEC_GE_0_7_0_20261224.md` in the experimental-mathematics-ai-collaboration repository. Not yet published. Software 1.1 is to carry 0.4.0 to 0.7.0.
+- `enclose.decimal` and `enclose.decimals`: outward decimal strings (fix log 37).
+- `enclose.significant` and `enclose.coarsen`: outward rounding to significant binary digits, for numbers of any size (fix log 39).
+- New module `matrix`: `definite` shows that every symmetric matrix in an interval matrix is positive definite, with exact rational arithmetic and any rational S; `suggest` proposes S (fix log 40).
+- `check.verify(out, leaves="all")` and the command `python -m geoenclosure.check OUT` replay every leaf (fix log 30).
+- New module `expr`: probe expressions written with operators (fix log 28).
+- Unchanged: every existing call, the ledger formats, and each line of a ledger apart from the header's `package_version`.
+- Self-test: 93 earlier tests and 13 new ones (106). The ten self-test headers are `prereg/v070_selftests.jsonl` (the 0.6.0 headers with `package_version` 0.7.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
+- Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.7.0), `/0.4` (0.5.0–0.7.0) and `/0.5` (0.6.0, 0.7.0).
+
 ## 0.6.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
 
 - Written by Claude (audit) on the Judge's ruling of 2026-12-20, from the GE fix log items 19–26 (experiment 6-5). Design: `docs/ge_software_0_6_0_20261220/DESIGN_GE_0_6_0_20261220.md` in the experimental-mathematics-ai-collaboration repository. Not yet published. Software 1.1 is to carry 0.4.0, 0.5.0 and 0.6.0.

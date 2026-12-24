@@ -1,8 +1,18 @@
-"""Read a finished ledger without access to its classifier or any user code."""
+"""Read a finished ledger without access to its classifier or any user code.
 
+From the command line (0.7.0), replay every leaf of the ledger in the directory OUT:
+
+    python -m geoenclosure.check OUT [--leaves all|none] [--backend arb|stdlib]
+
+Exit code 0 when the check passes, 1 when it fails or a file cannot be read, 2 for a
+usage error.
+"""
+
+import argparse
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+import sys
 from types import MappingProxyType
 
 from . import __version__, _probes, _wire, ledger
@@ -13,10 +23,11 @@ from .enclose import precision
 _FORMATS = {
     "geoenclosure/0.1": (("0.1.0",), 1, _probes.V01_STATES),
     "geoenclosure/0.2": (("0.2.0",), 2, _probes.V02_STATES),
-    ledger.FORMAT: (("0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.5.0", __version__), 3,
+    ledger.FORMAT: (("0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.5.0", "0.6.0",
+                      __version__), 3,
                     _probes.STATES),
-    ledger.FORMAT4: (("0.5.0", __version__), 4, _probes.V04_STATES),
-    ledger.FORMAT5: ((__version__,), 5, _probes.V05_STATES),
+    ledger.FORMAT4: (("0.5.0", "0.6.0", __version__), 4, _probes.V04_STATES),
+    ledger.FORMAT5: (("0.6.0", __version__), 5, _probes.V05_STATES),
 }
 
 
@@ -171,6 +182,7 @@ def _replay(leaf, h):
 
 
 def _verify(data_path, claims_path, selected, backend):
+    every = selected is None  # leaves="all" (0.7.0): the leaves are not counted beforehand
     digest = sha256()
     replay = {}
     location = "ledger.jsonl line 1"
@@ -179,7 +191,7 @@ def _verify(data_path, claims_path, selected, backend):
             first = stream.readline()
             digest.update(first)
             record = _wire.load_line(first)
-            h, states, version = _read_header(record, backend, bool(selected))
+            h, states, version = _read_header(record, backend, every or bool(selected))
             codes = ledger._codes(h)
             partition = _Partition(h.domain)
             tally = ledger._Tally(h)
@@ -200,12 +212,12 @@ def _verify(data_path, claims_path, selected, backend):
                     with_witness += 1
                 if leaf.calls and leaf.decision in ("DECIDED", "NO_SOLUTION") and not hit:
                     unruled += 1
-                if index in selected:
+                if every or index in selected:
                     replay[index] = _replay(leaf, h)
                     covered += int(leaf.cover is not None)
         location = "ledger.jsonl end"
         tiling = partition.finish()
-        require(selected == replay.keys(), "requested leaf index out of range")
+        require(every or selected == replay.keys(), "requested leaf index out of range")
         summary = tally.finish(calls, digest.hexdigest())
         location = "CLAIMS.md"
         rendered = ledger._render_claims(h, summary, record["backend"], record["format"])
@@ -218,11 +230,59 @@ def _verify(data_path, claims_path, selected, backend):
 
 
 def verify(out, *, leaves=(), backend=None):
-    indices = sequence(leaves, "leaves")
-    selected = {integer(i, "leaf index") for i in indices}
-    require(len(selected) == len(indices), "duplicate leaf index")
+    if isinstance(leaves, str) and leaves == "all":
+        selected = None
+    else:
+        indices = sequence(leaves, "leaves")
+        selected = {integer(i, "leaf index") for i in indices}
+        require(len(selected) == len(indices), "duplicate leaf index")
     if backend is not None:
         typed(backend, str, "backend")
         require(backend in ("arb", "stdlib"), "invalid replay backend")
     directory = Path(out)
     return _verify(directory / "ledger.jsonl", directory / "CLAIMS.md", selected, backend)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="python -m geoenclosure.check",
+        description="Check a GeoEnclosure ledger and replay its leaves. No code from the "
+                    "ledger or its author is run.")
+    parser.add_argument("out", metavar="OUT", help="directory with ledger.jsonl and CLAIMS.md")
+    parser.add_argument("--leaves", choices=("all", "none"), default="all",
+                        help="replay every leaf (default) or check structure and accounting only")
+    parser.add_argument("--backend", choices=("arb", "stdlib"),
+                        help="require this recorded backend")
+    args = parser.parse_args(argv)
+    every = args.leaves == "all"
+    try:
+        r = verify(args.out, leaves="all" if every else (), backend=args.backend)
+        with (Path(args.out) / "ledger.jsonl").open("rb") as stream:
+            head = _wire.load_line(stream.readline())
+    except (ValueError, OSError) as exc:
+        print(f"FAIL {' '.join(str(exc).split())}", file=sys.stderr)
+        return 1
+    s = r.summary
+    evaluated = sum(v != "NOT_EVALUATED" for v in r.replay.values())
+    print(f"geoenclosure.check {__version__}")
+    print(f"ledger: {head['format']}, written by package {head['package_version']}, "
+          f"backend {head['backend']}, {head['precision_bits']} bits")
+    print(f"ledger_sha256: {s.ledger_sha256}")
+    print(f"leaves: {s.total.leaves} = claimed {s.claimed.leaves} + excluded "
+          f"{s.excluded.leaves} + undecided {s.undecided.leaves}")
+    if every:
+        print(f"replayed: {evaluated} leaves; {len(r.replay) - evaluated} were never evaluated "
+              "in the run")
+    else:
+        print("replayed: none (structure and accounting only; use --leaves all to replay)")
+    print(f"claimed leaves with a rule: {r.ruled_with_witness} referring to a witness or a "
+          f"count, {r.ruled_without_witness} not; without a rule: {r.unruled}")
+    print(f"covers recomputed: {r.covered}")
+    print("PASS" if every else "PASS (nothing was replayed)")
+    print("DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a "
+          "mathematical proof.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

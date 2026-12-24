@@ -1,8 +1,8 @@
-# GeoEnclosure v0.6 public API
+# GeoEnclosure v0.7 public API
 
-2026-12-20 · Astra (through 0.3.2), Claude (0.4.0, 0.5.0 and 0.6.0 additions) · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
+2026-12-24 · Astra (through 0.3.2), Claude (additions from 0.4.0 to 0.7.0) · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
 
-**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.6.0`. Version 0.6.0 adds ledger format 0.5 with scans and covers that let a ledger show a root count by itself, the probe operations `poly_mv`, `clip_ok` and `split`, `ANY` requirements and `counts` in rules, declared undecided codes `U_*` (§§5–7), `roots1d.to_cover` and `Roots1D.trail` (§8), `poly.enclose_split` (§9) and `enclose.fraction` and `enclose.exact` (§2); `CheckReport` separates rules that refer to a witness from those that do not (§7). Version 0.4.0 added `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Version 0.5.0 adds `dyadic` (§2), `roots1d.shrink`, `roots1d.clear_end` and `Roots1D.detail` (§8), the module `poly` (§9), and ledger format 0.4 with witnesses, rules and leaf notes (§§5–7). Without witnesses or rules the writer still emits format 0.3: each line of `ledger.jsonl` is byte for byte as 0.4.0 wrote it apart from `package_version` in the header, so the ledger's SHA-256, and the `ledger_sha256` line of `CLAIMS.md`, change with the version. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
+**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.7.0`. Version 0.7.0 adds `decimal`, `decimals`, `significant` and `coarsen` (§2), `leaves="all"` and the command `python -m geoenclosure.check` (§7), and the modules `matrix` (§10) and `expr` (§11); the ledger formats are unchanged. Version 0.6.0 added ledger format 0.5 with scans and covers that let a ledger show a root count by itself, the probe operations `poly_mv`, `clip_ok` and `split`, `ANY` requirements and `counts` in rules, declared undecided codes `U_*` (§§5–7), `roots1d.to_cover` and `Roots1D.trail` (§8), `poly.enclose_split` (§9) and `enclose.fraction` and `enclose.exact` (§2); `CheckReport` separates rules that refer to a witness from those that do not (§7). Version 0.4.0 added `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Version 0.5.0 adds `dyadic` (§2), `roots1d.shrink`, `roots1d.clear_end` and `Roots1D.detail` (§8), the module `poly` (§9), and ledger format 0.4 with witnesses, rules and leaf notes (§§5–7). Without witnesses or rules the writer still emits format 0.3: each line of `ledger.jsonl` is byte for byte as 0.4.0 wrote it apart from `package_version` in the header, so the ledger's SHA-256, and the `ledger_sha256` line of `CLAIMS.md`, change with the version. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
 
 - The primary backend `arb` uses the optional extra `geoenclosure[arb]`. Only this extra in `pyproject.toml` specifies `python-flint==0.9.0`. See [distribution information](https://pypi.org/project/python-flint/0.9.0/).
 - The fallback `stdlib` is pure Python using only the standard library. The ZIP contains `geoenclosure/` at its root. Add the ZIP or its extracted directory to the Python search path to use it without a network connection, pip or additional C extensions. Importing the package never requires `flint`. Explicit `stdlib` selection does not import `flint`.
@@ -27,6 +27,10 @@ This contract follows the [approved design](https://github.com/cotaxxxx/experime
 | Reading `unruled = 0` as "the counts are proved" | Format 0.4 rules check local facts of each window only. To show from the ledger that no root lies outside the windows, use a cover (format 0.5, §6) |
 | A rule such as `w + 1 > 0` for a label | It checks nothing found for the leaf. `check.verify` counts such leaves as `ruled_without_witness`; `cover.run` warns (0.6.0) |
 | `clip` of a direct and a rationalized form where one side can be undefined | A state on either side is the result. Use `clip_ok` (format 0.5), which keeps the side that is defined |
+| `float(x.lo)` or `f"{…:.6f}"` for a printed bound | Rounds to nearest, so the printed interval can miss the value. Use `enclose.decimals(x, places)` (0.7.0) |
+| `dyadic` for numbers of very different sizes | Its grid is absolute: near 10⁻⁴⁰ it gives 0 or a huge relative error. Use `enclose.significant` or `coarsen` (0.7.0) |
+| Reading a false `matrix.definite` as "not positive definite" | It means that this S did not show it. Try `matrix.suggest`, or a smaller box (§10) |
+| Assuming that `cover.run` or a plain `check.verify(out)` replayed the leaves | Both check structure and accounting only. Run `python -m geoenclosure.check OUT` or `check.verify(out, leaves="all")` (0.7.0) |
 | Passing a `Fraction` on `arb`, or an `fmpq` between processes | Convert with `enclose.fraction(q)` to a `Fraction` and back with `enclose.exact(q)` (0.6.0) |
 
 ## Backend selection
@@ -89,6 +93,10 @@ The header records p even when every operation on `stdlib` is exact over the rat
 | `dyadic(q: QInput, bits: int, direction: str) -> Q` | Round q to the grid 2^−bits, `"down"` or `"up"` (0.5.0). Exact, with equality only for q already on the grid. Use it to keep denominators short, for example for an end from `sqrtp` before `roots1d.isolate` on `stdlib` |
 | `fraction(q) -> fractions.Fraction` | The exact value of a `Fraction`, `flint.fmpq`, built-in int or rational string as a `Fraction` (0.6.0). Use it to pass values between processes or backends. Raise `TypeError` for anything else, such as a float |
 | `exact(q) -> Q` | A `Fraction`, `flint.fmpq`, int or rational string as an exact rational of the active backend (0.6.0); the inverse of `fraction`. Unlike `point` and `interval`, it accepts a `Fraction` on `arb` |
+| `decimal(q, places: int, direction: str) -> str` | q rounded outward to a decimal string with exactly `places` digits after the point, 0 ≤ places ≤ 4096 (0.7.0, fix log 37). `"down"` rounds towards −∞ and `"up"` towards +∞, not towards or away from zero. No exponent, no decimal point when `places` is 0, no sign on zero. Takes what `fraction` takes. `decimal("-1/3", 2, "down")` is `"-0.34"` |
+| `decimals(x: Interval, places: int) -> tuple[str, str]` | The endpoints of x, lower rounded down and upper rounded up (0.7.0). The printed interval contains x |
+| `significant(q, bits: int, direction: str) -> Q` | Round q to `bits` ≥ 1 significant binary digits, `"down"` or `"up"` (towards −∞ or +∞) (0.7.0, fix log 39). With 2^e ≤ \|q\| < 2^(e+1) the grid is 2^(e+1−bits), so the error is at most \|q\|·2^(1−bits) at any size. Exact, with equality only for q on the grid. The sign is kept, and a nonzero q never becomes 0. Takes what `fraction` takes |
+| `coarsen(x: Interval, bits: int) -> Interval` | An interval containing x with endpoints rounded outward to `bits` significant digits (0.7.0). Use it to keep exact endpoints short on `stdlib` in long calculations. On `arb`, an endpoint with more digits than the working precision is rounded outward once more |
 
 ### Outward rounding
 
@@ -229,7 +237,7 @@ Interval operations and auxiliary work inside `classify` consume no extra outer 
 | `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
 | `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
 
-The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4` or `geoenclosure/0.5`, all with `package_version="0.6.0"`. Format 0.5 adds the probe operations `poly_mv` (Horner intersected with the mean-value form, as `poly.enclose`), `clip_ok` (an intersection that keeps the defined side when the other is a state), `split` (hull over n^d equal sub-boxes, 2 ≤ n ≤ 8, n^d ≤ 512; a `split` cannot contain another) and, inside scans only, `var` (LEDGER_FORMAT §10). For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
+The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4` or `geoenclosure/0.5`, all with `package_version="0.7.0"`. Format 0.5 adds the probe operations `poly_mv` (Horner intersected with the mean-value form, as `poly.enclose`), `clip_ok` (an intersection that keeps the defined side when the other is a state), `split` (hull over n^d equal sub-boxes, 2 ≤ n ≤ 8, n^d ≤ 512; a `split` cannot contain another) and, inside scans only, `var` (LEDGER_FORMAT §10). For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
 
 `cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
 
@@ -237,11 +245,19 @@ The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosu
 
 ## 7. `geoenclosure.check` — independent verification from records
 
-`verify(out: PathLike, *, leaves: Sequence[int] = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Omitting indices requests structure and accounting checks only.
+`verify(out: PathLike, *, leaves: Sequence[int] or "all" = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Omitting indices requests structure and accounting checks only. `leaves="all"` replays every leaf in one pass and gives the same report as `leaves=range(n)` for a ledger of n leaves (0.7.0, fix log 30). Any other string raises `TypeError`.
+
+**After a production run, replay every leaf.** `cover.run` does not. From the command line (0.7.0):
+
+```
+python -m geoenclosure.check OUT [--leaves all|none] [--backend arb|stdlib]
+```
+
+It prints the format, package version and backend, the ledger's SHA-256, the claimed, excluded and undecided leaves together, the replayed leaves, the rule and cover counts of `CheckReport`, and `PASS`. The exit code is 0 for a pass, 1 for a `CheckError` or an unreadable file (one line starting with `FAIL` on the standard error), and 2 for a usage error. `PASS` means that the ledger agrees with its own records. It is not a mathematical proof.
 
 Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `ValueError` before the files are read. A nonnegative index past the last leaf raises `CheckError`, a subclass of `ValueError`, at the end of the ledger. Catch `ValueError` to handle both cases.
 
-1. Accept `geoenclosure/0.5` with `package_version="0.6.0"`, `geoenclosure/0.4` with `package_version="0.6.0"` or `"0.5.0"`, `geoenclosure/0.3` with `package_version="0.6.0"`, `"0.5.0"`, `"0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
+1. Accept `geoenclosure/0.5` with `package_version="0.7.0"` or `"0.6.0"`, `geoenclosure/0.4` with `package_version="0.7.0"`, `"0.6.0"` or `"0.5.0"`, `geoenclosure/0.3` with `package_version="0.7.0"`, `"0.6.0"`, `"0.5.0"`, `"0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
 2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.
 3. `backend=None` selects the header backend. Any other value must be a string (`TypeError` for a wrong type, `ValueError` for an unknown name). Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
 4. Only when conditions match, re-evaluate expressions on the selected leaves. Never call the original `classify`, external files or search routine for replay. Report exact endpoint and state matches separately. Structure and accounting alone can be checked over Q and never count as successful numerical replay.
@@ -296,6 +312,47 @@ Coefficients come lowest degree first, as for `horner`. Each is an `Interval`, f
 | `tail(coefficients, X: QInput) -> Sign or None` | A strict sign of the polynomial on [X, ∞) for X > 0, or `None`. With n the degree, if cₙ has a strict sign s and inf\|cₙ\| > Σ_{k<n} sup\|cₖ\| X^{k−n}, the sign is s. Exact rationals only |
 
 `near_zero` and `tail` cover the two ends that `isolate` cannot take: an end at 0 where the polynomial vanishes for every parameter (a factor x^m), and a half-infinite interval. For example, with p(r) = r²q(r) and q(0) > 0, call `isolate` on [eps, X] after `near_zero` on (0, eps] and `tail` on [X, ∞).
+
+## 10. `geoenclosure.matrix` — positive definite interval matrices (0.7.0)
+
+Use it to show that a stationary point is a minimum: enclose the Hessian on the whole box and test it (fix log 40, experiment 7-3).
+
+| Function | Contract |
+|---|---|
+| `definite(H, S=None) -> Definite` | Try to show that **every real symmetric matrix with entries in H** is positive definite. H is an n×n sequence of `Interval`, 1 ≤ n ≤ 32, equal to its transpose; otherwise `ValueError`. S is an n×n matrix of rationals, the identity if omitted. Encloses T = SᵀMS in exact rational arithmetic, adding both coefficients of an entry above the diagonal first, and returns `margin`, the smallest over the rows of (lower bound of Tᵢᵢ) − Σ_{j≠i} (largest \|Tᵢⱼ\|) |
+| `Definite` | `margin: Fraction` and `positive`, which is `margin > 0`. `bool(result)` is `positive`. False means that this S did not show it, not that some matrix fails |
+| `suggest(H, bits=64) -> tuple of tuples of Fraction, or None` | An upper triangular S from the midpoints of H, with SᵀMS near the identity there. `None` when a pivot is not positive. **No claim rests on it**: `definite` is sound for every S |
+
+Why any S is sound: a positive margin makes every T strictly diagonally dominant with a positive diagonal, hence positive definite. If Sx = 0 then xᵀTx = 0, so x = 0 and S is invertible; then M is positive definite too.
+
+```python
+r = matrix.definite(H, matrix.suggest(H))   # suggest may return None; S=None is the identity
+if r:                                       # r.margin is the exact margin
+    ...
+```
+
+A ledger in formats 0.3 to 0.5 has no operation for this test. Record H, S and the margin in a separate file if the claim depends on it.
+
+## 11. `geoenclosure.expr` — probe expressions with operators (0.7.0)
+
+Builds the trees of LEDGER_FORMAT §§7, 9 and 10 without writing nested lists by hand (fix log 28). It computes nothing, simplifies nothing and keeps the order written, because another order can round differently on `arb`.
+
+```python
+from geoenclosure.expr import axis, trees, wit, lo, hi, polynomial
+a, w = axis(0), wit(0)
+probes = trees(a - "3/8", hi(w) - lo(w), polynomial([1, "-2/3", a], w))
+problem = ledger.Problem(name, ["a"], formula, probes, witnesses, rules)
+```
+
+| Written | Operation | Needs format |
+|---|---|---|
+| `axis(i)`, `q(v)`, `rng(a, b)` | `axis`, `q`, `range` | 0.3 |
+| `x + y`, `x - y`, `x * y`, `x / y`, `-x`, `abs(x)`, `sq(x)`, `sqrtp(x)`, `clip(x, y)`, `hull(x, y)` | `add`, `sub`, `mul`, `div`, `neg`, `abs`, `sq`, `sqrtp`, `clip`, `hull` | 0.3 |
+| `exp(x)`, `logp(x)`, `sin(x)`, `cos(x)`, `atan(x)` | the same names | 0.3 |
+| `x ** n`, `wit(k)`, `lo(x)`, `hi(x)`, `mid(x)`, `horner(x, c0, c1, …)`, `polynomial([c0, c1, …], x)` | `powi`, `wit`, `lo`, `hi`, `mid`, `horner`, `horner` | 0.4 |
+| `poly_mv(x, c0, …)`, `clip_ok(x, y)`, `split(n, x)`; `var()` in scans | the same names | 0.5 |
+
+An operand may be an `Expr`, an int, a rational string, a `Fraction` or an `fmpq`. Floats and bools raise `TypeError`. `Expr.tree` is the tuple; use it for the expressions of a `Scan`, and `trees(…)` for `probes`. Two expressions are equal when their trees are. `bool(x)` and `x < y` raise `TypeError`, since an expression is data and not a result.
 
 ## Self-tests and acceptance scope
 
