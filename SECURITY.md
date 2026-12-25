@@ -1,6 +1,6 @@
 # Security policy
 
-This policy covers the GeoEnclosure package under `package/` (version 0.3.2, published as GeoEnclosure software 1.0) and the documents in this repository. English is canonical.
+This policy covers the GeoEnclosure package under `package/` (version 1.1.0, published as GeoEnclosure software 1.1) and the documents in this repository. English is canonical.
 
 ## Reporting
 
@@ -11,12 +11,13 @@ This policy covers the GeoEnclosure package under `package/` (version 0.3.2, pub
 
 ## Canonical source
 
-- The canonical source is the Zenodo record of the GeoEnclosure 1.0 compendium (DOI [10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)), which carries GeoEnclosure software 1.0 (`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`, SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`, 275,411 bytes), and in this repository the commit tagged `software-1.0`. The package has no DOI of its own; the related GeoEnclosure main record is DOI [10.5281/zenodo.24421364](https://doi.org/10.5281/zenodo.24421364).
+- The canonical source of the latest release is the Zenodo record of GeoEnclosure software 1.1 (DOI [10.5281/zenodo.25619928](https://doi.org/10.5281/zenodo.25619928)), which carries `geoenclosure-1.1.0.zip` (SHA-256 `4b1ec6ec4b6f0e17c2cb8d2c98cd269db95dffab13b6ebd73be536fb7db6d82b`, 553,525 bytes), built from `package/` at commit `7a3a38cf49793baf8c9adacaa6337ada935cc108` of this repository.
+- The canonical source of software 1.0 is the Zenodo record of the GeoEnclosure 1.0 compendium (DOI [10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)), which carries GeoEnclosure software 1.0 (`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`, SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`, 275,411 bytes), and in this repository the commit tagged `software-1.0`. Software 1.0 has no DOI of its own; the related GeoEnclosure main record is DOI [10.5281/zenodo.24421364](https://doi.org/10.5281/zenodo.24421364).
 - Modified or redistributed copies (other mirrors, repackaged ZIPs or wheels, forks) have not been confirmed by the author. Compare the SHA-256 of what you hold with the hash on the Zenodo record before relying on it.
 
 ## What the package does and does not do
 
-The following describes the code in `package/geoenclosure/` at version 0.3.2:
+The following describes the code in `package/geoenclosure/` at version 1.1.0:
 
 - It does not use the network.
 - It does not start other processes.

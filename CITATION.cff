@@ -1,19 +1,27 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below. GeoEnclosure software 1.0 (package version 0.3.2) is published with the GeoEnclosure 1.0 compendium on Zenodo; cite that record by its DOI."
-title: "GeoEnclosure software 1.0"
-abstract: "A Python package (version number 0.3.2, published as GeoEnclosure software 1.0) for diagnostic interval covers with exact rational ledgers. All output is DIAGNOSTIC_ONLY. SHA-256 of GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip: 055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596."
+message: "If you use this software, please cite it as below. GeoEnclosure software 1.1 (package version 1.1.0) has its own Zenodo record; cite it by its DOI. Software 1.0 (package 0.3.2) is cited by the DOI of the GeoEnclosure 1.0 compendium."
+title: "GeoEnclosure software 1.1: A Python Package for Interval Enclosure, Sign Reading and Verifiable Ledgers"
+abstract: "A Python package (version 1.1.0, published as GeoEnclosure software 1.1) for diagnostic interval covers with exact rational ledgers. All output is DIAGNOSTIC_ONLY. SHA-256 of geoenclosure-1.1.0.zip: 4b1ec6ec4b6f0e17c2cb8d2c98cd269db95dffab13b6ebd73be536fb7db6d82b."
 type: software
 authors:
   - family-names: "Furuta"
     given-names: "Katsushi"
     orcid: "https://orcid.org/0009-0005-3129-8043"
     affiliation: "DAYBREAK"
-version: "0.3.2"
-doi: "10.5281/zenodo.25378300"
-date-released: "2026-12-18"
+version: "1.1.0"
+doi: "10.5281/zenodo.25619928"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/cotaxxxx/GeoEnclosure"
 references:
+  - type: report
+    title: "GeoEnclosure 1.0 Compendium: Decide What to Measure, Enclose the Values, Read the Signs — A Research Note, Five Worked Examples, Five Series of Experiments, Two Research Papers and a Software Package"
+    version: "1.0"
+    doi: "10.5281/zenodo.25378300"
+    authors:
+      - family-names: "Furuta"
+        given-names: "Katsushi"
+    notes: "Carries GeoEnclosure software 1.0 (package 0.3.2)."
   - type: report
     title: "GeoEnclosure: A Methodology of Interval Enclosure and Sign Determination Based on Problem Structure"
     version: "1.0"

@@ -2,10 +2,12 @@
 
 Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
 
-## 1.1.0 (2026-12-24) — candidate for GeoEnclosure software 1.1
+## 1.1.0 (2026-12-24) — GeoEnclosure software 1.1, published 2026-12-25
+
+- **Published** on Zenodo as its own record, DOI [10.5281/zenodo.25619928](https://doi.org/10.5281/zenodo.25619928). The published `geoenclosure-1.1.0.zip` (SHA-256 `4b1ec6ec4b6f0e17c2cb8d2c98cd269db95dffab13b6ebd73be536fb7db6d82b`) was built from commit `7a3a38cf49793baf8c9adacaa6337ada935cc108`; this line was added afterwards and is not in the ZIP.
 
 - **One number.** From this version the package and the published software carry the same number (Judge's ruling of 2026-12-24): package 1.1.0 is GeoEnclosure software 1.1. The version after 0.6.0 is 1.1.0; there is no 0.7.0, 0.8.0, 0.9.0 or package 1.0. GeoEnclosure software 1.0 is package 0.3.2.
-- Written by Claude (audit) on the Judge's ruling of 2026-12-24, from the GE fix log items 28, 30, 37, 39 and 40 (experiments 6-6, 7-2 and 7-3). Specification: `docs/ge_software_0_7_0_20261224/SPEC_GE_0_7_0_20261224.md` in the experimental-mathematics-ai-collaboration repository. Not yet published. It carries the additions of 0.4.0, 0.5.0 and 0.6.0, which were never published on their own.
+- Written by Claude (audit) on the Judge's ruling of 2026-12-24, from the GE fix log items 28, 30, 37, 39 and 40 (experiments 6-6, 7-2 and 7-3). Specification: `docs/ge_software_0_7_0_20261224/SPEC_GE_0_7_0_20261224.md` in the experimental-mathematics-ai-collaboration repository. It carries the additions of 0.4.0, 0.5.0 and 0.6.0, which were never published on their own.
 - `enclose.decimal` and `enclose.decimals`: outward decimal strings (fix log 37).
 - `enclose.significant` and `enclose.coarsen`: outward rounding to significant binary digits, for numbers of any size (fix log 39).
 - New module `matrix`: `definite` shows that every symmetric matrix in an interval matrix is positive definite, with exact rational arithmetic and any rational S; `suggest` proposes S (fix log 40).
